@@ -25,7 +25,7 @@ jobs:
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           source: 'deploy.sh'
-          target: '/home/ec2-user/deploy.sh'
+          target: '/home/ec2-user/GemaverseV2/deploy.sh'
 
       - name: Execute deployment script on EC2 instance
         uses: appleboy/ssh-action@master
@@ -34,5 +34,5 @@ jobs:
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            chmod +x /home/ec2-user/deploy.sh
-            /home/ec2-user/deploy.sh
+            chmod +x /home/ec2-user/GemaverseV2/deploy.sh
+            /home/ec2-user/GemaverseV2/deploy.sh
