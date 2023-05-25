@@ -1,7 +1,4 @@
 
-
-The project comprises of the landing page and upon singning up with google the user is redirected to the dashboard. 
-
 ## PAGES 
 - Landing page
 - dashboard homepage (accessible after signing up with google)
