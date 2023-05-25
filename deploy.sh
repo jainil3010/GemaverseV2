@@ -1,4 +1,5 @@
 #!/bin/bash
+
 #enter in the folder
 cd GemaverseV2
 
