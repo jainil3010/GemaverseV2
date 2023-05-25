@@ -140,7 +140,7 @@ const StatsIndex = () => {
     return (
         <div className='text-white'>
             { /*  navbar */}
-            <div className="statsIndexNavbar hidden xl:block">
+            {/* <div className="statsIndexNavbar hidden xl:block">
                 <div className="flex gap-4 items-center flex-wrap justify-evenly">
                     <p className={`${tabState === "overview" ? "StatsIndexIndivitualActiveNav text-2xl flex justify-center items-center w-auto pr-8  pl-8 cursor-pointer statsNavIndivitual   h-10" : "text-2xl flex justify-center items-center w-auto pr-8  pl-8  cursor-pointer statsNavIndivitual  h-10"}`} onClick={() => setTabState("overview")}>Overview</p>
                     <p className={`${tabState === "matches" ? "StatsIndexIndivitualActiveNav text-2xl flex justify-center items-center w-auto pr-8  pl-8  cursor-pointer statsNavIndivitual   h-10" : "text-2xl flex justify-center items-center w-auto pr-8  pl-8  cursor-pointer statsNavIndivitual  h-10"}`} onClick={() => setTabState("matches")}>Matches</p>
@@ -153,19 +153,15 @@ const StatsIndex = () => {
 
             <div className=" justify-center w-full hidden xl:flex">
                 <p className='statsNavBottomLine'></p>
-            </div>
+            </div> */}
             {  /*  hero section  */}
-
-            <br />
-            <br />
-
 
             <div className="flex w-[93%] justify-center">
                 <div className="lg:h-[3.2rem] md:h-[3.1rem] bg-[#0B111F] premiumBox3 relative top-[2.9rem] md:top-[2.9rem] w-[86%] left-[0.1rem] md:-left-1 h-16 md:w-[37%] lg:w-[27%] ">
                 </div>
             </div>
 
-            <p className='lg:text-xl md:text-sm left-1 md:left-0 text-[#ffffff] text-center w-[93%]  -top-[0.3rem] md:top-1 lg:top-4 relative '>  VALORANT STATS</p>
+            <p className='lg:text-xl md:text-sm md:left-0 text-[#ffffff] text-center w-[93%] md:top-1 lg:top-4 relative '>VALORANT STATS</p>
 
             <div className="flex justify-center">
                 <div className="statsHeroMainParent bg-[#43E5F1]  border-[#43E5F1] border-[1px]  statsShape2 Newshape2mobile">
