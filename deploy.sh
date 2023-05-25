@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Pull the latest changes from the GitHub repository
-git pull origin master
+git pull origin main
 
 # Install project dependencies
 npm install
