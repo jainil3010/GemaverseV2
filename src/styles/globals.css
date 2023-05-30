@@ -1085,12 +1085,6 @@ body {
   align-items: center;
 }
 
-.sidebarSideLine {
-  background: #358099;
-  height: 0.2rem;
-
-}
-
 .redGradient {
   background: rgba(255, 70, 85, 0.5);
   filter: blur(12px);
