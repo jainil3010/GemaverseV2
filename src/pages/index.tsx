@@ -15,8 +15,6 @@ export default function Home() {
   const router = useRouter()
   const { data: session, status: sessionStatus } = useSession()
 
-  console.log(session, sessionStatus)
-
   if (sessionStatus === 'loading') {
     // Render loading spinner or placeholder
     return <div>Loading...</div>;

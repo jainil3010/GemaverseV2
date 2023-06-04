@@ -32,6 +32,7 @@ import {
 import drawerCloseBtn from "../../assets/drawerCloseBtn.png"
 import { useRouter } from 'next/router'
 import sidebarLogout from "../../assets/sidebarLogout.svg"
+import { signOut } from "next-auth/react"
 
 
 const DashboardSidebar = () => {
@@ -117,7 +118,7 @@ const DashboardSidebar = () => {
                             </div>
                         </div>
 
-                        <div className='mt-12'>
+                        <div className='mt-12 cursor-pointer' onClick={openSecondModal}>
                             <BsBoxArrowInLeft className='text-2xl text-white' />
                         </div>
 
@@ -363,13 +364,13 @@ const DashboardSidebar = () => {
                             </div>
                             <div className='Buttons mt-10 justify-evenly flex'>
                                 <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={closeSecondModal}>Cancel</button>
-                                <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={() => console.log('Button clicked!')}>Yes</button>
+                                <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={() => signOut().then(res => router.push("/"))}>Yes</button>
                             </div>
                         </ModalBody>
                     </ModalContent>
                 </Modal>
             </div>
-        </div>
+        </div >
     )
 }
 

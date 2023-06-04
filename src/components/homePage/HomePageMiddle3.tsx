@@ -1,6 +1,5 @@
 import React from 'react'
 import Image from 'next/image'
-import Button from "../../assets/button.png"
 import coin from "../../assets/coin 1.png"
 
 const HomePageMiddle3 = () => {

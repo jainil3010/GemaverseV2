@@ -1,9 +1,11 @@
 import React from 'react'
 import { FcGoogle } from "react-icons/fc"
 import { signIn } from 'next-auth/react';
+import { useRouter } from 'next/router';
 
 const HomepageNavbar = () => {
-    
+    const router = useRouter();
+
     return (
         <div>
             <div className="flex w-full justify-between mt-4 navbarHold mx-auto items-center">
@@ -11,7 +13,7 @@ const HomepageNavbar = () => {
                     Gemaverse
                 </p>
                 <div className="login-button-container">
-                    <div onClick={() => signIn('google').then(res => console.log(res))} className="flex homepageNavbarLOginButton items-center relative z-10 md: gap-4 justify-evenly">
+                    <div onClick={() => signIn('google').then(res => router.push('dashboard'))} className="flex homepageNavbarLOginButton items-center relative z-10 md: gap-4 justify-evenly">
                         <p className='text-white uppercase cursor-pointer'>log in with</p>
                         <div className="bg-white rounded cursor-pointer md:w-9 h-8 flex justify-center items-center md:h-9 w-8">
                             <FcGoogle className='md:text-2xl text-xl' />

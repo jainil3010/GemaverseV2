@@ -60,7 +60,6 @@ const handlePutRequests = async (req, res) => {
 const handleForUpdateDailyChallenge = async (req, res) => {
   try {
     const { db } = await connectToDatabase();
-
     await db.collection("todaychallenges").deleteMany({});
 
     const promises = Type.map(async (e) => {
@@ -109,9 +108,7 @@ const handleGetValorantChallenges = async (req, res) => {
       .toArray();
 
     const job = new CronJob("0 0 0 * * *", () => { });
-
     allChallenges.push({ newDate: job.nextDates(1)[0]?.ts });
-
     return res.status(200).json(allChallenges);
   } catch (err) {
     return res.status(500).json({ error: err.message || "There is an error" });

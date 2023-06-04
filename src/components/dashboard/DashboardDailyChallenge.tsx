@@ -1,6 +1,5 @@
 import React from 'react'
 import coins from "../../assets/solochallengeCoin.svg"
-import gun from "../../assets/soloChallengeGun.png"
 import avatar from "../../assets/soloChallengeAvatar2.png"
 import Image from 'next/image'
 import pinktri from "./../../assets/homePinkTri.svg"
@@ -10,50 +9,43 @@ import {
     Modal,
     ModalOverlay,
     ModalContent,
-    ModalHeader,
-    ModalFooter,
     ModalBody,
-    ModalCloseButton,
     useDisclosure
 } from '@chakra-ui/react'
 import closeBtn from "../../assets/tipsModalCross.svg"
-import modalLeftCurve from "../../assets/modalLeftCurve.svg"
-import modalRightCurve from "../../assets/modalRightCurve.svg"
 import modalTop from "../../assets/modalTop.svg"
 import cloud from "../../assets/cloudUpload.svg"
 import { useEffect, useState } from 'react';
 import Countdown from "react-countdown";
 
 
-
 const DashboardDailyChallenge = () => {
 
     const { isOpen, onOpen, onClose } = useDisclosure()
     const [showProgressBar, setShowProgressBar] = useState(false);
-    const [showGGText, setShowGGText] = useState(false);
+    const [showGGText, setShowGGText] = useState("ACTIVATED");
     const [firstModalIsOpen, setFirstModalIsOpen] = useState(false);
     const [secondModalIsOpen, setSecondModalIsOpen] = useState(false);
     const [thirdModalIsOpen, setThirdModalIsOpen] = useState(false);
     const [challenges, setchallenges] = useState([{ "_id": "1", "Title": "some", "difficulty": "", "Token": "some", "isActive": false, "challengeImage": avatar }]);
-
-    const today = new Date();
-    const nextday = new Date(today);
-    nextday.setDate(today.getDate() + 1);
-    nextday.setHours(0, 0, 0, 0);
+    const [newDate, setnewDate] = useState([{ "newDate": "1010101010" }]);
 
     useEffect(() => {
-        const fetchGames = async () => {
+        const fetchChallenges = async () => {
             try {
                 const response = await fetch('api/challenges/challenge?action=getValorantChallenges');
-                const data = await response.json();
-                setchallenges(data);
-                console.log(data)
+                if (response.ok) {
+                    const data = await response.json();
+                    setnewDate(data?.filter((item: any) => !item?._id));
+                    setchallenges(data?.filter((item: any) => item?._id));
+                } else {
+                    console.error('Error fetching challenges:', response.status);
+                }
             } catch (error) {
-                console.error('Error fetching games:', error);
+                console.error('Error fetching challenges:', error);
             }
         };
-
-        fetchGames();
+        fetchChallenges();
     }, []);
 
 
@@ -88,61 +80,35 @@ const DashboardDailyChallenge = () => {
         setShowProgressBar(true);
         setTimeout(() => {
             setShowProgressBar(false);
-            setShowGGText(true);
+            setShowGGText("GG");
         }, 900);
     }
-
-    const soloChallengeDataArr = [
-        {
-            id: 1,
-            title: "EAsy",
-            tokens: 2500,
-            isActive: true,
-            challengeImage: avatar,
-            difficulty: "easy"
-        },
-
-        {
-            id: 2,
-            title: "Get 5 KILLs with astra",
-            tokens: 2500,
-            isActive: true,
-            challengeImage: avatar,
-            difficulty: "medium"
-        },
-        {
-            id: 3,
-            title: "Get 5 KILLs with astra",
-            tokens: 2500,
-            isActive: false,
-            challengeImage: avatar,
-            difficulty: "hard"
-        },
-
-    ]
 
     return (
         <div className=''>
             <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2">
                 <p className='text-lg font-semibold uppercase montestratFont soloChallengeHeader text-[#BFC6CC]'>daily solo challenge</p>
-                <div><span className='text-gray-400 text-sm'>Reset in</span> <span className='text-sm text-red-600 font-semibold'>
-                    <Countdown
-                        zeroPadTime={2}
-                        onComplete={() => window.location.reload()}
-                        date={nextday}
-                        renderer={({ hours, minutes, seconds }) => (
-                            <div>
-                                {hours}: {minutes}: {seconds}
-                            </div>
-                        )}
-                    /></span></div>
+                <div>
+                    <span className='text-gray-400 text-sm'>Reset in</span> <span className='text-sm text-red-600 font-semibold'>
+                        {newDate && (
+                            <Countdown
+                                onComplete={() => window.location.reload()}
+                                date={newDate[0].newDate}
+                                renderer={({ hours, minutes, seconds }) => (
+                                    <div>
+                                        {hours}: {minutes}: {seconds}
+                                    </div>
+                                )}
+                            />)}
+                    </span>
+                </div>
             </div>
             <div className='dashboardDividerLine w80percent mt-3 mb-7 hidden md:block'></div>
 
-            <div className="">
+            <div>
 
                 <div className="soloChallengesHold relative left-[0.3rem] md:left-0 flex flex-wrap gap-32 justify-center">
-                    {challenges?.map((item) => {
+                    {challenges && challenges?.map((item) => {
                         return (
                             <div key={item._id}>
                                 {item.difficulty != "Hard" ?
@@ -170,7 +136,7 @@ const DashboardDailyChallenge = () => {
 
 
 
-                                                        <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={onOpen} >ACTIVATE </button>
+                                                        <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={handleClick} >{showGGText}</button>
 
                                                     </div>
                                                 </div>
