@@ -3,6 +3,8 @@ import { connectToDatabase } from "../../../utils/mongodb";
 var CronJob = require('cron').CronJob;
 
 const Type = ["Easy", "Medium", "Hard"];
+const Game = ["Valorant", "Brawl Stars", "Clash of Clan", "Clash Royal"];
+const Duration = ["Daily", "Week", "Month"]
 
 export default async (req, res) => {
   const { method } = req;
@@ -22,9 +24,10 @@ const handleGetRequests = async (req, res) => {
 
   const actionHandlers = {
     forupdatedailychallenge: handleForUpdateDailyChallenge,
+    forupdatecommunitychallenge: handleForUpdateCommunityChallenge,
     getValorantChallenges: handleGetValorantChallenges,
-    "checkchallenge/completetoday": handleCheckCompleteTodayChallenge,
-    // getvalorantcommunitychallenges: handleGetValorantCommunityChallenge,
+    completetoday: handleCheckCompleteTodayChallenge,
+    getvalorantcommunitychallenges: handleGetValorantCommunityChallenge,
   };
 
   const handler = actionHandlers[query.action];
@@ -92,6 +95,66 @@ const handleForUpdateDailyChallenge = async (req, res) => {
   }
 };
 
+const handleForUpdateCommunityChallenge = async (req, res) => {
+  try {
+    const { db } = await connectToDatabase();
+    await db.collection("runningcommunitychallenges").deleteMany({});
+
+    const currentDate = new Date();
+
+    const createChallengePromises = Game.flatMap((game) =>
+      Duration.map(async (duration) => {
+        const data = await db
+          .collection("communitychallenges")
+          .aggregate([
+            {
+              $match: {
+                Game: game,
+                Duration: duration,
+              },
+            },
+            {
+              $sample: {
+                size: 1,
+              },
+            },
+          ])
+          .toArray();
+
+        if (data.length > 0) {
+          let endingDate;
+
+          if (data[0].Duration === "Daily") {
+            endingDate = new Date(currentDate.getTime() + 24 * 60 * 60 * 1000);
+          } else if (data[0].Duration === "Week") {
+            endingDate = new Date(currentDate.getTime() + 7 * 24 * 60 * 60 * 1000);
+          } else if (data[0].Duration === "Month") {
+            endingDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, currentDate.getDate(), currentDate.getHours(), currentDate.getMinutes(), currentDate.getSeconds());
+          }
+
+          const newChallenge = {
+            ...data[0],
+            _id: new ObjectId().toString(),
+            starting_date: currentDate,
+            ending_date: endingDate,
+            completionStatus: "ongoing",
+          };
+
+          await db.collection("runningcommunitychallenges").insertOne(newChallenge);
+        }
+      })
+    );
+
+    await Promise.all(createChallengePromises);
+
+    return res.status(200).json({ message: "Done" });
+  }
+
+  catch (err) {
+    return res.status(500).json({ error: err.message || "There is an error" });
+  }
+};
+
 const handleGetValorantChallenges = async (req, res) => {
   try {
     const { db } = await connectToDatabase();
@@ -111,6 +174,26 @@ const handleGetValorantChallenges = async (req, res) => {
     allChallenges.push({ newDate: job.nextDates(1)[0]?.ts });
     return res.status(200).json(allChallenges);
   } catch (err) {
+    return res.status(500).json({ error: err.message || "There is an error" });
+  }
+};
+
+const handleGetValorantCommunityChallenge = async (req, res) => {
+  try {
+    const { db } = await connectToDatabase();
+    const communityChallenges = await db
+      .collection("runningcommunitychallenges")
+      .aggregate([
+        {
+          $sort: {
+            Total_prize_pool: 1,
+          },
+        },
+      ])
+      .toArray();
+    return res.status(200).json(communityChallenges);
+  } catch (err) {
+    console.log("error", err)
     return res.status(500).json({ error: err.message || "There is an error" });
   }
 };
