@@ -9,7 +9,11 @@ module.exports = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'images.unsplash.com',
+        hostname: 'lh3.googleusercontent.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'gemaverse.s3.ap-south-1.amazonaws.com',
       },
     ],
   },

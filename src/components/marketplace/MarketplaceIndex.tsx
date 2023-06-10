@@ -26,7 +26,7 @@ const MarketplaceIndex = () => {
             title: "title",
             subTitle: "Amet minim mollit non deserunt ullamcoest sit aliqua dolor do",
             image: marketPlace1,
-            premiumprice:4500,
+            premiumprice: 4500,
             regularPrice: 1450,
         },
         {
@@ -34,40 +34,40 @@ const MarketplaceIndex = () => {
             title: "title",
             subTitle: "Amet minim mollit non deserunt ullamcoest sit aliqua dolor do",
             image: marketPlace1,
-            premiumprice:2500,
-            regularPrice:1450,
+            premiumprice: 2500,
+            regularPrice: 1450,
         },
         {
             id: 3,
             title: "title",
             subTitle: "Amet minim mollit non deserunt ullamcoest sit aliqua dolor do",
             image: marketPlace1,
-            premiumprice:2500,
-            regularPrice:1450,
+            premiumprice: 2500,
+            regularPrice: 1450,
         },
         {
             id: 4,
             title: "title",
             subTitle: "Amet minim mollit non deserunt ullamcoest sit aliqua dolor do",
             image: marketPlace1,
-            premiumprice:2500,
-            regularPrice:1450,
+            premiumprice: 2500,
+            regularPrice: 1450,
         },
         {
             id: 5,
             title: "title",
             subTitle: "Amet minim mollit non deserunt ullamcoest sit aliqua dolor do",
             image: marketPlace1,
-            premiumprice:2500,
-            regularPrice:1450,
+            premiumprice: 2500,
+            regularPrice: 1450,
         },
         {
             id: 6,
             title: "title",
             subTitle: "Amet minim mollit non deserunt ullamcoest sit aliqua dolor do",
             image: marketPlace1,
-            premiumprice:2500,
-            regularPrice:1450,
+            premiumprice: 2500,
+            regularPrice: 1450,
         },
 
         {
@@ -75,18 +75,18 @@ const MarketplaceIndex = () => {
             title: "title",
             subTitle: "Amet minim mollit non deserunt ullamcoest sit aliqua dolor do",
             image: marketPlace1,
-            premiumprice:2500,
-            regularPrice:1450,
+            premiumprice: 2500,
+            regularPrice: 1450,
         },
         {
             id: 8,
             title: "title",
             subTitle: "Amet minim mollit non deserunt ullamcoest sit aliqua dolor do",
             image: marketPlace1,
-            premiumprice:2500,
-            regularPrice:1450,
+            premiumprice: 2500,
+            regularPrice: 1450,
         },
-        
+
     ]
 
     return (
@@ -113,19 +113,18 @@ const MarketplaceIndex = () => {
                         </div>
 
                         <div className="flex justify-center">
-                            <div className="marketPlaceGlassMorphismContainer h-48 mt-6">
+                            <div className="marketPlaceGlassMorphismContainer h-48">
+                                <div className="flex flex-col gap-2 -mt-8 marketPlaceTextContaier">
+                                    <p className=' tracking-widest blackBoxFont text-white Title'>
+                                        GET GAMING ACCESSORIES IN HALF PRIZE
+                                    </p>
+                                    <div className='text-gray-400 lg:w-[38rem] md:w-[99%] w-full'>
+                                        Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia
+                                        consequat duis enim velit mollit.
+                                    </div>
+                                    <button className='uppercase h-10 w-32 mt-3 dashBoardHeroBtn'>explore</button>
+                                </div>
                             </div>
-                        </div>
-
-                        <div className="flex flex-col gap-2 -mt-8 marketPlaceTextContaier">
-                            <p className='text-6xl tracking-widest blackBoxFont text-white'>
-                                GET GAMING ACCESSORIES IN HALF PRIZE
-                            </p>
-                            <div className='text-gray-400 lg:w-[38rem] md:w-[99%] w-full'>
-                                Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia 
-                                consequat duis enim velit mollit.
-                            </div>
-                            <button className='uppercase h-10 w-32 mt-3 dashBoardHeroBtn'>explore</button>
                         </div>
 
                         <div className="flex md:justify-end">

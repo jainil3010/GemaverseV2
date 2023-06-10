@@ -1,38 +1,52 @@
 import React from 'react'
 import coins from "../../assets/solochallengeCoin.svg"
-import gun from "../../assets/soloChallengeGun.png"
 import avatar from "../../assets/soloChallengeAvatar2.png"
 import Image from 'next/image'
 import pinktri from "./../../assets/homePinkTri.svg"
 import browwnTri from "./../../assets/homeBrownTri.svg"
-import { useState } from 'react'
 import { MdLock } from "react-icons/md"
 import {
     Modal,
     ModalOverlay,
     ModalContent,
-    ModalHeader,
-    ModalFooter,
     ModalBody,
-    ModalCloseButton,
     useDisclosure
 } from '@chakra-ui/react'
 import closeBtn from "../../assets/tipsModalCross.svg"
-import modalLeftCurve from "../../assets/modalLeftCurve.svg"
-import modalRightCurve from "../../assets/modalRightCurve.svg"
 import modalTop from "../../assets/modalTop.svg"
 import cloud from "../../assets/cloudUpload.svg"
-
+import { useEffect, useState } from 'react';
+import Countdown from "react-countdown";
 
 
 const DashboardDailyChallenge = () => {
 
     const { isOpen, onOpen, onClose } = useDisclosure()
     const [showProgressBar, setShowProgressBar] = useState(false);
-    const [showGGText, setShowGGText] = useState(false);
+    const [showGGText, setShowGGText] = useState("ACTIVATED");
     const [firstModalIsOpen, setFirstModalIsOpen] = useState(false);
     const [secondModalIsOpen, setSecondModalIsOpen] = useState(false);
     const [thirdModalIsOpen, setThirdModalIsOpen] = useState(false);
+    const [challenges, setchallenges] = useState([{ "_id": "1", "Title": "some", "difficulty": "", "Token": "some", "isActive": false, "challengeImage": avatar }]);
+    const [newDate, setnewDate] = useState([{ "newDate": "1010101010" }]);
+
+    useEffect(() => {
+        const fetchChallenges = async () => {
+            try {
+                const response = await fetch('api/challenges/challenge?action=getValorantChallenges');
+                if (response.ok) {
+                    const data = await response.json();
+                    setnewDate(data?.filter((item: any) => !item?._id));
+                    setchallenges(data?.filter((item: any) => item?._id));
+                } else {
+                    console.error('Error fetching challenges:', response.status);
+                }
+            } catch (error) {
+                console.error('Error fetching challenges:', error);
+            }
+        };
+        fetchChallenges();
+    }, []);
 
 
     const openFirstModal = () => {
@@ -66,54 +80,38 @@ const DashboardDailyChallenge = () => {
         setShowProgressBar(true);
         setTimeout(() => {
             setShowProgressBar(false);
-            setShowGGText(true);
+            setShowGGText("GG");
         }, 900);
     }
-
-    const soloChallengeDataArr = [
-        {
-            id: 1,
-            title: "Get 5 KILLs with astra",
-            tokens: 2500,
-            isActive: true,
-            challengeImage: avatar,
-            difficulty: "easy"
-        },
-
-        {
-            id: 2,
-            title: "Get 5 KILLs with astra",
-            tokens: 2500,
-            isActive: true,
-            challengeImage: avatar,
-            difficulty: "medium"
-        },
-        {
-            id: 3,
-            title: "Get 5 KILLs with astra",
-            tokens: 2500,
-            isActive: false,
-            challengeImage: avatar,
-            difficulty: "hard"
-        },
-
-    ]
 
     return (
         <div className=''>
             <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2">
                 <p className='text-lg font-semibold uppercase montestratFont soloChallengeHeader text-[#BFC6CC]'>daily solo challenge</p>
-                <div><span className='text-gray-400 text-sm'>Reset in</span> <span className='text-sm text-red-600 font-semibold'>12:00:01s</span></div>
+                <div>
+                    <span className='text-gray-400 text-sm'>Reset in</span> <span className='text-sm text-red-600 font-semibold'>
+                        {newDate && (
+                            <Countdown
+                                onComplete={() => window.location.reload()}
+                                date={newDate[0].newDate}
+                                renderer={({ hours, minutes, seconds }) => (
+                                    <div>
+                                        {hours}: {minutes}: {seconds}
+                                    </div>
+                                )}
+                            />)}
+                    </span>
+                </div>
             </div>
             <div className='dashboardDividerLine w80percent mt-3 mb-7 hidden md:block'></div>
 
-            <div className="">
+            <div>
 
                 <div className="soloChallengesHold relative left-[0.3rem] md:left-0 flex flex-wrap gap-32 justify-center">
-                    {soloChallengeDataArr.map((item) => {
+                    {challenges && challenges?.map((item) => {
                         return (
-                            <div key={item.id}>
-                                {item.isActive === true ?
+                            <div key={item._id}>
+                                {item.difficulty != "Hard" ?
                                     <div className='soloChallengeIndivitualCard overflow-hidden'>
 
                                         <div>
@@ -124,13 +122,13 @@ const DashboardDailyChallenge = () => {
                                             <div className="flex gap-0 mt-7">
 
                                                 <div className="flex flex-col">
-                                                    <p className='text-white h-12 uppercase text-lg'>{item.title}</p>
+                                                    <p className='text-white h-12 uppercase text-lg'>{item.Title}</p>
                                                     <div className="flex gap-4 mt-4">
                                                         <div className="flex flex-col">
                                                             <p className='greenText text-xs'>Tokens</p>
                                                             <div className='flex items-center gap-2 mt-1'>
                                                                 <Image src={coins} alt='' quality={100} className=' ' />
-                                                                <p className='text-white text-xs'> {item.tokens} </p>
+                                                                <p className='text-white text-xs'> {item.Token} </p>
                                                             </div>
                                                         </div>
 
@@ -138,7 +136,7 @@ const DashboardDailyChallenge = () => {
 
 
 
-                                                        <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={onOpen} >ACTIVATE </button>
+                                                        <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={handleClick} >{showGGText}</button>
 
                                                     </div>
                                                 </div>
@@ -147,12 +145,12 @@ const DashboardDailyChallenge = () => {
 
                                             <div className="flex justify-end items-end blurTriangleHold">
                                                 {/* <div className="gradient bg-red-500 w-4 h-4 relative top-3 rounded-full blur-md"></div>*/}
-                                                {item.id % 2 === 0 ? <Image src={pinktri} alt='' quality={100} className='homeDailyChallengeTri relative top-5 w-7' /> : <Image src={browwnTri} alt='' quality={100} className='homeDailyChallengeTri relative top-5 w-7' />}
+                                                {item.difficulty === "Easy" ? <Image src={pinktri} alt='' quality={100} className='homeDailyChallengeTri relative top-5 w-7' /> : <Image src={browwnTri} alt='' quality={100} className='homeDailyChallengeTri relative top-5 w-7' />}
                                             </div>
                                         </div>
                                     </div>
                                     :
-                                    <div className='soloChallengeIndivitualCard soloChallengeRedBorder overflow-hidden' key={item.id}>
+                                    <div className='soloChallengeIndivitualCard soloChallengeRedBorder overflow-hidden' key={item._id}>
                                         <div className="flex justify-center items-center lockedDailyChallenegOverlay z-30 w-full h-full opacity-100">
                                             <div className="flex flex-col items-center gap-5">
                                                 <MdLock className='text-white text-7xl' />
@@ -161,20 +159,20 @@ const DashboardDailyChallenge = () => {
                                         </div>
 
                                         <div className='bgLockedCardContainer'>
-                                            <div className={`${item.difficulty === "medium" ? "mediumBg rounded-full w-24 h-6 border-white border text-white uppercase blueTheme flex justify-center items-center text-xs font-semibold mt-4 " : " mt-4 easyBg rounded-full w-24 h-6 border-white border text-white uppercase blueTheme flex justify-center items-center text-xs font-semibold"}`}>
+                                            <div className={`${item.difficulty === "Hard" ? "mediumBg rounded-full w-24 h-6 border-white border text-white uppercase blueTheme flex justify-center items-center text-xs font-semibold mt-4 " : " mt-4 easyBg rounded-full w-24 h-6 border-white border text-white uppercase blueTheme flex justify-center items-center text-xs font-semibold"}`}>
                                                 {item.difficulty}
                                             </div>
 
                                             <div className="flex gap-0 mt-7">
 
                                                 <div className="flex flex-col">
-                                                    <p className='text-white h-12 uppercase text-lg'>{item.title}</p>
+                                                    <p className='text-white h-12 uppercase text-lg'>{item.Title}</p>
                                                     <div className="flex gap-4 mt-4">
                                                         <div className="flex flex-col">
                                                             <p className='greenText text-xs'>Tokens</p>
                                                             <div className='flex items-center gap-2 mt-1'>
                                                                 <Image src={coins} alt='' quality={100} className=' ' />
-                                                                <p className='text-white text-xs'> {item.tokens} </p>
+                                                                <p className='text-white text-xs'> {item.Token} </p>
                                                             </div>
                                                         </div>
 
@@ -188,7 +186,7 @@ const DashboardDailyChallenge = () => {
 
                                             <div className="flex justify-end items-end blurTriangleHold">
                                                 {/* <div className="gradient bg-red-500 w-4 h-4 relative top-3 rounded-full blur-md"></div>*/}
-                                                {item.id % 2 === 0 ? <Image src={pinktri} alt='' quality={100} className='homeDailyChallengeTri relative top-5 w-7' /> : <Image src={browwnTri} alt='' quality={100} className='homeDailyChallengeTri relative top-5 w-7' />}
+                                                {item.difficulty === "Hard" ? <Image src={pinktri} alt='' quality={100} className='homeDailyChallengeTri relative top-5 w-7' /> : <Image src={browwnTri} alt='' quality={100} className='homeDailyChallengeTri relative top-5 w-7' />}
                                             </div>
                                         </div>
 

@@ -329,7 +329,7 @@ const ProfileIndex = () => {
                                             <canvas ref={canvasRef} className='profileChart' />
                                         </div>
 
-                                        <div className='relative -top-[18.5rem] left-4'>
+                                        <div className='relative -top-[18.5rem]'>
                                             <div className="flex gap-3 justify-center items-center mt-4">
                                                 <p className='text-red-500 font-semibold text-xs'>12</p>
                                                 <Image src={chartLineBg} alt='' quality={100} />

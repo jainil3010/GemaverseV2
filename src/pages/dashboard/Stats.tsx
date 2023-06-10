@@ -14,7 +14,7 @@ const Stats = () => {
         </div>
       </div>
 
-      <div className="w-full relative top-4 bgOverlay -left-[3.5rem] md:top-0 md:-left-0 ">
+      <div className="w-full relative bgOverlay -left-[3.5rem] md:top-0 md:-left-0 ">
         <DashboardNavbar />
         <br />
         <StatsIndex />

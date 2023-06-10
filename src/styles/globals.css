@@ -749,6 +749,7 @@ body {
 
 @media(max-width:600px) {
   .bgImage {
+    background-color: #000000;
     /* overflow-x: hidden; */
   }
 }
@@ -975,7 +976,7 @@ body {
 
 .communityChallengeTriangle {
   position: relative;
-  top: -2rem;
+  top: -2.4rem;
   left: 0.1rem;
 }
 
@@ -1082,12 +1083,6 @@ body {
   left: -0.2rem;
   justify-content: center;
   align-items: center;
-}
-
-.sidebarSideLine {
-  background: #358099;
-  height: 0.2rem;
-
 }
 
 .redGradient {
@@ -1830,18 +1825,15 @@ body {
 
 .maarketPlaceHeroMainParent {
   width: 89%;
-  height: 23rem;
+  height: 22rem;
   /* overflow: hidden; */
-
-
 }
 
 
 @media(max-width:600px) {
   .maarketPlaceHeroMainParent {
     width: 100% !important;
-    height: 40rem !important;
-
+    height: 26rem !important;
     top: 4rem;
     position: relative;
     left: -0.2rem;
@@ -1873,8 +1865,7 @@ body {
 }
 
 .marketPlaceGlassMorphismContainer {
-  background: #194157;
-  opacity: 0.1;
+  background: rgba(25, 65, 87, 0.1);
   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
   border-radius: 26px;
   width: 96%;
@@ -1883,10 +1874,14 @@ body {
 }
 
 .marketPlaceTextContaier {
-  margin-top: -16.4rem;
+  margin-top: 1rem;
   margin-left: 4rem;
   position: relative;
   z-index: 9;
+}
+
+.marketPlaceTextContaier .Title {
+  font-size: 3.25rem;
 }
 
 .marketPLaceFilterHold {
@@ -1971,6 +1966,14 @@ body {
     width: 11rem;
     font-size: 13px;
     white-space: nowrap;
+  }
+
+  .marketPlaceTextContaier .Title {
+    font-size: 1.75rem;
+  }
+
+  .marketPlaceGlassMorphismContainer {
+    height: 20rem;
   }
 }
 
@@ -2547,7 +2550,7 @@ body {
 
 
 .statsHeroMainParent {
-  width: 95%;
+  width: 75%;
   height: 25rem;
   background: #43E5F1;
   border: 1px solid;
@@ -2559,6 +2562,10 @@ body {
 }
 
 @media(max-width:600px) {
+  .statsHeroMainParent {
+    width: 100%;
+  }
+
   .bronzeRankMobile {
 
     display: flex;
@@ -2651,7 +2658,7 @@ body {
   position: relative;
   left: -0.25rem;
   top: -4rem;
-  width: 80%;
+  width: 55%;
   height: 8rem;
 
   backdrop-filter: blur(4px);
@@ -2729,7 +2736,7 @@ body {
   position: relative;
   left: -0.25rem;
   top: -4rem;
-  width: 80%;
+  width: 55%;
   height: 8rem;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -2784,7 +2791,7 @@ body {
 
 
 .statsRobotHold {
-  width: 80%;
+  width: 55%;
   height: auto;
   min-height: 15rem;
   border-width: 1px;
