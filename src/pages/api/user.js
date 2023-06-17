@@ -139,7 +139,7 @@ async function startCronJobForUser(valorant_puuid) {
     try {
 
         const job = new SimpleIntervalJob({
-            seconds: 30,
+            minutes: 2,
             runImmediately: true
         },
             startvalorantcronjob,
