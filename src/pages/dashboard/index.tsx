@@ -2,7 +2,7 @@ import DashboardIndex from '@/components/dashboard/DashboardIndex'
 import React from 'react'
 import useRequireAuth from "../useRequireAuth";
 
-const Index = () => {
+const index = () => {
   const session = useRequireAuth();
 
   if (!session) {
@@ -16,4 +16,4 @@ const Index = () => {
   )
 }
 
-export default Index
+export default index

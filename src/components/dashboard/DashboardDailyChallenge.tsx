@@ -29,22 +29,22 @@ const DashboardDailyChallenge = () => {
     const [thirdModalIsOpen, setThirdModalIsOpen] = useState(false);
     const [challenges, setchallenges] = useState([{ "_id": "1", "Title": "some", "difficulty": "", "Token": "some", "isActive": false, "challengeImage": avatar }]);
     const [newDate, setnewDate] = useState([{ "newDate": "1010101010" }]);
-
-    useEffect(() => {
-        const fetchChallenges = async () => {
-            try {
-                const response = await fetch('api/challenges/challenge?action=getValorantChallenges');
-                if (response.ok) {
-                    const data = await response.json();
-                    setnewDate(data?.filter((item: any) => !item?._id));
-                    setchallenges(data?.filter((item: any) => item?._id));
-                } else {
-                    console.error('Error fetching challenges:', response.status);
-                }
-            } catch (error) {
-                console.error('Error fetching challenges:', error);
+    
+    const fetchChallenges = async () => {
+        try {
+            const response = await fetch('api/challenge?action=getValorantChallenges');
+            if (response.ok) {
+                const data = await response.json();
+                setnewDate(data?.filter((item: any) => !item?._id));
+                setchallenges(data?.filter((item: any) => item?._id));
+            } else {
+                console.error('Error fetching challenges:', response.status);
             }
-        };
+        } catch (error) {
+            console.error('Error fetching challenges:', error);
+        }
+    };
+    useEffect(() => {
         fetchChallenges();
     }, []);
 

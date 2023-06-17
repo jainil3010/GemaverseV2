@@ -17,6 +17,7 @@
     "@types/react": "18.0.37",
     "@types/react-dom": "18.0.11",
     "autoprefixer": "10.4.14",
+    "axios": "^1.4.0",
     "chart.js": "^4.3.0",
     "cron": "^2.3.1",
     "eslint": "8.38.0",
@@ -32,6 +33,7 @@
     "react-icons": "^4.8.0",
     "sharp": "^0.32.1",
     "tailwindcss": "3.3.1",
+    "toad-scheduler": "^3.0.0",
     "typescript": "5.0.4",
     "vercel": "^29.1.1"
   }
