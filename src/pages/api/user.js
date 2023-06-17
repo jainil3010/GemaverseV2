@@ -89,7 +89,7 @@ const handlePutUserData = async (req, res) => {
             { upsert: true }
         );
         startCronJobForUser(valorantUserData.puuid);
-        return res.status(200).json(UserData);
+        return res.status(200).json("Done");
     } catch (err) {
         return res.status(500).json({ error: err.message || "There is an error" });
     }
@@ -112,9 +112,7 @@ async function startCronJobForUser(valorant_puuid) {
 
         const response = await axios.get(apiUrl);
         const matchData = response.data.data[0];
-        // Process the response from the external API
-        // console.log(response.data.data[0].metadata)
-
+        console.log(valorant_puuid)
         if (matchData && matchData.metadata && matchData.metadata.matchid) {
             const matchId = matchData.metadata.matchid;
 
@@ -132,9 +130,6 @@ async function startCronJobForUser(valorant_puuid) {
                 console.log('Match data already exists.');
             }
         }
-
-        // const ValorantMatchData = JSON.parse(response.data);
-        // console.log(ValorantMatchData)
     })
     try {
 

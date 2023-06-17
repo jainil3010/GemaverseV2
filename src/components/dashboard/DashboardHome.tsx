@@ -28,6 +28,10 @@ interface UserData {
 }
 
 
+const headers: HeadersInit = {
+    'X-Riot-Token': process.env.X_RIOT_Token as string,
+};
+
 const DashboardHome = () => {
 
 
@@ -86,7 +90,7 @@ const DashboardHome = () => {
 
     const fetchUserValorantData = async () => {
         try {
-            const response = await fetch(`https://api.henrikdev.xyz/valorant/v1/account/${encodeURIComponent(userName)}/${encodeURIComponent(Tag)}`);
+            const response = await fetch(`https://api.henrikdev.xyz/valorant/v1/account/${encodeURIComponent(userName)}/${encodeURIComponent(Tag)}`, { headers });
             const data = await response.json();
             if (data.status === 200) {
                 setValorantUserData(data.data);
