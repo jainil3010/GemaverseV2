@@ -7,6 +7,7 @@ import { Modal, ModalBody, ModalContent, ModalOverlay } from '@chakra-ui/react'
 import Image from 'next/image'
 import closeBtn from "../../assets/tipsModalCross.svg"
 import modalTop from "../../assets/modalTop.svg"
+import { useRouter, NextRouter } from 'next/router'
 
 interface ValorantUserData {
     name: string,
@@ -34,10 +35,11 @@ const headers: HeadersInit = {
 
 const DashboardHome = () => {
 
+    const router: NextRouter = useRouter();
 
     const { data: session } = useSession();
     const emailParam = session?.user?.email || '';
-    const [UserData, setUserData] = useState<UserData[]>([]);
+    const [userData, setUserData] = useState<UserData[]>([]);
     const [authModel, setAuthModel] = useState(false);
     const [userName, setUserName] = useState('');
     const [Tag, setTag] = useState('');
@@ -118,6 +120,13 @@ const DashboardHome = () => {
         }
     };
 
+    const openNextPage = async () => {
+        router.push({
+            pathname: '/destination',
+            state: userData
+        });
+    }
+
     useEffect(() => {
         fetchUserData();
     }, []);
@@ -150,10 +159,9 @@ const DashboardHome = () => {
                                     </p>
 
                                     <div className="flex gap-9 items-center ">
-                                        {UserData && UserData[0]?.valorant_connect ?
-                                            <Link href={"/dashboard/Megaprize"}>
-                                                <button className='text-white w-28 h-9 montestratFont text-sm md:text-base lg:w-[7.5rem] lg:h-9 dashBoardHeroBtn'>REGISTER</button>
-                                            </Link> :
+                                        {userData && userData[0]?.valorant_connect ?
+                                            <button onClick={openNextPage} className='text-white w-28 h-9 montestratFont text-sm md:text-base lg:w-[7.5rem] lg:h-9 dashBoardHeroBtn'>REGISTER</button>
+                                            :
                                             <button onClick={openAuthModel} className='text-white w-28 h-9 montestratFont text-sm md:text-base lg:w-[7.5rem] lg:h-9 dashBoardHeroBtn'>REGISTER</button>
                                         }
                                         <div className="flex flex-col text-white items-start w-16 ml-1 md:w-auto md:ml-0">
