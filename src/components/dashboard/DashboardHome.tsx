@@ -39,7 +39,7 @@ const DashboardHome = () => {
 
     const { data: session } = useSession();
     const emailParam = session?.user?.email || '';
-    const [userData, setUserData] = useState<UserData[]>([]);
+    const [userData, setUserData] = useState<any>([]);
     const [authModel, setAuthModel] = useState(false);
     const [userName, setUserName] = useState('');
     const [Tag, setTag] = useState('');
@@ -123,8 +123,8 @@ const DashboardHome = () => {
     const openNextPage = async () => {
         router.push({
             pathname: '/destination',
-            state: userData
-        });
+            query: { userData: userData }
+        },);
     }
 
     useEffect(() => {
