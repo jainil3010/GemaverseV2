@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import DashboardDailyChallenge from './DashboardDailyChallenge'
 import DashboardCommunityChallenge from './DashboardCommunityChallenge'
-import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import { Modal, ModalBody, ModalContent, ModalOverlay } from '@chakra-ui/react'
 import Image from 'next/image'
@@ -16,35 +15,27 @@ interface ValorantUserData {
     tag: string,
     // Other properties...
 }
-interface UserData {
-    _id: string;
-    email: string;
-    name: string;
-    image: string;
-    acesstoken: string;
-    valorant_connect: boolean;
-    clash_of_clan_connect: boolean;
-    clash_of_royal_connect: boolean;
-    brawl_stars_connect: boolean;
-}
-
 
 const headers: HeadersInit = {
-    'X-Riot-Token': process.env.X_RIOT_Token as string,
+    'x-riot-token': process.env.X_RIOT_Token as string,
 };
 
-const DashboardHome = () => {
+const DashboardHome: React.FC = () => {
 
     const router: NextRouter = useRouter();
 
     const { data: session } = useSession();
     const emailParam = session?.user?.email || '';
-    const [userData, setUserData] = useState<any>([]);
+    const [userData, setUserData] = useState<any>();
     const [authModel, setAuthModel] = useState(false);
     const [userName, setUserName] = useState('');
     const [Tag, setTag] = useState('');
     const [authVerifyModel, setAuthVerifyModel] = useState(false);
     const [ValorantUserData, setValorantUserData] = useState<ValorantUserData | undefined>();
+
+    useEffect(() => {
+        fetchUserData();
+    }, []);
 
     const openAuthModel = () => {
         setAuthModel(true);
@@ -63,10 +54,8 @@ const DashboardHome = () => {
                 },
                 body: JSON.stringify(ValorantUserData),
             });
-            console.log(response)
             if (response.ok) {
                 const updatedData = await response.json();
-                console.log('Updated data:', updatedData);
             } else {
                 console.error('PUT request failed:', response.status, response.statusText);
             }
@@ -74,6 +63,7 @@ const DashboardHome = () => {
             console.error('Error sending PUT request:', error);
         } finally {
             setAuthVerifyModel(false);
+            openNextPage();
         }
     }
 
@@ -122,14 +112,10 @@ const DashboardHome = () => {
 
     const openNextPage = async () => {
         router.push({
-            pathname: '/destination',
-            query: { userData: userData }
+            pathname: '/dashboard/Megaprize',
+            query: { Id: userData._id }
         },);
     }
-
-    useEffect(() => {
-        fetchUserData();
-    }, []);
 
     return (
         <div>
@@ -159,7 +145,7 @@ const DashboardHome = () => {
                                     </p>
 
                                     <div className="flex gap-9 items-center ">
-                                        {userData && userData[0]?.valorant_connect ?
+                                        {userData && userData?.valorant_connect ?
                                             <button onClick={openNextPage} className='text-white w-28 h-9 montestratFont text-sm md:text-base lg:w-[7.5rem] lg:h-9 dashBoardHeroBtn'>REGISTER</button>
                                             :
                                             <button onClick={openAuthModel} className='text-white w-28 h-9 montestratFont text-sm md:text-base lg:w-[7.5rem] lg:h-9 dashBoardHeroBtn'>REGISTER</button>
@@ -189,7 +175,7 @@ const DashboardHome = () => {
             <br />
             <br />
 
-            <DashboardDailyChallenge />
+            <DashboardDailyChallenge userdata={userData} />
 
             <br />
             <br />

@@ -17,19 +17,38 @@ import modalTop from "../../assets/modalTop.svg"
 import cloud from "../../assets/cloudUpload.svg"
 import { useEffect, useState } from 'react';
 import Countdown from "react-countdown";
+import io from 'socket.io-client';
+import { ObjectId } from 'mongoose'
 
+interface UserData {
+    _id: string;
+    email: string;
+    name: string;
+    image: string;
+    acesstoken: string;
+    valorant_connect: boolean;
+    clash_of_clan_connect: boolean;
+    clash_of_royal_connect: boolean;
+    brawl_stars_connect: boolean;
+    ChallengeActivate: string;
+    ChallengeOngoing: ObjectId;
+}
 
-const DashboardDailyChallenge = () => {
+interface DashboardDailyChallengeProps {
+    userdata: UserData;
+}
+
+const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({ userdata }) => {
 
     const { isOpen, onOpen, onClose } = useDisclosure()
-    const [showProgressBar, setShowProgressBar] = useState(false);
-    const [showGGText, setShowGGText] = useState("ACTIVATED");
     const [firstModalIsOpen, setFirstModalIsOpen] = useState(false);
     const [secondModalIsOpen, setSecondModalIsOpen] = useState(false);
     const [thirdModalIsOpen, setThirdModalIsOpen] = useState(false);
     const [challenges, setchallenges] = useState([{ "_id": "1", "Title": "some", "difficulty": "", "Token": "some", "isActive": false, "challengeImage": avatar }]);
     const [newDate, setnewDate] = useState([{ "newDate": "1010101010" }]);
-    
+    const [isLoading, setIsLoading] = useState(false);
+    const [UserData, setUserData] = useState<any>()
+
     const fetchChallenges = async () => {
         try {
             const response = await fetch('api/challenge?action=getValorantChallenges');
@@ -44,10 +63,46 @@ const DashboardDailyChallenge = () => {
             console.error('Error fetching challenges:', error);
         }
     };
+
+    const handleActivateClick = async (id: String) => {
+        try {
+            setIsLoading(true)
+            if (UserData.ChallengeOngoing === null) {
+                await fetch(`api/user?action=activatechallenge&email=${encodeURIComponent(userdata.email)}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(id),
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        setUserData(data)
+                        setIsLoading(false);
+                    })
+                    .catch(error => {
+                        console.error('Error updating button text:', error);
+                        setIsLoading(false);
+                    });
+            } else {
+                console.log("complete your Running challenge")
+                setIsLoading(false)
+            }
+        } catch (error) {
+            console.error('Error sending PUT request:', error);
+        }
+    }
+
+    useEffect(() => {
+        setUserData(userdata)
+    }, [userdata])
     useEffect(() => {
         fetchChallenges();
-    }, []);
-
+    }, [])
+    useEffect(() => { console.log(UserData, "callll") }, [UserData])
+    if (!userdata) {
+        return null;
+    }
 
     const openFirstModal = () => {
         setFirstModalIsOpen(true);
@@ -76,16 +131,14 @@ const DashboardDailyChallenge = () => {
 
     }
 
-    const handleClick = () => {
-        setShowProgressBar(true);
-        setTimeout(() => {
-            setShowProgressBar(false);
-            setShowGGText("GG");
-        }, 900);
+
+    const handleOngoingClick = (id: String) => {
+
     }
 
     return (
         <div className=''>
+
             <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2">
                 <p className='text-lg font-semibold uppercase montestratFont soloChallengeHeader text-[#BFC6CC]'>daily solo challenge</p>
                 <div>
@@ -133,11 +186,13 @@ const DashboardDailyChallenge = () => {
                                                         </div>
 
                                                         <div className="challengeDivider mr-3 ml-3"></div>
-
-
-
-                                                        <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={handleClick} >{showGGText}</button>
-
+                                                        {UserData ?
+                                                            (UserData.ChallengeOngoing && UserData.ChallengeOngoing === item._id ?
+                                                                (<><button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={() => handleOngoingClick(item._id)} >{isLoading ? 'Loading...' : "OnGoing"}</button></>)
+                                                                :
+                                                                (<><button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={() => handleActivateClick(item._id)} >{isLoading ? 'Loading...' : "Activate"}</button></>)
+                                                            ) : (<><button disabled={isLoading} className='text-white dashBoardHeroBtn uppercase h-9 w-28' >Loading...</button></>)
+                                                        }
                                                     </div>
                                                 </div>
                                                 <Image src={item.challengeImage} alt='' quality={100} className='relative -top-16 w-40 h-[13rem]' />
