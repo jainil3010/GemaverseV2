@@ -280,8 +280,8 @@ const DashboardHome: React.FC = () => {
                                     <br />
                                     <br />
                                     <div className="flex justify-evenly">
-                                        <button onClick={closeUnauthVerifyModel} className='dashBoardHeroBtn text-white h-10'>NO, That's not mine</button>
-                                        <button onClick={closeAuthVerifyModel} className='dashBoardHeroBtn text-white h-10'>YES, That's mine</button>
+                                        <button onClick={closeUnauthVerifyModel} className='dashBoardHeroBtn text-white h-10'>NO, That&apos;s not mine</button>
+                                        <button onClick={closeAuthVerifyModel} className='dashBoardHeroBtn text-white h-10'>YES, That&apos;s mine</button>
                                     </div>
                                     <br />
                                 </div>

@@ -1,12 +1,12 @@
 {
   "name": "Gemaverse",
   "version": "2.0.1",
-  "proxy": "http://localhost:3000",
+  "proxy": "http://localhost",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 80",
     "build": "next build",
-    "start": "next start",
+    "start": "next start --port 80",
     "lint": "next lint",
     "export": "next export"
   },

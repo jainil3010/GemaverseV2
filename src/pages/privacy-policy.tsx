@@ -293,7 +293,7 @@ const PrivacyPage: React.FC = () => {
 
       Date of birth
 
-      Game ID's and/or Nicknames
+      Game ID&apos;s and/or Nicknames
 
       Competition logs
 
@@ -329,7 +329,7 @@ const PrivacyPage: React.FC = () => {
 
       Mail interaction
 
-      Game ID's and/or nicknames
+      Game ID&apos;s and/or nicknames
 
       Competition logs
 
@@ -507,7 +507,7 @@ const PrivacyPage: React.FC = () => {
 
       Gemaverse may choose to display advertisements on our websites (listed above) and in our software (client). To ensure that this advertising is both relevant for you as a user/visitor and also to continuously improve the advertising, we gather data (through third parties) about how you as a user interact with the ads on the site. Interaction data gathered includes which ads have been shown to you and/or other users, how many times ads have been viewed and clicked.
 
-      This data, in combination with previously collected demographic information (e.g. gender, age, country) is then used to determine which advertisements to show you, and when. Information about your device's current geographic location, your browser and which sites you’ve recently visited is also used to adjust how you are segmented in terms of advertisement shown.
+      This data, in combination with previously collected demographic information (e.g. gender, age, country) is then used to determine which advertisements to show you, and when. Information about your device&apos;s current geographic location, your browser and which sites you’ve recently visited is also used to adjust how you are segmented in terms of advertisement shown.
 
       Gemaverse allows third-party providers (see table above) to gather, process, and store data, for displaying advertisements. For specific information about which data is gathered and how it is used, please visit the links in the table above for detailed information. The aim of this processing is, as previously stated, to keep the advertisement that is shown for you relevant. You can adjust which data is gathered for this purpose through our cookie settings. Doing so will not block advertisement on site, but you can adjust which cookies we gather.
 
