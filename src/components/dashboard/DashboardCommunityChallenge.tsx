@@ -21,6 +21,7 @@ import { useState } from 'react'
 import cloud from "../../assets/cloudUpload.svg"
 import Countdown from "react-countdown";
 import { ObjectId } from 'mongoose'
+import { User } from 'next-auth'
 
 type challengeDataType = {
     id: number,
@@ -110,7 +111,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
             "ongoing",
         "challengeImage": valorant
     }])
-    const [UserData, setUserData] = useState<any>()
+    const [UserData, setUserData] = useState<UserData>()
 
 
     const fetchChallenges = async () => {
@@ -119,9 +120,6 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
             if (response.ok) {
                 const data = await response.json();
                 setchallenges(data);
-                data.map((i: any) => {
-                    console.log(i.ending_date)
-                })
             } else {
                 console.error('Error fetching challenges:', response.status);
             }
@@ -129,6 +127,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
             console.error('Error fetching challenges:', error);
         }
     };
+
     useEffect(() => {
         setUserData(userdata)
     }, [userdata])
@@ -236,49 +235,47 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
                                         <p className='text-white text-xs'> {item.Total_prize_pool} </p>
                                     </div>
                                     {item.Game === "Valorant" ? (
-                                        UserData.Valorant_connect ? (
+                                        UserData?.valorant_connect ? (
                                             <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
-                                                join Valorant
+                                                join
                                             </button>
                                         ) : (
                                             <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
-                                                Connect Valorant
+                                                Join
                                             </button>
                                         )
                                     ) : item.Game === "Clash of Clan" ? (
-                                        UserData.COC_connect ? (
+                                        UserData?.clash_of_clan_connect ? (
                                             <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
-                                                join COC
+                                                Join
                                             </button>
                                         ) : (
                                             <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
-                                                connect COC
+                                                Join
                                             </button>
                                         )
-                                    ) : item.Game === "Clash of Royal" ? (
-                                        UserData.COR_connect ? (
+                                    ) : item.Game === "Clash Royal" ? (
+                                        UserData?.clash_of_royal_connect ? (
                                             <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
-                                                join COR
+                                                Join
                                             </button>
                                         ) : (
                                             <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
-                                                connect COR
+                                                Join
                                             </button>
                                         )
                                     ) : item.Game === "Brawl Stars" ? (
-                                        UserData.BR_connect ? (
+                                        UserData?.brawl_stars_connect ? (
                                             <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
-                                                join BS
+                                                Join
                                             </button>
                                         ) : (
                                             <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
-                                                connect BS
+                                                Join
                                             </button>
                                         )
                                     ) : (
-                                        <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
-                                            join
-                                        </button>
+                                        <></>
                                     )}
                                 </div>
                             </div>

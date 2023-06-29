@@ -33,8 +33,6 @@ export default async (req, res) => {
                             ChallengeOngoing: null,
                             ChallengeCompleted: ChallengeCompleted,
                             Valorant_progress: 0,
-                        },
-                        $inc: {
                             Token: newToken,
                             XP: newXP
                         }

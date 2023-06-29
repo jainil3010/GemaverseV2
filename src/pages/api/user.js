@@ -122,8 +122,6 @@ const handleUserStopRequest = async (req, res) => {
 }
 
 async function startCronJobForUser(valorant_puuid) {
-
-    console.log("in function ")
     const { db } = await connectToDatabase();
     const user = await db.collection('users').findOne({ valorant_puuid: valorant_puuid });
     const startvalorantcronjob = new Task('Valorant User Data fetch Task', async () => {

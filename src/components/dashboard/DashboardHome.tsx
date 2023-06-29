@@ -17,13 +17,12 @@ interface ValorantUserData {
 }
 
 const headers: HeadersInit = {
-    'x-riot-token': process.env.X_RIOT_Token as string,
+    'Authorization': process.env.X_RIOT_Token as string,
 };
 
 const DashboardHome: React.FC = () => {
 
     const router: NextRouter = useRouter();
-
     const { data: session } = useSession();
     const emailParam = session?.user?.email || '';
     const [userData, setUserData] = useState<any>();
@@ -82,7 +81,7 @@ const DashboardHome: React.FC = () => {
 
     const fetchUserValorantData = async () => {
         try {
-            const response = await fetch(`https://api.henrikdev.xyz/valorant/v1/account/${encodeURIComponent(userName)}/${encodeURIComponent(Tag)}`, { headers });
+            const response = await fetch(`https://api.henrikdev.xyz/valorant/v1/account/${encodeURIComponent(userName)}/${encodeURIComponent(Tag)}`);
             const data = await response.json();
             if (data.status === 200) {
                 setValorantUserData(data.data);
