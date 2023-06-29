@@ -56,14 +56,6 @@ export default function Home() {
           </div>
 
         </div>
-
-
-
-
-
-        <br />
-        <br />
-        <br />
       </div>
     )
   }

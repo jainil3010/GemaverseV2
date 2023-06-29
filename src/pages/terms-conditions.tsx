@@ -56,11 +56,11 @@ const TermsPage: React.FC = () => {
 
             Under this Agreement, you consent to receive communications from us electronically. We will communicate with you by email, by web notifications, or by posting notices in the Service. You agree that all agreements, notices, disclosures, and other communications that we provide to you electronically satisfy any legal requirement that such communications be in writing.
 
-            Gemaverse's community spaces facilitate communication between Gemaverse users and, in some cases, with Gemaverse Staff. They serve as social areas to enjoy together with like-minded people. Gemaverse community spaces include but are not limited to Gemaverse Clans, Discord, and our social media channels.
+            Gemaverse&apos;s community spaces facilitate communication between Gemaverse users and, in some cases, with Gemaverse Staff. They serve as social areas to enjoy together with like-minded people. Gemaverse community spaces include but are not limited to Gemaverse Clans, Discord, and our social media channels.
 
             Whenever you interact with Gemaverse users or staff in our community spaces, you agree that our Codes of Conduct apply. To protect the well-being of all Gemaverserians(?), these Codes of Conduct are hereby incorporated into these Terms.
 
-            You agree that violating Gemaverse's Codes of Conduct may, depending on severity, result in moderation, warnings, or even bans from the community space(s), or from Gemaverse entirely.
+            You agree that violating Gemaverse&apos;s Codes of Conduct may, depending on severity, result in moderation, warnings, or even bans from the community space(s), or from Gemaverse entirely.
 
             Refunds
 
@@ -178,7 +178,7 @@ const TermsPage: React.FC = () => {
 
             The number of Users participating in a competition and their relative skills determines the result of the competition.
 
-            Winnings from non-”Tournament” type competitions, whether in Virtual Items or real money, will be made available to the User Account usually within one (1) hour of a competition's conclusion.
+            Winnings from non-”Tournament” type competitions, whether in Virtual Items or real money, will be made available to the User Account usually within one (1) hour of a competition&apos;s conclusion.
 
             Tournament winnings are subject to manual integrity checks and compliance processes and may take longer to be placed in the User Account.
 
@@ -286,7 +286,7 @@ const TermsPage: React.FC = () => {
 
             Term and termination
 
-            These Terms apply from the User’s registration of the User Account either via the website or via the PC app and continue to apply until terminated by either the User or Gemaverse. The User agrees that Gemaverse, in its sole discretion and in accordance with these Terms, may terminate the User Account or the User's use of the Service. Gemaverse may also in its sole discretion and at any time discontinue providing access to the Service, or any part thereof, with or without notice. The User agrees that any termination of the User access to the Service or any account the User may have or portion thereof may be effected without prior notice, and the User agrees that Gemaverse shall not be liable to the User or any third party for any such termination. Any suspected fraudulent, abusive, or illegal activity that may be grounds for termination of your use of the Service may be referred to appropriate law enforcement authorities. These remedies are in addition to any other remedies Gemaverse may have under this Agreement or under law.
+            These Terms apply from the User’s registration of the User Account either via the website or via the PC app and continue to apply until terminated by either the User or Gemaverse. The User agrees that Gemaverse, in its sole discretion and in accordance with these Terms, may terminate the User Account or the User&apos;s use of the Service. Gemaverse may also in its sole discretion and at any time discontinue providing access to the Service, or any part thereof, with or without notice. The User agrees that any termination of the User access to the Service or any account the User may have or portion thereof may be effected without prior notice, and the User agrees that Gemaverse shall not be liable to the User or any third party for any such termination. Any suspected fraudulent, abusive, or illegal activity that may be grounds for termination of your use of the Service may be referred to appropriate law enforcement authorities. These remedies are in addition to any other remedies Gemaverse may have under this Agreement or under law.
 
             Gemaverse may deem inactive User Accounts abandoned and close such abandoned User Accounts after a period of at least twelve (12) months of complete User inactivity, regardless of any unwithdrawn balance left on accounts.
 

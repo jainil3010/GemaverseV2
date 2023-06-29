@@ -1,9 +1,9 @@
 import DashboardIndex from '@/components/dashboard/DashboardIndex'
 import React from 'react'
-import useRequireAuth from "../useRequireAuth";
+import RequireAuth from "../RequireAuth";
 
 const index = () => {
-  const session = useRequireAuth();
+  const session = RequireAuth();
 
   if (!session) {
     return <div>Redirecting...</div>;
