@@ -179,7 +179,7 @@ const DashboardHome: React.FC = () => {
 
             <br />
             <br />
-            <DashboardCommunityChallenge />
+            <DashboardCommunityChallenge userdata={userData} />
 
             <br />
             <br />

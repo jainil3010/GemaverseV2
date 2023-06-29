@@ -31,7 +31,6 @@ export default async (req, res) => {
 
                     let challenges = await cursor.next();
                     while (challenges) {
-                        console.log(challenges);
                         await db.collection("todaychallenges").insertOne(challenges);
                         challenges = await cursor.next();
                     }
@@ -67,8 +66,8 @@ export default async (req, res) => {
                         ])
                     let challenges = await data.next();
                     while (challenges) {
-                        console.log(challenges);
-                        await db.collection("runningcommunitychallenges").insertOne(challenges);
+                        const newData = { ...challenges, ending_date: dailyjob.nextDates(1)[0]?.ts, participants: [] }
+                        await db.collection("runningcommunitychallenges").insertOne(newData);
                         challenges = await data.next();
                     }
                 });

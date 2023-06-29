@@ -1,4 +1,5 @@
 import { connectToDatabase } from "../../utils/mongodb";
+import { ObjectId } from "mongodb";
 
 export default async (req, res) => {
     try {
@@ -20,11 +21,11 @@ export default async (req, res) => {
         };
 
         const updateChallengeProgress = async (User, UserProgress, ChallengeCompleted, ChallengeData) => {
-            console.log(ChallengeData)
             if (UserProgress >= ChallengeData.Amount) {
                 const newToken = User.Token + ChallengeData.Token;
                 const newXP = User.XP + ChallengeData.XP;
                 ChallengeCompleted.push(ChallengeData._id);
+                const CreatedTime = new Date();
                 await db.collection('users').updateOne(
                     { email: User.email },
                     {
@@ -40,6 +41,12 @@ export default async (req, res) => {
                     },
                     { upsert: true }
                 );
+
+                await db.collection('dailychallengehistory').insertOne({
+                    UserId: new ObjectId(User._id),
+                    ChallengeId: new ObjectId(ChallengeData._id),
+                    createdAt: CreatedTime,
+                })
             } else {
                 await db.collection('users').updateOne(
                     { email: User.email },
@@ -53,19 +60,7 @@ export default async (req, res) => {
             }
         };
 
-        const handleChange = async (change) => {
-            if (change.operationType === 'delete') {
-                console.log('Delete Document');
-                return;
-            }
-            const { fullDocument } = change;
-            const User = await db.collection("users").findOne({ _id: change.fullDocument.userId });
-
-            if (!User.ChallengeOngoing) {
-                console.log("No challenge activated");
-                return;
-            }
-
+        const DailyChallengeVerify = async (User, fullDocument) => {
             const ChallengeCompleted = User.ChallengeCompleted || [];
 
             const TodaysMidnight_Time = Math.floor(new Date().setHours(0, 0, 0, 0) / 1000)
@@ -113,6 +108,32 @@ export default async (req, res) => {
                 }
                 const updatedProgress = UserProgress + count;
                 await updateChallengeProgress(User, updatedProgress, ChallengeCompleted, ChallengeData);
+            }
+        }
+
+        const CommunityChallengeVerify = async (User, fullDocument) => {
+            console.log("Community Challenge Activated")
+        }
+        const handleChange = async (change) => {
+            if (change.operationType === 'delete') {
+                console.log('Delete Document');
+                return;
+            }
+            const { fullDocument } = change;
+            const User = await db.collection("users").findOne({ _id: change.fullDocument.userId });
+
+            if (!User.ChallengeOngoing) {
+                console.log("No challenge activated");
+                return;
+            } else {
+                DailyChallengeVerify(User, fullDocument)
+            }
+
+            if (!User.CommunityChallengeOngoing) {
+                console.log("No community Challenge Activated");
+                return;
+            } else {
+                CommunityChallengeVerify(User, fullDocument)
             }
         };
 

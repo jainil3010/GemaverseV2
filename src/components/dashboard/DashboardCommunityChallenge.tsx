@@ -20,6 +20,7 @@ import modalTop from "../../assets/modalTop.svg"
 import { useState } from 'react'
 import cloud from "../../assets/cloudUpload.svg"
 import Countdown from "react-countdown";
+import { ObjectId } from 'mongoose'
 
 type challengeDataType = {
     id: number,
@@ -32,76 +33,25 @@ type challengeDataType = {
     color: string
 }[]
 
+interface UserData {
+    _id: string;
+    email: string;
+    name: string;
+    image: string;
+    acesstoken: string;
+    valorant_connect: boolean;
+    clash_of_clan_connect: boolean;
+    clash_of_royal_connect: boolean;
+    brawl_stars_connect: boolean;
+    ChallengeActivate: string;
+    ChallengeOngoing: ObjectId;
+}
 
-const DashboardCommunityChallenge = () => {
+interface DashboardDailyChallengeProps {
+    userdata: UserData;
+}
 
-    const communityChallengeDataArr: challengeDataType = [
-        {
-            id: 1,
-            title: "Get most kill with vandal",
-            subTitle: "community challenge",
-            coins: 2500,
-            challengeImage: valorant,
-            timeLeft: "00:45:00s",
-            completionStatus: "ongoing", // if health then green color border else red
-            color: 'red'
-        },
-
-        {
-            id: 2,
-            title: "Run 5km marathon", // capitalize
-            subTitle: "community challenge",
-            coins: 2500,
-            challengeImage: heart,
-            completionStatus: "health", // if health then green color border else red
-            color: 'green'
-        },
-
-        {
-            id: 3,
-            title: "Get most kill with vandal",
-            subTitle: "community challenge",
-            coins: 2500,
-            challengeImage: valorant,
-            timeLeft: "00:45:00s",
-            completionStatus: "ongoing", // if health then green color border else red
-            color: 'red'
-        },
-
-        {
-            id: 4,
-            title: "Get most kill with vandal",
-            subTitle: "community challenge",
-            coins: 2500,
-            challengeImage: valorant,
-            timeLeft: "00:45:00s",
-            completionStatus: "ongoing", // if health then green color border else red
-            color: 'red'
-        },
-
-        {
-            id: 5,
-            title: "Get most kill with vandal",
-            subTitle: "community challenge",
-            coins: 2500,
-            challengeImage: valorant,
-            timeLeft: "00:45:00s",
-            completionStatus: "ongoing", // if health then green color border else red
-            color: 'red'
-        },
-
-        {
-            id: 6,
-            title: "Run 5km marathon", // capitalize
-            subTitle: "community challenge",
-            coins: 2500,
-            challengeImage: heart,
-            completionStatus: "health", // if health then green color border else red
-            color: 'green'
-        },
-
-
-    ]
+const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ userdata }) => {
 
     const { isOpen, onOpen, onClose } = useDisclosure()
     const [firstModalIsOpen, setFirstModalIsOpen] = useState(false);
@@ -160,13 +110,18 @@ const DashboardCommunityChallenge = () => {
             "ongoing",
         "challengeImage": valorant
     }])
-    
+    const [UserData, setUserData] = useState<any>()
+
+
     const fetchChallenges = async () => {
         try {
             const response = await fetch('api/challenge?action=getvalorantcommunitychallenges');
             if (response.ok) {
                 const data = await response.json();
                 setchallenges(data);
+                data.map((i: any) => {
+                    console.log(i.ending_date)
+                })
             } else {
                 console.error('Error fetching challenges:', response.status);
             }
@@ -175,9 +130,20 @@ const DashboardCommunityChallenge = () => {
         }
     };
     useEffect(() => {
+        setUserData(userdata)
+    }, [userdata])
+
+    useEffect(() => {
         fetchChallenges();
     }, []);
 
+    if (!userdata) {
+        return null;
+    }
+
+    const callfun = () => {
+        console.log("game")
+    }
 
     const openFirstModal = () => {
         setFirstModalIsOpen(true);
@@ -195,14 +161,12 @@ const DashboardCommunityChallenge = () => {
         setSecondModalIsOpen(false);
     }
 
-
-
     return (
         <div className=''>
 
             <div className='w92percent'>
                 <div className="flex justify-end">
-                    <p className='activePlayersMonthly'>14M ACTIVE PLAYER
+                    <p className='activePlayersMonthly'>10K ACTIVE PLAYER
                         <br />
                         MONTHLY</p>
                 </div>
@@ -271,8 +235,51 @@ const DashboardCommunityChallenge = () => {
                                         <Image src={tokens} alt='' quality={100} />
                                         <p className='text-white text-xs'> {item.Total_prize_pool} </p>
                                     </div>
-
-                                    {item.completionStatus === "ongoing" ? <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={openFirstModal}>join</button> : <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={openFirstModal}>join</button>}
+                                    {item.Game === "Valorant" ? (
+                                        UserData.Valorant_connect ? (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                join Valorant
+                                            </button>
+                                        ) : (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                Connect Valorant
+                                            </button>
+                                        )
+                                    ) : item.Game === "Clash of Clan" ? (
+                                        UserData.COC_connect ? (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                join COC
+                                            </button>
+                                        ) : (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                connect COC
+                                            </button>
+                                        )
+                                    ) : item.Game === "Clash of Royal" ? (
+                                        UserData.COR_connect ? (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                join COR
+                                            </button>
+                                        ) : (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                connect COR
+                                            </button>
+                                        )
+                                    ) : item.Game === "Brawl Stars" ? (
+                                        UserData.BR_connect ? (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                join BS
+                                            </button>
+                                        ) : (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                connect BS
+                                            </button>
+                                        )
+                                    ) : (
+                                        <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                            join
+                                        </button>
+                                    )}
                                 </div>
                             </div>
 
@@ -400,7 +407,7 @@ const DashboardCommunityChallenge = () => {
             </div>
 
 
-        </div>
+        </div >
     )
 }
 
