@@ -5,7 +5,6 @@ import riotId from "../../assets/riotDashboardLogin.svg"
 import { Tooltip } from '@chakra-ui/react'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
-import { useState, useEffect } from 'react';
 
 const truncateName = (name: string, maxLength: number) => {
     if (name.length <= maxLength) {

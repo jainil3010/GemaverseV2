@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb";
-import { connectToDatabase } from "../../../utils/mongodb";
+import { connectToDatabase } from "../../utils/mongodb";
 var CronJob = require('cron').CronJob;
 
 const Type = ["Easy", "Medium", "Hard"];

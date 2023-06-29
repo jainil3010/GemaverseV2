@@ -9,6 +9,7 @@ export default async (req, res) => {
 
     const dailyjob = new CronJob(
         '0 0 0 * * 0',
+        // '*/30 * * * * *', //Testing
         async () => {
             try {
                 const { db } = await connectToDatabase();
@@ -30,24 +31,14 @@ export default async (req, res) => {
                                 },
                             },
                         ])
-                        .toArray();
-                    console.log(data)
-                    if (data.length > 0) {
-                        const newChallenge = { ...data[0], _id: new ObjectId().toString() };
-                        await db.collection("runningcommunitychallenges").insertOne(newChallenge);
+                    let challenges = await data.next();
+                    while (challenges) {
+                        const newData = { ...challenges, ending_date: dailyjob.nextDates(1)[0]?.ts, participants: [] }
+                        await db.collection("runningcommunitychallenges").insertOne(newData);
+                        challenges = await data.next();
                     }
                 });
                 await Promise.all(community_promises);
-
-                // await db.collection('users').updateMany(
-                //     {},
-                //     {
-                //         $set: {
-                //             ChallengeActivate: null,
-                //             ChallengeOngoing: false,
-                //         },
-                //     }
-                // );
             } catch (err) {
                 console.log(err);
             }

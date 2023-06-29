@@ -2,9 +2,25 @@ import NextAuth from 'next-auth';
 import GoogleProvider from 'next-auth/providers/google';
 import { connectToDatabase } from '../../../utils/mongodb';
 
+const CustomGoogleProvider = (options) => {
+    const provider = GoogleProvider(options);
+
+    provider.profile = async (profile) => {
+        return {
+            id: profile.sub,
+            name: profile.name,
+            email: profile.email,
+            image: profile.picture,
+            access_token: profile.accessToken, // Include access_token in the profile
+        };
+    };
+
+    return provider;
+};
+
 export default NextAuth({
     providers: [
-        GoogleProvider({
+        CustomGoogleProvider({
             clientId: process.env.GOOGLE_CLIENT_ID,
             clientSecret: process.env.GOOGLE_CLIENT_SECRET,
         }),
@@ -22,7 +38,11 @@ export default NextAuth({
                         email: data.user.email,
                         name: data.user.name,
                         image: data.user.image,
-                        acesstoken: data.account.access_token
+                        acesstoken: data.account.access_token,
+                        valorant_connect: false,
+                        clash_of_clan_connect: false,
+                        clash_of_royal_connect: false,
+                        brawl_stars_connect: false,
                     }
                 },
                 { upsert: true }

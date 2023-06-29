@@ -5,8 +5,6 @@ import DashboardNavbar from './DashboardNavbar'
 const DashboardIndex = () => {
     return (
         <div>
-
-
             <div className="flex bgImage">
                 <div className="w-24 relative min-h-full">
                     <div className="md:sticky top-0">
@@ -19,7 +17,6 @@ const DashboardIndex = () => {
                     <div className="mb-8 md:mb-1">
                         <DashboardNavbar />
                     </div>
-
                     <DashboardHome />
                 </div>
             </div>

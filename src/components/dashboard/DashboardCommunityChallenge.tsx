@@ -20,6 +20,8 @@ import modalTop from "../../assets/modalTop.svg"
 import { useState } from 'react'
 import cloud from "../../assets/cloudUpload.svg"
 import Countdown from "react-countdown";
+import { ObjectId } from 'mongoose'
+import { User } from 'next-auth'
 
 type challengeDataType = {
     id: number,
@@ -32,76 +34,25 @@ type challengeDataType = {
     color: string
 }[]
 
+interface UserData {
+    _id: string;
+    email: string;
+    name: string;
+    image: string;
+    acesstoken: string;
+    valorant_connect: boolean;
+    clash_of_clan_connect: boolean;
+    clash_of_royal_connect: boolean;
+    brawl_stars_connect: boolean;
+    ChallengeActivate: string;
+    ChallengeOngoing: ObjectId;
+}
 
-const DashboardCommunityChallenge = () => {
+interface DashboardDailyChallengeProps {
+    userdata: UserData;
+}
 
-    const communityChallengeDataArr: challengeDataType = [
-        {
-            id: 1,
-            title: "Get most kill with vandal",
-            subTitle: "community challenge",
-            coins: 2500,
-            challengeImage: valorant,
-            timeLeft: "00:45:00s",
-            completionStatus: "ongoing", // if health then green color border else red
-            color: 'red'
-        },
-
-        {
-            id: 2,
-            title: "Run 5km marathon", // capitalize
-            subTitle: "community challenge",
-            coins: 2500,
-            challengeImage: heart,
-            completionStatus: "health", // if health then green color border else red
-            color: 'green'
-        },
-
-        {
-            id: 3,
-            title: "Get most kill with vandal",
-            subTitle: "community challenge",
-            coins: 2500,
-            challengeImage: valorant,
-            timeLeft: "00:45:00s",
-            completionStatus: "ongoing", // if health then green color border else red
-            color: 'red'
-        },
-
-        {
-            id: 4,
-            title: "Get most kill with vandal",
-            subTitle: "community challenge",
-            coins: 2500,
-            challengeImage: valorant,
-            timeLeft: "00:45:00s",
-            completionStatus: "ongoing", // if health then green color border else red
-            color: 'red'
-        },
-
-        {
-            id: 5,
-            title: "Get most kill with vandal",
-            subTitle: "community challenge",
-            coins: 2500,
-            challengeImage: valorant,
-            timeLeft: "00:45:00s",
-            completionStatus: "ongoing", // if health then green color border else red
-            color: 'red'
-        },
-
-        {
-            id: 6,
-            title: "Run 5km marathon", // capitalize
-            subTitle: "community challenge",
-            coins: 2500,
-            challengeImage: heart,
-            completionStatus: "health", // if health then green color border else red
-            color: 'green'
-        },
-
-
-    ]
+const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ userdata }) => {
 
     const { isOpen, onOpen, onClose } = useDisclosure()
     const [firstModalIsOpen, setFirstModalIsOpen] = useState(false);
@@ -160,24 +111,38 @@ const DashboardCommunityChallenge = () => {
             "ongoing",
         "challengeImage": valorant
     }])
-    useEffect(() => {
-        const fetchChallenges = async () => {
-            try {
-                const response = await fetch('api/challenges/challenge?action=getvalorantcommunitychallenges');
-                if (response.ok) {
-                    const data = await response.json();
-                    setchallenges(data);
-                    console.log(data)
-                } else {
-                    console.error('Error fetching challenges:', response.status);
-                }
-            } catch (error) {
-                console.error('Error fetching challenges:', error);
+    const [UserData, setUserData] = useState<UserData>()
+
+
+    const fetchChallenges = async () => {
+        try {
+            const response = await fetch('api/challenge?action=getvalorantcommunitychallenges');
+            if (response.ok) {
+                const data = await response.json();
+                setchallenges(data);
+            } else {
+                console.error('Error fetching challenges:', response.status);
             }
-        };
+        } catch (error) {
+            console.error('Error fetching challenges:', error);
+        }
+    };
+
+    useEffect(() => {
+        setUserData(userdata)
+    }, [userdata])
+
+    useEffect(() => {
         fetchChallenges();
     }, []);
 
+    if (!userdata) {
+        return null;
+    }
+
+    const callfun = () => {
+        console.log("game")
+    }
 
     const openFirstModal = () => {
         setFirstModalIsOpen(true);
@@ -195,14 +160,12 @@ const DashboardCommunityChallenge = () => {
         setSecondModalIsOpen(false);
     }
 
-
-
     return (
         <div className=''>
 
             <div className='w92percent'>
                 <div className="flex justify-end">
-                    <p className='activePlayersMonthly'>14M ACTIVE PLAYER
+                    <p className='activePlayersMonthly'>10K ACTIVE PLAYER
                         <br />
                         MONTHLY</p>
                 </div>
@@ -236,21 +199,21 @@ const DashboardCommunityChallenge = () => {
                                     {item.ending_date && <p className='text-gray-300 font-light whitespace-nowrap'>Ends in :</p>}
                                     <p className='text-red-500 font-semibold'>
                                         <Countdown
-                                            onComplete={() => window.location.reload()}
+                                            // onComplete={() => window.location.reload()}
                                             date={item.ending_date}
                                             renderer={({ days, hours, minutes, seconds }) => (
-                                                <div>
+                                                <>
                                                     {String(days) === "0" ? (
                                                         <>
-                                                            {hours} H {minutes} M {seconds} S
+                                                            {hours}H {minutes}M {seconds}S
                                                         </>
                                                     ) : (
                                                         <>
-                                                            {days} D <br />
-                                                            {hours} H {minutes} M {seconds} S
+                                                            {days}D <br />
+                                                            {hours}H {minutes}M {seconds}S
                                                         </>
                                                     )}
-                                                </div>
+                                                </>
                                             )}
                                         /></p>
                                 </div>
@@ -271,8 +234,49 @@ const DashboardCommunityChallenge = () => {
                                         <Image src={tokens} alt='' quality={100} />
                                         <p className='text-white text-xs'> {item.Total_prize_pool} </p>
                                     </div>
-
-                                    {item.completionStatus === "ongoing" ? <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={openFirstModal}>join</button> : <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={openFirstModal}>join</button>}
+                                    {item.Game === "Valorant" ? (
+                                        UserData?.valorant_connect ? (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                join
+                                            </button>
+                                        ) : (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                Join
+                                            </button>
+                                        )
+                                    ) : item.Game === "Clash of Clan" ? (
+                                        UserData?.clash_of_clan_connect ? (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                Join
+                                            </button>
+                                        ) : (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                Join
+                                            </button>
+                                        )
+                                    ) : item.Game === "Clash Royal" ? (
+                                        UserData?.clash_of_royal_connect ? (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                Join
+                                            </button>
+                                        ) : (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                Join
+                                            </button>
+                                        )
+                                    ) : item.Game === "Brawl Stars" ? (
+                                        UserData?.brawl_stars_connect ? (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                Join
+                                            </button>
+                                        ) : (
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                                Join
+                                            </button>
+                                        )
+                                    ) : (
+                                        <></>
+                                    )}
                                 </div>
                             </div>
 
@@ -400,63 +404,8 @@ const DashboardCommunityChallenge = () => {
             </div>
 
 
-        </div>
+        </div >
     )
 }
 
 export default DashboardCommunityChallenge
-//  <p className={`${item.completionStatus === "ongoing" ? "rounded-full w-24 h-7 bg-black text-white border-white border flex justify-center items-center text-xs uppercase font-semibold " : " uppercase font-semibold rounded-full w-24 h-7 bg-green-400 flex justify-center items-center text-xs"}`}>{item.completionStatus}</p>
-//  <Link href={"/dashboard/Communitychallenge"}>
-
-/* 
-
-
-            <div className="">
-                <div className='w-9 sidebarSideLine relative -top-7 hidden md:block -ml-1'></div>
-
-                <div className="soloChallengesHold flex flex-wrap gap-16 justify-center">
-                    {communityChallengeDataArr.map((item) => {
-                        return (
-                            <div className={`${item.completionStatus === "ongoing" ? "communityChallengeIndivitual overflow-hidden" : " overflow-hidden communityGreenBorder"}`} key={item.id} >
-
-                                <div className="flex gap-4 items-center mt-4 justify-around pr-2">
-                                    <Image src={item.challengeImage} alt='' quality={100} className='' />
-                                    <div className="flex items-center gap-3">
-                                        {item.timeLeft && <p className='text-gray-300 font-light whitespace-nowrap'>Ends in :</p>}
-                                        <p className='text-red-500 font-semibold'> {item.timeLeft} </p>
-                                    </div>
-                                    <p className={`${item.completionStatus === "ongoing" ? "rounded-full w-24 h-7 bg-blue-400 flex justify-center items-center text-xs uppercase font-semibold " : " uppercase font-semibold rounded-full w-24 h-7 bg-green-400 flex justify-center items-center text-xs"}`}>{item.completionStatus}</p>
-                                </div>
-
-                                <br />
-                                {item.timeLeft ? <br /> : <p className='mt-3'></p>}
-                                <div className="flex justify-around">
-                                    <div className="flex flex-col gap-3">
-                                        <p className=' uppercase text-white text-lg'> {item.title} </p>
-                                        <p className='text-white uppercase text-xs'> {item.subTitle} </p>
-                                    </div>
-
-                                    <div className="flex flex-col gap-2 items-center pr-2">
-                                        <p className='text-xs greenText capitalize'>win prize</p>
-                                        <div className="flex items-center gap-2">
-                                            <Image src={tokens} alt='' quality={100} />
-                                            <p className='text-white text-xs'> {item.coins} </p>
-                                        </div>
-
-                                        {item.completionStatus === "ongoing" ? <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={openFirstModal}>join</button> : <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={openFirstModal}>join</button>}
-                                    </div>
-                                </div>
-
-                                <div className="flex justify-end">
-                                    <p className={`${item.completionStatus === "ongoing" ? "redGradient rounded-full w-12 h-12 relative left-4" : "greenGradient rounded-full w-12 h-12 relative left-4"}`}></p>
-                                </div>
-                                <div className='flex justify-end'>
-                                    {item.color === "green" ? <Image src={greenTRI2} alt='' quality={100} className=' communityChallengeGreenTriangle' /> : <Image src={redTri} alt='' quality={100} className='communityChallengeTriangle' />}
-                                </div>
-                            </div>
-                        )
-                    })}
-                </div>
-
-            </div>
-*/

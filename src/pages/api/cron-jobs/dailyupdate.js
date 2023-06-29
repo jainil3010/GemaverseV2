@@ -1,4 +1,3 @@
-import { ObjectId } from "mongodb";
 const { connectToDatabase } = require('../../../utils/mongodb');
 var CronJob = require('cron').CronJob;
 
@@ -9,12 +8,13 @@ export default async (req, res) => {
 
     const dailyjob = new CronJob(
         '0 0 0 * * *',
+        // '*/30 * * * * *', //Testing
         async () => {
             try {
                 const { db } = await connectToDatabase();
                 await db.collection("todaychallenges").deleteMany({});
                 const promises = Type.map(async (e) => {
-                    const data = await db
+                    const cursor = await db
                         .collection("valorantchallenges")
                         .aggregate([
                             {
@@ -28,10 +28,11 @@ export default async (req, res) => {
                                 },
                             },
                         ])
-                        .toArray();
-                    if (data.length > 0) {
-                        const newChallenge = { ...data[0], _id: new ObjectId().toString() };
-                        await db.collection("todaychallenges").insertOne(newChallenge);
+
+                    let challenges = await cursor.next();
+                    while (challenges) {
+                        await db.collection("todaychallenges").insertOne(challenges);
+                        challenges = await cursor.next();
                     }
                 });
                 await Promise.all(promises);
@@ -39,8 +40,8 @@ export default async (req, res) => {
                     {},
                     {
                         $set: {
-                            ChallengeActivate: null,
-                            ChallengeOngoing: false,
+                            ChallengeCompleted: null,
+                            ChallengeOngoing: null,
                         },
                     }
                 );
@@ -63,24 +64,14 @@ export default async (req, res) => {
                                 },
                             },
                         ])
-                        .toArray();
-                    console.log(data)
-                    if (data.length > 0) {
-                        const newChallenge = { ...data[0], _id: new ObjectId().toString() };
-                        await db.collection("runningcommunitychallenges").insertOne(newChallenge);
+                    let challenges = await data.next();
+                    while (challenges) {
+                        const newData = { ...challenges, ending_date: dailyjob.nextDates(1)[0]?.ts, participants: [] }
+                        await db.collection("runningcommunitychallenges").insertOne(newData);
+                        challenges = await data.next();
                     }
                 });
                 await Promise.all(community_promises);
-
-                // await db.collection('users').updateMany(
-                //     {},
-                //     {
-                //         $set: {
-                //             ChallengeActivate: null,
-                //             ChallengeOngoing: false,
-                //         },
-                //     }
-                // );
             } catch (err) {
                 console.log(err);
             }

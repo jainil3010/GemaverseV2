@@ -1,9 +1,10 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import Image from 'next/image'
 import UserProfile from "../../assets/megaPrizeUserIon.png";
 import diamondPremium from "../../assets/megaPrizePremium.svg"
 import { AiFillStar } from "react-icons/ai"
 import { useState } from 'react';
+import { useRouter } from 'next/router';
 
 type challendDataType = {
     id: number,
@@ -12,9 +13,13 @@ type challendDataType = {
 }[]
 
 const MegaPrizeIndex = () => {
-
     const [loggedIn, setLoggedIn] = useState(false);
 
+    const router = useRouter();
+
+    useEffect(() => {
+        console.log(router.query.Id)
+    }, [router.query]);
 
     const megaChallengeData: challendDataType = [
         {
@@ -39,7 +44,7 @@ const MegaPrizeIndex = () => {
             title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
             points: 100,
         },
-        
+
     ]
 
     const leaderboardDataAllPlayers: challendDataType = [
@@ -136,23 +141,24 @@ const MegaPrizeIndex = () => {
 
                     <div className="maegaPrizeBox1 md:pl-7 pl-4 pt-3">
                         {
-                            loggedIn === false ? <>
-                                <p className='megaPirzeHeading text-xl'>MEGA CHALLENGE DESC</p>
-                                <div className='megaChallengeDivider mt-2 mb-2'></div>
-                                <p className=' capitalize box1Description montestratFont w-[83%]'>
-                                    Get ready for the ultimate gaming event of the year! Compete against top gamers from around the world and showcase your in-game skills to score points and climb the leaderboard. all players have a chance to win the coveted Mega Prize. Don&apos;t miss out on this unforgettable gaming experience!
-                                </p>
+                            loggedIn === false ?
+                                <>
+                                    <p className='megaPirzeHeading text-xl'>MEGA CHALLENGE DESCRIPTION</p>
+                                    <div className='megaChallengeDivider mt-2 mb-2'></div>
+                                    <p className=' capitalize box1Description montestratFont w-[83%]'>
+                                        Get ready for the ultimate gaming event of the year! Compete against top gamers from around the world and showcase your in-game skills to score points and climb the leaderboard. all players have a chance to win the coveted Mega Prize. Don&apos;t miss out on this unforgettable gaming experience!
+                                    </p>
 
 
-                                <div className="flex items-center justify-between mt-7">
-                                    <div className="flex items-center gap-1">
-                                        <p className=' font-bold text-red-500 text-sm md:text-base'>Remaining Time : </p>
-                                        <div className=' font-bold text-red-600 text-sm md:text-xl'> 12:00:01 <span className='text-red-600 text-sm md:text-base -ml-1'>s</span></div>
+                                    <div className="flex items-center justify-between mt-7">
+                                        <div className="flex items-center gap-1">
+                                            <p className=' font-bold text-red-500 text-sm md:text-base'>Remaining Time : </p>
+                                            <div className=' font-bold text-red-600 text-sm md:text-xl'> 12:00:01 <span className='text-red-600 text-sm md:text-base -ml-1'>s</span></div>
+                                        </div>
+
+                                        <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={() => setLoggedIn(!loggedIn)}>join</button>
                                     </div>
-
-                                    <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={() => setLoggedIn(!loggedIn)}>join</button>
-                                </div>
-                            </> :
+                                </> :
                                 <>
                                     <div className="flex justify-end">
                                         <div className="gap-3 items-center rounded-full w-28 flex justify-center h-10 border-yellow-500 border bg-black" onClick={() => setLoggedIn(!loggedIn)}>
