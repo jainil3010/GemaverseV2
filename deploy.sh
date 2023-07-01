@@ -7,10 +7,10 @@ cd GemaverseV2
 git pull origin main
 
 # Install project dependencies
-npm install
+sudo npm install
 
 # Build the Next.js application
-npm run build
+sudo npm run build
 
 # Restart the server
-pm2 restart gemaverse_prod
+sudo pm2 restart gemaverse_prod
