@@ -1,13 +1,10 @@
 import React, { useEffect } from 'react'
 import valorant from "../../assets/CHchallengeVallorant.png"
-import heart from "../../assets/CHchallengeHeart.png"
 import Image, { StaticImageData } from 'next/image'
 import tokens from "../../assets/solochallengeCoin.svg"
 import rightArrbox from "../../assets/communityRightArr.svg"
 import lefArrBox from "../../assets/communityLeftArr.svg"
 import { BsArrowRight, BsArrowLeft } from "react-icons/bs";
-import greenTRI2 from "../../assets/communityGreenTRI.svg"
-import redTri from "../../assets/redTri.svg"
 import {
     Modal,
     ModalOverlay,
@@ -21,7 +18,7 @@ import { useState } from 'react'
 import cloud from "../../assets/cloudUpload.svg"
 import Countdown from "react-countdown";
 import { ObjectId } from 'mongoose'
-import { User } from 'next-auth'
+import { NextRouter, useRouter } from 'next/router'
 
 type challengeDataType = {
     id: number,
@@ -52,8 +49,23 @@ interface DashboardDailyChallengeProps {
     userdata: UserData;
 }
 
+interface ValorantUserData {
+    name: string,
+    account_level: number,
+    region: string,
+    tag: string,
+    // Other properties...
+}
+interface CRUserData {
+    tag: string,
+    name: string,
+    trophies: number,
+    expLevel: number,
+}
+
 const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ userdata }) => {
 
+    const router: NextRouter = useRouter();
     const { isOpen, onOpen, onClose } = useDisclosure()
     const [firstModalIsOpen, setFirstModalIsOpen] = useState(false);
     const [secondModalIsOpen, setSecondModalIsOpen] = useState(false);
@@ -111,8 +123,22 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
             "ongoing",
         "challengeImage": valorant
     }])
-    const [UserData, setUserData] = useState<UserData>()
-
+    const [authModel, setAuthModel] = useState(false);
+    const [UserData, setUserData] = useState<any>()
+    const [userName, setUserName] = useState('');
+    const [Tag, setTag] = useState('');
+    const [authVerifyModel, setAuthVerifyModel] = useState(false);
+    const [ValorantUserData, setValorantUserData] = useState<ValorantUserData | undefined>();
+    const [clickid, setclickid] = useState<string>("id")
+    const [Game, setGame] = useState("")
+    const [Mid, setMid] = useState("")
+    const [CRUserData, setCRUserData] = useState<CRUserData | undefined>()
+    const [COCUserData, setCOCUserData] = useState<CRUserData | undefined>()
+    const [BSUserData, setBSUserData] = useState<CRUserData | undefined>()
+    const [Duration, setDuration] = useState("")
+    const apiKey = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiIsImtpZCI6IjI4YTMxOGY3LTAwMDAtYTFlYi03ZmExLTJjNzQzM2M2Y2NhNSJ9.eyJpc3MiOiJzdXBlcmNlbGwiLCJhdWQiOiJzdXBlcmNlbGw6Z2FtZWFwaSIsImp0aSI6ImY3MDgyMGE4LTdlYWUtNDlmMy1iZGE3LTI0ZmYzNzhiMmIzYSIsImlhdCI6MTY4ODYzMzAyMSwic3ViIjoiZGV2ZWxvcGVyL2IwNzAwZWI0LTE3ZjEtYzRhYi00ZjM1LWZkMDI5YWU4YjhlOSIsInNjb3BlcyI6WyJyb3lhbGUiXSwibGltaXRzIjpbeyJ0aWVyIjoiZGV2ZWxvcGVyL3NpbHZlciIsInR5cGUiOiJ0aHJvdHRsaW5nIn0seyJjaWRycyI6WyI0NS43OS4yMTguNzkiXSwidHlwZSI6ImNsaWVudCJ9XX0.mJxSHXJIhTRu9Xb0DkA6va20Ebl2_NS2uv3MLrRZHmhNJljTalyrdZDXZHG6vkJ6ujparPEyhCm3-uCajdMkPQ"
+    const COCapiKey = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiIsImtpZCI6IjI4YTMxOGY3LTAwMDAtYTFlYi03ZmExLTJjNzQzM2M2Y2NhNSJ9.eyJpc3MiOiJzdXBlcmNlbGwiLCJhdWQiOiJzdXBlcmNlbGw6Z2FtZWFwaSIsImp0aSI6IjJiOTAzNmViLTgxODgtNGQ0YS04YmViLTU5OGI2ZWJmYjNjMSIsImlhdCI6MTY4ODk5Njk5OSwic3ViIjoiZGV2ZWxvcGVyL2QzZDc0OGMwLTBjNTgtZDE5YS04MTIwLWJjN2Y5YTE3M2VmNiIsInNjb3BlcyI6WyJjbGFzaCJdLCJsaW1pdHMiOlt7InRpZXIiOiJkZXZlbG9wZXIvc2lsdmVyIiwidHlwZSI6InRocm90dGxpbmcifSx7ImNpZHJzIjpbIjQ1Ljc5LjIxOC43OSJdLCJ0eXBlIjoiY2xpZW50In1dfQ.aW_RLgZGvefHy3xY75Bfn555rJG46Ms8k9ESTicK7cPIUn1ibnGhKFCxhBbcTvCq0UAR8wPq5ARqNw4pJ0imiA"
+    const BSapiKey = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiIsImtpZCI6IjI4YTMxOGY3LTAwMDAtYTFlYi03ZmExLTJjNzQzM2M2Y2NhNSJ9.eyJpc3MiOiJzdXBlcmNlbGwiLCJhdWQiOiJzdXBlcmNlbGw6Z2FtZWFwaSIsImp0aSI6IjM0NTQ0YmY2LWNlMDYtNDdjMi05Y2M1LWQ1ODAwOTQ1Yjg0NiIsImlhdCI6MTY4OTAwMTU5Nywic3ViIjoiZGV2ZWxvcGVyLzliMmE0OTkwLTNhNzUtYWUyOS0zZGFhLWE5MjFjZmJjZWQyOSIsInNjb3BlcyI6WyJicmF3bHN0YXJzIl0sImxpbWl0cyI6W3sidGllciI6ImRldmVsb3Blci9zaWx2ZXIiLCJ0eXBlIjoidGhyb3R0bGluZyJ9LHsiY2lkcnMiOlsiNDUuNzkuMjE4Ljc5Il0sInR5cGUiOiJjbGllbnQifV19.ikTYXt6J0RL9uaPi-VMKhOUP3QaJ9Z5XghLRqYEDuBkXJzNsQbEawD6a-o6JmOb0-h5a0wX7tX1vRc-tmxJFZw"
 
     const fetchChallenges = async () => {
         try {
@@ -128,6 +154,182 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
         }
     };
 
+    const fetchUserValorantData = async () => {
+        try {
+            const response = await fetch(`https://api.henrikdev.xyz/valorant/v1/account/${encodeURIComponent(userName)}/${encodeURIComponent(Tag)}`);
+            const data = await response.json();
+            if (data.status === 200) {
+                setValorantUserData(data.data);
+                setAuthModel(false);
+                setAuthVerifyModel(true);
+            } else {
+                console.log("Error");
+            }
+        } catch (error) {
+            console.log(error, "Error fetching User Valorant Data");
+        }
+    };
+
+    const fetchCOCUserData = async () => {
+        try {
+            const response = await fetch(`https://cocproxy.royaleapi.dev/v1/players/${encodeURIComponent(Mid)}`, {
+                headers: {
+                    Authorization: `Bearer ${COCapiKey}`,
+                },
+            });
+            const data = await response.json();
+            if (data.status === 200) {
+                setCOCUserData(data.data);
+                setAuthModel(false);
+                setAuthVerifyModel(true);
+            } else {
+                console.log("Error");
+            }
+        } catch (error) {
+            console.log(error, "Error fetching User Valorant Data");
+        }
+    };
+
+    const fetchCRUserData = async () => {
+        try {
+            const response = await fetch(`https://proxy.royaleapi.dev/v1/players/${encodeURIComponent(Mid)}`, {
+                headers: {
+                    Authorization: `Bearer ${apiKey}`,
+                },
+            });
+            const data = await response.json();
+            setCRUserData(data);
+            setAuthModel(false);
+            setAuthVerifyModel(true);
+
+        } catch (error) {
+            console.log(error, "Error fetching User Valorant Data");
+        }
+    };
+
+    const fetchBSUserData = async () => {
+        try {
+            const response = await fetch(`https://bsproxy.royaleapi.dev/v1/players/${encodeURIComponent(Mid)}`, {
+                headers: {
+                    Authorization: `Bearer ${BSapiKey}`,
+                },
+            });
+            const data = await response.json();
+            if (data.status === 200) {
+                setBSUserData(data.data);
+                setAuthModel(false);
+                setAuthVerifyModel(true);
+            } else {
+                console.log("Error");
+            }
+        } catch (error) {
+            console.log(error, "Error fetching User Valorant Data");
+        }
+    };
+    const closeAuthVerifyModeForUser = async () => {
+        setAuthVerifyModel(false);
+    }
+    const closeAuthVerifyModel = async () => {
+        try {
+            if (Game === "Valorant") {
+                const response = await fetch(`api/user?action=putuserdata&email=${encodeURIComponent(userdata.email)}&game=${Game}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(ValorantUserData),
+                });
+                if (response.ok) {
+                    handleActivateClick(clickid)
+                } else {
+                    console.error('PUT request failed:', response.status, response.statusText);
+                }
+            } else if (Game === "Clash of Clan") {
+                const response = await fetch(`api/user?action=putuserdata&email=${encodeURIComponent(userdata.email)}&game=${Game}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(COCUserData),
+                });
+                if (response.ok) {
+                    handleActivateClick(clickid)
+                } else {
+                    console.error('PUT request failed:', response.status, response.statusText);
+                }
+            } else if (Game === "Clash Royal") {
+                const response = await fetch(`api/user?action=putuserdata&email=${encodeURIComponent(userdata.email)}&game=${Game}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(CRUserData),
+                });
+                if (response.ok) {
+                    handleActivateClick(clickid)
+                } else {
+                    console.error('PUT request failed:', response.status, response.statusText);
+                }
+            } else if (Game === "Brawl Stars") {
+                const response = await fetch(`api/user?action=putuserdata&email=${encodeURIComponent(userdata.email)}&game=${Game}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(BSUserData),
+                });
+                if (response.ok) {
+                    handleActivateClick(clickid)
+                } else {
+                    console.error('PUT request failed:', response.status, response.statusText);
+                }
+            }
+
+        } catch (error) {
+            console.error('Error sending PUT request:', error);
+        } finally {
+            setAuthVerifyModel(false);
+        }
+    }
+
+    const handleActivateClick = async (id: string) => {
+        try {
+            const response = await fetch(`api/user?action=activatecommunitychallenge&challengeId=${id}&game=${Game}&duration=${Duration}&userId=${userdata._id}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            })
+            if (response.ok) {
+                router.push({
+                    pathname: '/dashboard/Megaprize',
+                    query: { Id: id }
+                },);
+            }
+        } catch (error) {
+            console.error('Error sending PUT request:', error);
+        }
+    }
+
+    const joinfun = async (id: string, game: string, duration: string) => {
+        try {
+            const response = await fetch(`api/user?action=activatecommunitychallenge&challengeId=${id}&game=${game}&duration=${duration}&userId=${userdata._id}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            })
+            if (response.ok) {
+                router.push({
+                    pathname: '/dashboard/Communitychallenge',
+                    query: { Id: id }
+                },);
+            }
+        } catch (error) {
+            console.error('Error sending PUT request:', error);
+        }
+    }
+
     useEffect(() => {
         setUserData(userdata)
     }, [userdata])
@@ -140,14 +342,6 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
         return null;
     }
 
-    const callfun = () => {
-        console.log("game")
-    }
-
-    const openFirstModal = () => {
-        setFirstModalIsOpen(true);
-    }
-
     const closeFirstModal = () => {
         setFirstModalIsOpen(false);
     }
@@ -156,9 +350,36 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
         setSecondModalIsOpen(true);
     }
 
-    const closeSecondModal = () => {
-        setSecondModalIsOpen(false);
-    }
+    const closeUnauthVerifyModel = () => {
+        setAuthVerifyModel(false);
+        setAuthModel(true);
+    };
+
+    const openAuthModel = (id: string, game: string, duration: string) => {
+        setGame(game)
+        setclickid(id)
+        setDuration(duration)
+        setAuthModel(true);
+    };
+
+    const closeAuthModel = () => {
+        setAuthModel(false);
+    };
+
+    const newTag = (Tag: string): string => Tag.replace("#", "");
+
+    const valorantAuth = (game: string) => {
+        setTag(newTag(Tag));
+        if (game === "Valorant") {
+            fetchUserValorantData();
+        } else if (game === "Clash of Clan") {
+            fetchCOCUserData()
+        } else if (game === "Clash Royal") {
+            fetchCRUserData()
+        } else if (game === "Brawl Stars") {
+            fetchBSUserData()
+        }
+    };
 
     return (
         <div className=''>
@@ -236,41 +457,41 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
                                     </div>
                                     {item.Game === "Valorant" ? (
                                         UserData?.valorant_connect ? (
-                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={() => joinfun(item._id, item.Game, item.Duration)}>
                                                 join
                                             </button>
                                         ) : (
-                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={() => openAuthModel(item._id, item.Game, item.Duration)}>
                                                 Join
                                             </button>
                                         )
                                     ) : item.Game === "Clash of Clan" ? (
                                         UserData?.clash_of_clan_connect ? (
-                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={() => joinfun(item._id, item.Game, item.Duration)}>
                                                 Join
                                             </button>
                                         ) : (
-                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={() => openAuthModel(item._id, item.Game, item.Duration)}>
                                                 Join
                                             </button>
                                         )
                                     ) : item.Game === "Clash Royal" ? (
                                         UserData?.clash_of_royal_connect ? (
-                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={() => joinfun(item._id, item.Game, item.Duration)}>
                                                 Join
                                             </button>
                                         ) : (
-                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={() => openAuthModel(item._id, item.Game, item.Duration)}>
                                                 Join
                                             </button>
                                         )
                                     ) : item.Game === "Brawl Stars" ? (
                                         UserData?.brawl_stars_connect ? (
-                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={() => joinfun(item._id, item.Game, item.Duration)}>
                                                 Join
                                             </button>
                                         ) : (
-                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={callfun}>
+                                            <button className='text-white dashBoardHeroBtn uppercase h-9 w-28' onClick={() => openAuthModel(item._id, item.Game, item.Duration)}>
                                                 Join
                                             </button>
                                         )
@@ -292,6 +513,170 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
             </div>
 
 
+            { /*  authenticate with modal */}
+
+            <div className='relative top-16'>
+                <Modal isOpen={authModel} onClose={closeAuthModel} >
+                    <ModalOverlay />
+                    <ModalContent>
+                        <div className="flex justify-center relative -top-[1.34rem]">
+                            <div className="flex flex-col items-center">
+                                <Image src={modalTop} alt='' quality={100} />
+                            </div>
+                        </div>
+
+                        <div className="flex w-full justify-end cursor-pointer relative -top-5" >
+                            <Image src={closeBtn} alt='' quality={100} onClick={closeAuthModel} />
+                        </div>
+                        <ModalBody>
+                            <div className="flex justify-center">
+                                <div>
+                                    <p className='text-[#EBEBEB] montestratFont text-center uppercase text-lg md:text-2xl whitespace-nowrap tracking-[0.065em]'>AUTHENTICATE your Game ID</p>
+                                    <div className="flex justify-center">
+                                        <p className='purpleDividerModal'></p>
+                                    </div>
+                                    <br />
+                                    <br />
+                                    {Game === "Valorant" ?
+                                        (<div className=' text-white w-[82%] mx-auto'>
+                                            <div className="flex justify-between w-[60%]">
+                                                <p className=' uppercase text-lg tracking-[0.17em]'>USERNAME</p>
+                                            </div>
+                                            <input type="text" className='md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2' placeholder='GEMAVERSE' value={userName} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setUserName(e.target.value)} />
+                                            <br /><br />
+                                            <div className="flex justify-between w-[60%]">
+                                                <p className=' uppercase text-lg tracking-[0.17em]'>TAG</p>
+                                            </div>
+                                            <input type="text" className='md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2' placeholder='#GAME' value={Tag} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTag(e.target.value)} />
+                                        </div>)
+                                        :
+                                        (<div className=' text-white w-[82%] mx-auto'>
+                                            <p><p className="uppercase">Enter your {Game} account id </p><br />
+                                                1) Login to {Game} on your phone<br /><br />
+                                                2) From the main menu, click on your player tag<br /><br />
+                                                3) Under your player icon, you should see your account id, it starts with a #<br /><br />
+                                                4) Enter the ID below</p>
+                                            <br />
+                                            <input type="text" className='md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2' placeholder='#GEMA1VERSE2' value={Mid} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setMid(e.target.value)} />
+                                        </div>)
+                                    }
+
+
+                                    <br />
+                                    <br />
+                                    <div className="flex justify-center">
+                                        <button onClick={() => valorantAuth(Game)} className='dashBoardHeroBtn text-white h-10'>AUTHENTICATE</button>
+                                    </div>
+                                    <br />
+                                </div>
+                            </div>
+
+                        </ModalBody>
+                    </ModalContent>
+                </Modal>
+            </div>
+
+            <div className='relative top-16'>
+                <Modal isOpen={authVerifyModel} onClose={closeAuthVerifyModeForUser} >
+                    <ModalOverlay />
+                    <ModalContent>
+                        <div className="flex justify-center relative -top-[1.34rem]">
+                            <div className="flex flex-col items-center">
+                                <Image src={modalTop} alt='' quality={100} />
+                            </div>
+                        </div>
+
+                        <div className="flex w-full justify-end cursor-pointer relative -top-5" >
+                            <Image src={closeBtn} alt='' quality={100} onClick={closeAuthVerifyModeForUser} />
+                        </div>
+                        {Game === "Valorant" ? (<ModalBody>
+                            <div className="flex justify-center">
+                                <div>
+                                    <p className='text-[#EBEBEB] montestratFont text-center uppercase text-lg md:text-2xl tracking-[0.065em]'>VERIFY YOUR VALORANT ACCOUNT</p>
+                                    <div className="flex justify-center">
+                                        <p className='purpleDividerModal'></p>
+                                    </div>
+                                    <br />
+                                    <br />
+                                    <div className=' text-white w-[82%] mx-auto'>
+                                        <div className="flex">
+                                            <p className=' text-lg greenText tracking-[0.17em]'>UserName:-</p>
+                                            <p className=' text-lg tracking-[0.17em]'>{ValorantUserData?.name}</p>
+                                        </div>
+                                        <br />
+                                        <div className="flex ">
+                                            <p className=' text-lg greenText tracking-[0.17em]'>Tag:-</p>
+                                            <p className=' text-lg tracking-[0.17em]'>{ValorantUserData?.tag}</p>
+                                        </div>
+                                        <br />
+                                        <div className="flex w-[60%]">
+                                            <p className=' text-lg greenText tracking-[0.17em]'>Account Level:-</p>
+                                            <p className='text-lg tracking-[0.17em]'>{ValorantUserData?.account_level}</p>
+                                        </div>
+                                        <br />
+                                        <div className="flex w-[60%]">
+                                            <p className=' text-lg greenText tracking-[0.17em]'>Region:-</p>
+                                            <p className='text-lg tracking-[0.17em]'>{ValorantUserData?.region}</p>
+                                        </div>
+                                    </div>
+
+                                    <br />
+                                    <br />
+                                    <div className="flex justify-evenly">
+                                        <button onClick={closeUnauthVerifyModel} className='dashBoardHeroBtn text-white h-10'>NO, That&apos;s not mine</button>
+                                        <button onClick={closeAuthVerifyModel} className='dashBoardHeroBtn text-white h-10'>YES, That&apos;s mine</button>
+                                    </div>
+                                    <br />
+                                </div>
+                            </div>
+
+                        </ModalBody>) :
+                            (<ModalBody>
+                                <div className="flex justify-center">
+                                    <div>
+                                        <p className='text-[#EBEBEB] montestratFont text-center uppercase text-lg md:text-2xl tracking-[0.065em]'>VERIFY YOUR VALORANT ACCOUNT</p>
+                                        <div className="flex justify-center">
+                                            <p className='purpleDividerModal'></p>
+                                        </div>
+                                        <br />
+                                        <br />
+                                        <div className=' text-white w-[82%] mx-auto'>
+                                            <div className="flex">
+                                                <p className=' text-lg greenText tracking-[0.17em]'>Tag:-</p>
+                                                <p className=' text-lg tracking-[0.17em]'>{CRUserData?.tag}</p>
+                                            </div>
+                                            <br />
+                                            <div className="flex ">
+                                                <p className=' text-lg greenText tracking-[0.17em]'>Name:-</p>
+                                                <p className=' text-lg tracking-[0.17em]'>{CRUserData?.name}</p>
+                                            </div>
+                                            <br />
+                                            <div className="flex w-[60%]">
+                                                <p className=' text-lg greenText tracking-[0.17em]'>Account Level:-</p>
+                                                <p className='text-lg tracking-[0.17em]'>{CRUserData?.expLevel}</p>
+                                            </div>
+                                            <br />
+                                            <div className="flex w-[60%]">
+                                                <p className=' text-lg greenText tracking-[0.17em]'>Trophies:-</p>
+                                                <p className='text-lg tracking-[0.17em]'>{CRUserData?.trophies}</p>
+                                            </div>
+                                        </div>
+
+                                        <br />
+                                        <br />
+                                        <div className="flex justify-evenly">
+                                            <button onClick={closeUnauthVerifyModel} className='dashBoardHeroBtn text-white h-10'>NO, That&apos;s not mine</button>
+                                            <button onClick={closeAuthVerifyModel} className='dashBoardHeroBtn text-white h-10'>YES, That&apos;s mine</button>
+                                        </div>
+                                        <br />
+                                    </div>
+                                </div>
+
+                            </ModalBody>)}
+
+                    </ModalContent>
+                </Modal>
+            </div>
 
             { /*  MODAL HEALTH CHALLENGE 1 */}
 
@@ -339,7 +724,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
 
             { /*  MODAL UPLOAD 2  file upload*/}
 
-            <div className='relative'>
+            {/* <div className='relative'>
                 <Modal isOpen={secondModalIsOpen} onClose={closeSecondModal}>
                     <ModalOverlay />
                     <ModalContent className='uploadModal'>
@@ -401,7 +786,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
 
                     </ModalContent>
                 </Modal>
-            </div>
+            </div> */}
 
 
         </div >
