@@ -66,7 +66,6 @@ const DashboardHome: React.FC = () => {
         }
     }
 
-
     const closeUnauthVerifyModel = () => {
         setAuthVerifyModel(false);
         setAuthModel(true);

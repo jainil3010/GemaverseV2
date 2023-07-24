@@ -43,6 +43,10 @@ export default NextAuth({
                         clash_of_clan_connect: false,
                         clash_of_royal_connect: false,
                         brawl_stars_connect: false,
+                        ChallengeOngoing: null,
+                        XP: 0,
+                        Token: 0,
+                        ChallengeCompleted: null,
                     }
                 },
                 { upsert: true }

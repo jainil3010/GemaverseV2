@@ -17,7 +17,6 @@ import modalTop from "../../assets/modalTop.svg"
 import cloud from "../../assets/cloudUpload.svg"
 import { useEffect, useState } from 'react';
 import Countdown from "react-countdown";
-import io from 'socket.io-client';
 import { ObjectId } from 'mongoose'
 
 interface UserData {
@@ -80,7 +79,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({ userd
         } catch (error) {
             console.error('Error fetching challenges:', error);
         }
-    };    
+    };
     const handleActivateClick = async (id: String) => {
         try {
             setIsLoading(true)
@@ -237,7 +236,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({ userd
                     {challenges && challenges?.map((item) => {
                         return (
                             <div key={item._id}>
-                                {item.difficulty != "Hard" ?
+                                {/* {item.difficulty != "Hard" ? */}
                                     <div className='soloChallengeIndivitualCard overflow-hidden'>
 
                                         <div>
@@ -278,7 +277,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({ userd
                                             </div>
                                         </div>
                                     </div>
-                                    :
+                                    {/* :
                                     <div className='soloChallengeIndivitualCard soloChallengeRedBorder overflow-hidden' key={item._id}>
                                         <div className="flex justify-center items-center lockedDailyChallenegOverlay z-30 w-full h-full opacity-100">
                                             <div className="flex flex-col items-center gap-5">
@@ -314,13 +313,13 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({ userd
                                             </div>
 
                                             <div className="flex justify-end items-end blurTriangleHold">
-                                                {/* <div className="gradient bg-red-500 w-4 h-4 relative top-3 rounded-full blur-md"></div>*/}
+                                                <div className="gradient bg-red-500 w-4 h-4 relative top-3 rounded-full blur-md"></div>
                                                 {item.difficulty === "Hard" ? <Image src={pinktri} alt='' quality={100} className='homeDailyChallengeTri relative top-5 w-7' /> : <Image src={browwnTri} alt='' quality={100} className='homeDailyChallengeTri relative top-5 w-7' />}
                                             </div>
                                         </div>
 
                                     </div>
-                                }
+                                } */}
                             </div>
                         )
                     })}
