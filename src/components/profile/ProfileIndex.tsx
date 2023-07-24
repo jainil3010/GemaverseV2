@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import Image from 'next/image'
 import diamond from "../../assets/profileDiamond.svg"
-import user from "../../assets/profileUser.png"
 import chartLineBg from "../../assets/profileLine.svg"
 import chartImage from "../../assets/profileChartLine.svg"
 import { IoChevronBackOutline } from "react-icons/io5";
@@ -10,7 +9,6 @@ import { IoChevronForwardOutline } from "react-icons/io5";
 import Chart, { ChartDataset } from 'chart.js/auto';
 import { useEffect, useRef } from 'react';
 import { useSession } from 'next-auth/react'
-import { useRouter } from 'next/router'
 
 
 type challendDataType = {
@@ -35,43 +33,105 @@ const ProfileIndex = () => {
     const [userData, setUserData] = useState<any>();
     const [TokenUsage, setTokenUsage] = useState<number>()
     const [UserStats, setUserStats] = useState<any>();
-    if (sessionStatus === 'loading') {
-        // Render loading spinner or placeholder
-        return <div>Loading...</div>;
-    }
+
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+
     useEffect(() => {
+        if (sessionStatus === 'loading') {
+            // Render loading spinner or placeholder
+            return;
+        }
+        const fetchUserData = async () => {
+            try {
+                const response = await fetch(`http://localhost:3000/api/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    setUserData(data);
+                    setTokenUsage(data.TotalToken - data.Token)
+                } else {
+                    console.error('Error fetching users data:', response.status);
+                }
+            } catch (error) {
+                console.error('Error fetching users data:', error);
+            }
+        };
+
+        const fetchUserStats = async () => {
+            try {
+                const response = await fetch(`http://localhost:3000/api/user?action=getuserstats&email=${encodeURIComponent(emailParam)}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    setUserStats(data);
+                } else {
+                    console.error('Error fetching users stats:', response.status);
+                }
+            } catch (error) {
+                console.error('Error fetching users data:', error);
+            }
+
+        }
         fetchUserData()
         fetchUserStats()
-    }, [])
+    }, [emailParam, sessionStatus])
 
-    const fetchUserData = async () => {
-        try {
-            const response = await fetch(`http://localhost:3000/api/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`);
-            if (response.ok) {
-                const data = await response.json();
-                setUserData(data);
-                setTokenUsage(data.TotalToken - data.Token)
-            } else {
-                console.error('Error fetching users data:', response.status);
+    useEffect(() => {
+        if (canvasRef.current) {
+            const canvas = canvasRef.current as ChartCanvas;
+            if (canvas.chart) {
+                canvas.chart.destroy();
             }
-        } catch (error) {
-            console.error('Error fetching users data:', error);
-        }
-    };
-    const fetchUserStats = async () => {
-        try {
-            const response = await fetch(`http://localhost:3000/api/user?action=getuserstats&email=${encodeURIComponent(emailParam)}`);
-            if (response.ok) {
-                const data = await response.json();
-                setUserStats(data);
-            } else {
-                console.error('Error fetching users stats:', response.status);
-            }
-        } catch (error) {
-            console.error('Error fetching users data:', error);
-        }
+            const ctx = canvas.getContext('2d')!;
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, '#D3EBF7');
+            gradient.addColorStop(0.4392, '#34B3F1');
+            gradient.addColorStop(0.5386, '#003488');
+            gradient.addColorStop(0.6441, '#003488');
+            gradient.addColorStop(0.8534, '#34B3F1');
+            gradient.addColorStop(0.9864, '#D5EDF8');
 
-    }
+            canvas.chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July', "eight"],
+                    datasets: [{
+                        label: '',
+                        data: [80, 20, 80, 40, 60, 20, 70, 25],
+                        borderColor: gradient,
+                        borderWidth: 3.3,
+                        tension: 0.4,
+                        borderCapStyle: 'round',
+                        borderJoinStyle: 'round',
+                        pointRadius: 3,
+                        pointBackgroundColor: gradient,
+                        pointHitRadius: 10
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            display: false
+                        },
+                        x: {
+                            display: false
+                        }
+                    },
+                    interaction: {
+                        intersect: true,
+                        mode: "index"
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                },
+            });
+        }
+    }, [canvasRef.current]);
+
+
+
     const statsData = [
         {
             type: "matches",
@@ -178,64 +238,6 @@ const ProfileIndex = () => {
         },
     ]
 
-    const canvasRef = useRef(null);
-
-    useEffect(() => {
-        if (canvasRef.current) {
-            const canvas = canvasRef.current as ChartCanvas;
-            if (canvas.chart) {
-                canvas.chart.destroy();
-            }
-            const ctx = canvas.getContext('2d')!;
-            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
-            gradient.addColorStop(0, '#D3EBF7');
-            gradient.addColorStop(0.4392, '#34B3F1');
-            gradient.addColorStop(0.5386, '#003488');
-            gradient.addColorStop(0.6441, '#003488');
-            gradient.addColorStop(0.8534, '#34B3F1');
-            gradient.addColorStop(0.9864, '#D5EDF8');
-
-            canvas.chart = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July', "eight"],
-                    datasets: [{
-                        label: '',
-                        data: [80, 20, 80, 40, 60, 20, 70, 25],
-                        borderColor: gradient,
-                        borderWidth: 3.3,
-                        tension: 0.4,
-                        borderCapStyle: 'round',
-                        borderJoinStyle: 'round',
-                        pointRadius: 3,
-                        pointBackgroundColor: gradient,
-                        pointHitRadius: 10
-                    }]
-                },
-                options: {
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            display: false
-                        },
-                        x: {
-                            display: false
-                        }
-                    },
-                    interaction: {
-                        intersect: true,
-                        mode: "index"
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    }
-                },
-            });
-        }
-    }, []);
-
     return (
         <div>
             <div className="flex mt-24 md:mt-0 justify-evenly items-start gap-28 md:gap-24 lg:gap-0 flex-wrap">
@@ -279,7 +281,7 @@ const ProfileIndex = () => {
 
                                     <div className="profileStatsButton flex flex-col items-center justify-center">
                                         <p className='text-xs text-[#8F8F8F] font-light'>WIN</p>
-                                        <p className='text-3xl -mt-2 blackBoxFont'>{}</p>
+                                        <p className='text-3xl -mt-2 blackBoxFont'>{ }</p>
                                     </div>
 
                                     <div className="profileStatsButton flex flex-col items-center justify-center">
