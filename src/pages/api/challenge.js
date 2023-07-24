@@ -28,6 +28,8 @@ const handleGetRequests = async (req, res) => {
     getValorantChallenges: handleGetValorantChallenges,
     completetoday: handleCheckCompleteTodayChallenge,
     getvalorantcommunitychallenges: handleGetValorantCommunityChallenge,
+    getchallengedata: handleGetChallengeData,
+    getparticipatedata: handleParticipateData,
   };
 
   const handler = actionHandlers[query.action];
@@ -59,6 +61,16 @@ const handlePutRequests = async (req, res) => {
   }
 };
 
+const handleGetChallengeData = async (req, res) => {
+  try {
+    const { db } = await connectToDatabase();
+    const { id } = req.query;
+    const ChallengeData = await db.collection("runningcommunitychallenges").findOne({ _id: new ObjectId(id) });
+    return res.status(200).json(ChallengeData);
+  } catch (err) {
+    return res.status(500).json({ error: err.message || "There is an error" });
+  }
+}
 
 const handleForUpdateDailyChallenge = async (req, res) => {
   try {
@@ -90,6 +102,38 @@ const handleForUpdateDailyChallenge = async (req, res) => {
     await Promise.all(promises);
 
     return res.status(200).json({ message: "Done" });
+  } catch (err) {
+    return res.status(500).json({ error: err.message || "There is an error" });
+  }
+};
+const handleParticipateData = async (req, res) => {
+  try {
+    const { db } = await connectToDatabase();
+    const { challengeId } = req.query;
+    const { userId } = req.query;
+    const data = await db
+      .collection("participants_pivot")
+      .aggregate([
+        {
+          $match: {
+            challengeId: new ObjectId(challengeId)
+          },
+        },
+        {
+          $sort: {
+            points: -1,
+          },
+        },
+      ])
+      .toArray();
+
+    const userData = data.findIndex((ele) => ele.userId.toString() === userId);
+    const Data = {
+      allplayerdata: data,
+      userdata: data[userData],
+      userrank: userData + 1,
+    }
+    return res.status(200).json(Data);
   } catch (err) {
     return res.status(500).json({ error: err.message || "There is an error" });
   }

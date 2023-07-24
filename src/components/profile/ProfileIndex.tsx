@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Image from 'next/image'
 import diamond from "../../assets/profileDiamond.svg"
 import user from "../../assets/profileUser.png"
@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { IoChevronForwardOutline } from "react-icons/io5";
 import Chart, { ChartDataset } from 'chart.js/auto';
 import { useEffect, useRef } from 'react';
+import { useSession } from 'next-auth/react'
 
 
 type challendDataType = {
@@ -27,6 +28,30 @@ interface ChartCanvas extends HTMLCanvasElement {
 
 
 const ProfileIndex = () => {
+    const { data: session } = useSession();
+    const emailParam = session?.user?.email || '';
+    const [userData, setUserData] = useState<any>();
+
+    console.log(session?.user?.email)
+
+    useEffect(() => {
+        fetchUserData();
+    }, [emailParam]);
+
+    const fetchUserData = async () => {
+        try {
+            const response = await fetch(`http://localhost:3000/api/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`);
+            if (response.ok) {
+                const data = await response.json();
+                setUserData(data);
+            } else {
+                console.error('Error fetching users data:', response.status);
+            }
+        } catch (error) {
+            console.error('Error fetching users data:', error);
+        }
+    };
+
 
     const statsData = [
         {
@@ -100,7 +125,6 @@ const ProfileIndex = () => {
             year: 2023,
         },
     ]
-
 
     const matchHistory = [
         {
@@ -217,14 +241,14 @@ const ProfileIndex = () => {
 
                                 { /* user details */}
                                 <div className='flex justify-center gap-4 mt-6 items-center mr-3'>
-                                    <Image src={user} alt='' quality={100} className='w-24 h-24 border-white border-solid border-1 rounded-full' />
+                                    <Image src={userData.image} alt='' quality={100} className='w-24 h-24 border-white border-solid border-1 rounded-full' />
 
                                     <div className="flex flex-col gap-2 items-center">
-                                        <p className='uppercase text-xl'>JAILNIL PATEL</p>
+                                        <p className='uppercase text-xl'>{userData.name}</p>
 
                                         <div className='flex items-end gap-1'>
                                             <p className='text-gray-400 font-light relative -top-3 tracking-widest'>TOKENS</p>
-                                            <p className=' blackBoxFont text-7xl '>30</p>
+                                            <p className=' blackBoxFont text-7xl '>{userData.Token}</p>
                                         </div>
                                     </div>
                                 </div>

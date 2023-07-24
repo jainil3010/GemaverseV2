@@ -16,7 +16,7 @@ export default async (req, res) => {
                 const last_point = participant.points
                 if (last_point === 0 && Trophy <= 0) {
                     console.log("noting change")
-                    return;
+                    return null;
                 } else {
                     let newPoint = last_point + Trophy
                     if (newPoint < 0) { newPoint = 0 }
@@ -30,7 +30,7 @@ export default async (req, res) => {
             });
 
             // Perform bulk write operation
-            if (bulkUpdates.length > 0) {
+            if (bulkUpdates.length > 0 || bulkUpdates != null) {
                 await db.collection("participants_pivot").bulkWrite(bulkUpdates.filter(Boolean));
             }
         }

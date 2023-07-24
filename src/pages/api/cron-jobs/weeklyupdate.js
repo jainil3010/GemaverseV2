@@ -15,6 +15,40 @@ export default async (req, res) => {
                 const { db } = await connectToDatabase();
                 await db.collection("runningcommunitychallenges").deleteMany({ Duration: 'Week' });
 
+                const CommunityParticipants = await db
+                    .collection("participants_pivot")
+                    .find({ duration: "Week" })
+                    .sort({ point: -1 })
+                    .toArray();
+
+                const top10Participants = CommunityParticipants.slice(0, 10);
+
+                let startingToken = 500;
+                const endingToken = 10;
+                startingToken = (startingToken - endingToken) / 9;
+
+                // Update tokens for the top 10 users
+                let currentToken = startingToken;
+                const bulkUpdates = top10Participants.map((user) => ({
+                    updateOne: {
+                        filter: { _id: new ObjectId(user._id) },
+                        update: { $set: { tokens: currentToken } },
+                    },
+                }));
+
+                // Perform bulk write operation to update tokens in the users table
+                if (bulkUpdates.length > 0) {
+                    await usersCollection.bulkWrite(bulkUpdates);
+                }
+
+                if (CommunityParticipants.length === 0) {
+                    console.log("No documents found with duration 'Week'");
+                    return;
+                }
+
+                const challengehistoriesCollection = db.collection("challengehistories");
+                await challengehistoriesCollection.insertMany(CommunityParticipants);
+
                 const community_promises = Game.map(async (i) => {
                     const data = await db
                         .collection("communitychallenges")

@@ -15,7 +15,6 @@ import {
 import closeBtn from "../../assets/tipsModalCross.svg"
 import modalTop from "../../assets/modalTop.svg"
 import { useState } from 'react'
-import cloud from "../../assets/cloudUpload.svg"
 import Countdown from "react-countdown";
 import { ObjectId } from 'mongoose'
 import { NextRouter, useRouter } from 'next/router'
@@ -57,6 +56,12 @@ interface ValorantUserData {
     // Other properties...
 }
 interface CRUserData {
+    tag: string,
+    name: string,
+    trophies: number,
+    expLevel: number,
+}
+interface MobileGameUserData {
     tag: string,
     name: string,
     trophies: number,
@@ -135,9 +140,11 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
     const [CRUserData, setCRUserData] = useState<CRUserData | undefined>()
     const [COCUserData, setCOCUserData] = useState<CRUserData | undefined>()
     const [BSUserData, setBSUserData] = useState<CRUserData | undefined>()
+    const [MobileGameUserData, setMobileGameUserData] = useState<MobileGameUserData | undefined>()
     const [Duration, setDuration] = useState("")
+
     const apiKey = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiIsImtpZCI6IjI4YTMxOGY3LTAwMDAtYTFlYi03ZmExLTJjNzQzM2M2Y2NhNSJ9.eyJpc3MiOiJzdXBlcmNlbGwiLCJhdWQiOiJzdXBlcmNlbGw6Z2FtZWFwaSIsImp0aSI6ImY3MDgyMGE4LTdlYWUtNDlmMy1iZGE3LTI0ZmYzNzhiMmIzYSIsImlhdCI6MTY4ODYzMzAyMSwic3ViIjoiZGV2ZWxvcGVyL2IwNzAwZWI0LTE3ZjEtYzRhYi00ZjM1LWZkMDI5YWU4YjhlOSIsInNjb3BlcyI6WyJyb3lhbGUiXSwibGltaXRzIjpbeyJ0aWVyIjoiZGV2ZWxvcGVyL3NpbHZlciIsInR5cGUiOiJ0aHJvdHRsaW5nIn0seyJjaWRycyI6WyI0NS43OS4yMTguNzkiXSwidHlwZSI6ImNsaWVudCJ9XX0.mJxSHXJIhTRu9Xb0DkA6va20Ebl2_NS2uv3MLrRZHmhNJljTalyrdZDXZHG6vkJ6ujparPEyhCm3-uCajdMkPQ"
-    const COCapiKey = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiIsImtpZCI6IjI4YTMxOGY3LTAwMDAtYTFlYi03ZmExLTJjNzQzM2M2Y2NhNSJ9.eyJpc3MiOiJzdXBlcmNlbGwiLCJhdWQiOiJzdXBlcmNlbGw6Z2FtZWFwaSIsImp0aSI6IjJiOTAzNmViLTgxODgtNGQ0YS04YmViLTU5OGI2ZWJmYjNjMSIsImlhdCI6MTY4ODk5Njk5OSwic3ViIjoiZGV2ZWxvcGVyL2QzZDc0OGMwLTBjNTgtZDE5YS04MTIwLWJjN2Y5YTE3M2VmNiIsInNjb3BlcyI6WyJjbGFzaCJdLCJsaW1pdHMiOlt7InRpZXIiOiJkZXZlbG9wZXIvc2lsdmVyIiwidHlwZSI6InRocm90dGxpbmcifSx7ImNpZHJzIjpbIjQ1Ljc5LjIxOC43OSJdLCJ0eXBlIjoiY2xpZW50In1dfQ.aW_RLgZGvefHy3xY75Bfn555rJG46Ms8k9ESTicK7cPIUn1ibnGhKFCxhBbcTvCq0UAR8wPq5ARqNw4pJ0imiA"
+    const COCapiKey = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiIsImtpZCI6IjI4YTMxOGY3LTAwMDAtYTFlYi03ZmExLTJjNzQzM2M2Y2NhNSJ9.eyJpc3MiOiJzdXBlcmNlbGwiLCJhdWQiOiJzdXBlcmNlbGw6Z2FtZWFwaSIsImp0aSI6ImUxN2U5YTk0LTNlNGUtNGU5ZS1hNTQwLTI1YjA0Y2JlMjgwZiIsImlhdCI6MTY4OTgyODE3Miwic3ViIjoiZGV2ZWxvcGVyL2QzZDc0OGMwLTBjNTgtZDE5YS04MTIwLWJjN2Y5YTE3M2VmNiIsInNjb3BlcyI6WyJjbGFzaCJdLCJsaW1pdHMiOlt7InRpZXIiOiJkZXZlbG9wZXIvc2lsdmVyIiwidHlwZSI6InRocm90dGxpbmcifSx7ImNpZHJzIjpbIjQ1Ljc5LjIxOC43OSJdLCJ0eXBlIjoiY2xpZW50In1dfQ.FY5StRs0MI0c1oAX0BEa1RXwtobDrpMA0vXgRXoiMGFjfazp9UF0QgnXuujn38rkhii_UQhL4a9RZ-wW2LvSRQ"
     const BSapiKey = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiIsImtpZCI6IjI4YTMxOGY3LTAwMDAtYTFlYi03ZmExLTJjNzQzM2M2Y2NhNSJ9.eyJpc3MiOiJzdXBlcmNlbGwiLCJhdWQiOiJzdXBlcmNlbGw6Z2FtZWFwaSIsImp0aSI6IjM0NTQ0YmY2LWNlMDYtNDdjMi05Y2M1LWQ1ODAwOTQ1Yjg0NiIsImlhdCI6MTY4OTAwMTU5Nywic3ViIjoiZGV2ZWxvcGVyLzliMmE0OTkwLTNhNzUtYWUyOS0zZGFhLWE5MjFjZmJjZWQyOSIsInNjb3BlcyI6WyJicmF3bHN0YXJzIl0sImxpbWl0cyI6W3sidGllciI6ImRldmVsb3Blci9zaWx2ZXIiLCJ0eXBlIjoidGhyb3R0bGluZyJ9LHsiY2lkcnMiOlsiNDUuNzkuMjE4Ljc5Il0sInR5cGUiOiJjbGllbnQifV19.ikTYXt6J0RL9uaPi-VMKhOUP3QaJ9Z5XghLRqYEDuBkXJzNsQbEawD6a-o6JmOb0-h5a0wX7tX1vRc-tmxJFZw"
 
     const fetchChallenges = async () => {
@@ -172,58 +179,37 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
 
     const fetchCOCUserData = async () => {
         try {
-            const response = await fetch(`https://cocproxy.royaleapi.dev/v1/players/${encodeURIComponent(Mid)}`, {
-                headers: {
-                    Authorization: `Bearer ${COCapiKey}`,
-                },
-            });
+            const response = await fetch(`api/user?action=getcocdata&mid=${encodeURIComponent(Mid)}`);
             const data = await response.json();
-            if (data.status === 200) {
-                setCOCUserData(data.data);
-                setAuthModel(false);
-                setAuthVerifyModel(true);
-            } else {
-                console.log("Error");
-            }
+            setMobileGameUserData(data);
+            setAuthModel(false);
+            setAuthVerifyModel(true);
         } catch (error) {
-            console.log(error, "Error fetching User Valorant Data");
+            console.log(error, "Error fetching User COC Data");
         }
     };
 
     const fetchCRUserData = async () => {
         try {
-            const response = await fetch(`https://proxy.royaleapi.dev/v1/players/${encodeURIComponent(Mid)}`, {
-                headers: {
-                    Authorization: `Bearer ${apiKey}`,
-                },
-            });
+            const response = await fetch(`api/user?action=getcrdata&mid=${encodeURIComponent(Mid)}`);
             const data = await response.json();
-            setCRUserData(data);
+            setMobileGameUserData(data);
             setAuthModel(false);
             setAuthVerifyModel(true);
-
         } catch (error) {
-            console.log(error, "Error fetching User Valorant Data");
+            console.log(error, "Error fetching User Clash Royal Data");
         }
     };
 
     const fetchBSUserData = async () => {
         try {
-            const response = await fetch(`https://bsproxy.royaleapi.dev/v1/players/${encodeURIComponent(Mid)}`, {
-                headers: {
-                    Authorization: `Bearer ${BSapiKey}`,
-                },
-            });
+            const response = await fetch(`api/user?action=getbsdata&mid=${encodeURIComponent(Mid)}`);
             const data = await response.json();
-            if (data.status === 200) {
-                setBSUserData(data.data);
-                setAuthModel(false);
-                setAuthVerifyModel(true);
-            } else {
-                console.log("Error");
-            }
+            setMobileGameUserData(data.data);
+            setAuthModel(false);
+            setAuthVerifyModel(true);
         } catch (error) {
-            console.log(error, "Error fetching User Valorant Data");
+            console.log(error, "Error fetching User Brawl Star Data");
         }
     };
     const closeAuthVerifyModeForUser = async () => {
@@ -250,7 +236,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
                     headers: {
                         'Content-Type': 'application/json',
                     },
-                    body: JSON.stringify(COCUserData),
+                    body: JSON.stringify(MobileGameUserData),
                 });
                 if (response.ok) {
                     handleActivateClick(clickid)
@@ -263,7 +249,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
                     headers: {
                         'Content-Type': 'application/json',
                     },
-                    body: JSON.stringify(CRUserData),
+                    body: JSON.stringify(MobileGameUserData),
                 });
                 if (response.ok) {
                     handleActivateClick(clickid)
@@ -276,7 +262,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
                     headers: {
                         'Content-Type': 'application/json',
                     },
-                    body: JSON.stringify(BSUserData),
+                    body: JSON.stringify(MobileGameUserData),
                 });
                 if (response.ok) {
                     handleActivateClick(clickid)
@@ -294,7 +280,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
 
     const handleActivateClick = async (id: string) => {
         try {
-            const response = await fetch(`api/user?action=activatecommunitychallenge&challengeId=${id}&game=${Game}&duration=${Duration}&userId=${userdata._id}`, {
+            const response = await fetch(`api/user?action=activatecommunitychallenge&challengeId=${id}&game=${Game}&duration=${Duration}&userId=${userdata._id}&userName=${userdata.name}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -302,7 +288,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
             })
             if (response.ok) {
                 router.push({
-                    pathname: '/dashboard/Megaprize',
+                    pathname: '/dashboard/Communitychallenge',
                     query: { Id: id }
                 },);
             }
@@ -313,7 +299,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
 
     const joinfun = async (id: string, game: string, duration: string) => {
         try {
-            const response = await fetch(`api/user?action=activatecommunitychallenge&challengeId=${id}&game=${game}&duration=${duration}&userId=${userdata._id}`, {
+            const response = await fetch(`api/user?action=activatecommunitychallenge&challengeId=${id}&game=${game}&duration=${duration}&userId=${userdata._id}&userName=${userdata.name}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -643,22 +629,22 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({ u
                                         <div className=' text-white w-[82%] mx-auto'>
                                             <div className="flex">
                                                 <p className=' text-lg greenText tracking-[0.17em]'>Tag:-</p>
-                                                <p className=' text-lg tracking-[0.17em]'>{CRUserData?.tag}</p>
+                                                <p className=' text-lg tracking-[0.17em]'>{MobileGameUserData?.tag}</p>
                                             </div>
                                             <br />
                                             <div className="flex ">
                                                 <p className=' text-lg greenText tracking-[0.17em]'>Name:-</p>
-                                                <p className=' text-lg tracking-[0.17em]'>{CRUserData?.name}</p>
+                                                <p className=' text-lg tracking-[0.17em]'>{MobileGameUserData?.name}</p>
                                             </div>
                                             <br />
                                             <div className="flex w-[60%]">
                                                 <p className=' text-lg greenText tracking-[0.17em]'>Account Level:-</p>
-                                                <p className='text-lg tracking-[0.17em]'>{CRUserData?.expLevel}</p>
+                                                <p className='text-lg tracking-[0.17em]'>{MobileGameUserData?.expLevel}</p>
                                             </div>
                                             <br />
                                             <div className="flex w-[60%]">
                                                 <p className=' text-lg greenText tracking-[0.17em]'>Trophies:-</p>
-                                                <p className='text-lg tracking-[0.17em]'>{CRUserData?.trophies}</p>
+                                                <p className='text-lg tracking-[0.17em]'>{MobileGameUserData?.trophies}</p>
                                             </div>
                                         </div>
 

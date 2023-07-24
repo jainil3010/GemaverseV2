@@ -17,7 +17,6 @@ import modalTop from "../../assets/modalTop.svg"
 import cloud from "../../assets/cloudUpload.svg"
 import { useEffect, useState } from 'react';
 import Countdown from "react-countdown";
-import io from 'socket.io-client';
 import { ObjectId } from 'mongoose'
 
 interface UserData {

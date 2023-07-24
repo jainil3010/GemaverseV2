@@ -18,12 +18,12 @@ const config = {
 };
 const COCconfig = {
     headers: {
-        'Authorization': `Bearer ${process.env.CLASH_ROYAL_API_KEY}`,
+        'Authorization': `Bearer ${process.env.CLASH_OF_CLAN_API_KEY}`,
     },
 };
 const BSconfig = {
     headers: {
-        'Authorization': `Bearer ${process.env.CLASH_ROYAL_API_KEY}`,
+        'Authorization': `Bearer ${process.env.BRAWL_STARS_API_KEY}`,
     },
 };
 
@@ -45,7 +45,10 @@ const handleGetRequests = async (req, res) => {
 
     const actionHandlers = {
         getuserdata: handleGetUserData,
-        getstopuservalorantcronjob: handleUserStopRequest
+        getstopuservalorantcronjob: handleUserStopRequest,
+        getcocdata: handleCOCData,
+        getcrdata: handleCRData,
+        getbsdata: handleBSData
     };
 
     const handler = actionHandlers[query.action];
@@ -63,6 +66,7 @@ const handlePutRequests = async (req, res) => {
         putuserdata: handlePutUserData,
         activatechallenge: handleActivateChallenge,
         activatecommunitychallenge: handleActivateCommunityChallenge,
+
     };
     const handler = actionHandlers[query.action];
     if (handler) {
@@ -191,14 +195,26 @@ const handleActivateCommunityChallenge = async (req, res) => {
         const { game } = req.query;
         const { duration } = req.query;
         const { userId } = req.query;
+        const { userName } = req.query;
 
-        await db.collection('participants_pivot').insertOne({
-            userId: new ObjectId(userId),
-            challengeId: new ObjectId(challengeId),
-            duration: duration,
-            game: game,
-            points: 0,
-        });
+        await db.collection('participants_pivot').updateOne(
+            {
+                userId: new ObjectId(userId),
+                challengeId: new ObjectId(challengeId),
+
+            },
+            {
+                $set: {
+                    userId: new ObjectId(userId),
+                    userName: userName,
+                    challengeId: new ObjectId(challengeId),
+                    duration: duration,
+                    game: game,
+                    points: 0,
+                }
+            },
+            { upsert: true }
+        );
         return res.status(200).json("Joined");
     } catch (err) {
         return res.status(500).json({ error: err.message || 'There was an error' });
@@ -331,17 +347,19 @@ async function startCronJobForUser(gameId, Game) {
     }
     else if (Game === "Clash of Clan") {
         const user = await db.collection('users').findOne({ clash_of_clan_tag: gameId });
+        const userId = user._id;
         const startCOCcronjob = new Task('Clash Of Clan User Data fetch Task', async () => {
             const apiUrl = `https://cocproxy.royaleapi.dev/v1/players/${encodeURIComponent(gameId)}`;
             const response = await axios.get(apiUrl, COCconfig);
             const matchData = response.data;
             if (matchData && matchData.trophies) {
-                const userId = user._id;
-                const existingMatch = await db.collection('clash_of_clan_match_history').findOne({ userId });
+                const trophies = matchData.trophies;
+                const existingMatch = await db.collection('clash_of_clan_match_history').findOne({ trophies, userId });
                 if (!existingMatch) {
                     const bulkInsert = db.collection('clash_of_clan_match_history').initializeUnorderedBulkOp();
                     bulkInsert.insert({
                         userId: user._id,
+                        trophies: matchData.trophies,
                         matchData: matchData
                     });
                     await bulkInsert.execute();
@@ -467,4 +485,66 @@ async function stopCronJobForUser(valorant_puuid) {
     } catch (error) {
         console.error(`Error stopping cron job for user ${valorant_puuid}:`, error);
     }
+}
+
+const handleCOCData = async (req, res) => {
+    try {
+        const { mid } = req.query;
+        const response = await fetch(`https://cocproxy.royaleapi.dev/v1/players/${encodeURIComponent(mid)}`, {
+            headers: {
+                Authorization: `Bearer ${process.env.CLASH_OF_CLAN_API_KEY}`,
+            },
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        return res.status(200).json(data);
+    } catch (error) {
+        console.error("Error handling Clash of Clans data:", error);
+        return res.status(500).json({ error: "An error occurred while fetching data." });
+    }
+}
+const handleCRData = async (req, res) => {
+    try {
+        const { mid } = req.query;
+        const response = await fetch(`https://proxy.royaleapi.dev/v1/players/${encodeURIComponent(mid)}`, {
+            headers: {
+                Authorization: `Bearer ${process.env.CLASH_ROYAL_API_KEY}`,
+            },
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        return res.status(200).json(data);
+    } catch (error) {
+        console.error("Error handling Clash Royal data:", error);
+        return res.status(500).json({ error: "An error occurred while fetching data." });
+    }
+}
+const handleBSData = async (req, res) => {
+    try {
+        const { mid } = req.query;
+        const response = await fetch(`https://bsproxy.royaleapi.dev/v1/players/${encodeURIComponent(mid)}`, {
+            headers: {
+                Authorization: `Bearer ${process.env.BRAWL_STARS_API_KEY}`,
+            },
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        return res.status(200).json(data);
+    } catch (error) {
+        console.error("Error handling Brawl Star data:", error);
+        return res.status(500).json({ error: "An error occurred while fetching data." });
+    }
+
 }
