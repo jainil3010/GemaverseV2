@@ -13,4 +13,4 @@ sudo npm install
 sudo npm run build
 
 # Restart the server
-sudo pm2 restart gemaverse_prod
+pm2 restart gemaverse_prod
