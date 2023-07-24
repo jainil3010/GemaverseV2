@@ -10,6 +10,7 @@ import { IoChevronForwardOutline } from "react-icons/io5";
 import Chart, { ChartDataset } from 'chart.js/auto';
 import { useEffect, useRef } from 'react';
 import { useSession } from 'next-auth/react'
+import { useRouter } from 'next/router'
 
 
 type challendDataType = {
@@ -28,15 +29,20 @@ interface ChartCanvas extends HTMLCanvasElement {
 
 
 const ProfileIndex = () => {
-    const { data: session } = useSession();
+
+    const { data: session, status: sessionStatus } = useSession()
     const emailParam = session?.user?.email || '';
     const [userData, setUserData] = useState<any>();
-
-    console.log(session?.user?.email)
-
+    const [TokenUsage, setTokenUsage] = useState<number>()
+    const [UserStats, setUserStats] = useState<any>();
+    if (sessionStatus === 'loading') {
+        // Render loading spinner or placeholder
+        return <div>Loading...</div>;
+    }
     useEffect(() => {
-        fetchUserData();
-    }, [emailParam]);
+        fetchUserData()
+        fetchUserStats()
+    }, [])
 
     const fetchUserData = async () => {
         try {
@@ -44,6 +50,7 @@ const ProfileIndex = () => {
             if (response.ok) {
                 const data = await response.json();
                 setUserData(data);
+                setTokenUsage(data.TotalToken - data.Token)
             } else {
                 console.error('Error fetching users data:', response.status);
             }
@@ -51,8 +58,20 @@ const ProfileIndex = () => {
             console.error('Error fetching users data:', error);
         }
     };
+    const fetchUserStats = async () => {
+        try {
+            const response = await fetch(`http://localhost:3000/api/user?action=getuserstats&email=${encodeURIComponent(emailParam)}`);
+            if (response.ok) {
+                const data = await response.json();
+                setUserStats(data);
+            } else {
+                console.error('Error fetching users stats:', response.status);
+            }
+        } catch (error) {
+            console.error('Error fetching users data:', error);
+        }
 
-
+    }
     const statsData = [
         {
             type: "matches",
@@ -217,8 +236,6 @@ const ProfileIndex = () => {
         }
     }, []);
 
-
-
     return (
         <div>
             <div className="flex mt-24 md:mt-0 justify-evenly items-start gap-28 md:gap-24 lg:gap-0 flex-wrap">
@@ -241,14 +258,12 @@ const ProfileIndex = () => {
 
                                 { /* user details */}
                                 <div className='flex justify-center gap-4 mt-6 items-center mr-3'>
-                                    <Image src={userData.image} alt='' quality={100} className='w-24 h-24 border-white border-solid border-1 rounded-full' />
-
+                                    <Image src={userData?.image} alt='' width={100} height={100} quality={100} className='w-24 h-24 border-white border-solid border-1 rounded-full' />
                                     <div className="flex flex-col gap-2 items-center">
-                                        <p className='uppercase text-xl'>{userData.name}</p>
-
+                                        <p className='uppercase text-xl'>{userData?.name}</p>
                                         <div className='flex items-end gap-1'>
                                             <p className='text-gray-400 font-light relative -top-3 tracking-widest'>TOKENS</p>
-                                            <p className=' blackBoxFont text-7xl '>{userData.Token}</p>
+                                            <p className=' blackBoxFont text-7xl '>{userData?.Token}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -264,7 +279,7 @@ const ProfileIndex = () => {
 
                                     <div className="profileStatsButton flex flex-col items-center justify-center">
                                         <p className='text-xs text-[#8F8F8F] font-light'>WIN</p>
-                                        <p className='text-3xl -mt-2 blackBoxFont'>110</p>
+                                        <p className='text-3xl -mt-2 blackBoxFont'>{}</p>
                                     </div>
 
                                     <div className="profileStatsButton flex flex-col items-center justify-center">
@@ -413,17 +428,17 @@ const ProfileIndex = () => {
 
                                             <div className="flex items-center gap-6 flex-col">
                                                 <p>Current</p>
-                                                <p className='blackBoxFont md:text-7xl text-4xl'>429</p>
+                                                <p className='blackBoxFont md:text-7xl text-4xl'>{userData?.Token}</p>
                                             </div>
 
                                             <div className="flex items-center gap-6 flex-col">
                                                 <p>Total</p>
-                                                <p className='blackBoxFont md:text-7xl text-4xl'>5061</p>
+                                                <p className='blackBoxFont md:text-7xl text-4xl'>{userData?.TotalToken}</p>
                                             </div>
 
                                             <div className="flex items-center gap-6 flex-col">
                                                 <p>Usage</p>
-                                                <p className='blackBoxFont md:text-7xl text-4xl'>4534</p>
+                                                <p className='blackBoxFont md:text-7xl text-4xl'>{TokenUsage}</p>
                                             </div>
                                         </div>
                                     </div>

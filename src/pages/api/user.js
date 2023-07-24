@@ -2,6 +2,8 @@ import { connectToDatabase } from "../../utils/mongodb";
 const { ObjectId } = require('mongodb');
 import { ToadScheduler, SimpleIntervalJob, Task } from "toad-scheduler";
 import axios from 'axios';
+import { match } from "assert";
+import { kill } from "process";
 
 const scheduler = new ToadScheduler()
 
@@ -48,7 +50,8 @@ const handleGetRequests = async (req, res) => {
         getstopuservalorantcronjob: handleUserStopRequest,
         getcocdata: handleCOCData,
         getcrdata: handleCRData,
-        getbsdata: handleBSData
+        getbsdata: handleBSData,
+        getuserstats: handleUserStatsData,
     };
 
     const handler = actionHandlers[query.action];
@@ -547,4 +550,55 @@ const handleBSData = async (req, res) => {
         return res.status(500).json({ error: "An error occurred while fetching data." });
     }
 
+}
+
+const handleUserStatsData = async (req, res) => {
+    const { db } = await connectToDatabase();
+    const { email } = req.query
+
+    const UserData = await db.collection("users").findOne({ email });
+
+    const UserValorantData = await db
+        .collection("valorant_match_history")
+        .aggregate([
+            {
+                '$match': {
+                    'userId': new ObjectId(UserData._id)
+                }
+            }, {
+                '$sort': {
+                    'matchData.metadata.game_start': -1
+                }
+            }, {
+                '$limit': 5
+            }
+        ])
+        .toArray();
+    let kills = 0
+    let deaths = 0
+    let assists = 0
+    let kdRatio = 0
+    let headshot = 0
+    let matches = 0
+    let win = 0
+    let acs = 0
+    UserValorantData.map((document) => {
+
+        let userValorantData = document.matchData.players.all_players.find((player) => player.puuid === UserData.valorant_puuid);
+        const userteam = userValorantData.team.toLowerCase()
+        if (document.matchData.teams[userteam].has_won) {
+            win += 1;
+        }
+        matches += 1
+        kills += userValorantData.stats.kills;
+        deaths += userValorantData.stats.deaths;
+        assists += userValorantData.stats.assists;
+        kdRatio += kills / deaths;
+        headshot += userValorantData.stats.headshots;
+        acs += userValorantData.stats.score;
+
+
+    });
+
+    return res.status(200).json({ kills: kills, deaths: deaths, assists: assists, kdRatio: kdRatio / matches, headshot: headshot, matches: matches, win: win, acs: acs / matches, loss: matches - win });
 }
