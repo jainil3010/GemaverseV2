@@ -76,7 +76,6 @@ export default async (req, res) => {
 
 
                 if (CommunityParticipants.length === 0) {
-                    console.log("No documents found with duration 'Daily'");
                     return;
                 }
 
@@ -108,7 +107,7 @@ export default async (req, res) => {
                 });
                 await Promise.all(community_promises);
             } catch (err) {
-                console.log(err);
+                return;
             }
         },
         null,

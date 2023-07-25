@@ -71,12 +71,10 @@ export default async (req, res) => {
             const withinLast24Hours = timeDifference <= 86400;
 
             if (!withinLast24Hours) {
-                console.log("The match is not within the last 24 hours");
                 return;
             }
 
             if (ChallengeData.MatchType !== fullDocument.matchData.metadata.mode) {
-                console.log("MatchType does not match");
                 return;
             }
 
@@ -110,25 +108,21 @@ export default async (req, res) => {
         }
 
         const CommunityChallengeVerify = async (User, fullDocument) => {
-            console.log("Community Challenge Activated")
         }
         const handleChange = async (change) => {
             if (change.operationType === 'delete') {
-                console.log('Delete Document');
                 return;
             }
             const { fullDocument } = change;
             const User = await db.collection("users").findOne({ _id: change.fullDocument.userId });
 
             if (!User.ChallengeOngoing) {
-                console.log("No challenge activated");
                 return;
             } else {
                 DailyChallengeVerify(User, fullDocument)
             }
 
             if (!User.CommunityChallengeOngoing) {
-                console.log("No community Challenge Activated");
                 return;
             } else {
                 CommunityChallengeVerify(User, fullDocument)

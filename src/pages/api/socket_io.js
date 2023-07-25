@@ -11,10 +11,8 @@ export default function handler(req, res) {
         addTrailingSlash: false,
     });
     io.on('connection', (socket) => {
-        console.log('A client connected');
         socket.emit('customEvent', 'Data from the server');
         socket.on('disconnect', () => {
-            console.log('A client disconnected');
         });
     });
 

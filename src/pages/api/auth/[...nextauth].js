@@ -21,8 +21,8 @@ const CustomGoogleProvider = (options) => {
 export default NextAuth({
     providers: [
         CustomGoogleProvider({
-            clientId: process.env.GOOGLE_CLIENT_ID_PROD,
-            clientSecret: process.env.GOOGLE_CLIENT_SECRET_PROD,
+            clientId: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
         }),
     ],
     callbacks: {
@@ -39,14 +39,6 @@ export default NextAuth({
                         name: data.user.name,
                         image: data.user.image,
                         acesstoken: data.account.access_token,
-                        valorant_connect: false,
-                        clash_of_clan_connect: false,
-                        clash_of_royal_connect: false,
-                        brawl_stars_connect: false,
-                        ChallengeOngoing: null,
-                        XP: 0,
-                        Token: 0,
-                        ChallengeCompleted: null,
                     }
                 },
                 { upsert: true }

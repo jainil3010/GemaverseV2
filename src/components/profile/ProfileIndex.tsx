@@ -2,14 +2,11 @@ import React, { useState } from 'react'
 import Image from 'next/image'
 import diamond from "../../assets/profileDiamond.svg"
 import chartLineBg from "../../assets/profileLine.svg"
-import chartImage from "../../assets/profileChartLine.svg"
-import { IoChevronBackOutline } from "react-icons/io5";
 import Link from 'next/link'
-import { IoChevronForwardOutline } from "react-icons/io5";
-import Chart, { ChartDataset } from 'chart.js/auto';
+import Chart from 'chart.js/auto';
 import { useEffect, useRef } from 'react';
 import { useSession } from 'next-auth/react'
-
+import { NextRouter, useRouter } from 'next/router'
 
 type challendDataType = {
     id: number,
@@ -24,15 +21,17 @@ interface ChartCanvas extends HTMLCanvasElement {
     chart?: any;
 }
 
-
-
 const ProfileIndex = () => {
-
+    const router: NextRouter = useRouter();
+    const API_BASE_URL = 'http://localhost:3000/api';
+    const API_BASE_URL_PROD = 'https://gemaverse.in/api';
     const { data: session, status: sessionStatus } = useSession()
     const emailParam = session?.user?.email || '';
     const [userData, setUserData] = useState<any>();
     const [TokenUsage, setTokenUsage] = useState<number>()
     const [UserStats, setUserStats] = useState<any>();
+    const [UserLastFiveData, setUserLastFiveData] = useState<any>()
+    const [UserLastFiveKillData, setUserLastFiveKillData] = useState<any>()
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -41,9 +40,10 @@ const ProfileIndex = () => {
             // Render loading spinner or placeholder
             return;
         }
+
         const fetchUserData = async () => {
             try {
-                const response = await fetch(`http://localhost:3000/api/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`);
+                const response = await fetch(`${API_BASE_URL}/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`);
                 if (response.ok) {
                     const data = await response.json();
                     setUserData(data);
@@ -58,7 +58,7 @@ const ProfileIndex = () => {
 
         const fetchUserStats = async () => {
             try {
-                const response = await fetch(`http://localhost:3000/api/user?action=getuserstats&email=${encodeURIComponent(emailParam)}`);
+                const response = await fetch(`${API_BASE_URL}/user?action=getuserstats&email=${encodeURIComponent(emailParam)}`);
                 if (response.ok) {
                     const data = await response.json();
                     setUserStats(data);
@@ -68,11 +68,41 @@ const ProfileIndex = () => {
             } catch (error) {
                 console.error('Error fetching users data:', error);
             }
-
         }
+
+        const fetchUserLastFiveData = async () => {
+            try {
+                const response = await fetch(`${API_BASE_URL}/user?action=getuserlastfivedata&email=${encodeURIComponent(emailParam)}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    setUserLastFiveData(data);
+                } else {
+                    console.error('Error fetching users stats:', response.status);
+                }
+            } catch (error) {
+                console.error('Error fetching users data:', error);
+            }
+        }
+
+        const fetchUserLastFiveKillData = async () => {
+            try {
+                const response = await fetch(`${API_BASE_URL}/user?action=getuserlastfivekilldata&email=${encodeURIComponent(emailParam)}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    setUserLastFiveKillData(data);
+                } else {
+                    console.error('Error fetching users stats:', response.status);
+                }
+            } catch (error) {
+                console.error('Error fetching users data:', error);
+            }
+        }
+
         fetchUserData()
         fetchUserStats()
-    }, [emailParam, sessionStatus])
+        fetchUserLastFiveData()
+        fetchUserLastFiveKillData()
+    }, [sessionStatus])
 
     useEffect(() => {
         if (canvasRef.current) {
@@ -92,10 +122,10 @@ const ProfileIndex = () => {
             canvas.chart = new Chart(ctx, {
                 type: 'line',
                 data: {
-                    labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July', "eight"],
+                    labels: ['Kills', 'Kills', 'Kills'],
                     datasets: [{
                         label: '',
-                        data: [80, 20, 80, 40, 60, 20, 70, 25],
+                        data: UserLastFiveKillData,
                         borderColor: gradient,
                         borderWidth: 3.3,
                         tension: 0.4,
@@ -129,8 +159,6 @@ const ProfileIndex = () => {
             });
         }
     }, [canvasRef.current]);
-
-
 
     const statsData = [
         {
@@ -205,39 +233,6 @@ const ProfileIndex = () => {
         },
     ]
 
-    const matchHistory = [
-        {
-            id: 1,
-            title: "match 1", //  vandal (uppercase) rest all capitalize
-            day: 10,
-            month: 5,
-            year: 2023,
-        },
-
-        {
-            id: 2,
-            title: "match 2", //  vandal (uppercase) rest all capitalize
-            day: 10,
-            month: 5,
-            year: 2023,
-        },
-
-        {
-            id: 3,
-            title: "match 3", //  vandal (uppercase) rest all capitalize
-            day: 10,
-            month: 5,
-            year: 2023,
-        },
-        {
-            id: 4,
-            title: "match 4", //  vandal (uppercase) rest all capitalize
-            day: 10,
-            month: 5,
-            year: 2023,
-        },
-    ]
-
     return (
         <div>
             <div className="flex mt-24 md:mt-0 justify-evenly items-start gap-28 md:gap-24 lg:gap-0 flex-wrap">
@@ -281,22 +276,22 @@ const ProfileIndex = () => {
 
                                     <div className="profileStatsButton flex flex-col items-center justify-center">
                                         <p className='text-xs text-[#8F8F8F] font-light'>WIN</p>
-                                        <p className='text-3xl -mt-2 blackBoxFont'>{ }</p>
+                                        <p className='text-3xl -mt-2 blackBoxFont'>{UserStats?.win}</p>
                                     </div>
 
                                     <div className="profileStatsButton flex flex-col items-center justify-center">
-                                        <p className='text-xs text-[#8F8F8F] font-light'>WIN</p>
-                                        <p className='text-3xl -mt-2 blackBoxFont'>110</p>
+                                        <p className='text-xs text-[#8F8F8F] font-light'>KILLS</p>
+                                        <p className='text-3xl -mt-2 blackBoxFont'>{UserStats?.kills}</p>
                                     </div>
 
                                     <div className="profileStatsButton flex flex-col items-center justify-center">
-                                        <p className='text-xs text-[#8F8F8F] font-light'>WIN</p>
-                                        <p className='text-3xl -mt-2 blackBoxFont'>110</p>
+                                        <p className='text-xs text-[#8F8F8F] font-light'>ACS</p>
+                                        <p className='text-3xl -mt-2 blackBoxFont'>{UserStats?.acs}</p>
                                     </div>
 
                                     <div className="profileStatsButton flex flex-col items-center justify-center">
-                                        <p className='text-xs text-[#8F8F8F] font-light'>WIN</p>
-                                        <p className='text-3xl -mt-2 blackBoxFont'>110</p>
+                                        <p className='text-xs text-[#8F8F8F] font-light'>DEATHS</p>
+                                        <p className='text-3xl -mt-2 blackBoxFont'>{UserStats?.deaths}</p>
                                     </div>
                                 </div>
 
@@ -305,11 +300,11 @@ const ProfileIndex = () => {
                                 { /*  match stats */}
                                 <div className="flex flex-wrap items-center mt-8 justify-center gap-10">
 
-                                    {statsData.map((item) => {
+                                    {statsData?.map((item: any) => {
                                         return (
-                                            <div className="flex flex-col items-center" key={item.type}>
-                                                <p className='text-gray-200 capitalize font-light tracking-wide text-xs'>{item.type}</p>
-                                                <p className='blackBoxFont text-3xl'>{item.count}</p>
+                                            <div className="flex flex-col items-center" key={item?.type}>
+                                                <p className='text-gray-200 capitalize font-light tracking-wide text-xs'>{item?.type}</p>
+                                                <p className='blackBoxFont text-3xl'>{item?.count}</p>
                                             </div>
                                         )
                                     })}
@@ -349,13 +344,8 @@ const ProfileIndex = () => {
                                                     </div>
                                                     <p className='text-xs'>MATCH</p>
                                                 </div>
-
-
-
                                             </div>
-
-
-                                            <div className='flex items-center gap-4'>
+                                            {/* <div className='flex items-center gap-4'>
                                                 <div className="flex rounded-full border border-[#D9D9D9] w-20 h-6 pl-2 justify-start items-center">
                                                     <p className='text-xs'>KILLS</p>
                                                 </div>
@@ -363,7 +353,7 @@ const ProfileIndex = () => {
                                                 <div className="flex rounded-full border border-[#D9D9D9] w-20 h-6 pl-2 justify-start items-center">
                                                     <p className='text-xs'>AGENT</p>
                                                 </div>
-                                            </div>
+                                            </div> */}
                                         </div>
 
                                         <div className="md:w-[45.4rem] w-[20rem] -left-3 top-8 md:-top-1 lg:-top-3 md:left-4 h-[18rem] relative z-10">
@@ -504,26 +494,24 @@ const ProfileIndex = () => {
                             <div className=" w-[100%] h-[21rem] md:h-[20rem] bg-[#43E5F1] border-[#43E5F1] border-[1px] flex justify-center items-center custom-shapeMobile challengeHistory-shape">
                                 <div className="w-[100%] h-[100%] custom-shapeMobile2 challengeHistory-shape2 text-white bg-[#060709] opacity-[99]">
                                     <div className="flex flex-col items-center gap-2 lg:mt-12 mt-14">
-                                        {matchHistory.map((item) => {
+                                        {UserLastFiveData?.map((item: any, index: number) => {
                                             return (
-                                                <div className="flex  h-12 justify-evenly items-center megaChallengeIndivitualRow text-white" key={item.id}>
-                                                    <p className='text-sm md:text-base'> {item.id} </p>
+                                                <div onClick={(() => {
+                                                    router.push({
+                                                        pathname: '/Tips',
+                                                        query: { Id: item._id }
+                                                    },);
+                                                })} className="flex  h-12 justify-evenly items-center megaChallengeIndivitualRow text-white" key={item.id}>
+                                                    <p className='text-sm md:text-base'>#{++index} </p>
                                                     <div className="flex items-center font-light text-gray-500 text-sm md:text-base">
-                                                        <span>{item.day}</span>/
-                                                        <span>{item.month} </span>/
-                                                        <span> {item.year} </span>
+                                                        <span>{item.matchData.metadata.game_start_patched}</span>
                                                     </div>
-                                                    <Link href={"/Tips"}>
-                                                        <p className=' uppercase  text-sm md:text-base'>{item.title}</p>
-                                                    </Link>
-
                                                 </div>
-
                                             )
                                         })}
                                     </div>
 
-                                    <div className="flex justify-center items-center gap-7 mt-6 ">
+                                    {/* <div className="flex justify-center items-center gap-7 mt-6 ">
 
                                         <div className='rounded-full w-4 h-4 border border-gray-500 flex justify-center items-center text-[10px]'>
                                             <IoChevronBackOutline />
@@ -540,7 +528,7 @@ const ProfileIndex = () => {
                                         <div className='rounded-full w-4 h-4 border border-gray-500 flex justify-center items-center text-[10px]'>
                                             <IoChevronForwardOutline />
                                         </div>
-                                    </div>
+                                    </div> */}
                                 </div>
                             </div>
                         </div>

@@ -13,7 +13,7 @@
   box-sizing: border-box;
 }
 
-img {
+Image {
   height: auto;
 }
 
@@ -2054,7 +2054,7 @@ body {
 }
 
 
-.imageContainer img {
+.imageContainer Image {
   clip-path: inherit;
   /* Use the same clip-path as the parent container */
   filter: blur(1.5px);

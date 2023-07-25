@@ -15,7 +15,6 @@ export default async (req, res) => {
             const bulkUpdates = participants.map((participant) => {
                 const last_point = participant.points
                 if (last_point === 0 && Trophy <= 0) {
-                    console.log("noting change")
                     return null;
                 } else {
                     let newPoint = last_point + Trophy
@@ -37,13 +36,11 @@ export default async (req, res) => {
 
         const handleChange = async (change) => {
             if (change.operationType === 'delete') {
-                console.log('Delete Document');
                 return;
             }
             const { fullDocument } = change;
             const participants = await db.collection("participants_pivot").find({ userId: change.fullDocument.userId, game: "Clash of Clan" }).toArray();
-            if (!participants) {
-                console.log("No community Challenge Activated");
+            if (!participants) {                
                 return;
             } else {
                 await CommunityChallengeVerify(fullDocument, participants)
