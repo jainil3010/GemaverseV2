@@ -13,16 +13,16 @@ type challendDataType = {
 }[]
 
 const CommunityChallengeIndex = () => {
+    const router: NextRouter = useRouter();
+    const { data: session } = useSession();
     const API_BASE_URL = 'http://localhost:3000/api';
     const API_BASE_URL_PROD = 'https://gemaverse.in/api';
-    const { data: session } = useSession();
-    const router: NextRouter = useRouter();
+    const emailParam = session?.user?.email || '';
     const [loggedIn, setLoggedIn] = useState(false);
     const [UserData, setUserData] = useState<any>(null)
     const [ChallengeData, setChallengeData] = useState<any>(null)
     const [ChallengeId, setChallengeId] = useState<any>()
     const [ParticipateData, setParticipateData] = useState<any>([])
-    const emailParam = session?.user?.email || '';
     const [userDataPoint, setuserDataPoint] = useState<any>()
     const [userRank, setuserRank] = useState<any>()
 
@@ -50,7 +50,7 @@ const CommunityChallengeIndex = () => {
 
     const fetchUserData = async () => {
         try {
-            const response = await fetch(`${API_BASE_URL}/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`);
+            const response = await fetch(`${API_BASE_URL_PROD}/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`);
             if (response.ok) {
                 const data = await response.json();
                 setUserData(data);
@@ -64,7 +64,7 @@ const CommunityChallengeIndex = () => {
 
     const fetchChallenge = async () => {
         try {
-            const response = await fetch(`${API_BASE_URL}/challenge?action=getchallengedata&id=${ChallengeId}`);
+            const response = await fetch(`${API_BASE_URL_PROD}/challenge?action=getchallengedata&id=${ChallengeId}`);
             if (response.ok) {
                 const data = await response.json();
                 setChallengeData(data);
@@ -78,7 +78,7 @@ const CommunityChallengeIndex = () => {
     const fetchParticipateData = async () => {
         try {
             console.log("data in particpate")
-            const response = await fetch(`${API_BASE_URL}/challenge?action=getparticipatedata&challengeId=${ChallengeId}&userId=${UserData._id}`);
+            const response = await fetch(`${API_BASE_URL_PROD}/challenge?action=getparticipatedata&challengeId=${ChallengeId}&userId=${UserData._id}`);
             if (response.ok) {
                 const data = await response.json();
                 setParticipateData(data.allplayerdata);
