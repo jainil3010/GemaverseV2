@@ -1,10 +1,10 @@
 import { ObjectId } from "mongodb";
 import { connectToDatabase } from "../../utils/mongodb";
-var CronJob = require('cron').CronJob;
+var CronJob = require("cron").CronJob;
 
 const Type = ["Easy", "Medium", "Hard"];
 const Game = ["Valorant", "Brawl Stars", "Clash of Clan", "Clash Royal"];
-const Duration = ["Daily", "Week", "Month"]
+const Duration = ["Daily", "Week", "Month"];
 
 export default async (req, res) => {
   const { method } = req;
@@ -41,14 +41,13 @@ const handleGetRequests = async (req, res) => {
   }
 };
 
-
 const handlePutRequests = async (req, res) => {
   const { body } = req;
 
   const actionHandlers = {
-    "challengedeactivate": handleChallengeDeactivate,
-    "challengeactivatev2": handleChallengeActivateV2,
-    "updatelevelandxp": handleUpdateLevelAndXP
+    challengedeactivate: handleChallengeDeactivate,
+    challengeactivatev2: handleChallengeActivateV2,
+    updatelevelandxp: handleUpdateLevelAndXP,
   };
 
   const action = body.action;
@@ -65,12 +64,14 @@ const handleGetChallengeData = async (req, res) => {
   try {
     const { db } = await connectToDatabase();
     const { id } = req.query;
-    const ChallengeData = await db.collection("runningcommunitychallenges").findOne({ _id: new ObjectId(id) });
+    const ChallengeData = await db
+      .collection("runningcommunitychallenges")
+      .findOne({ _id: new ObjectId(id) });
     return res.status(200).json(ChallengeData);
   } catch (err) {
     return res.status(500).json({ error: err.message || "There is an error" });
   }
-}
+};
 
 const handleForUpdateDailyChallenge = async (req, res) => {
   try {
@@ -78,34 +79,32 @@ const handleForUpdateDailyChallenge = async (req, res) => {
     await db.collection("todaychallenges").deleteMany({});
 
     const promises = Type.map(async (e) => {
-      const data = await db
-        .collection("valorantchallenges")
-        .aggregate([
-          {
-            $match: {
-              difficulty: e,
-            },
+      const cursor = await db.collection("valorantchallenges").aggregate([
+        {
+          $match: {
+            difficulty: e,
           },
-          {
-            $sample: {
-              size: 1,
-            },
+        },
+        {
+          $sample: {
+            size: 1,
           },
-        ])
-        .toArray();
-      if (data.length > 0) {
-        const newChallenge = { ...data[0], _id: new ObjectId().toString() };
-        await db.collection("todaychallenges").insertOne(newChallenge);
+        },
+      ]);
+
+      let challenges = await cursor.next();
+      while (challenges) {
+        await db.collection("todaychallenges").insertOne(challenges);
+        challenges = await cursor.next();
       }
     });
-
     await Promise.all(promises);
-
     return res.status(200).json({ message: "Done" });
   } catch (err) {
     return res.status(500).json({ error: err.message || "There is an error" });
   }
 };
+
 const handleParticipateData = async (req, res) => {
   try {
     const { db } = await connectToDatabase();
@@ -116,7 +115,7 @@ const handleParticipateData = async (req, res) => {
       .aggregate([
         {
           $match: {
-            challengeId: new ObjectId(challengeId)
+            challengeId: new ObjectId(challengeId),
           },
         },
         {
@@ -132,7 +131,7 @@ const handleParticipateData = async (req, res) => {
       allplayerdata: data,
       userdata: data[userData],
       userrank: userData + 1,
-    }
+    };
     return res.status(200).json(Data);
   } catch (err) {
     return res.status(500).json({ error: err.message || "There is an error" });
@@ -143,58 +142,71 @@ const handleForUpdateCommunityChallenge = async (req, res) => {
   try {
     const { db } = await connectToDatabase();
     await db.collection("runningcommunitychallenges").deleteMany({});
-
-    const currentDate = new Date();
-
-    const createChallengePromises = Game.flatMap((game) =>
-      Duration.map(async (duration) => {
-        const data = await db
-          .collection("communitychallenges")
-          .aggregate([
-            {
-              $match: {
-                Game: game,
-                Duration: duration,
-              },
+    for (const duration of Duration) {
+      const promises = Game.map(async (i) => {
+        const data = await db.collection("communitychallenges").aggregate([
+          {
+            $match: {
+              Game: i,
+              Duration: duration,
             },
-            {
-              $sample: {
-                size: 1,
-              },
+          },
+          {
+            $sample: {
+              size: 1,
             },
-          ])
-          .toArray();
+          },
+        ]);
 
-        if (data.length > 0) {
+        let challenges = await data.next();
+
+        while (challenges) {
           let endingDate;
-
-          if (data[0].Duration === "Daily") {
-            endingDate = new Date(currentDate.getTime() + 24 * 60 * 60 * 1000);
-          } else if (data[0].Duration === "Week") {
-            endingDate = new Date(currentDate.getTime() + 7 * 24 * 60 * 60 * 1000);
-          } else if (data[0].Duration === "Month") {
-            endingDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, currentDate.getDate(), currentDate.getHours(), currentDate.getMinutes(), currentDate.getSeconds());
+          const currentDate = new Date();
+          const currentUTCOffset = currentDate.getTimezoneOffset();
+          const currentIndianTime = new Date(
+            currentDate.getTime() + (5 * 60 + 30 + currentUTCOffset) * 60 * 1000
+          );
+          if (duration === "Daily") {
+            currentIndianTime.setUTCHours(18); // 18 corresponds to 12:00 midnight in UTC (12 + 5:30)
+            currentIndianTime.setUTCMinutes(30);
+            currentIndianTime.setUTCSeconds(0);
+            currentIndianTime.setUTCMilliseconds(0);
+            endingDate = currentIndianTime.getTime();
+          } else if (duration === "Week") {
+            const remainingDays = 7 - (currentIndianTime.getUTCDay() + 1);
+            currentIndianTime.setUTCDate(
+              currentIndianTime.getUTCDate() + remainingDays
+            );
+            currentIndianTime.setUTCHours(18); // 18 corresponds to 12:00 midnight in UTC (12 + 5:30)
+            currentIndianTime.setUTCMinutes(30);
+            currentIndianTime.setUTCSeconds(0);
+            currentIndianTime.setUTCMilliseconds(0);
+            endingDate = currentIndianTime.getTime();
+          } else if (duration === "Month") {
+            currentIndianTime.setUTCMonth(currentIndianTime.getUTCMonth() + 1);
+            currentIndianTime.setUTCDate(0);
+            currentIndianTime.setUTCHours(18);
+            currentIndianTime.setUTCMinutes(30);
+            currentIndianTime.setUTCSeconds(0);
+            currentIndianTime.setUTCMilliseconds(0);
+            endingDate = currentIndianTime.getTime() - 1;
           }
 
-          const newChallenge = {
-            ...data[0],
-            _id: new ObjectId().toString(),
-            starting_date: currentDate,
+          const newData = {
+            ...challenges,
             ending_date: endingDate,
-            completionStatus: "ongoing",
+            starting_date: currentDate.getTime(),
           };
 
-          await db.collection("runningcommunitychallenges").insertOne(newChallenge);
+          await db.collection("runningcommunitychallenges").insertOne(newData);
+          challenges = await data.next();
         }
-      })
-    );
-
-    await Promise.all(createChallengePromises);
-
+      });
+      await Promise.all(promises);
+    }
     return res.status(200).json({ message: "Done" });
-  }
-
-  catch (err) {
+  } catch (err) {
     return res.status(500).json({ error: err.message || "There is an error" });
   }
 };
@@ -214,7 +226,7 @@ const handleGetValorantChallenges = async (req, res) => {
       ])
       .toArray();
 
-    const job = new CronJob("0 0 0 * * *", () => { });
+    const job = new CronJob("0 0 0 * * *", () => {});
     allChallenges.push({ newDate: job.nextDates(1)[0]?.ts });
     return res.status(200).json(allChallenges);
   } catch (err) {
@@ -258,9 +270,7 @@ const handleChallengeDeactivate = async (req, res) => {
 
     return res.status(200).json(updatedUser.value);
   } catch (err) {
-    return res
-      .status(500)
-      .json({ error: err.message || "There is an error" });
+    return res.status(500).json({ error: err.message || "There is an error" });
   }
 };
 
@@ -282,9 +292,7 @@ const handleChallengeActivateV2 = async (req, res) => {
 
     return res.status(200).json(updatedUser.value);
   } catch (err) {
-    return res
-      .status(500)
-      .json({ error: err.message || "There is an error" });
+    return res.status(500).json({ error: err.message || "There is an error" });
   }
 };
 
@@ -295,14 +303,15 @@ const handleUpdateLevelAndXP = async (req, res) => {
 
     const { db } = await connectToDatabase();
 
-    let updatedUser = await db.collection("users").findOne({ _id: new ObjectId(id) });
+    let updatedUser = await db
+      .collection("users")
+      .findOne({ _id: new ObjectId(id) });
 
     const xp =
       (updatedUser?.XP || 0) + parseInt(updatedUser.Challenge[0].XP, 10);
 
     const GGCoin =
-      (updatedUser?.GGCoin || 0) +
-      parseInt(updatedUser.Challenge[0].Coin, 10);
+      (updatedUser?.GGCoin || 0) + parseInt(updatedUser.Challenge[0].Coin, 10);
 
     const challengeHistoryData = {
       UserId: id,
@@ -345,9 +354,7 @@ const handleUpdateLevelAndXP = async (req, res) => {
 
     return res.status(200).json(updatedUser.value);
   } catch (err) {
-    return res
-      .status(500)
-      .json({ error: err.message || "There is an error" });
+    return res.status(500).json({ error: err.message || "There is an error" });
   }
 };
 
@@ -385,8 +392,6 @@ const handleCheckCompleteTodayChallenge = async (req, res) => {
 
     return res.status(200).json(checkChallenge);
   } catch (err) {
-    return res
-      .status(500)
-      .json({ error: err.message || "There is an error" });
+    return res.status(500).json({ error: err.message || "There is an error" });
   }
 };

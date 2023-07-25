@@ -550,7 +550,7 @@ async function startCronJobForUser(gameId, Game) {
     const startCRcronjob = new Task(
       "Clash Royal User Data fetch Task",
       async () => {
-        const apiUrl = `https://proxy.royaleapi.dev/v1/players/${encodeURIComponent(
+        const apiUrl = `https://${CRAPI_PROD}/v1/players/${encodeURIComponent(
           gameId
         )}/battlelog`;
         const response = await axios.get(apiUrl, config);
@@ -618,7 +618,7 @@ async function startCronJobForUser(gameId, Game) {
     const startCOCcronjob = new Task(
       "Clash Of Clan User Data fetch Task",
       async () => {
-        const apiUrl = `https://cocproxy.royaleapi.dev/v1/players/${encodeURIComponent(
+        const apiUrl = `https://${COCAPI_PROD}/v1/players/${encodeURIComponent(
           gameId
         )}`;
         const response = await axios.get(apiUrl, COCconfig);
@@ -685,7 +685,7 @@ async function startCronJobForUser(gameId, Game) {
     const startBScronjob = new Task(
       "Brawl Stars User Data fetch Task",
       async () => {
-        const apiUrl = `https://bsproxy.royaleapi.dev/v1/players/${encodeURIComponent(
+        const apiUrl = `https://${BSAPI_PROD}/v1/players/${encodeURIComponent(
           gameId
         )}/battlelog`;
         const response = await axios.get(apiUrl, BSconfig);
