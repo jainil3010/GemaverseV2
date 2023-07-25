@@ -43,7 +43,7 @@ const ProfileIndex = () => {
 
         const fetchUserData = async () => {
             try {
-                const response = await fetch(`${API_BASE_URL_PROD}/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`);
+                const response = await fetch(`${API_BASE_URL}/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`);
                 if (response.ok) {
                     const data = await response.json();
                     setUserData(data);
@@ -58,7 +58,7 @@ const ProfileIndex = () => {
 
         const fetchUserStats = async () => {
             try {
-                const response = await fetch(`${API_BASE_URL_PROD}/user?action=getuserstats&email=${encodeURIComponent(emailParam)}`);
+                const response = await fetch(`${API_BASE_URL}/user?action=getuserstats&email=${encodeURIComponent(emailParam)}`);
                 if (response.ok) {
                     const data = await response.json();
                     setUserStats(data);
@@ -72,7 +72,7 @@ const ProfileIndex = () => {
 
         const fetchUserLastFiveData = async () => {
             try {
-                const response = await fetch(`${API_BASE_URL_PROD}/user?action=getuserlastfivedata&email=${encodeURIComponent(emailParam)}`);
+                const response = await fetch(`${API_BASE_URL}/user?action=getuserlastfivedata&email=${encodeURIComponent(emailParam)}`);
                 if (response.ok) {
                     const data = await response.json();
                     setUserLastFiveData(data);
@@ -86,7 +86,7 @@ const ProfileIndex = () => {
 
         const fetchUserLastFiveKillData = async () => {
             try {
-                const response = await fetch(`${API_BASE_URL_PROD}/user?action=getuserlastfivekilldata&email=${encodeURIComponent(emailParam)}`);
+                const response = await fetch(`${API_BASE_URL}/user?action=getuserlastfivekilldata&email=${encodeURIComponent(emailParam)}`);
                 if (response.ok) {
                     const data = await response.json();
                     setUserLastFiveKillData(data);
