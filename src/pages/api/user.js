@@ -13,19 +13,19 @@ const ValorantConfig = {
 
 const config = {
   headers: {
-    Authorization: `Bearer ${process.env.CLASH_ROYAL_API_KEY}`,
+    Authorization: `Bearer ${process.env.CLASH_ROYAL_API_KEY_PROD}`,
   },
 };
 
 const COCconfig = {
   headers: {
-    Authorization: `Bearer ${process.env.CLASH_OF_CLAN_API_KEY}`,
+    Authorization: `Bearer ${process.env.CLASH_OF_CLAN_API_KEY_PROD}`,
   },
 };
 
 const BSconfig = {
   headers: {
-    Authorization: `Bearer ${process.env.BRAWL_STARS_API_KEY}`,
+    Authorization: `Bearer ${process.env.BRAWL_STARS_API_KEY_PROD}`,
   },
 };
 
@@ -244,10 +244,10 @@ const handleCOCData = async (req, res) => {
   try {
     const { mid } = req.query;
     const response = await fetch(
-      `https://${COCAPI}/v1/players/${encodeURIComponent(mid)}`,
+      `https://${COCAPI_PROD}/v1/players/${encodeURIComponent(mid)}`,
       {
         headers: {
-          Authorization: `Bearer ${process.env.CLASH_OF_CLAN_API_KEY}`,
+          Authorization: `Bearer ${process.env.CLASH_OF_CLAN_API_KEY_PROD}`,
         },
       }
     );
@@ -272,10 +272,10 @@ const handleCRData = async (req, res) => {
   try {
     const { mid } = req.query;
     const response = await fetch(
-      `https://${CRAPI}/v1/players/${encodeURIComponent(mid)}`,
+      `https://${CRAPI_PROD}/v1/players/${encodeURIComponent(mid)}`,
       {
         headers: {
-          Authorization: `Bearer ${process.env.CLASH_ROYAL_API_KEY}`,
+          Authorization: `Bearer ${process.env.CLASH_ROYAL_API_KEY_PROD}`,
         },
       }
     );
@@ -300,10 +300,10 @@ const handleBSData = async (req, res) => {
   try {
     const { mid } = req.query;
     const response = await fetch(
-      `https://${BSAPI}/v1/players/${encodeURIComponent(mid)}`,
+      `https://${BSAPI_PROD}/v1/players/${encodeURIComponent(mid)}`,
       {
         headers: {
-          Authorization: `Bearer ${process.env.BRAWL_STARS_API_KEY}`,
+          Authorization: `Bearer ${process.env.BRAWL_STARS_API_KEY_PROD}`,
         },
       }
     );
@@ -550,7 +550,7 @@ async function startCronJobForUser(gameId, Game) {
     const startCRcronjob = new Task(
       "Clash Royal User Data fetch Task",
       async () => {
-        const apiUrl = `https://${CRAPI}/v1/players/${encodeURIComponent(
+        const apiUrl = `https://${CRAPI_PROD}/v1/players/${encodeURIComponent(
           gameId
         )}/battlelog`;
         const response = await axios.get(apiUrl, config);
@@ -618,7 +618,7 @@ async function startCronJobForUser(gameId, Game) {
     const startCOCcronjob = new Task(
       "Clash Of Clan User Data fetch Task",
       async () => {
-        const apiUrl = `https://${COCAPI}/v1/players/${encodeURIComponent(
+        const apiUrl = `https://${COCAPI_PROD}/v1/players/${encodeURIComponent(
           gameId
         )}`;
         const response = await axios.get(apiUrl, COCconfig);
@@ -685,7 +685,7 @@ async function startCronJobForUser(gameId, Game) {
     const startBScronjob = new Task(
       "Brawl Stars User Data fetch Task",
       async () => {
-        const apiUrl = `https://${BSAPI}/v1/players/${encodeURIComponent(
+        const apiUrl = `https://${BSAPI_PROD}/v1/players/${encodeURIComponent(
           gameId
         )}/battlelog`;
         const response = await axios.get(apiUrl, BSconfig);

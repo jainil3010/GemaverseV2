@@ -35,7 +35,7 @@ const CommunityChallengeIndex = () => {
       try {
         console.log(emailParam);
         const response = await fetch(
-          `${API_BASE_URL}/user?action=getuserdata&email=${encodeURIComponent(
+          `${API_BASE_URL_PROD}/user?action=getuserdata&email=${encodeURIComponent(
             emailParam
           )}`
         );
@@ -56,7 +56,7 @@ const CommunityChallengeIndex = () => {
     const fetchChallenge = async () => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/challenge?action=getchallengedata&id=${ChallengeId}`
+          `${API_BASE_URL_PROD}/challenge?action=getchallengedata&id=${ChallengeId}`
         );
         if (response.ok) {
           const data = await response.json();
@@ -84,7 +84,7 @@ const CommunityChallengeIndex = () => {
   const fetchParticipateData = async () => {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/challenge?action=getparticipatedata&challengeId=${ChallengeId}&userId=${UserData._id}`
+        `${API_BASE_URL_PROD}/challenge?action=getparticipatedata&challengeId=${ChallengeId}&userId=${UserData._id}`
       );
       if (response.ok) {
         const data = await response.json();

@@ -25,7 +25,7 @@ const SettingsIndex = () => {
 
         const fetchUserData = async () => {
             try {
-                const response = await fetch(`${API_BASE_URL}/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`);
+                const response = await fetch(`${API_BASE_URL_PROD}/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`);
                 if (response.ok) {
                     const data = await response.json();
                     setUserData(data);
