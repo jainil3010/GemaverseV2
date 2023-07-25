@@ -5,8 +5,6 @@ import diamondPremium from "../../assets/megaPrizePremium.svg"
 import { AiFillStar } from "react-icons/ai"
 import { useRouter, NextRouter } from 'next/router'
 import { useSession } from 'next-auth/react';
-import io from 'socket.io-client';
-
 
 type challendDataType = {
     id: number,
@@ -14,9 +12,9 @@ type challendDataType = {
     points: number
 }[]
 
-
 const CommunityChallengeIndex = () => {
     const API_BASE_URL = 'http://localhost:3000/api';
+    const API_BASE_URL_PROD = 'https://gemaverse.in/api';
     const { data: session } = useSession();
     const router: NextRouter = useRouter();
     const [loggedIn, setLoggedIn] = useState(false);
@@ -120,12 +118,12 @@ const CommunityChallengeIndex = () => {
         {
             id: 5,
             title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-            points: 20,
+            points: 30,
         },
         {
             id: 6,
             title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-            points: 10,
+            points: 20,
         },
 
 

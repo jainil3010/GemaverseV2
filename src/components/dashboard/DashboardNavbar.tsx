@@ -46,7 +46,7 @@ const DashboardNavbar = () => {
                                             alt=''
                                         />
                                     ) : (
-                                        <img
+                                        <Image
                                             src="https://thumbs.dreamstime.com/z/default-avatar-profile-vector-user-profile-default-avatar-profile-vector-user-profile-profile-179376714.jpg" // provide a default image source
                                             height={100}
                                             width={100}

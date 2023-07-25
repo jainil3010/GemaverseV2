@@ -42,7 +42,6 @@ export default async (req, res) => {
                 }
 
                 if (CommunityParticipants.length === 0) {
-                    console.log("No documents found with duration 'Month'");
                     return;
                 }
 

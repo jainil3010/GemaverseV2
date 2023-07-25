@@ -237,7 +237,6 @@ const handleGetValorantCommunityChallenge = async (req, res) => {
       .toArray();
     return res.status(200).json(communityChallenges);
   } catch (err) {
-    console.log("error", err)
     return res.status(500).json({ error: err.message || "There is an error" });
   }
 };
