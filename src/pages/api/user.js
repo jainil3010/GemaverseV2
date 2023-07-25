@@ -13,19 +13,29 @@ const ValorantConfig = {
 
 const config = {
   headers: {
-    Authorization: `Bearer ${process.env.CLASH_ROYAL_API_KEY}`,
+    Authorization: `Bearer ${process.env.CLASH_ROYAL_API_KEY_PROD}`,
   },
 };
+
 const COCconfig = {
   headers: {
-    Authorization: `Bearer ${process.env.CLASH_OF_CLAN_API_KEY}`,
+    Authorization: `Bearer ${process.env.CLASH_OF_CLAN_API_KEY_PROD}`,
   },
 };
+
 const BSconfig = {
   headers: {
-    Authorization: `Bearer ${process.env.BRAWL_STARS_API_KEY}`,
+    Authorization: `Bearer ${process.env.BRAWL_STARS_API_KEY_PROD}`,
   },
 };
+
+const COCAPI = "cocproxy.royaleapi.dev";
+const CRAPI = "proxy.royaleapi.dev";
+const BSAPI = "bsproxy.royaleapi.dev";
+
+const COCAPI_PROD = "api.clashofclans.com";
+const CRAPI_PROD = "api.clashroyale.com";
+const BSAPI_PROD = "api.brawlstars.com";
 
 export default async (req, res) => {
   const { method } = req;
@@ -234,10 +244,10 @@ const handleCOCData = async (req, res) => {
   try {
     const { mid } = req.query;
     const response = await fetch(
-      `https://cocproxy.royaleapi.dev/v1/players/${encodeURIComponent(mid)}`,
+      `https://${COCAPI_PROD}/v1/players/${encodeURIComponent(mid)}`,
       {
         headers: {
-          Authorization: `Bearer ${process.env.CLASH_OF_CLAN_API_KEY}`,
+          Authorization: `Bearer ${process.env.CLASH_OF_CLAN_API_KEY_PROD}`,
         },
       }
     );
@@ -262,10 +272,10 @@ const handleCRData = async (req, res) => {
   try {
     const { mid } = req.query;
     const response = await fetch(
-      `https://proxy.royaleapi.dev/v1/players/${encodeURIComponent(mid)}`,
+      `https://${CRAPI_PROD}/v1/players/${encodeURIComponent(mid)}`,
       {
         headers: {
-          Authorization: `Bearer ${process.env.CLASH_ROYAL_API_KEY}`,
+          Authorization: `Bearer ${process.env.CLASH_ROYAL_API_KEY_PROD}`,
         },
       }
     );
@@ -290,10 +300,10 @@ const handleBSData = async (req, res) => {
   try {
     const { mid } = req.query;
     const response = await fetch(
-      `https://bsproxy.royaleapi.dev/v1/players/${encodeURIComponent(mid)}`,
+      `https://${BSAPI_PROD}/v1/players/${encodeURIComponent(mid)}`,
       {
         headers: {
-          Authorization: `Bearer ${process.env.BRAWL_STARS_API_KEY}`,
+          Authorization: `Bearer ${process.env.BRAWL_STARS_API_KEY_PROD}`,
         },
       }
     );
