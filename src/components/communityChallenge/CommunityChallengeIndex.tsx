@@ -19,14 +19,9 @@ const CommunityChallengeIndex = () => {
   const emailParam = session?.user?.email || "";
   const [UserData, setUserData] = useState<any>(null);
   const [ChallengeData, setChallengeData] = useState<any>(null);
-  const [ChallengeId, setChallengeId] = useState<any>();
   const [ParticipateData, setParticipateData] = useState<any>([]);
   const [userDataPoint, setuserDataPoint] = useState<any>();
   const [userRank, setuserRank] = useState<any>();
-
-  useEffect(() => {
-    setChallengeId(router.query.Id);
-  }, [router.query]);
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -47,54 +42,57 @@ const CommunityChallengeIndex = () => {
       }
     };
     fetchUserData();
-  }, [emailParam, API_BASE_URL]);
-
-  const fetchParticipateData = async () => {
-    try {
-      const response = await fetch(
-        `${API_BASE_URL}/challenge?action=getparticipatedata&challengeId=${ChallengeId}&userId=${UserData._id}`
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setParticipateData(data.allplayerdata);
-        setuserDataPoint(data.userdata);
-        setuserRank(data.userrank);
-      } else {
-        console.error("Error fetching users data:", response.status);
-      }
-    } catch (error) {
-      console.error("Error fetching Challenge data:", error);
-    }
-  };
+  }, [API_BASE_URL, emailParam]);
 
   useEffect(() => {
-    const fetchChallenge = async () => {
-      try {
-        const response = await fetch(
-          `${API_BASE_URL}/challenge?action=getchallengedata&id=${ChallengeId}`
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setChallengeData(data);
-        } else {
-          console.error("Error fetching users data:", response.status);
+    const fetchParticipateData = async () => {
+      if (UserData !== null) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL}/challenge?action=getparticipatedata&challengeId=${router.query.Id}&userId=${UserData._id}`
+          );
+          if (response.ok) {
+            const data = await response.json();
+            setParticipateData(data.allplayerdata);
+            setuserDataPoint(data.userdata);
+            setuserRank(data.userrank);
+          } else {
+            console.error("Error fetching users data:", response.status);
+          }
+        } catch (error) {
+          console.error("Error fetching Challenge data:", error);
         }
-      } catch (error) {
-        console.error("Error fetching Challenge data:", error);
+      }
+    };
+
+    const fetchChallenge = async () => {
+      if (router.query.Id !== undefined) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL}/challenge?action=getchallengedata&id=${router.query.Id}`
+          );
+          if (response.ok) {
+            const data = await response.json();
+            setChallengeData(data);
+          } else {
+            console.error("Error fetching users data:", response.status);
+          }
+        } catch (error) {
+          console.error("Error fetching Challenge data:", error);
+        }
       }
     };
 
     fetchChallenge();
     fetchParticipateData();
-  }, [ChallengeId, API_BASE_URL, fetchParticipateData]);
+    setInterval(() => {
+      fetchParticipateData();
+    }, 5000);
+  }, [router.query.Id, UserData, API_BASE_URL]);
 
   if (UserData && ChallengeData === null) {
     return null;
   }
-
-  setInterval(() => {
-    fetchParticipateData();
-  }, 5000);
 
   const megaChallengeData: challendDataType = [
     {

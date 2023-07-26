@@ -18,7 +18,6 @@ const MegaPrizeIndex = () => {
     const router = useRouter();
 
     useEffect(() => {
-        console.log(router.query.Id)
     }, [router.query]);
 
     const megaChallengeData: challendDataType = [

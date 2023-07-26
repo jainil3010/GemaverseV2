@@ -152,18 +152,20 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
   };
 
   const fetchParticipateData = async () => {
-    try {
-      const response = await fetch(
-        `api/user?action=getparticipatedata&userId=${userdata._id}`
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setParticipateData(data);
-      } else {
-        console.error("Error fetching challenges:", response.status);
+    if (userdata !== undefined) {
+      try {
+        const response = await fetch(
+          `api/user?action=getparticipatedata&userId=${userdata._id}`
+        );
+        if (response.ok) {
+          const data = await response.json();
+          setParticipateData(data);
+        } else {
+          console.error("Error fetching challenges:", response.status);
+        }
+      } catch (error) {
+        console.error("Error fetching Participate data:", error);
       }
-    } catch (error) {
-      console.error("Error fetching Participate data:", error);
     }
   };
 
