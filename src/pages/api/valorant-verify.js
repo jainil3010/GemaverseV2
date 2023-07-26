@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 import { connectToDatabase } from "../../utils/mongodb";
 import { ObjectId } from "mongodb";
 
@@ -129,7 +130,7 @@ export default async (req, res) => {
       }
     };
 
-    const CommunityChallengeVerify = async (User, fullDocument) => {};
+    const CommunityChallengeVerify = async (User, fullDocument) => { /* TODO document why this async arrow function is empty */ };
     const handleChange = async (change) => {
       if (change.operationType === "delete") {
         return;

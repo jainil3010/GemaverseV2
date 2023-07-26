@@ -1,351 +1,376 @@
-import React, { useState } from 'react'
-import Image from 'next/image'
-import diamond from "../../assets/profileDiamond.svg"
-import chartLineBg from "../../assets/profileLine.svg"
-import Link from 'next/link'
-import Chart from 'chart.js/auto';
-import { useEffect, useRef } from 'react';
-import { useSession } from 'next-auth/react'
-import { NextRouter, useRouter } from 'next/router'
+import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
+import diamond from "../../assets/profileDiamond.svg";
+import chartLineBg from "../../assets/profileLine.svg";
+import Link from "next/link";
+import Chart from "chart.js/auto";
+import { useSession } from "next-auth/react";
+import { NextRouter, useRouter } from "next/router";
 
 type challendDataType = {
-    id: number,
-    title: string,
-    points: number,
-    day: number,
-    month: number,
-    year: number,
-}[]
+  id: number;
+  title: string;
+  points: number;
+  day: number;
+  month: number;
+  year: number;
+}[];
 
 interface ChartCanvas extends HTMLCanvasElement {
-    chart?: any;
+  chart?: any;
 }
 
 const ProfileIndex = () => {
-    const router: NextRouter = useRouter();
-    const API_BASE_URL = 'http://localhost:3000/api';
-    const API_BASE_URL_PROD = 'https://gemaverse.in/api';
-    const { data: session, status: sessionStatus } = useSession()
-    const emailParam = session?.user?.email || '';
-    const [userData, setUserData] = useState<any>();
-    const [TokenUsage, setTokenUsage] = useState<number>()
-    const [UserStats, setUserStats] = useState<any>();
-    const [UserLastFiveData, setUserLastFiveData] = useState<any>()
-    const [UserLastFiveKillData, setUserLastFiveKillData] = useState<any>()
+  const router: NextRouter = useRouter();
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+  const { data: session, status: sessionStatus } = useSession();
+  const emailParam = session?.user?.email || "";
+  const [userData, setUserData] = useState<any>();
+  const [TokenUsage, setTokenUsage] = useState<number>();
+  const [UserStats, setUserStats] = useState<any>();
+  const [UserLastFiveData, setUserLastFiveData] = useState<any>();
+  const [UserLastFiveKillData, setUserLastFiveKillData] = useState<any>();
 
-    const canvasRef = useRef<HTMLCanvasElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
-    useEffect(() => {
-        if (sessionStatus === 'loading') {
-            // Render loading spinner or placeholder
-            return;
+  useEffect(() => {
+    if (sessionStatus === "loading") {
+      // Render loading spinner or placeholder
+      return;
+    }
+
+    const fetchUserData = async () => {
+      try {
+        const response = await fetch(
+          `${API_BASE_URL}/user?action=getuserdata&email=${encodeURIComponent(
+            emailParam
+          )}`
+        );
+        if (response.ok) {
+          const data = await response.json();
+          setUserData(data);
+          setTokenUsage(data.TotalToken - data.Token);
+        } else {
+          console.error("Error fetching users data:", response.status);
         }
+      } catch (error) {
+        console.error("Error fetching users data:", error);
+      }
+    };
 
-        const fetchUserData = async () => {
-            try {
-                const response = await fetch(`${API_BASE_URL_PROD}/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`);
-                if (response.ok) {
-                    const data = await response.json();
-                    setUserData(data);
-                    setTokenUsage(data.TotalToken - data.Token)
-                } else {
-                    console.error('Error fetching users data:', response.status);
-                }
-            } catch (error) {
-                console.error('Error fetching users data:', error);
-            }
-        };
-
-        const fetchUserStats = async () => {
-            try {
-                const response = await fetch(`${API_BASE_URL_PROD}/user?action=getuserstats&email=${encodeURIComponent(emailParam)}`);
-                if (response.ok) {
-                    const data = await response.json();
-                    setUserStats(data);
-                } else {
-                    console.error('Error fetching users stats:', response.status);
-                }
-            } catch (error) {
-                console.error('Error fetching users data:', error);
-            }
+    const fetchUserStats = async () => {
+      try {
+        const response = await fetch(
+          `${API_BASE_URL}/user?action=getuserstats&email=${encodeURIComponent(
+            emailParam
+          )}`
+        );
+        if (response.ok) {
+          const data = await response.json();
+          setUserStats(data);
+        } else {
+          console.error("Error fetching users stats:", response.status);
         }
+      } catch (error) {
+        console.error("Error fetching users data:", error);
+      }
+    };
 
-        const fetchUserLastFiveData = async () => {
-            try {
-                const response = await fetch(`${API_BASE_URL_PROD}/user?action=getuserlastfivedata&email=${encodeURIComponent(emailParam)}`);
-                if (response.ok) {
-                    const data = await response.json();
-                    setUserLastFiveData(data);
-                } else {
-                    console.error('Error fetching users stats:', response.status);
-                }
-            } catch (error) {
-                console.error('Error fetching users data:', error);
-            }
+    const fetchUserLastFiveData = async () => {
+      try {
+        const response = await fetch(
+          `${API_BASE_URL}/user?action=getuserlastfivedata&email=${encodeURIComponent(
+            emailParam
+          )}`
+        );
+        if (response.ok) {
+          const data = await response.json();
+          setUserLastFiveData(data);
+        } else {
+          console.error("Error fetching users stats:", response.status);
         }
+      } catch (error) {
+        console.error("Error fetching users data:", error);
+      }
+    };
 
-        const fetchUserLastFiveKillData = async () => {
-            try {
-                const response = await fetch(`${API_BASE_URL_PROD}/user?action=getuserlastfivekilldata&email=${encodeURIComponent(emailParam)}`);
-                if (response.ok) {
-                    const data = await response.json();
-                    setUserLastFiveKillData(data);
-                } else {
-                    console.error('Error fetching users stats:', response.status);
-                }
-            } catch (error) {
-                console.error('Error fetching users data:', error);
-            }
+    const fetchUserLastFiveKillData = async () => {
+      try {
+        const response = await fetch(
+          `${API_BASE_URL}/user?action=getuserlastfivekilldata&email=${encodeURIComponent(
+            emailParam
+          )}`
+        );
+        if (response.ok) {
+          const data = await response.json();
+          setUserLastFiveKillData(data);
+        } else {
+          console.error("Error fetching users stats:", response.status);
         }
+      } catch (error) {
+        console.error("Error fetching users data:", error);
+      }
+    };
 
-        fetchUserData()
-        fetchUserStats()
-        fetchUserLastFiveData()
-        fetchUserLastFiveKillData()
-    }, [sessionStatus])
+    fetchUserData();
+    fetchUserStats();
+    fetchUserLastFiveData();
+    fetchUserLastFiveKillData();
+  }, [API_BASE_URL, emailParam, sessionStatus]);
 
-    useEffect(() => {
-        if (canvasRef.current) {
-            const canvas = canvasRef.current as ChartCanvas;
-            if (canvas.chart) {
-                canvas.chart.destroy();
-            }
-            const ctx = canvas.getContext('2d')!;
-            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
-            gradient.addColorStop(0, '#D3EBF7');
-            gradient.addColorStop(0.4392, '#34B3F1');
-            gradient.addColorStop(0.5386, '#003488');
-            gradient.addColorStop(0.6441, '#003488');
-            gradient.addColorStop(0.8534, '#34B3F1');
-            gradient.addColorStop(0.9864, '#D5EDF8');
+  useEffect(() => {
+    if (canvasRef.current) {
+      const canvas = canvasRef.current as ChartCanvas;
+      if (canvas.chart) {
+        canvas.chart.destroy();
+      }
+      const ctx = canvas.getContext("2d")!;
+      const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+      gradient.addColorStop(0, "#D3EBF7");
+      gradient.addColorStop(0.4392, "#34B3F1");
+      gradient.addColorStop(0.5386, "#003488");
+      gradient.addColorStop(0.6441, "#003488");
+      gradient.addColorStop(0.8534, "#34B3F1");
+      gradient.addColorStop(0.9864, "#D5EDF8");
 
-            canvas.chart = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: ['Kills', 'Kills', 'Kills'],
-                    datasets: [{
-                        label: '',
-                        data: UserLastFiveKillData,
-                        borderColor: gradient,
-                        borderWidth: 3.3,
-                        tension: 0.4,
-                        borderCapStyle: 'round',
-                        borderJoinStyle: 'round',
-                        pointRadius: 3,
-                        pointBackgroundColor: gradient,
-                        pointHitRadius: 10
-                    }]
-                },
-                options: {
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            display: false
-                        },
-                        x: {
-                            display: false
-                        }
-                    },
-                    interaction: {
-                        intersect: true,
-                        mode: "index"
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    }
-                },
-            });
-        }
-    }, [canvasRef.current]);
-
-    const statsData = [
-        {
-            type: "matches",
-            count: 492
+      canvas.chart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: ["Kills", "Kills", "Kills"],
+          datasets: [
+            {
+              label: "",
+              data: UserLastFiveKillData,
+              borderColor: gradient,
+              borderWidth: 3.3,
+              tension: 0.4,
+              borderCapStyle: "round",
+              borderJoinStyle: "round",
+              pointRadius: 3,
+              pointBackgroundColor: gradient,
+              pointHitRadius: 10,
+            },
+          ],
         },
-        {
-            type: "kills",
-            count: 540
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true,
+              display: false,
+            },
+            x: {
+              display: false,
+            },
+          },
+          interaction: {
+            intersect: true,
+            mode: "index",
+          },
+          plugins: {
+            legend: {
+              display: false,
+            },
+          },
         },
-        {
-            type: "deaths",
-            count: 557
-        },
-        {
-            type: "assits",
-            count: 616
-        },
-        {
-            type: "K/D",
-            count: 492
-        },
-        {
-            type: "ace",
-            count: 895
-        },
-        {
-            type: "Plants",
-            count: 457
-        },
-        {
-            type: "clutches",
-            count: 796
-        },
+      });
+    }
+  }, [UserLastFiveKillData]);
 
-    ]
+  const statsData = [
+    {
+      type: "matches",
+      count: 492,
+    },
+    {
+      type: "kills",
+      count: 540,
+    },
+    {
+      type: "deaths",
+      count: 557,
+    },
+    {
+      type: "assits",
+      count: 616,
+    },
+    {
+      type: "K/D",
+      count: 492,
+    },
+    {
+      type: "ace",
+      count: 895,
+    },
+    {
+      type: "Plants",
+      count: 457,
+    },
+    {
+      type: "clutches",
+      count: 796,
+    },
+  ];
 
-    const megaChallengeData: challendDataType = [
-        {
-            id: 1,
-            title: "daily hard challenge", //  vandal (uppercase) rest all capitalize
-            points: 100,
-            day: 10,
-            month: 5,
-            year: 2023,
-        },
+  const megaChallengeData: challendDataType = [
+    {
+      id: 1,
+      title: "daily hard challenge", //  vandal (uppercase) rest all capitalize
+      points: 100,
+      day: 10,
+      month: 5,
+      year: 2023,
+    },
 
-        {
-            id: 2,
-            title: "community challenge", //  vandal (uppercase) rest all capitalize
-            points: 100,
-            day: 10,
-            month: 5,
-            year: 2023,
-        },
+    {
+      id: 2,
+      title: "community challenge", //  vandal (uppercase) rest all capitalize
+      points: 100,
+      day: 10,
+      month: 5,
+      year: 2023,
+    },
 
-        {
-            id: 3,
-            title: "daily medium challenge", //  vandal (uppercase) rest all capitalize
-            points: 100,
-            day: 10,
-            month: 5,
-            year: 2023,
-        },
-        {
-            id: 4,
-            title: "daily medium challenge", //  vandal (uppercase) rest all capitalize
-            points: 100,
-            day: 10,
-            month: 5,
-            year: 2023,
-        },
-    ]
+    {
+      id: 3,
+      title: "daily medium challenge", //  vandal (uppercase) rest all capitalize
+      points: 100,
+      day: 10,
+      month: 5,
+      year: 2023,
+    },
+    {
+      id: 4,
+      title: "daily medium challenge", //  vandal (uppercase) rest all capitalize
+      points: 100,
+      day: 10,
+      month: 5,
+      year: 2023,
+    },
+  ];
 
-    return (
-        <div>
-            <div className="flex mt-24 md:mt-0 justify-evenly items-start gap-28 md:gap-24 lg:gap-0 flex-wrap">
-
-                { /* PARENT ONE SHAPE ONE */}
-                <div className="w-96 h-[38rem] relative lg:-top-9 md:-left-0">
-                    <p className='text-[#A3C7D7] text-2xl relative top-5 -left-4 text-center'>MY STATS</p>
-                    <div className="profileBox1a w-full h-full bg-[#43E5F1] border-[#43E5F1]  sm:border-1 border-[1px] ">
-                        <div className="profileBox1b h-[100%] w-[100%] bg-[#000000] opacity-[99]">
-
-                            <div className='pt-12'>
-
-                                <div className='flex justify-end'>
-
-                                    <div className="flex rounded-full w-24 h-8 justify-center mr-4 border-yellow-500 border-2 bg-black items-center gap-2">
-                                        <Image src={diamond} alt='' quality={100} />
-                                        <p className='text-xs text-gray-300'>PREMIUM</p>
-                                    </div>
-                                </div>
-
-                                { /* user details */}
-                                <div className='flex justify-center gap-4 mt-6 items-center mr-3'>
-                                    <Image src={userData?.image} alt='' width={100} height={100} quality={100} className='w-24 h-24 border-white border-solid border-1 rounded-full' />
-                                    <div className="flex flex-col gap-2 items-center">
-                                        <p className='uppercase text-xl'>{userData?.name}</p>
-                                        <div className='flex items-end gap-1'>
-                                            <p className='text-gray-400 font-light relative -top-3 tracking-widest'>TOKENS</p>
-                                            <p className=' blackBoxFont text-7xl '>{userData?.Token}</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <br />
-                                { /* overall stats */}
-
-                                <p className='text-xl tracking-wider ml-5'>OVERALL STATS</p>
-                                <div className="profileDivider w-[90%] h-[1px] ml-5 mt-2">
-                                </div>
-
-                                <div className="flex justify-center mt-4 items-center flex-wrap gap-5">
-
-                                    <div className="profileStatsButton flex flex-col items-center justify-center">
-                                        <p className='text-xs text-[#8F8F8F] font-light'>WIN</p>
-                                        <p className='text-3xl -mt-2 blackBoxFont'>{UserStats?.win}</p>
-                                    </div>
-
-                                    <div className="profileStatsButton flex flex-col items-center justify-center">
-                                        <p className='text-xs text-[#8F8F8F] font-light'>KILLS</p>
-                                        <p className='text-3xl -mt-2 blackBoxFont'>{UserStats?.kills}</p>
-                                    </div>
-
-                                    <div className="profileStatsButton flex flex-col items-center justify-center">
-                                        <p className='text-xs text-[#8F8F8F] font-light'>ACS</p>
-                                        <p className='text-3xl -mt-2 blackBoxFont'>{UserStats?.acs}</p>
-                                    </div>
-
-                                    <div className="profileStatsButton flex flex-col items-center justify-center">
-                                        <p className='text-xs text-[#8F8F8F] font-light'>DEATHS</p>
-                                        <p className='text-3xl -mt-2 blackBoxFont'>{UserStats?.deaths}</p>
-                                    </div>
-                                </div>
-
-
-
-                                { /*  match stats */}
-                                <div className="flex flex-wrap items-center mt-8 justify-center gap-10">
-
-                                    {statsData?.map((item: any) => {
-                                        return (
-                                            <div className="flex flex-col items-center" key={item?.type}>
-                                                <p className='text-gray-200 capitalize font-light tracking-wide text-xs'>{item?.type}</p>
-                                                <p className='blackBoxFont text-3xl'>{item?.count}</p>
-                                            </div>
-                                        )
-                                    })}
-
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
+  return (
+    <div>
+      <div className="flex mt-24 md:mt-0 justify-evenly items-start gap-28 md:gap-24 lg:gap-0 flex-wrap">
+        {/* PARENT ONE SHAPE ONE */}
+        <div className="w-96 h-[38rem] relative lg:-top-9 md:-left-0">
+          <p className="text-[#A3C7D7] text-2xl relative top-5 -left-4 text-center">
+            MY STATS
+          </p>
+          <div className="profileBox1a w-full h-full bg-[#43E5F1] border-[#43E5F1]  sm:border-1 border-[1px] ">
+            <div className="profileBox1b h-[100%] w-[100%] bg-[#000000] opacity-[99]">
+              <div className="pt-12">
+                <div className="flex justify-end">
+                  <div className="flex rounded-full w-24 h-8 justify-center mr-4 border-yellow-500 border-2 bg-black items-center gap-2">
+                    <Image src={diamond} alt="" quality={100} />
+                    <p className="text-xs text-gray-300">PREMIUM</p>
+                  </div>
                 </div>
 
+                {/* user details */}
+                <div className="flex justify-center gap-4 mt-6 items-center mr-3">
+                  <Image
+                    src={userData?.image}
+                    alt=""
+                    width={100}
+                    height={100}
+                    quality={100}
+                    className="w-24 h-24 border-white border-solid border-1 rounded-full"
+                  />
+                  <div className="flex flex-col gap-2 items-center">
+                    <p className="uppercase text-xl">{userData?.name}</p>
+                    <div className="flex items-end gap-1">
+                      <p className="text-gray-400 font-light relative -top-3 tracking-widest">
+                        TOKENS
+                      </p>
+                      <p className=" blackBoxFont text-7xl ">
+                        {userData?.Token}
+                      </p>
+                    </div>
+                  </div>
+                </div>
 
+                <br />
+                {/* overall stats */}
 
-                { /* PARENT two SHAPE one and column container */}
-                <div className="flex flex-col items-center gap-6 md:mt-16 lg:mt-24 xl:mt-0">
-                    <div className='w-[47rem] h-[24rem]'>
-                        <div className="max-h-[500px] max-w-[1220px] flex items-center justify-center relative">
-                            <div className="z-30 text-white md:-top-[3%] -top-[4%] left-[37%] sm:left-[17%]  absolute">
-                                <h1 className="lg:text-xl sm:text-xl text-base font-normal text-[#A3C7D7]">
-                                    ACTIVITY
-                                </h1>
-                            </div>
-                            <div className=" w-[100%] h-[20rem] bg-[#43E5F1] border-[#43E5F1] border-[1px] flex justify-center items-center custom-shapeMobile custom-shape">
-                                <div className="w-[100%] h-[100%] custom-shapeMobile2 custom-shape2 text-white bg-[#060709] opacity-[99]">
-                                    <div className='pt-12 w-full'>
-                                        <div className="flex justify-between w-[90%] mx-auto">
+                <p className="text-xl tracking-wider ml-5">OVERALL STATS</p>
+                <div className="profileDivider w-[90%] h-[1px] ml-5 mt-2"></div>
 
-                                            <div className="flex gap-7 items-center">
-                                                <div className='flex gap-2 items-center'>
-                                                    <div className="bg-[#FF0F00] rounded-full w-3 h-3">
-                                                    </div>
-                                                    <p className='text-xs'>KILLS</p>
-                                                </div>
+                <div className="flex justify-center mt-4 items-center flex-wrap gap-5">
+                  <div className="profileStatsButton flex flex-col items-center justify-center">
+                    <p className="text-xs text-[#8F8F8F] font-light">WIN</p>
+                    <p className="text-3xl -mt-2 blackBoxFont">
+                      {UserStats?.win}
+                    </p>
+                  </div>
 
-                                                <div className='flex gap-2 items-center'>
-                                                    <div className="bg-[#0038FF] rounded-full w-3 h-3">
-                                                    </div>
-                                                    <p className='text-xs'>MATCH</p>
-                                                </div>
-                                            </div>
-                                            {/* <div className='flex items-center gap-4'>
+                  <div className="profileStatsButton flex flex-col items-center justify-center">
+                    <p className="text-xs text-[#8F8F8F] font-light">KILLS</p>
+                    <p className="text-3xl -mt-2 blackBoxFont">
+                      {UserStats?.kills}
+                    </p>
+                  </div>
+
+                  <div className="profileStatsButton flex flex-col items-center justify-center">
+                    <p className="text-xs text-[#8F8F8F] font-light">ACS</p>
+                    <p className="text-3xl -mt-2 blackBoxFont">
+                      {UserStats?.acs}
+                    </p>
+                  </div>
+
+                  <div className="profileStatsButton flex flex-col items-center justify-center">
+                    <p className="text-xs text-[#8F8F8F] font-light">DEATHS</p>
+                    <p className="text-3xl -mt-2 blackBoxFont">
+                      {UserStats?.deaths}
+                    </p>
+                  </div>
+                </div>
+
+                {/*  match stats */}
+                <div className="flex flex-wrap items-center mt-8 justify-center gap-10">
+                  {statsData?.map((item: any) => {
+                    return (
+                      <div
+                        className="flex flex-col items-center"
+                        key={item?.type}
+                      >
+                        <p className="text-gray-200 capitalize font-light tracking-wide text-xs">
+                          {item?.type}
+                        </p>
+                        <p className="blackBoxFont text-3xl">{item?.count}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* PARENT two SHAPE one and column container */}
+        <div className="flex flex-col items-center gap-6 md:mt-16 lg:mt-24 xl:mt-0">
+          <div className="w-[47rem] h-[24rem]">
+            <div className="max-h-[500px] max-w-[1220px] flex items-center justify-center relative">
+              <div className="z-30 text-white md:-top-[3%] -top-[4%] left-[37%] sm:left-[17%]  absolute">
+                <h1 className="lg:text-xl sm:text-xl text-base font-normal text-[#A3C7D7]">
+                  ACTIVITY
+                </h1>
+              </div>
+              <div className=" w-[100%] h-[20rem] bg-[#43E5F1] border-[#43E5F1] border-[1px] flex justify-center items-center custom-shapeMobile custom-shape">
+                <div className="w-[100%] h-[100%] custom-shapeMobile2 custom-shape2 text-white bg-[#060709] opacity-[99]">
+                  <div className="pt-12 w-full">
+                    <div className="flex justify-between w-[90%] mx-auto">
+                      <div className="flex gap-7 items-center">
+                        <div className="flex gap-2 items-center">
+                          <div className="bg-[#FF0F00] rounded-full w-3 h-3"></div>
+                          <p className="text-xs">KILLS</p>
+                        </div>
+
+                        <div className="flex gap-2 items-center">
+                          <div className="bg-[#0038FF] rounded-full w-3 h-3"></div>
+                          <p className="text-xs">MATCH</p>
+                        </div>
+                      </div>
+                      {/* <div className='flex items-center gap-4'>
                                                 <div className="flex rounded-full border border-[#D9D9D9] w-20 h-6 pl-2 justify-start items-center">
                                                     <p className='text-xs'>KILLS</p>
                                                 </div>
@@ -354,164 +379,177 @@ const ProfileIndex = () => {
                                                     <p className='text-xs'>AGENT</p>
                                                 </div>
                                             </div> */}
-                                        </div>
-
-                                        <div className="md:w-[45.4rem] w-[20rem] -left-3 top-8 md:-top-1 lg:-top-3 md:left-4 h-[18rem] relative z-10">
-                                            <canvas ref={canvasRef} className='profileChart' />
-                                        </div>
-
-                                        <div className='relative -top-[18.5rem]'>
-                                            <div className="flex gap-3 justify-center items-center mt-4">
-                                                <p className='text-red-500 font-semibold text-xs'>12</p>
-                                                <Image src={chartLineBg} alt='' quality={100} />
-                                            </div>
-
-                                            <div className="flex gap-3 justify-center items-center mt-4">
-                                                <p className='text-red-500 font-semibold text-xs'>10</p>
-                                                <Image src={chartLineBg} alt='' quality={100} />
-                                            </div>
-
-                                            <div className="flex gap-3 justify-center items-center mt-4">
-                                                <p className='text-red-500 font-semibold text-xs'>8</p>
-                                                <Image src={chartLineBg} alt='' quality={100} />
-                                            </div>
-
-                                            <div className="flex gap-3 justify-center items-center mt-4">
-                                                <p className='text-red-500 font-semibold text-xs'>6</p>
-                                                <Image src={chartLineBg} alt='' quality={100} />
-                                            </div>
-
-                                            <div className="flex gap-3 justify-center items-center mt-4">
-                                                <p className='text-red-500 font-semibold text-xs'>4</p>
-                                                <Image src={chartLineBg} alt='' quality={100} />
-                                            </div>
-
-                                            <div className="flex gap-3 justify-center items-center mt-4">
-                                                <p className='text-red-500 font-semibold text-xs'>2</p>
-                                                <Image src={chartLineBg} alt='' quality={100} />
-                                            </div>
-
-                                            <div className="flex gap-3 justify-center items-center mt-4">
-                                                <p className='text-red-500 font-semibold text-xs'>0</p>
-                                                <Image src={chartLineBg} alt='' quality={100} />
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
 
-
-                    {/*  parent two shape two */}
-                    <div className='w-[47rem] h-[24rem]'>
-                        <div className="max-h-[500px] max-w-[1220px] flex items-center justify-center relative">
-                            <div className="z-30 text-white md:-top-[5%] -top-[4%] left-[31.7%] sm:left-[14.5%]  absolute">
-                                <h1 className="lg:text-lg sm:text-lg text-base font-normal text-[#A3C7D7]">
-                                    TOTAL TOKENS
-                                </h1>
-                            </div>
-                            <div className=" w-[100%] h-[21rem] md:h-[15rem] bg-[#43E5F1] border-[#43E5F1] border-[1px] flex justify-center items-center custom-shapeMobile custom-shape">
-                                <div className="w-[100%] h-[100%] custom-shapeMobile2 custom-shape2 text-white bg-[#060709] opacity-[99]">
-                                    <div className=' flex justify-center flex-wrap items-center w-full h-full'>
-
-                                        <div className="flex items-center md:gap-28 gap-8 flex-wrap justify-around">
-
-                                            <div className="flex items-center gap-6 flex-col">
-                                                <p>Current</p>
-                                                <p className='blackBoxFont md:text-7xl text-4xl'>{userData?.Token}</p>
-                                            </div>
-
-                                            <div className="flex items-center gap-6 flex-col">
-                                                <p>Total</p>
-                                                <p className='blackBoxFont md:text-7xl text-4xl'>{userData?.TotalToken}</p>
-                                            </div>
-
-                                            <div className="flex items-center gap-6 flex-col">
-                                                <p>Usage</p>
-                                                <p className='blackBoxFont md:text-7xl text-4xl'>{TokenUsage}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    <div className="md:w-[45.4rem] w-[20rem] -left-3 top-8 md:-top-1 lg:-top-3 md:left-4 h-[18rem] relative z-10">
+                      <canvas ref={canvasRef} className="profileChart" />
                     </div>
 
+                    <div className="relative -top-[18.5rem]">
+                      <div className="flex gap-3 justify-center items-center mt-4">
+                        <p className="text-red-500 font-semibold text-xs">12</p>
+                        <Image src={chartLineBg} alt="" quality={100} />
+                      </div>
+
+                      <div className="flex gap-3 justify-center items-center mt-4">
+                        <p className="text-red-500 font-semibold text-xs">10</p>
+                        <Image src={chartLineBg} alt="" quality={100} />
+                      </div>
+
+                      <div className="flex gap-3 justify-center items-center mt-4">
+                        <p className="text-red-500 font-semibold text-xs">8</p>
+                        <Image src={chartLineBg} alt="" quality={100} />
+                      </div>
+
+                      <div className="flex gap-3 justify-center items-center mt-4">
+                        <p className="text-red-500 font-semibold text-xs">6</p>
+                        <Image src={chartLineBg} alt="" quality={100} />
+                      </div>
+
+                      <div className="flex gap-3 justify-center items-center mt-4">
+                        <p className="text-red-500 font-semibold text-xs">4</p>
+                        <Image src={chartLineBg} alt="" quality={100} />
+                      </div>
+
+                      <div className="flex gap-3 justify-center items-center mt-4">
+                        <p className="text-red-500 font-semibold text-xs">2</p>
+                        <Image src={chartLineBg} alt="" quality={100} />
+                      </div>
+
+                      <div className="flex gap-3 justify-center items-center mt-4">
+                        <p className="text-red-500 font-semibold text-xs">0</p>
+                        <Image src={chartLineBg} alt="" quality={100} />
+                      </div>
+                    </div>
+                  </div>
                 </div>
+              </div>
+            </div>
+          </div>
 
+          {/*  parent two shape two */}
+          <div className="w-[47rem] h-[24rem]">
+            <div className="max-h-[500px] max-w-[1220px] flex items-center justify-center relative">
+              <div className="z-30 text-white md:-top-[5%] -top-[4%] left-[31.7%] sm:left-[14.5%]  absolute">
+                <h1 className="lg:text-lg sm:text-lg text-base font-normal text-[#A3C7D7]">
+                  TOTAL TOKENS
+                </h1>
+              </div>
+              <div className=" w-[100%] h-[21rem] md:h-[15rem] bg-[#43E5F1] border-[#43E5F1] border-[1px] flex justify-center items-center custom-shapeMobile custom-shape">
+                <div className="w-[100%] h-[100%] custom-shapeMobile2 custom-shape2 text-white bg-[#060709] opacity-[99]">
+                  <div className=" flex justify-center flex-wrap items-center w-full h-full">
+                    <div className="flex items-center md:gap-28 gap-8 flex-wrap justify-around">
+                      <div className="flex items-center gap-6 flex-col">
+                        <p>Current</p>
+                        <p className="blackBoxFont md:text-7xl text-4xl">
+                          {userData?.Token}
+                        </p>
+                      </div>
 
-                { /* bottom 2 challenge history and match history container  */}
+                      <div className="flex items-center gap-6 flex-col">
+                        <p>Total</p>
+                        <p className="blackBoxFont md:text-7xl text-4xl">
+                          {userData?.TotalToken}
+                        </p>
+                      </div>
 
-                <div className="flex justify-center flex-wrap gap-16 items-center relative md:-top-16">
-
-                    <div className='w-[35.5rem] h-[22rem]'>
-                        <div className="max-h-[500px] max-w-[1220px] flex items-center justify-center relative">
-                            <div className="z-30 text-white md:-top-[3%] -top-[3.5%] left-[29.4%] sm:left-[14.8%]  absolute">
-                                <h1 className="lg:text-lg sm:text-lg text-sm font-normal text-[#A3C7D7]">
-                                    CHALLENGE HISTORY
-                                </h1>
-                            </div>
-                            <div className=" w-[100%] h-[21rem] md:h-[20rem] bg-[#43E5F1] border-[#43E5F1] border-[1px] flex justify-center items-center custom-shapeMobile challengeHistory-shape">
-                                <div className="w-[100%] h-[100%] custom-shapeMobile2 challengeHistory-shape2 text-white bg-[#060709] opacity-[99]">
-                                    <div className="flex flex-col items-center gap-4 lg:mt-12 mt-14">
-                                        {megaChallengeData.map((item) => {
-                                            return (
-                                                <div className="flex  h-12 justify-evenly items-center megaChallengeIndivitualRow text-white" key={item.id}>
-                                                    <p className='text-sm md:text-base'> {item.id} </p>
-                                                    <div className="flex items-center font-light text-gray-500 text-xs md:text-base">
-                                                        <span>{item.day}</span>/
-                                                        <span>{item.month} </span>/
-                                                        <span> {item.year} </span>
-                                                    </div>
-                                                    <Link href={"/dashboard/Megaprize"}>
-                                                        <p className=' uppercase  text-xs md:text-base'>{item.title}</p>
-                                                    </Link>
-                                                    <div className='flex flex-col items-center'>
-                                                        <p className='text-yellow-400 text-xs md:text-base'>{item.points}</p>
-                                                        <p className=' text-[10px] text-[#555454]'> TOKENS EARNED </p>
-                                                    </div>
-                                                </div>
-                                            )
-                                        })}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                      <div className="flex items-center gap-6 flex-col">
+                        <p>Usage</p>
+                        <p className="blackBoxFont md:text-7xl text-4xl">
+                          {TokenUsage}
+                        </p>
+                      </div>
                     </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
+        {/* bottom 2 challenge history and match history container  */}
 
-                    { /* match history box 2 */}
+        <div className="flex justify-center flex-wrap gap-16 items-center relative md:-top-16">
+          <div className="w-[35.5rem] h-[22rem]">
+            <div className="max-h-[500px] max-w-[1220px] flex items-center justify-center relative">
+              <div className="z-30 text-white md:-top-[3%] -top-[3.5%] left-[29.4%] sm:left-[14.8%]  absolute">
+                <h1 className="lg:text-lg sm:text-lg text-sm font-normal text-[#A3C7D7]">
+                  CHALLENGE HISTORY
+                </h1>
+              </div>
+              <div className=" w-[100%] h-[21rem] md:h-[20rem] bg-[#43E5F1] border-[#43E5F1] border-[1px] flex justify-center items-center custom-shapeMobile challengeHistory-shape">
+                <div className="w-[100%] h-[100%] custom-shapeMobile2 challengeHistory-shape2 text-white bg-[#060709] opacity-[99]">
+                  <div className="flex flex-col items-center gap-4 lg:mt-12 mt-14">
+                    {megaChallengeData.map((item) => {
+                      return (
+                        <div
+                          className="flex  h-12 justify-evenly items-center megaChallengeIndivitualRow text-white"
+                          key={item.id}
+                        >
+                          <p className="text-sm md:text-base"> {item.id} </p>
+                          <div className="flex items-center font-light text-gray-500 text-xs md:text-base">
+                            <span>{item.day}</span>/<span>{item.month} </span>/
+                            <span> {item.year} </span>
+                          </div>
+                          <Link href={"/dashboard/Megaprize"}>
+                            <p className=" uppercase  text-xs md:text-base">
+                              {item.title}
+                            </p>
+                          </Link>
+                          <div className="flex flex-col items-center">
+                            <p className="text-yellow-400 text-xs md:text-base">
+                              {item.points}
+                            </p>
+                            <p className=" text-[10px] text-[#555454]">
+                              {" "}
+                              TOKENS EARNED{" "}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-                    <div className='w-[35.5rem] h-[22rem]'>
-                        <div className="max-h-[500px] max-w-[1220px] flex items-center justify-center relative">
-                            <div className="z-30 text-white md:-top-[3%] -top-[3.5%] left-[34.4%] sm:left-[16.8%]  absolute">
-                                <h1 className="lg:text-xl sm:text-lg text-sm font-normal text-[#A3C7D7]">
-                                    MATCH HISTORY
-                                </h1>
-                            </div>
-                            <div className=" w-[100%] h-[21rem] md:h-[20rem] bg-[#43E5F1] border-[#43E5F1] border-[1px] flex justify-center items-center custom-shapeMobile challengeHistory-shape">
-                                <div className="w-[100%] h-[100%] custom-shapeMobile2 challengeHistory-shape2 text-white bg-[#060709] opacity-[99]">
-                                    <div className="flex flex-col items-center gap-2 lg:mt-12 mt-14">
-                                        {UserLastFiveData?.map((item: any, index: number) => {
-                                            return (
-                                                <div onClick={(() => {
-                                                    router.push({
-                                                        pathname: '/Tips',
-                                                        query: { Id: item._id }
-                                                    },);
-                                                })} className="flex  h-12 justify-evenly items-center megaChallengeIndivitualRow text-white" key={item.id}>
-                                                    <p className='text-sm md:text-base'>#{++index} </p>
-                                                    <div className="flex items-center font-light text-gray-500 text-sm md:text-base">
-                                                        <span>{item.matchData.metadata.game_start_patched}</span>
-                                                    </div>
-                                                </div>
-                                            )
-                                        })}
-                                    </div>
+          {/* match history box 2 */}
 
-                                    {/* <div className="flex justify-center items-center gap-7 mt-6 ">
+          <div className="w-[35.5rem] h-[22rem]">
+            <div className="max-h-[500px] max-w-[1220px] flex items-center justify-center relative">
+              <div className="z-30 text-white md:-top-[3%] -top-[3.5%] left-[34.4%] sm:left-[16.8%]  absolute">
+                <h1 className="lg:text-xl sm:text-lg text-sm font-normal text-[#A3C7D7]">
+                  MATCH HISTORY
+                </h1>
+              </div>
+              <div className=" w-[100%] h-[21rem] md:h-[20rem] bg-[#43E5F1] border-[#43E5F1] border-[1px] flex justify-center items-center custom-shapeMobile challengeHistory-shape">
+                <div className="w-[100%] h-[100%] custom-shapeMobile2 challengeHistory-shape2 text-white bg-[#060709] opacity-[99]">
+                  <div className="flex flex-col items-center gap-2 lg:mt-12 mt-14">
+                    {UserLastFiveData?.map((item: any, index: number) => {
+                      return (
+                        <div
+                          onClick={() => {
+                            router.push({
+                              pathname: "/Tips",
+                              query: { Id: item._id },
+                            });
+                          }}
+                          className="flex  h-12 justify-evenly items-center megaChallengeIndivitualRow text-white"
+                          key={item.id}
+                        >
+                          <p className="text-sm md:text-base">#{++index} </p>
+                          <div className="flex items-center font-light text-gray-500 text-sm md:text-base">
+                            <span>
+                              {item.matchData.metadata.game_start_patched}
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* <div className="flex justify-center items-center gap-7 mt-6 ">
 
                                         <div className='rounded-full w-4 h-4 border border-gray-500 flex justify-center items-center text-[10px]'>
                                             <IoChevronBackOutline />
@@ -529,14 +567,14 @@ const ProfileIndex = () => {
                                             <IoChevronForwardOutline />
                                         </div>
                                     </div> */}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
+              </div>
             </div>
+          </div>
         </div>
-    )
-}
+      </div>
+    </div>
+  );
+};
 
-export default ProfileIndex
+export default ProfileIndex;

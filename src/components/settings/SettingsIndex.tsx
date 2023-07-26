@@ -1,80 +1,106 @@
-import React from 'react'
-import { HiPencil } from "react-icons/hi"
-import flag from '../../assets/flagSettings.png'
-import Image from "next/image"
-import discord from "../../assets/discorLoginDashboard.svg"
-import riotId from "../../assets/riotDashboardLogin.svg"
-import { useState, useEffect } from 'react'
-import { useSession } from 'next-auth/react'
-
+import React, { useState, useEffect } from "react";
+import { HiPencil } from "react-icons/hi";
+import flag from "../../assets/flagSettings.png";
+import Image from "next/image";
+import discord from "../../assets/discorLoginDashboard.svg";
+import riotId from "../../assets/riotDashboardLogin.svg";
+import { useSession } from "next-auth/react";
 
 const SettingsIndex = () => {
-    const API_BASE_URL = 'http://localhost:3000/api';
-    const API_BASE_URL_PROD = 'https://gemaverse.in/api';
-    const { data: session, status: sessionStatus } = useSession()
-    const emailParam = session?.user?.email || '';
-    const [userData, setUserData] = useState<any>();
-    const [userName, setUserName] = useState('');
-    const [email, setEmail] = useState('');
-    const [phoneNumber, setPhoneNumber] = useState("");
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+  const { data: session, status: sessionStatus } = useSession();
+  const emailParam = session?.user?.email || "";
+  const [userData, setUserData] = useState<any>();
+  const [userName, setUserName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
 
-    useEffect(() => {
-        if (sessionStatus === 'loading') {
-            return;
+  useEffect(() => {
+    if (sessionStatus === "loading") {
+      return;
+    }
+
+    const fetchUserData = async () => {
+      try {
+        const response = await fetch(
+          `${API_BASE_URL}/user?action=getuserdata&email=${encodeURIComponent(
+            emailParam
+          )}`
+        );
+        if (response.ok) {
+          const data = await response.json();
+          setUserData(data);
+        } else {
+          console.error("Error fetching users data:", response.status);
         }
+      } catch (error) {
+        console.error("Error fetching users data:", error);
+      }
+    };
+    fetchUserData();
+  }, [API_BASE_URL, emailParam, sessionStatus]);
 
-        const fetchUserData = async () => {
-            try {
-                const response = await fetch(`${API_BASE_URL_PROD}/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`);
-                if (response.ok) {
-                    const data = await response.json();
-                    setUserData(data);
-                } else {
-                    console.error('Error fetching users data:', response.status);
-                }
-            } catch (error) {
-                console.error('Error fetching users data:', error);
-            }
-        };
-        fetchUserData()
-    }, [sessionStatus])
-
-    return (
-        <div className='text-white relative left-2'>
-            <div className="flex items-start md:ml-4 lg:ml-0 relative top-24 gap-20 md:gap-0 md:top-0 flex-wrap justify-evenly">
-                <div className="flex flex-col lg:w-[45%] w-full">
-                    <p className=' uppercase text-xl mb-1 text-gray-400 tracking-[0.17em] font-bold'>my details</p>
-                    <div className='settingsHorizontalDivider mb-2'></div>
-                    <br />
-                    <div className="flex flex-col gap-4">
-                        <div className="flex justify-between w-[60%]">
-                            <p className=' uppercase text-lg tracking-[0.17em]'>USERNAME</p>
-                            <HiPencil className='text-2xl text-white' />
-                        </div>
-                        <input type="text" className='md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2' value={userData?.name} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setUserName(e.target.value)} />
-                    </div>
-                    <br />
-                    <div className="flex flex-col gap-4">
-                        <div className="flex justify-between w-[60%]">
-                            <p className=' uppercase text-lg tracking-[0.17em]'>Email</p>
-                        </div>
-                        <p className=' text-lg tracking-[0.17em]'>{userData?.email}</p>
-                    </div>
-                    <br />
-                    <p className='uppercase text-lg mb-2 mt-2 tracking-[0.17em]'>Country</p>
-                    <Image src={flag} alt='' quality={100} className='w-24 relative  -left-5' />
-                    <br />
-                    <div className="flex flex-col gap-4">
-                        <div className="flex justify-between w-[60%]">
-                            <p className=' uppercase text-lg tracking-[0.17em]'>Phone no</p>
-                            <HiPencil className='text-2xl text-white' />
-                        </div>
-                        <input type="tel" name="telphone" pattern="[0-9]{3} [0-9]{3} [0-9]{4}" maxLength={12} className='md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2' value={phoneNumber} onChange={(e: any) => setPhoneNumber(e.target.value)} placeholder='+91 8989898989' />
-                    </div>
-                    <br />
-                    <br />
-                    <br />
-                    {/* <p className='text-xl text-gray-400 mb-3 tracking-[0.17em] uppercase font-bold'>Subscription</p>
+  return (
+    <div className="text-white relative left-2">
+      <div className="flex items-start md:ml-4 lg:ml-0 relative top-24 gap-20 md:gap-0 md:top-0 flex-wrap justify-evenly">
+        <div className="flex flex-col lg:w-[45%] w-full">
+          <p className=" uppercase text-xl mb-1 text-gray-400 tracking-[0.17em] font-bold">
+            my details
+          </p>
+          <div className="settingsHorizontalDivider mb-2"></div>
+          <br />
+          <div className="flex flex-col gap-4">
+            <div className="flex justify-between w-[60%]">
+              <p className=" uppercase text-lg tracking-[0.17em]">USERNAME</p>
+              <HiPencil className="text-2xl text-white" />
+            </div>
+            <input
+              type="text"
+              className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
+              value={userData?.name}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                setUserName(e.target.value)
+              }
+            />
+          </div>
+          <br />
+          <div className="flex flex-col gap-4">
+            <div className="flex justify-between w-[60%]">
+              <p className=" uppercase text-lg tracking-[0.17em]">Email</p>
+            </div>
+            <p className=" text-lg tracking-[0.17em]">{userData?.email}</p>
+          </div>
+          <br />
+          <p className="uppercase text-lg mb-2 mt-2 tracking-[0.17em]">
+            Country
+          </p>
+          <Image
+            src={flag}
+            alt=""
+            quality={100}
+            className="w-24 relative  -left-5"
+          />
+          <br />
+          <div className="flex flex-col gap-4">
+            <div className="flex justify-between w-[60%]">
+              <p className=" uppercase text-lg tracking-[0.17em]">Phone no</p>
+              <HiPencil className="text-2xl text-white" />
+            </div>
+            <input
+              type="tel"
+              name="telphone"
+              pattern="[0-9]{3} [0-9]{3} [0-9]{4}"
+              maxLength={12}
+              className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
+              value={phoneNumber}
+              onChange={(e: any) => setPhoneNumber(e.target.value)}
+              placeholder="+91 8989898989"
+            />
+          </div>
+          <br />
+          <br />
+          <br />
+          {/* <p className='text-xl text-gray-400 mb-3 tracking-[0.17em] uppercase font-bold'>Subscription</p>
                     <div className='settingsHorizontalDivider mb-8'></div>
                     <div className="settingsSubscriptionBoxHold relative -left-[0.2rem] md:-left-0">
                         <div className="flex md:justify-even justify-start md:gap-20 gap-14 mb-4 relative -top-3 md:-top-0 md:pt-0 w-full items-center">
@@ -87,56 +113,70 @@ const SettingsIndex = () => {
                             <button className='blueButton w-36'>View </button>
                         </div>
                     </div> */}
-                    <br />
-                </div>
-                <div className="flex flex-col lg:w-[45%] w-full">
-                    <p className=' uppercase text-xl mb-2 text-gray-400 tracking-[0.17em] font-bold'>my social links</p>
-                    <div className='settingsHorizontalDivider mb-2'></div>
-                    <p className='text-xl text-white mt-4 mb-5 uppercase tracking-[0.17em]'>discord</p>
-                    <div className='flex cursor-pointer w-[90%] items-center mb-4 settingsSocialsButton mr-2 md:mr-0'>
-                        <p>Connect</p>
-                        <Image src={discord} alt='' quality={100} />
-                    </div>
-                    <br />
-                    <p className=' uppercase text-xl mb-2 text-gray-400 mt-2 tracking-[0.17em] font-bold'>GAME ACCOUNT</p>
-                    <div className='settingsHorizontalDivider mb-5'></div>
-                    <p className='text-xl text-white mb-3 uppercase tracking-[0.17em]'>Riot</p>
-                    <div className='flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0'>
-                        <p>Connected with boogeyman </p>
-                        <Image src={riotId} alt='' quality={100} />
-                    </div>
-                    <br />
-                    <div className='settingsHorizontalDivider mb-5'></div>
-                    <p className='text-xl text-white mb-3 uppercase tracking-[0.17em]'>Clash of Clan</p>
-                    <div className='flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0'>
-                        <p>Connected with boogeyman </p>
-                        <Image src={riotId} alt='' quality={100} />
-                    </div>
-                    <br />
-                    <div className='settingsHorizontalDivider mb-5'></div>
-                    <p className='text-xl text-white mb-3 uppercase tracking-[0.17em]'>Clash of Royal</p>
-                    <div className='flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0'>
-                        <p>Connected with boogeyman </p>
-                        <Image src={riotId} alt='' quality={100} />
-                    </div>
-                    <br />
-                    <div className='settingsHorizontalDivider mb-5'></div>
-                    <p className='text-xl text-white mb-3 uppercase tracking-[0.17em]'>Brawl Star</p>
-                    <div className='flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0'>
-                        <p>Connected with boogeyman </p>
-                        <Image src={riotId} alt='' quality={100} />
-                    </div>
-                    <br />
-                    <br />
-                    <br />
-                </div>
-            </div>
-            <br />
-            <br />
-            <br />
-            <br />
+          <br />
         </div>
-    )
-}
+        <div className="flex flex-col lg:w-[45%] w-full">
+          <p className=" uppercase text-xl mb-2 text-gray-400 tracking-[0.17em] font-bold">
+            my social links
+          </p>
+          <div className="settingsHorizontalDivider mb-2"></div>
+          <p className="text-xl text-white mt-4 mb-5 uppercase tracking-[0.17em]">
+            discord
+          </p>
+          <div className="flex cursor-pointer w-[90%] items-center mb-4 settingsSocialsButton mr-2 md:mr-0">
+            <p>Connect</p>
+            <Image src={discord} alt="" quality={100} />
+          </div>
+          <br />
+          <p className=" uppercase text-xl mb-2 text-gray-400 mt-2 tracking-[0.17em] font-bold">
+            GAME ACCOUNT
+          </p>
+          <div className="settingsHorizontalDivider mb-5"></div>
+          <p className="text-xl text-white mb-3 uppercase tracking-[0.17em]">
+            Riot
+          </p>
+          <div className="flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0">
+            <p>Connected with boogeyman </p>
+            <Image src={riotId} alt="" quality={100} />
+          </div>
+          <br />
+          <div className="settingsHorizontalDivider mb-5"></div>
+          <p className="text-xl text-white mb-3 uppercase tracking-[0.17em]">
+            Clash of Clan
+          </p>
+          <div className="flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0">
+            <p>Connected with boogeyman </p>
+            <Image src={riotId} alt="" quality={100} />
+          </div>
+          <br />
+          <div className="settingsHorizontalDivider mb-5"></div>
+          <p className="text-xl text-white mb-3 uppercase tracking-[0.17em]">
+            Clash of Royal
+          </p>
+          <div className="flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0">
+            <p>Connected with boogeyman </p>
+            <Image src={riotId} alt="" quality={100} />
+          </div>
+          <br />
+          <div className="settingsHorizontalDivider mb-5"></div>
+          <p className="text-xl text-white mb-3 uppercase tracking-[0.17em]">
+            Brawl Star
+          </p>
+          <div className="flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0">
+            <p>Connected with boogeyman </p>
+            <Image src={riotId} alt="" quality={100} />
+          </div>
+          <br />
+          <br />
+          <br />
+        </div>
+      </div>
+      <br />
+      <br />
+      <br />
+      <br />
+    </div>
+  );
+};
 
-export default SettingsIndex
+export default SettingsIndex;

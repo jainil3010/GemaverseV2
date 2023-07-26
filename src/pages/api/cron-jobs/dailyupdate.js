@@ -1,13 +1,13 @@
 const { connectToDatabase } = require("../../../utils/mongodb");
-var CronJob = require("cron").CronJob;
+let CronJob = require("cron").CronJob;
 
 const Type = ["Easy", "Medium", "Hard"];
 const Game = ["Valorant", "Brawl Stars", "Clash of Clan", "Clash Royal"];
 
-export default async (req, res) => {
+export const dailyFunc = async (req, res) => {
   const dailyjob = new CronJob(
-    "0 0 0 * * *",
-    // '*/30 * * * * *', //Testing
+    // "0 0 0 * * *",
+    "*/30 * * * * *", //Testing
     async () => {
       try {
         const { db } = await connectToDatabase();
@@ -33,6 +33,7 @@ export default async (req, res) => {
           }
         });
         await Promise.all(promises);
+
         await db.collection("users").updateMany(
           {},
           {
@@ -53,33 +54,34 @@ export default async (req, res) => {
           .sort({ point: -1 })
           .toArray();
 
-        const top10Participants = CommunityParticipants.slice(0, 10);
+        if (CommunityParticipates.length === 0) {
+          console.log("No one in event ");
+        } else {
+          console.log("in for else");
+          const top10Participants = CommunityParticipants.slice(0, 10);
 
-        let startingToken = 500;
-        const endingToken = 10;
-        startingToken = (startingToken - endingToken) / 9;
+          let startingToken = 500;
+          const endingToken = 10;
+          startingToken = (startingToken - endingToken) / 9;
 
-        // Update tokens for the top 10 users
-        let currentToken = startingToken;
-        const bulkUpdates = top10Participants.map((user) => ({
-          updateOne: {
-            filter: { _id: new ObjectId(user._id) },
-            update: { $set: { tokens: currentToken } },
-          },
-        }));
+          // Update tokens for the top 10 users
+          let currentToken = startingToken;
+          const bulkUpdates = top10Participants.map((user) => ({
+            updateOne: {
+              filter: { _id: new ObjectId(user._id) },
+              update: { $set: { tokens: currentToken } },
+            },
+          }));
 
-        // Perform bulk write operation to update tokens in the users table
-        if (bulkUpdates.length > 0) {
-          await usersCollection.bulkWrite(bulkUpdates);
+          // Perform bulk write operation to update tokens in the users table
+          if (bulkUpdates.length > 0) {
+            await usersCollection.bulkWrite(bulkUpdates);
+          }
         }
 
-        if (CommunityParticipants.length === 0) {
-          return;
-        }
-
-        const challengehistoriesCollection =
-          db.collection("challengehistories");
-        await challengehistoriesCollection.insertMany(CommunityParticipants);
+        await db
+          .collection("challengehistories")
+          .insertMany(CommunityParticipants);
         const currentDate = new Date();
         const community_promises = Game.map(async (i) => {
           const data = await db.collection("communitychallenges").aggregate([
@@ -121,3 +123,5 @@ export default async (req, res) => {
   dailyjob.start();
   return res.status(200).json({ message: dailyjob.nextDates(1)[0]?.ts });
 };
+
+dailyFunc();

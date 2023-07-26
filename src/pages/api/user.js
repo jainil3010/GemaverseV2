@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 import { connectToDatabase } from "../../utils/mongodb";
 const { ObjectId } = require("mongodb");
 import { ToadScheduler, SimpleIntervalJob, Task } from "toad-scheduler";
@@ -13,29 +14,25 @@ const ValorantConfig = {
 
 const config = {
   headers: {
-    Authorization: `Bearer ${process.env.CLASH_ROYAL_API_KEY_PROD}`,
+    Authorization: `Bearer ${process.env.CLASH_ROYAL_API_KEY}`,
   },
 };
 
 const COCconfig = {
   headers: {
-    Authorization: `Bearer ${process.env.CLASH_OF_CLAN_API_KEY_PROD}`,
+    Authorization: `Bearer ${process.env.CLASH_OF_CLAN_API_KEY}`,
   },
 };
 
 const BSconfig = {
   headers: {
-    Authorization: `Bearer ${process.env.BRAWL_STARS_API_KEY_PROD}`,
+    Authorization: `Bearer ${process.env.BRAWL_STARS_API_KEY}`,
   },
 };
 
-const COCAPI = "cocproxy.royaleapi.dev";
-const CRAPI = "proxy.royaleapi.dev";
-const BSAPI = "bsproxy.royaleapi.dev";
-
-const COCAPI_PROD = "api.clashofclans.com";
-const CRAPI_PROD = "api.clashroyale.com";
-const BSAPI_PROD = "api.brawlstars.com";
+const COCAPI = process.env.COCAPI;
+const CRAPI = process.env.CRAPI;
+const BSAPI = process.env.BSAPI;
 
 export default async (req, res) => {
   const { method } = req;
@@ -244,10 +241,10 @@ const handleCOCData = async (req, res) => {
   try {
     const { mid } = req.query;
     const response = await fetch(
-      `https://${COCAPI_PROD}/v1/players/${encodeURIComponent(mid)}`,
+      `https://${COCAPI}/v1/players/${encodeURIComponent(mid)}`,
       {
         headers: {
-          Authorization: `Bearer ${process.env.CLASH_OF_CLAN_API_KEY_PROD}`,
+          Authorization: `Bearer ${process.env.CLASH_OF_CLAN_API_KEY}`,
         },
       }
     );
@@ -272,10 +269,10 @@ const handleCRData = async (req, res) => {
   try {
     const { mid } = req.query;
     const response = await fetch(
-      `https://${CRAPI_PROD}/v1/players/${encodeURIComponent(mid)}`,
+      `https://${CRAPI}/v1/players/${encodeURIComponent(mid)}`,
       {
         headers: {
-          Authorization: `Bearer ${process.env.CLASH_ROYAL_API_KEY_PROD}`,
+          Authorization: `Bearer ${process.env.CLASH_ROYAL_API_KEY}`,
         },
       }
     );
@@ -300,10 +297,10 @@ const handleBSData = async (req, res) => {
   try {
     const { mid } = req.query;
     const response = await fetch(
-      `https://${BSAPI_PROD}/v1/players/${encodeURIComponent(mid)}`,
+      `https://${BSAPI}/v1/players/${encodeURIComponent(mid)}`,
       {
         headers: {
-          Authorization: `Bearer ${process.env.BRAWL_STARS_API_KEY_PROD}`,
+          Authorization: `Bearer ${process.env.BRAWL_STARS_API_KEY}`,
         },
       }
     );
@@ -550,7 +547,7 @@ async function startCronJobForUser(gameId, Game) {
     const startCRcronjob = new Task(
       "Clash Royal User Data fetch Task",
       async () => {
-        const apiUrl = `https://${CRAPI_PROD}/v1/players/${encodeURIComponent(
+        const apiUrl = `https://${CRAPI}/v1/players/${encodeURIComponent(
           gameId
         )}/battlelog`;
         const response = await axios.get(apiUrl, config);
@@ -618,7 +615,7 @@ async function startCronJobForUser(gameId, Game) {
     const startCOCcronjob = new Task(
       "Clash Of Clan User Data fetch Task",
       async () => {
-        const apiUrl = `https://${COCAPI_PROD}/v1/players/${encodeURIComponent(
+        const apiUrl = `https://${COCAPI}/v1/players/${encodeURIComponent(
           gameId
         )}`;
         const response = await axios.get(apiUrl, COCconfig);
@@ -685,30 +682,28 @@ async function startCronJobForUser(gameId, Game) {
     const startBScronjob = new Task(
       "Brawl Stars User Data fetch Task",
       async () => {
-        const apiUrl = `https://${BSAPI_PROD}/v1/players/${encodeURIComponent(
+        const apiUrl = `https://${BSAPI}/v1/players/${encodeURIComponent(
           gameId
         )}/battlelog`;
         const response = await axios.get(apiUrl, BSconfig);
         const matchData = response.data.items[0];
-        if (matchData && matchData.battleTime) {
-          const battleTime = matchData.battleTime;
-          //only update data on single user and single data
-          const existingMatch = await db
+        const battleTime = matchData.battleTime;
+        //only update data on single user and single data
+        const existingMatch = await db
+          .collection("brael_stars_match_history")
+          .findOne({ battleTime });
+        if (!existingMatch) {
+          const bulkInsert = db
             .collection("brael_stars_match_history")
-            .findOne({ battleTime });
-          if (!existingMatch) {
-            const bulkInsert = db
-              .collection("brael_stars_match_history")
-              .initializeUnorderedBulkOp();
-            bulkInsert.insert({
-              userId: user._id,
-              battleTime: matchData.battleTime,
-              matchData: matchData,
-            });
-            await bulkInsert.execute();
-          } else {
-            return;
-          }
+            .initializeUnorderedBulkOp();
+          bulkInsert.insert({
+            userId: user._id,
+            battleTime: matchData.battleTime,
+            matchData: matchData,
+          });
+          await bulkInsert.execute();
+        } else {
+          return null;
         }
       }
     );

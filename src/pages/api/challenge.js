@@ -1,6 +1,7 @@
+/* eslint-disable import/no-anonymous-default-export */
 import { ObjectId } from "mongodb";
 import { connectToDatabase } from "../../utils/mongodb";
-var CronJob = require("cron").CronJob;
+let CronJob = require("cron").CronJob;
 
 const Type = ["Easy", "Medium", "Hard"];
 const Game = ["Valorant", "Brawl Stars", "Clash of Clan", "Clash Royal"];

@@ -49,7 +49,7 @@ const HomeIndex = () => {
             <div>
                 <p className='heroIntroduceFont font-extralight interFont text-center text-sm'>INTRODUCING GEMAVERSE</p>
                 <br />
-                <div className='heroText lg:text-9xl  md:text-7xl text-7xl text-center'>GAME ON GET FIT</div>
+                <div className='heroText lg:text-9xl  md:text-7xl text-7xl text-center'>GAME ON GET JAI</div>
                 <p className='proxonFont text-center offWhite text-xl mt-2 font-normal'>
                     Level up your gaming skill and health, and earn rewards for
                     <br />

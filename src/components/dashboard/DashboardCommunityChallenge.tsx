@@ -463,224 +463,223 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       </div>
       <div className="dashboardDividerLine  w80percent mt-3 mb-7 hidden md:block"></div>
       <div className="soloChallengesHold relative left-[0.3rem] md:left-0 flex flex-wrap gap-32 justify-center">
-        {challenges &&
-          challenges.map((item: any) => {
-            return (
-              <div
-                className={`${
-                  item.completionStatus === "ongoing"
-                    ? "communityChallengeIndivitual overflow-hidden"
-                    : " overflow-hidden communityGreenBorder"
-                }`}
-                key={item._id}
-              >
-                <div className="flex gap-4 items-center mt-4 justify-around pr-2">
-                  <Image
-                    src={item.Image}
-                    width={70}
-                    height={70}
-                    alt=""
-                    quality={100}
-                    className=""
-                  />
-                  <div className="flex items-center gap-3">
-                    {item.ending_date && (
-                      <p className="text-gray-300 font-light whitespace-nowrap">
-                        Ends in :
-                      </p>
-                    )}
-                    <p className="text-red-500 font-semibold">
-                      <Countdown
-                        // onComplete={() => window.location.reload()}
-                        date={item.ending_date}
-                        renderer={({ days, hours, minutes, seconds }) => (
-                          <>
-                            {String(days) === "0" ? (
-                              <>
-                                {hours}H {minutes}M {seconds}S
-                              </>
-                            ) : (
-                              <>
-                                {days}D <br />
-                                {hours}H {minutes}M {seconds}S
-                              </>
-                            )}
-                          </>
-                        )}
-                      />
+        {challenges.map((item: any) => {
+          return (
+            <div
+              className={`${
+                item.completionStatus === "ongoing"
+                  ? "communityChallengeIndivitual overflow-hidden"
+                  : " overflow-hidden communityGreenBorder"
+              }`}
+              key={item._id}
+            >
+              <div className="flex gap-4 items-center mt-4 justify-around pr-2">
+                <Image
+                  src={item.Image}
+                  width={70}
+                  height={70}
+                  alt=""
+                  quality={100}
+                  className=""
+                />
+                <div className="flex items-center gap-3">
+                  {item.ending_date && (
+                    <p className="text-gray-300 font-light whitespace-nowrap">
+                      Ends in :
                     </p>
-                  </div>
-                  {/* <p className={`${item.completionStatus === "ongoing" ? "rounded-full w-24 h-7 bg-blue-400 flex justify-center items-center text-xs uppercase font-semibold " : " uppercase font-semibold rounded-full w-24 h-7 bg-green-400 flex justify-center items-center text-xs"}`}>{item.completionStatus}</p> */}
+                  )}
+                  <p className="text-red-500 font-semibold">
+                    <Countdown
+                      // onComplete={() => window.location.reload()}
+                      date={item.ending_date}
+                      renderer={({ days, hours, minutes, seconds }) => (
+                        <>
+                          {String(days) === "0" ? (
+                            <>
+                              {hours}H {minutes}M {seconds}S
+                            </>
+                          ) : (
+                            <>
+                              {days}D <br />
+                              {hours}H {minutes}M {seconds}S
+                            </>
+                          )}
+                        </>
+                      )}
+                    />
+                  </p>
+                </div>
+                {/* <p className={`${item.completionStatus === "ongoing" ? "rounded-full w-24 h-7 bg-blue-400 flex justify-center items-center text-xs uppercase font-semibold " : " uppercase font-semibold rounded-full w-24 h-7 bg-green-400 flex justify-center items-center text-xs"}`}>{item.completionStatus}</p> */}
+              </div>
+
+              <br />
+              {item.ending_date ? <br /> : <p className="mt-3"></p>}
+              <div className="flex justify-around">
+                <div className="flex flex-col gap-3">
+                  <p className=" uppercase text-white text-lg">
+                    {" "}
+                    {item.Title}{" "}
+                  </p>
+                  <p className="text-white uppercase text-xs">
+                    {" "}
+                    community challenge{" "}
+                  </p>
                 </div>
 
-                <br />
-                {item.ending_date ? <br /> : <p className="mt-3"></p>}
-                <div className="flex justify-around">
-                  <div className="flex flex-col gap-3">
-                    <p className=" uppercase text-white text-lg">
+                <div className="flex flex-col gap-2 items-center pr-2">
+                  <p className="text-xs greenText capitalize">Prize Pool</p>
+                  <div className="flex items-center gap-2">
+                    <Image src={tokens} alt="" quality={100} />
+                    <p className="text-white text-xs">
                       {" "}
-                      {item.Title}{" "}
-                    </p>
-                    <p className="text-white uppercase text-xs">
-                      {" "}
-                      community challenge{" "}
+                      {item.Total_prize_pool}{" "}
                     </p>
                   </div>
-
-                  <div className="flex flex-col gap-2 items-center pr-2">
-                    <p className="text-xs greenText capitalize">Prize Pool</p>
-                    <div className="flex items-center gap-2">
-                      <Image src={tokens} alt="" quality={100} />
-                      <p className="text-white text-xs">
-                        {" "}
-                        {item.Total_prize_pool}{" "}
-                      </p>
-                    </div>
-                    {item.Game === "Valorant" ? (
-                      UserData?.valorant_connect ? (
-                        ParticipateData?.some(
-                          (challenge: any) => challenge.challengeId === item._id
-                        ) ? (
-                          <button
-                            className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                            onClick={() => openpage(item._id)}
-                          >
-                            View
-                          </button>
-                        ) : (
-                          <button
-                            className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                            onClick={() =>
-                              joinfun(item._id, item.Game, item.Duration)
-                            }
-                          >
-                            Join
-                          </button>
-                        )
-                      ) : (
+                  {item.Game === "Valorant" ? (
+                    UserData?.valorant_connect ? (
+                      ParticipateData?.some(
+                        (challenge: any) => challenge.challengeId === item._id
+                      ) ? (
                         <button
                           className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                          onClick={() =>
-                            openAuthModel(item._id, item.Game, item.Duration)
-                          }
+                          onClick={() => openpage(item._id)}
                         >
-                          Join
+                          View
                         </button>
-                      )
-                    ) : item.Game === "Clash of Clan" ? (
-                      UserData?.clash_of_clan_connect ? (
-                        ParticipateData?.some(
-                          (challenge: any) => challenge.challengeId === item._id
-                        ) ? (
-                          <button
-                            className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                            onClick={() => openpage(item._id)}
-                          >
-                            View
-                          </button>
-                        ) : (
-                          <button
-                            className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                            onClick={() =>
-                              joinfun(item._id, item.Game, item.Duration)
-                            }
-                          >
-                            Join
-                          </button>
-                        )
                       ) : (
                         <button
                           className="text-white dashBoardHeroBtn uppercase h-9 w-28"
                           onClick={() =>
-                            openAuthModel(item._id, item.Game, item.Duration)
-                          }
-                        >
-                          Join
-                        </button>
-                      )
-                    ) : item.Game === "Clash Royal" ? (
-                      UserData?.clash_of_royal_connect ? (
-                        ParticipateData?.some(
-                          (challenge: any) => challenge.challengeId === item._id
-                        ) ? (
-                          <button
-                            className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                            onClick={() => openpage(item._id)}
-                          >
-                            View
-                          </button>
-                        ) : (
-                          <button
-                            className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                            onClick={() =>
-                              joinfun(item._id, item.Game, item.Duration)
-                            }
-                          >
-                            Join
-                          </button>
-                        )
-                      ) : (
-                        <button
-                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                          onClick={() =>
-                            openAuthModel(item._id, item.Game, item.Duration)
-                          }
-                        >
-                          Join
-                        </button>
-                      )
-                    ) : item.Game === "Brawl Stars" ? (
-                      UserData?.brawl_stars_connect ? (
-                        ParticipateData?.some(
-                          (challenge: any) => challenge.challengeId === item._id
-                        ) ? (
-                          <button
-                            className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                            onClick={() => openpage(item._id)}
-                          >
-                            View
-                          </button>
-                        ) : (
-                          <button
-                            className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                            onClick={() =>
-                              joinfun(item._id, item.Game, item.Duration)
-                            }
-                          >
-                            Join
-                          </button>
-                        )
-                      ) : (
-                        <button
-                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                          onClick={() =>
-                            openAuthModel(item._id, item.Game, item.Duration)
+                            joinfun(item._id, item.Game, item.Duration)
                           }
                         >
                           Join
                         </button>
                       )
                     ) : (
-                      <></>
-                    )}
-                  </div>
+                      <button
+                        className="text-white dashBoardHeroBtn uppercase h-9 w-28"
+                        onClick={() =>
+                          openAuthModel(item._id, item.Game, item.Duration)
+                        }
+                      >
+                        Join
+                      </button>
+                    )
+                  ) : item.Game === "Clash of Clan" ? (
+                    UserData?.clash_of_clan_connect ? (
+                      ParticipateData?.some(
+                        (challenge: any) => challenge.challengeId === item._id
+                      ) ? (
+                        <button
+                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
+                          onClick={() => openpage(item._id)}
+                        >
+                          View
+                        </button>
+                      ) : (
+                        <button
+                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
+                          onClick={() =>
+                            joinfun(item._id, item.Game, item.Duration)
+                          }
+                        >
+                          Join
+                        </button>
+                      )
+                    ) : (
+                      <button
+                        className="text-white dashBoardHeroBtn uppercase h-9 w-28"
+                        onClick={() =>
+                          openAuthModel(item._id, item.Game, item.Duration)
+                        }
+                      >
+                        Join
+                      </button>
+                    )
+                  ) : item.Game === "Clash Royal" ? (
+                    UserData?.clash_of_royal_connect ? (
+                      ParticipateData?.some(
+                        (challenge: any) => challenge.challengeId === item._id
+                      ) ? (
+                        <button
+                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
+                          onClick={() => openpage(item._id)}
+                        >
+                          View
+                        </button>
+                      ) : (
+                        <button
+                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
+                          onClick={() =>
+                            joinfun(item._id, item.Game, item.Duration)
+                          }
+                        >
+                          Join
+                        </button>
+                      )
+                    ) : (
+                      <button
+                        className="text-white dashBoardHeroBtn uppercase h-9 w-28"
+                        onClick={() =>
+                          openAuthModel(item._id, item.Game, item.Duration)
+                        }
+                      >
+                        Join
+                      </button>
+                    )
+                  ) : item.Game === "Brawl Stars" ? (
+                    UserData?.brawl_stars_connect ? (
+                      ParticipateData?.some(
+                        (challenge: any) => challenge.challengeId === item._id
+                      ) ? (
+                        <button
+                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
+                          onClick={() => openpage(item._id)}
+                        >
+                          View
+                        </button>
+                      ) : (
+                        <button
+                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
+                          onClick={() =>
+                            joinfun(item._id, item.Game, item.Duration)
+                          }
+                        >
+                          Join
+                        </button>
+                      )
+                    ) : (
+                      <button
+                        className="text-white dashBoardHeroBtn uppercase h-9 w-28"
+                        onClick={() =>
+                          openAuthModel(item._id, item.Game, item.Duration)
+                        }
+                      >
+                        Join
+                      </button>
+                    )
+                  ) : (
+                    <></>
+                  )}
                 </div>
+              </div>
 
-                <div className="flex justify-end">
-                  <p
-                    className={`${
-                      item.completionStatus === "ongoing"
-                        ? "redGradient rounded-full w-12 h-12 relative left-4"
-                        : "greenGradient rounded-full w-12 h-12 relative left-4"
-                    }`}
-                  ></p>
-                </div>
-                {/* <div className='flex justify-end'>
+              <div className="flex justify-end">
+                <p
+                  className={`${
+                    item.completionStatus === "ongoing"
+                      ? "redGradient rounded-full w-12 h-12 relative left-4"
+                      : "greenGradient rounded-full w-12 h-12 relative left-4"
+                  }`}
+                ></p>
+              </div>
+              {/* <div className='flex justify-end'>
                                 <Image src={redTri} alt='' quality={100} className='communityChallengeTriangle' />
                             </div> */}
-              </div>
-            );
-          })}
+            </div>
+          );
+        })}
       </div>
 
       {/*  authenticate with modal */}

@@ -54,7 +54,7 @@ export default async (req, res) => {
           const data = await db.collection("communitychallenges").aggregate([
             {
               $match: {
-                Game: i,
+                Game: "Valorant",
                 Duration: "Week",
               },
             },
