@@ -49,6 +49,24 @@ const CommunityChallengeIndex = () => {
     fetchUserData();
   }, [emailParam, API_BASE_URL]);
 
+  const fetchParticipateData = async () => {
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/challenge?action=getparticipatedata&challengeId=${ChallengeId}&userId=${UserData._id}`
+      );
+      if (response.ok) {
+        const data = await response.json();
+        setParticipateData(data.allplayerdata);
+        setuserDataPoint(data.userdata);
+        setuserRank(data.userrank);
+      } else {
+        console.error("Error fetching users data:", response.status);
+      }
+    } catch (error) {
+      console.error("Error fetching Challenge data:", error);
+    }
+  };
+
   useEffect(() => {
     const fetchChallenge = async () => {
       try {
@@ -77,24 +95,6 @@ const CommunityChallengeIndex = () => {
   setInterval(() => {
     fetchParticipateData();
   }, 5000);
-
-  const fetchParticipateData = async () => {
-    try {
-      const response = await fetch(
-        `${API_BASE_URL}/challenge?action=getparticipatedata&challengeId=${ChallengeId}&userId=${UserData._id}`
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setParticipateData(data.allplayerdata);
-        setuserDataPoint(data.userdata);
-        setuserRank(data.userrank);
-      } else {
-        console.error("Error fetching users data:", response.status);
-      }
-    } catch (error) {
-      console.error("Error fetching Challenge data:", error);
-    }
-  };
 
   const megaChallengeData: challendDataType = [
     {
