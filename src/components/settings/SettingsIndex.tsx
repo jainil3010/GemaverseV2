@@ -1,16 +1,14 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { HiPencil } from "react-icons/hi"
 import flag from '../../assets/flagSettings.png'
 import Image from "next/image"
 import discord from "../../assets/discorLoginDashboard.svg"
 import riotId from "../../assets/riotDashboardLogin.svg"
-import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 
 
 const SettingsIndex = () => {
-    const API_BASE_URL = 'http://localhost:3000/api';
-    const API_BASE_URL_PROD = 'https://gemaverse.in/api';
+    const API_BASE_URL = NEXT_PUBLIC_API_BASE_URL;
     const { data: session, status: sessionStatus } = useSession()
     const emailParam = session?.user?.email || '';
     const [userData, setUserData] = useState<any>();
@@ -25,7 +23,7 @@ const SettingsIndex = () => {
 
         const fetchUserData = async () => {
             try {
-                const response = await fetch(`${API_BASE_URL_PROD}/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`);
+                const response = await fetch(`${API_BASE_URL}/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`);
                 if (response.ok) {
                     const data = await response.json();
                     setUserData(data);
@@ -37,7 +35,7 @@ const SettingsIndex = () => {
             }
         };
         fetchUserData()
-    }, [sessionStatus])
+    }, [API_BASE_URL, emailParam, sessionStatus])
 
     return (
         <div className='text-white relative left-2'>

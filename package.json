@@ -1,6 +1,6 @@
 {
-  "name": "Gemaverse",
-  "version": "2.0.1",
+  "name": "gemaverse",
+  "version": "2.0.2",
   "proxy": "https://gemaverse.in",
   "private": true,
   "scripts": {
