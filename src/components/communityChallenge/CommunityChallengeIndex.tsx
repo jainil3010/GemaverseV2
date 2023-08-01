@@ -6,7 +6,7 @@ import { AiFillStar } from "react-icons/ai";
 import { useRouter, NextRouter } from "next/router";
 import { useSession } from "next-auth/react";
 
-type challendDataType = {
+type challengeDataType = {
   id: number;
   title: string;
   points: number;
@@ -45,56 +45,51 @@ const CommunityChallengeIndex = () => {
   }, [API_BASE_URL, emailParam]);
 
   useEffect(() => {
-    const fetchParticipateData = async () => {
-      if (UserData !== null) {
-        try {
-          const response = await fetch(
-            `${API_BASE_URL}/challenge?action=getparticipatedata&challengeId=${router.query.Id}&userId=${UserData._id}`
-          );
-          if (response.ok) {
-            const data = await response.json();
-            setParticipateData(data.allplayerdata);
-            setuserDataPoint(data.userdata);
-            setuserRank(data.userrank);
-          } else {
-            console.error("Error fetching users data:", response.status);
-          }
-        } catch (error) {
-          console.error("Error fetching Challenge data:", error);
+    const fetchData = async (url: any, handleData: any) => {
+      try {
+        const response = await fetch(url);
+        if (response.ok) {
+          const data = await response.json();
+          handleData(data);
+        } else {
+          console.error("Error fetching data:", response.status);
         }
+      } catch (error) {
+        console.error("Error fetching data:", error);
       }
     };
 
-    const fetchChallenge = async () => {
+    const fetchParticipateData = () => {
+      if (UserData !== null) {
+        const url = `${API_BASE_URL}/challenge?action=getparticipatedata&challengeId=${router.query.Id}&userId=${UserData._id}`;
+        fetchData(url, (data: any) => {
+          setParticipateData(data.allplayerdata);
+          setuserDataPoint(data.userdata);
+          setuserRank(data.userrank);
+        });
+      }
+    };
+
+    const fetchChallenge = () => {
       if (router.query.Id !== undefined) {
-        try {
-          const response = await fetch(
-            `${API_BASE_URL}/challenge?action=getchallengedata&id=${router.query.Id}`
-          );
-          if (response.ok) {
-            const data = await response.json();
-            setChallengeData(data);
-          } else {
-            console.error("Error fetching users data:", response.status);
-          }
-        } catch (error) {
-          console.error("Error fetching Challenge data:", error);
-        }
+        const url = `${API_BASE_URL}/challenge?action=getchallengedata&id=${router.query.Id}`;
+        fetchData(url, setChallengeData);
       }
     };
 
     fetchChallenge();
     fetchParticipateData();
-    setInterval(() => {
+    const interval = setInterval(() => {
       fetchParticipateData();
     }, 5000);
+    return () => clearInterval(interval);
   }, [router.query.Id, UserData, API_BASE_URL]);
 
   if (UserData && ChallengeData === null) {
     return null;
   }
 
-  const megaChallengeData: challendDataType = [
+  const megaChallengeData: challengeDataType = [
     {
       id: 1,
       title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize

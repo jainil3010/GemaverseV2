@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useCallback } from "react";
 import valorant from "../../assets/CHchallengeVallorant.png";
 import Image, { StaticImageData } from "next/image";
 import tokens from "../../assets/solochallengeCoin.svg";
@@ -151,7 +151,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
     }
   };
 
-  const fetchParticipateData = async () => {
+  const fetchParticipateData = useCallback(async () => {
     if (userdata !== undefined) {
       try {
         const response = await fetch(
@@ -167,7 +167,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
         console.error("Error fetching Participate data:", error);
       }
     }
-  };
+  }, [userdata]);
 
   const fetchUserValorantData = async () => {
     try {
@@ -386,7 +386,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
   useEffect(() => {
     setUserData(userdata);
     fetchParticipateData();
-  }, [userdata]);
+  }, [userdata, fetchParticipateData]);
 
   useEffect(() => {
     fetchChallenges();

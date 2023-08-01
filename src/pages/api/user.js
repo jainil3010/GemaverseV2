@@ -1,4 +1,3 @@
-/* eslint-disable import/no-anonymous-default-export */
 import { connectToDatabase } from "../../utils/mongodb";
 const { ObjectId } = require("mongodb");
 import { ToadScheduler, SimpleIntervalJob, Task } from "toad-scheduler";
@@ -34,7 +33,7 @@ const COCAPI = process.env.COCAPI;
 const CRAPI = process.env.CRAPI;
 const BSAPI = process.env.BSAPI;
 
-export default async (req, res) => {
+const handleRequests = async (req, res) => {
   const { method } = req;
 
   switch (method) {
@@ -46,6 +45,8 @@ export default async (req, res) => {
       return res.status(405).json({ message: "Method Not Allowed" });
   }
 };
+
+export default handleRequests;
 
 const handleGetRequests = async (req, res) => {
   const { query } = req;
@@ -60,6 +61,7 @@ const handleGetRequests = async (req, res) => {
     getuserlastfivedata: handleUserLastFiveData,
     getuserlastfivekilldata: handleUserLastFiveKillData,
     getparticipatedata: handleParticipateData,
+    getchallengehistory: handleChallengeHistory,
   };
 
   const handler = actionHandlers[query.action];
@@ -198,6 +200,7 @@ const handleActivateChallenge = async (req, res) => {
     return res.status(500).json({ error: err.message || "There was an error" });
   }
 };
+
 const handleActivateCommunityChallenge = async (req, res) => {
   try {
     const { db } = await connectToDatabase();
@@ -206,7 +209,11 @@ const handleActivateCommunityChallenge = async (req, res) => {
     const { duration } = req.query;
     const { userId } = req.query;
     const { userName } = req.query;
-
+    const currentDate = new Date();
+    const currentUTCOffset = currentDate.getTimezoneOffset();
+    const currentIndianTime = new Date(
+      currentDate.getTime() + (5 * 60 + 30 + currentUTCOffset) * 60 * 1000
+    );
     await db.collection("participants_pivot").updateOne(
       {
         userId: new ObjectId(userId),
@@ -220,6 +227,7 @@ const handleActivateCommunityChallenge = async (req, res) => {
           duration: duration,
           game: game,
           points: 0,
+          createdAt: currentIndianTime.getTime(),
         },
       },
       { upsert: true }
@@ -467,280 +475,48 @@ const handleParticipateData = async (req, res) => {
   }
 };
 
+const handleChallengeHistory = async (req, res) => {
+  const { db } = await connectToDatabase();
+  const { userId } = req.query;
+  try {
+    const UserChallengeHistory = await db
+      .collection("challengehistories")
+      .aggregate([
+        {
+          $match: {
+            userId: new ObjectId(userId),
+          },
+        },
+      ])
+      .toArray();
+    return res.status(200).json(UserChallengeHistory);
+  } catch (error) {
+    return res.status(500).json(error);
+  }
+};
+
 async function startCronJobForUser(gameId, Game) {
   const { db } = await connectToDatabase();
 
-  if (Game === "Valorant") {
-    const user = await db
-      .collection("users")
-      .findOne({ valorant_puuid: gameId });
-    const startvalorantcronjob = new Task(
-      "Valorant User Data fetch Task",
-      async () => {
-        const apiUrl = `https://api.henrikdev.xyz/valorant/v3/by-puuid/matches/ap/${encodeURIComponent(
-          gameId
-        )}?size=1`;
-        const response = await axios.get(apiUrl, ValorantConfig);
-        const matchData = response.data.data[0];
-        if (matchData && matchData.metadata && matchData.metadata.matchid) {
-          const matchId = matchData.metadata.matchid;
+  const gameHandlers = {
+    Valorant: startValorantCronJob,
+    "Clash Royal": startClashRoyalCronJob,
+    "Clash of Clan": startClashOfClanCronJob,
+    "Brawl Stars": startBrawlStarsCronJob,
+  };
 
-          const existingMatch = await db
-            .collection("valorant_match_history")
-            .findOne({ matchId });
+  const startJob = gameHandlers[Game];
+  if (!startJob) {
+    throw new Error(`Unsupported game: ${Game}`);
+  }
 
-          if (!existingMatch) {
-            const bulkInsert = db
-              .collection("valorant_match_history")
-              .initializeUnorderedBulkOp();
-            bulkInsert.insert({
-              userId: user._id,
-              matchId: matchData.metadata.matchid,
-              matchData: matchData,
-            });
-            await bulkInsert.execute();
-          } else {
-            return;
-          }
-        }
-      }
+  try {
+    await startJob(db, gameId);
+  } catch (error) {
+    console.error(
+      `Error saving cron job for user ${gameId} to MongoDB:`,
+      error
     );
-
-    try {
-      const job = new SimpleIntervalJob(
-        {
-          minutes: 2,
-          runImmediately: true,
-        },
-        startvalorantcronjob,
-        {
-          id: gameId,
-          preventOverrun: true,
-        }
-      );
-
-      scheduler.addSimpleIntervalJob(job);
-
-      const { db } = await connectToDatabase();
-      await db.collection("valorant_cron_jobs").updateOne(
-        {
-          userId: user._id,
-        },
-        {
-          $set: {
-            cronjobid: gameId,
-            userId: user._id,
-          },
-        },
-        { upsert: true }
-      );
-    } catch (error) {
-      console.error(
-        `Error saving cron job for user ${gameId} to MongoDB:`,
-        error
-      );
-    }
-  } else if (Game === "Clash Royal") {
-    const user = await db
-      .collection("users")
-      .findOne({ clash_of_royal_tag: gameId });
-    const startCRcronjob = new Task(
-      "Clash Royal User Data fetch Task",
-      async () => {
-        const apiUrl = `https://${CRAPI}/v1/players/${encodeURIComponent(
-          gameId
-        )}/battlelog`;
-        const response = await axios.get(apiUrl, config);
-        const matchData = response.data[0];
-        if (matchData && matchData.battleTime) {
-          const battleTime = matchData.battleTime;
-          const existingMatch = await db
-            .collection("clash_royal_match_history")
-            .findOne({ battleTime });
-          if (!existingMatch) {
-            const bulkInsert = db
-              .collection("clash_royal_match_history")
-              .initializeUnorderedBulkOp();
-            bulkInsert.insert({
-              userId: user._id,
-              battleTime: matchData.battleTime,
-              matchData: matchData,
-            });
-            await bulkInsert.execute();
-          } else {
-            return;
-          }
-        }
-      }
-    );
-    try {
-      const job = new SimpleIntervalJob(
-        {
-          minutes: 2,
-          runImmediately: true,
-        },
-        startCRcronjob,
-        {
-          id: gameId,
-          preventOverrun: true,
-        }
-      );
-
-      scheduler.addSimpleIntervalJob(job);
-
-      const { db } = await connectToDatabase();
-      await db.collection("clash_royal_cron_jobs").updateOne(
-        {
-          userId: user._id,
-        },
-        {
-          $set: {
-            cronjobid: gameId,
-            userId: user._id,
-          },
-        },
-        { upsert: true }
-      );
-    } catch (error) {
-      console.error(
-        `Error saving cron job for user ${gameId} to MongoDB:`,
-        error
-      );
-    }
-  } else if (Game === "Clash of Clan") {
-    const user = await db
-      .collection("users")
-      .findOne({ clash_of_clan_tag: gameId });
-    const userId = user._id;
-    const startCOCcronjob = new Task(
-      "Clash Of Clan User Data fetch Task",
-      async () => {
-        const apiUrl = `https://${COCAPI}/v1/players/${encodeURIComponent(
-          gameId
-        )}`;
-        const response = await axios.get(apiUrl, COCconfig);
-        const matchData = response.data;
-        if (matchData && matchData.trophies) {
-          const trophies = matchData.trophies;
-          const existingMatch = await db
-            .collection("clash_of_clan_match_history")
-            .findOne({ trophies, userId });
-          if (!existingMatch) {
-            const bulkInsert = db
-              .collection("clash_of_clan_match_history")
-              .initializeUnorderedBulkOp();
-            bulkInsert.insert({
-              userId: user._id,
-              trophies: matchData.trophies,
-              matchData: matchData,
-            });
-            await bulkInsert.execute();
-          } else {
-            return;
-          }
-        }
-      }
-    );
-    try {
-      const job = new SimpleIntervalJob(
-        {
-          minutes: 2,
-          runImmediately: true,
-        },
-        startCOCcronjob,
-        {
-          id: gameId,
-          preventOverrun: true,
-        }
-      );
-
-      scheduler.addSimpleIntervalJob(job);
-
-      const { db } = await connectToDatabase();
-      await db.collection("clash_of_clan_cron_jobs").updateOne(
-        {
-          userId: user._id,
-        },
-        {
-          $set: {
-            cronjobid: gameId,
-            userId: user._id,
-          },
-        },
-        { upsert: true }
-      );
-    } catch (error) {
-      console.error(
-        `Error saving cron job for user ${gameId} to MongoDB:`,
-        error
-      );
-    }
-  } else if (Game === "Brawl Stars") {
-    const user = await db
-      .collection("users")
-      .findOne({ clash_of_royal_tag: gameId });
-    const startBScronjob = new Task(
-      "Brawl Stars User Data fetch Task",
-      async () => {
-        const apiUrl = `https://${BSAPI}/v1/players/${encodeURIComponent(
-          gameId
-        )}/battlelog`;
-        const response = await axios.get(apiUrl, BSconfig);
-        const matchData = response.data.items[0];
-        const battleTime = matchData.battleTime;
-        //only update data on single user and single data
-        const existingMatch = await db
-          .collection("brael_stars_match_history")
-          .findOne({ battleTime });
-        if (!existingMatch) {
-          const bulkInsert = db
-            .collection("brael_stars_match_history")
-            .initializeUnorderedBulkOp();
-          bulkInsert.insert({
-            userId: user._id,
-            battleTime: matchData.battleTime,
-            matchData: matchData,
-          });
-          await bulkInsert.execute();
-        } else {
-          return null;
-        }
-      }
-    );
-    try {
-      const job = new SimpleIntervalJob(
-        {
-          minutes: 2,
-          runImmediately: true,
-        },
-        startBScronjob,
-        {
-          id: gameId,
-          preventOverrun: true,
-        }
-      );
-
-      scheduler.addSimpleIntervalJob(job);
-
-      const { db } = await connectToDatabase();
-      await db.collection("brawl_stars_cron_jobs").updateOne(
-        {
-          userId: user._id,
-        },
-        {
-          $set: {
-            cronjobid: gameId,
-            userId: user._id,
-          },
-        },
-        { upsert: true }
-      );
-    } catch (error) {
-      console.error(
-        `Error saving cron job for user ${gameId} to MongoDB:`,
-        error
-      );
-    }
   }
 }
 
@@ -771,5 +547,319 @@ async function stopCronJobForUser(valorant_puuid) {
     }
   } catch (error) {
     console.error(`Error stopping cron job for user ${valorant_puuid}:`, error);
+  }
+}
+
+async function startValorantCronJob(db, gameId) {
+  const user = await db.collection("users").findOne({ valorant_puuid: gameId });
+  const startvalorantcronjob = new Task("Valorant User Data fetch Task", () => {
+    const apiUrl = `https://api.henrikdev.xyz/valorant/v3/by-puuid/matches/ap/${encodeURIComponent(
+      gameId
+    )}?size=1`;
+    axios
+      .get(apiUrl, ValorantConfig)
+      .then((response) => {
+        const matchData = response.data.data[0];
+        if (matchData?.metadata?.matchid) {
+          const matchId = matchData.metadata.matchid;
+          const currentDate = new Date();
+          const currentUTCOffset = currentDate.getTimezoneOffset();
+          const currentIndianTime = new Date(
+            currentDate.getTime() + (5 * 60 + 30 + currentUTCOffset) * 60 * 1000
+          );
+          db.collection("valorant_match_history")
+            .findOne({ matchId })
+            .then((existingMatch) => {
+              if (!existingMatch) {
+                const bulkInsert = db
+                  .collection("valorant_match_history")
+                  .initializeUnorderedBulkOp();
+                bulkInsert.insert({
+                  userId: user._id,
+                  matchId: matchData.metadata.matchid,
+                  createdAt: currentIndianTime.getTime(),
+                  matchData: matchData,
+                });
+                bulkInsert.execute().catch((error) => {
+                  console.error("Error executing bulk insert:", error);
+                });
+              }
+            })
+            .catch((error) => {
+              console.error("Error finding match:", error);
+            });
+        }
+      })
+      .catch((error) => {
+        console.error("Error getting match data:", error);
+      });
+  });
+
+  try {
+    const job = new SimpleIntervalJob(
+      {
+        minutes: 2,
+        runImmediately: true,
+      },
+      startvalorantcronjob,
+      {
+        id: gameId,
+        preventOverrun: true,
+      }
+    );
+
+    scheduler.addSimpleIntervalJob(job);
+
+    const { db } = await connectToDatabase();
+    await db.collection("valorant_cron_jobs").updateOne(
+      {
+        userId: user._id,
+      },
+      {
+        $set: {
+          cronjobid: gameId,
+          userId: user._id,
+        },
+      },
+      { upsert: true }
+    );
+  } catch (error) {
+    console.error(
+      `Error saving cron job for user ${gameId} to MongoDB:`,
+      error
+    );
+  }
+}
+
+async function startClashRoyalCronJob(db, gameId) {
+  const user = await db
+    .collection("users")
+    .findOne({ clash_of_royal_tag: gameId });
+  const startCRcronjob = new Task("Clash Royal User Data fetch Task", () => {
+    (async () => {
+      try {
+        const apiUrl = `https://${CRAPI}/v1/players/${encodeURIComponent(
+          gameId
+        )}/battlelog`;
+        const response = await axios.get(apiUrl, config);
+        const matchData = response.data[0];
+        const currentDate = new Date();
+        const currentUTCOffset = currentDate.getTimezoneOffset();
+        const currentIndianTime = new Date(
+          currentDate.getTime() + (5 * 60 + 30 + currentUTCOffset) * 60 * 1000
+        );
+
+        if (matchData?.battleTime) {
+          const battleTime = matchData.battleTime;
+          const existingMatch = await db
+            .collection("clash_royal_match_history")
+            .findOne({ battleTime });
+
+          if (!existingMatch) {
+            const bulkInsert = db
+              .collection("clash_royal_match_history")
+              .initializeUnorderedBulkOp();
+            bulkInsert.insert({
+              userId: user._id,
+              battleTime: matchData.battleTime,
+              createdAt: currentIndianTime.getTime(),
+              matchData: matchData,
+            });
+            await bulkInsert.execute();
+          }
+        }
+      } catch (error) {
+        console.error("Error occurred:", error);
+      }
+    })();
+  });
+  try {
+    const job = new SimpleIntervalJob(
+      {
+        minutes: 2,
+        runImmediately: true,
+      },
+      startCRcronjob,
+      {
+        id: gameId,
+        preventOverrun: true,
+      }
+    );
+
+    scheduler.addSimpleIntervalJob(job);
+
+    const { db } = await connectToDatabase();
+    await db.collection("clash_royal_cron_jobs").updateOne(
+      {
+        userId: user._id,
+      },
+      {
+        $set: {
+          cronjobid: gameId,
+          userId: user._id,
+        },
+      },
+      { upsert: true }
+    );
+  } catch (error) {
+    console.error(
+      `Error saving cron job for user ${gameId} to MongoDB:`,
+      error
+    );
+  }
+}
+
+async function startClashOfClanCronJob(db, gameId) {
+  const user = await db
+    .collection("users")
+    .findOne({ clash_of_clan_tag: gameId });
+  const userId = user._id;
+  const startCOCcronjob = new Task("Clash Of Clan User Data fetch Task", () => {
+    (async () => {
+      try {
+        const apiUrl = `https://${COCAPI}/v1/players/${encodeURIComponent(
+          gameId
+        )}`;
+        const response = await axios.get(apiUrl, COCconfig);
+        const matchData = response.data;
+        const currentDate = new Date();
+        const currentUTCOffset = currentDate.getTimezoneOffset();
+        const currentIndianTime = new Date(
+          currentDate.getTime() + (5 * 60 + 30 + currentUTCOffset) * 60 * 1000
+        );
+
+        if (matchData?.trophies) {
+          const trophies = matchData.trophies;
+          const existingMatch = await db
+            .collection("clash_of_clan_match_history")
+            .findOne({ trophies, userId });
+
+          if (!existingMatch) {
+            const bulkInsert = db
+              .collection("clash_of_clan_match_history")
+              .initializeUnorderedBulkOp();
+            bulkInsert.insert({
+              userId: user._id,
+              trophies: matchData.trophies,
+              createdAt: currentIndianTime.getTime(),
+              matchData: matchData,
+            });
+            await bulkInsert.execute();
+          }
+        }
+      } catch (error) {
+        console.error("Error occurred:", error);
+      }
+    })();
+  });
+
+  try {
+    const job = new SimpleIntervalJob(
+      {
+        minutes: 2,
+        runImmediately: true,
+      },
+      startCOCcronjob,
+      {
+        id: gameId,
+        preventOverrun: true,
+      }
+    );
+
+    scheduler.addSimpleIntervalJob(job);
+
+    const { db } = await connectToDatabase();
+    await db.collection("clash_of_clan_cron_jobs").updateOne(
+      {
+        userId: user._id,
+      },
+      {
+        $set: {
+          cronjobid: gameId,
+          userId: user._id,
+        },
+      },
+      { upsert: true }
+    );
+  } catch (error) {
+    console.error(
+      `Error saving cron job for user ${gameId} to MongoDB:`,
+      error
+    );
+  }
+}
+
+async function startBrawlStarsCronJob(db, gameId) {
+  const user = await db
+    .collection("users")
+    .findOne({ brawl_stars_tag: gameId });
+  const startBScronjob = new Task("Brawl Stars User Data fetch Task", () => {
+    (async () => {
+      try {
+        const apiUrl = `https://${BSAPI}/v1/players/${encodeURIComponent(
+          gameId
+        )}/battlelog`;
+        const response = await axios.get(apiUrl, BSconfig);
+        const matchData = response.data.items?.[0];
+        const battleTime = matchData?.battleTime;
+        const currentDate = new Date();
+        const currentUTCOffset = currentDate.getTimezoneOffset();
+        const currentIndianTime = new Date(
+          currentDate.getTime() + (5 * 60 + 30 + currentUTCOffset) * 60 * 1000
+        );
+        const existingMatch = await db
+          .collection("brawl_stars_match_history")
+          .findOne({ battleTime });
+        if (!existingMatch) {
+          const bulkInsert = db
+            .collection("brawl_stars_match_history")
+            .initializeUnorderedBulkOp();
+          bulkInsert.insert({
+            userId: user._id,
+            battleTime: matchData?.battleTime,
+            createdAt: currentIndianTime.getTime(),
+            matchData: matchData,
+          });
+          await bulkInsert.execute();
+        }
+      } catch (error) {
+        console.error("Error occurred:", error);
+      }
+    })();
+  });
+
+  try {
+    const job = new SimpleIntervalJob(
+      {
+        minutes: 2,
+        runImmediately: true,
+      },
+      startBScronjob,
+      {
+        id: gameId,
+        preventOverrun: true,
+      }
+    );
+
+    scheduler.addSimpleIntervalJob(job);
+
+    const { db } = await connectToDatabase();
+    await db.collection("brawl_stars_cron_jobs").updateOne(
+      {
+        userId: user._id,
+      },
+      {
+        $set: {
+          cronjobid: gameId,
+          userId: user._id,
+        },
+      },
+      { upsert: true }
+    );
+  } catch (error) {
+    console.error(
+      `Error saving cron job for user ${gameId} to MongoDB:`,
+      error
+    );
   }
 }
