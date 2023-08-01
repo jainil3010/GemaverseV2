@@ -1,4 +1,3 @@
-/* eslint-disable import/no-anonymous-default-export */
 import { ObjectId } from "mongodb";
 import { connectToDatabase } from "../../utils/mongodb";
 let CronJob = require("cron").CronJob;
@@ -7,7 +6,7 @@ const Type = ["Easy", "Medium", "Hard"];
 const Game = ["Valorant", "Brawl Stars", "Clash of Clan", "Clash Royal"];
 const Duration = ["Daily", "Week", "Month"];
 
-export default async (req, res) => {
+const handleRequests = async (req, res) => {
   const { method } = req;
 
   switch (method) {
@@ -20,6 +19,8 @@ export default async (req, res) => {
   }
 };
 
+export default handleRequests;
+
 const handleGetRequests = async (req, res) => {
   const { query } = req;
 
@@ -31,6 +32,7 @@ const handleGetRequests = async (req, res) => {
     getvalorantcommunitychallenges: handleGetValorantCommunityChallenge,
     getchallengedata: handleGetChallengeData,
     getparticipatedata: handleParticipateData,
+    forstopcommunitychallenge: handleForStopCommunityChallenge,
   };
 
   const handler = actionHandlers[query.action];
@@ -254,111 +256,6 @@ const handleGetValorantCommunityChallenge = async (req, res) => {
   }
 };
 
-const handleChallengeDeactivate = async (req, res) => {
-  try {
-    const { body } = req;
-    const { id, ...updateData } = body;
-
-    const { db } = await connectToDatabase();
-
-    const updatedUser = await db
-      .collection("users")
-      .findOneAndUpdate(
-        { _id: new ObjectId(id) },
-        { $set: updateData },
-        { returnOriginal: false }
-      );
-
-    return res.status(200).json(updatedUser.value);
-  } catch (err) {
-    return res.status(500).json({ error: err.message || "There is an error" });
-  }
-};
-
-const handleChallengeActivateV2 = async (req, res) => {
-  try {
-    const { body } = req;
-    const { id, ...updateData } = body;
-
-    const { db } = await connectToDatabase();
-
-    const updatedUser = await db
-      .collection("users")
-      .findOneAndUpdate(
-        { _id: new ObjectId(id) },
-        { $set: updateData },
-        { returnOriginal: false }
-      )
-      .populate("Challenge");
-
-    return res.status(200).json(updatedUser.value);
-  } catch (err) {
-    return res.status(500).json({ error: err.message || "There is an error" });
-  }
-};
-
-const handleUpdateLevelAndXP = async (req, res) => {
-  try {
-    const { body } = req;
-    const { id, ...updateData } = body;
-
-    const { db } = await connectToDatabase();
-
-    let updatedUser = await db
-      .collection("users")
-      .findOne({ _id: new ObjectId(id) });
-
-    const xp =
-      (updatedUser?.XP || 0) + parseInt(updatedUser.Challenge[0].XP, 10);
-
-    const GGCoin =
-      (updatedUser?.GGCoin || 0) + parseInt(updatedUser.Challenge[0].Coin, 10);
-
-    const challengeHistoryData = {
-      UserId: id,
-      ChallengeId: updatedUser.ChallengeActivate,
-    };
-
-    await db.collection("challengehistory").insertOne(challengeHistoryData);
-
-    if (xp >= 500) {
-      const diff = xp - 500;
-      const level = (updatedUser?.Level || 1) + 1;
-
-      updatedUser = await db.collection("users").findOneAndUpdate(
-        { _id: new ObjectId(id) },
-        {
-          $set: {
-            XP: diff,
-            Level: level,
-            GGCoin: GGCoin,
-            ChallengeActivate: null,
-            ChallengeOngoing: false,
-          },
-        },
-        { returnOriginal: false }
-      );
-    } else {
-      updatedUser = await db.collection("users").findOneAndUpdate(
-        { _id: new ObjectId(id) },
-        {
-          $set: {
-            XP: xp,
-            GGCoin: GGCoin,
-            ChallengeActivate: null,
-            ChallengeOngoing: false,
-          },
-        },
-        { returnOriginal: false }
-      );
-    }
-
-    return res.status(200).json(updatedUser.value);
-  } catch (err) {
-    return res.status(500).json({ error: err.message || "There is an error" });
-  }
-};
-
 const handleCheckCompleteTodayChallenge = async (req, res) => {
   try {
     const { query } = req;
@@ -395,4 +292,64 @@ const handleCheckCompleteTodayChallenge = async (req, res) => {
   } catch (err) {
     return res.status(500).json({ error: err.message || "There is an error" });
   }
+};
+
+const handleForStopCommunityChallenge = async (req, res) => {
+  try {
+    const { db } = await connectToDatabase();
+    for (const game of Game) {
+      let CommunityParticipants = [];
+      CommunityParticipants = await db
+        .collection("participants_pivot")
+        .aggregate([
+          {
+            $match: {
+              duration: "Daily",
+              game: game,
+            },
+          },
+          {
+            $sort: {
+              points: -1,
+            },
+          },
+        ])
+        .toArray();
+      console.log(CommunityParticipants);
+      //check the logic
+      if (CommunityParticipants.length !== 0) {
+        const top6Participants = CommunityParticipants.slice(0, 6);
+        const tokensArray = [500, 300, 100, 50, 30, 20];
+        const promises = top6Participants.map((participants_pivot, index) => {
+          // Add tokens to each participant
+          participants_pivot.tokensAwarded = tokensArray[index];
+
+          return db.collection("users").updateOne(
+            { _id: new ObjectId(participants_pivot.userId) }, // filter
+            { $inc: { tokens: tokensArray[index] } } // update
+          );
+        });
+        await Promise.all(promises);
+        const challengeHistoryDocuments = CommunityParticipants.map(
+          (participant) => {
+            return {
+              ...participant,
+              _id: new ObjectId(),
+            };
+          }
+        );
+        await db
+          .collection("challengehistories")
+          .insertMany(challengeHistoryDocuments);
+      }
+    }
+    await db.collection("participants_pivot").deleteMany({ duration: "Daily" });
+    await db
+      .collection("runningcommunitychallenges")
+      .deleteMany({ Duration: "Daily" });
+  } catch (error) {
+    console.log(error);
+    res.status(500).send(error);
+  }
+  res.status(200).send("Done");
 };

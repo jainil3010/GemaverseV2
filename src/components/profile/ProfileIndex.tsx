@@ -49,7 +49,7 @@ const ProfileIndex = () => {
         if (response.ok) {
           const data = await response.json();
           setUserData(data);
-          setTokenUsage(data.TotalToken - data.Token);
+          setTokenUsage(data.totalTokens - data.tokens);
         } else {
           console.error("Error fetching users data:", response.status);
         }
@@ -283,7 +283,7 @@ const ProfileIndex = () => {
                         TOKENS
                       </p>
                       <p className=" blackBoxFont text-7xl ">
-                        {userData?.Token}
+                        {userData?.tokens}
                       </p>
                     </div>
                   </div>
@@ -442,14 +442,14 @@ const ProfileIndex = () => {
                       <div className="flex items-center gap-6 flex-col">
                         <p>Current</p>
                         <p className="blackBoxFont md:text-7xl text-4xl">
-                          {userData?.Token}
+                          {userData?.tokens}
                         </p>
                       </div>
 
                       <div className="flex items-center gap-6 flex-col">
                         <p>Total</p>
                         <p className="blackBoxFont md:text-7xl text-4xl">
-                          {userData?.TotalToken}
+                          {userData?.totalTokens}
                         </p>
                       </div>
 
@@ -526,8 +526,8 @@ const ProfileIndex = () => {
               <div className=" w-[100%] h-[21rem] md:h-[20rem] bg-[#43E5F1] border-[#43E5F1] border-[1px] flex justify-center items-center custom-shapeMobile challengeHistory-shape">
                 <div className="w-[100%] h-[100%] custom-shapeMobile2 challengeHistory-shape2 text-white bg-[#060709] opacity-[99]">
                   <div className="flex flex-col items-center gap-2 lg:mt-12 mt-14">
-                    {UserLastFiveData?.map((item: any, index: number) => {
-                      return (
+                    {UserLastFiveData?.length > 0 ? (
+                      UserLastFiveData.map((item: any, index: number) => (
                         <div
                           onClick={() => {
                             router.push({
@@ -545,8 +545,10 @@ const ProfileIndex = () => {
                             </span>
                           </div>
                         </div>
-                      );
-                    })}
+                      ))
+                    ) : (
+                      <p>No Data Available</p>
+                    )}
                   </div>
 
                   {/* <div className="flex justify-center items-center gap-7 mt-6 ">

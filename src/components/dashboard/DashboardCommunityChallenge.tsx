@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useCallback } from "react";
 import valorant from "../../assets/CHchallengeVallorant.png";
 import Image, { StaticImageData } from "next/image";
 import tokens from "../../assets/solochallengeCoin.svg";
@@ -151,21 +151,23 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
     }
   };
 
-  const fetchParticipateData = async () => {
-    try {
-      const response = await fetch(
-        `api/user?action=getparticipatedata&userId=${userdata._id}`
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setParticipateData(data);
-      } else {
-        console.error("Error fetching challenges:", response.status);
+  const fetchParticipateData = useCallback(async () => {
+    if (userdata !== undefined) {
+      try {
+        const response = await fetch(
+          `api/user?action=getparticipatedata&userId=${userdata._id}`
+        );
+        if (response.ok) {
+          const data = await response.json();
+          setParticipateData(data);
+        } else {
+          console.error("Error fetching challenges:", response.status);
+        }
+      } catch (error) {
+        console.error("Error fetching Participate data:", error);
       }
-    } catch (error) {
-      console.error("Error fetching Participate data:", error);
     }
-  };
+  }, [userdata]);
 
   const fetchUserValorantData = async () => {
     try {
@@ -384,7 +386,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
   useEffect(() => {
     setUserData(userdata);
     fetchParticipateData();
-  }, [userdata]);
+  }, [userdata, fetchParticipateData]);
 
   useEffect(() => {
     fetchChallenges();

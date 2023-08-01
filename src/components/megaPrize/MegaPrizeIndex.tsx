@@ -1,9 +1,8 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import UserProfile from "../../assets/megaPrizeUserIon.png";
 import diamondPremium from "../../assets/megaPrizePremium.svg"
 import { AiFillStar } from "react-icons/ai"
-import { useState } from 'react';
 import { useRouter } from 'next/router';
 
 type challendDataType = {
@@ -18,7 +17,6 @@ const MegaPrizeIndex = () => {
     const router = useRouter();
 
     useEffect(() => {
-        console.log(router.query.Id)
     }, [router.query]);
 
     const megaChallengeData: challendDataType = [
