@@ -6,8 +6,8 @@ const Game = ["Valorant", "Brawl Stars", "Clash Royal"];
 
 const handleRequest = async (req, res) => {
   const dailyjob = new CronJob(
-    // "0 0 0 * * *",
-    "*/30 * * * * *", //Testing
+    "0 0 0 * * *",
+    // "*/30 * * * * *", //Testing
     async () => {
       try {
         const { db } = await connectToDatabase();
