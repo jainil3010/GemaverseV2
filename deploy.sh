@@ -4,6 +4,7 @@
 cd GemaverseV2
 
 # Pull the latest changes from the GitHub repository
+git stash
 git pull origin main
 
 # Install project dependencies
