@@ -5,6 +5,7 @@ import Image from "next/image";
 import discord from "../../assets/discorLoginDashboard.svg";
 import riotId from "../../assets/riotDashboardLogin.svg";
 import { useSession } from "next-auth/react";
+import Link from "next/link";
 
 const SettingsIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -30,6 +31,7 @@ const SettingsIndex = () => {
         if (response.ok) {
           const data = await response.json();
           setUserData(data);
+          console.log(data.valorant_name);
         } else {
           console.error("Error fetching users data:", response.status);
         }
@@ -39,6 +41,27 @@ const SettingsIndex = () => {
     };
     fetchUserData();
   }, [API_BASE_URL, emailParam, sessionStatus]);
+
+  const handleSave = async () => {
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/user?action=updateuser&email=${encodeURIComponent(
+          emailParam
+        )}&name=${encodeURIComponent(userName)}&phone=${encodeURIComponent(
+          phoneNumber
+        )}`,
+        { method: "PUT" }
+      );
+      if (response.ok) {
+        const data = await response.json();
+        console.log(data);
+      } else {
+        console.error("Error fetching users data:", response.status);
+      }
+    } catch (error) {
+      console.error("Error fetching users data:", error);
+    }
+  };
 
   return (
     <div className="text-white relative left-2">
@@ -92,13 +115,18 @@ const SettingsIndex = () => {
               pattern="[0-9]{3} [0-9]{3} [0-9]{4}"
               maxLength={12}
               className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
-              value={phoneNumber}
+              value={userData?.phone}
               onChange={(e: any) => setPhoneNumber(e.target.value)}
               placeholder="+91 8989898989"
             />
           </div>
           <br />
           <br />
+          <div className="flex justify-center  md:gap-16 gap-4 w-full items-center">
+            <button className="blueButton w-36" onClick={() => handleSave()}>
+              Save{" "}
+            </button>
+          </div>
           <br />
           {/* <p className='text-xl text-gray-400 mb-3 tracking-[0.17em] uppercase font-bold'>Subscription</p>
                     <div className='settingsHorizontalDivider mb-8'></div>
@@ -123,10 +151,12 @@ const SettingsIndex = () => {
           <p className="text-xl text-white mt-4 mb-5 uppercase tracking-[0.17em]">
             discord
           </p>
-          <div className="flex cursor-pointer w-[90%] items-center mb-4 settingsSocialsButton mr-2 md:mr-0">
-            <p>Connect</p>
-            <Image src={discord} alt="" quality={100} />
-          </div>
+          <Link href={"https://discord.gg/Jzed6pEmYz"} target={"_blank"}>
+            <div className="flex cursor-pointer w-[90%] items-center mb-4 settingsSocialsButton mr-2 md:mr-0">
+              <p>Connect</p>
+              <Image src={discord} alt="" quality={100} />
+            </div>
+          </Link>
           <br />
           <p className=" uppercase text-xl mb-2 text-gray-400 mt-2 tracking-[0.17em] font-bold">
             GAME ACCOUNT
@@ -136,26 +166,27 @@ const SettingsIndex = () => {
             Riot
           </p>
           <div className="flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0">
-            <p>Connected with boogeyman </p>
+            {userData?.valorant_name === undefined ? (
+              <p>Connect with Riot</p>
+            ) : (
+              <p>Connected with {userData?.valorant_name} </p>
+            )}
             <Image src={riotId} alt="" quality={100} />
           </div>
           <br />
-          <div className="settingsHorizontalDivider mb-5"></div>
-          <p className="text-xl text-white mb-3 uppercase tracking-[0.17em]">
-            Clash of Clan
-          </p>
-          <div className="flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0">
-            <p>Connected with boogeyman </p>
-            <Image src={riotId} alt="" quality={100} />
-          </div>
-          <br />
+
           <div className="settingsHorizontalDivider mb-5"></div>
           <p className="text-xl text-white mb-3 uppercase tracking-[0.17em]">
             Clash of Royal
           </p>
           <div className="flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0">
-            <p>Connected with boogeyman </p>
-            <Image src={riotId} alt="" quality={100} />
+            {userData?.clash_of_royal_name === undefined ? (
+              <p>Connect with Clash of Royal</p>
+            ) : (
+              <p>Connected with {userData?.clash_of_royal_name} </p>
+            )}
+
+            {/* <Image src={riotId} alt="" quality={100} /> */}
           </div>
           <br />
           <div className="settingsHorizontalDivider mb-5"></div>
@@ -163,8 +194,12 @@ const SettingsIndex = () => {
             Brawl Star
           </p>
           <div className="flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0">
-            <p>Connected with boogeyman </p>
-            <Image src={riotId} alt="" quality={100} />
+            {userData?.brawl_stars_name === undefined ? (
+              <p>Connect with Brawl Star</p>
+            ) : (
+              <p>Connected with {userData?.brawl_stars_name} </p>
+            )}
+            {/* <Image src={riotId} alt="" quality={100} /> */}
           </div>
           <br />
           <br />

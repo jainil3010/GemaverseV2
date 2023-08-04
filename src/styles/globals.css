@@ -5,7 +5,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
 * {
@@ -2118,7 +2117,7 @@ body {
       /* bottom-right 2 */
       0 100%);
   position: relative;
-  top: 0.4rem;
+  top: 3.4rem;
   left: -0.25em;
 }
 
@@ -2348,13 +2347,18 @@ body {
   left: -0.01rem;
 }
 
+.MarketPlaceCardTitle{
+  position: relative;
+  top: 3.4rem;
+}
+
 /*  DDASHBOARD MARKET PLACE END   */
 
 /* DDASHBOARD  INVENTORY START   */
 
 
 .imageContainer {
-  background-color: linear-gradient(180deg, rgb(1 255 157 / 0%) 0% #000000 79.48%);
+  background-image: linear-gradient(180deg, rgb(1 255 157 / 0%) 0% #000000 79.48%);
 
 }
 
@@ -2409,7 +2413,7 @@ body {
 
   position: relative;
   left: -0.25rem;
-  top: 0.4rem;
+  top: 3.4rem;
 }
 
 
@@ -2538,7 +2542,14 @@ body {
 
 
 /*  STATS START    */
+.comingsoontxt{
+  font-size: xxx-large;
+  left: 40%;
+  color: white;
+  top: 45%;
+  position: fixed;
 
+}
 .StatsIndexIndivitualActiveNav {
   background: linear-gradient(5.74deg, #2C98EB -28.8%, #000000 115.33%);
 }

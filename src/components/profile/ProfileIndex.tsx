@@ -30,6 +30,7 @@ const ProfileIndex = () => {
   const [UserStats, setUserStats] = useState<any>();
   const [UserLastFiveData, setUserLastFiveData] = useState<any>();
   const [UserLastFiveKillData, setUserLastFiveKillData] = useState<any>();
+  const [ChallengeHistory, setChallengeHistory] = useState<any>();
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -68,6 +69,7 @@ const ProfileIndex = () => {
         if (response.ok) {
           const data = await response.json();
           setUserStats(data);
+          console.log(data.acs);
         } else {
           console.error("Error fetching users stats:", response.status);
         }
@@ -112,10 +114,29 @@ const ProfileIndex = () => {
       }
     };
 
+    const fetchUserChallengeHistory = async () => {
+      try {
+        const response = await fetch(
+          `${API_BASE_URL}/user?action=getchallengehistory&email=${encodeURIComponent(
+            emailParam
+          )}`
+        );
+        if (response.ok) {
+          const data = await response.json();
+          console.log(data, "challenge history data");
+          setChallengeHistory(data);
+        } else {
+          console.error("Error fetching users challenge:", response.status);
+        }
+      } catch (error) {
+        console.error("Error fetching users challenge data:", error);
+      }
+    };
     fetchUserData();
     fetchUserStats();
     fetchUserLastFiveData();
     fetchUserLastFiveKillData();
+    fetchUserChallengeHistory();
   }, [API_BASE_URL, emailParam, sessionStatus]);
 
   useEffect(() => {
@@ -211,42 +232,12 @@ const ProfileIndex = () => {
     },
   ];
 
-  const megaChallengeData: challendDataType = [
-    {
-      id: 1,
-      title: "daily hard challenge", //  vandal (uppercase) rest all capitalize
-      points: 100,
-      day: 10,
-      month: 5,
-      year: 2023,
-    },
-
-    {
-      id: 2,
-      title: "community challenge", //  vandal (uppercase) rest all capitalize
-      points: 100,
-      day: 10,
-      month: 5,
-      year: 2023,
-    },
-
-    {
-      id: 3,
-      title: "daily medium challenge", //  vandal (uppercase) rest all capitalize
-      points: 100,
-      day: 10,
-      month: 5,
-      year: 2023,
-    },
-    {
-      id: 4,
-      title: "daily medium challenge", //  vandal (uppercase) rest all capitalize
-      points: 100,
-      day: 10,
-      month: 5,
-      year: 2023,
-    },
-  ];
+  const handleclick = async () => {
+    router.push({
+      pathname: "/dashboard/Communitychallenge",
+      query: { Id: userData._id },
+    });
+  };
 
   return (
     <div>
@@ -480,34 +471,41 @@ const ProfileIndex = () => {
               <div className=" w-[100%] h-[21rem] md:h-[20rem] bg-[#43E5F1] border-[#43E5F1] border-[1px] flex justify-center items-center custom-shapeMobile challengeHistory-shape">
                 <div className="w-[100%] h-[100%] custom-shapeMobile2 challengeHistory-shape2 text-white bg-[#060709] opacity-[99]">
                   <div className="flex flex-col items-center gap-4 lg:mt-12 mt-14">
-                    {megaChallengeData.map((item) => {
-                      return (
-                        <div
-                          className="flex  h-12 justify-evenly items-center megaChallengeIndivitualRow text-white"
-                          key={item.id}
-                        >
-                          <p className="text-sm md:text-base"> {item.id} </p>
-                          <div className="flex items-center font-light text-gray-500 text-xs md:text-base">
-                            <span>{item.day}</span>/<span>{item.month} </span>/
-                            <span> {item.year} </span>
-                          </div>
-                          <Link href={"/dashboard/Megaprize"}>
+                    {ChallengeHistory?.length > 0 ? (
+                      ChallengeHistory.map((item: any, index: number) => {
+                        return (
+                          <div
+                            className="flex  h-12 justify-evenly items-center megaChallengeIndivitualRow text-white"
+                            onClick={() => {
+                              router.push({
+                                pathname: "/dashboard/Communitychallenge",
+                                query: { Id: item._id },
+                              });
+                            }}
+                            key={item._id}
+                          >
+                            <p className="text-sm md:text-base"> {++index} </p>
+                            <div className="flex items-center font-light text-gray-500 text-xs md:text-base">
+                              <span> {item.createdAt} </span>
+                            </div>
                             <p className=" uppercase  text-xs md:text-base">
-                              {item.title}
+                              {item.game}
                             </p>
-                          </Link>
-                          <div className="flex flex-col items-center">
-                            <p className="text-yellow-400 text-xs md:text-base">
-                              {item.points}
-                            </p>
-                            <p className=" text-[10px] text-[#555454]">
-                              {" "}
-                              TOKENS EARNED{" "}
-                            </p>
+                            <div className="flex flex-col items-center">
+                              <p className="text-yellow-400 text-xs md:text-base">
+                                {item.tokensAwarded}
+                              </p>
+                              <p className=" text-[10px] text-[#555454]">
+                                {" "}
+                                TOKENS EARNED{" "}
+                              </p>
+                            </div>
                           </div>
-                        </div>
-                      );
-                    })}
+                        );
+                      })
+                    ) : (
+                      <p>No Data Available</p>
+                    )}
                   </div>
                 </div>
               </div>

@@ -684,7 +684,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
         })}
       </div>
 
-      {/*  authenticate with modal */}
+      {/*  authenticate modal */}
 
       <div className="relative top-16">
         <Modal isOpen={authModel} onClose={closeAuthModel}>

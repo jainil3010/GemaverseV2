@@ -2,7 +2,7 @@ const { connectToDatabase } = require("../../../utils/mongodb");
 let CronJob = require("cron").CronJob;
 
 const Type = ["Easy", "Medium", "Hard"];
-const Game = ["Valorant", "Brawl Stars", "Clash of Clan", "Clash Royal"];
+const Game = ["Valorant", "Brawl Stars", "Clash Royal"];
 
 const handleRequest = async (req, res) => {
   const dailyjob = new CronJob(
