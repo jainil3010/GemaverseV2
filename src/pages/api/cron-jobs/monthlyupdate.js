@@ -107,3 +107,5 @@ const handleRequest = async (req, res) => {
   dailyjob.start();
   return res.status(200).json({ message: dailyjob.nextDates(1)[0]?.ts });
 };
+
+export default handleRequest;
