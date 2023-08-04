@@ -79,6 +79,7 @@ const handlePutRequests = async (req, res) => {
     putuserdata: handlePutUserData,
     activatechallenge: handleActivateChallenge,
     activatecommunitychallenge: handleActivateCommunityChallenge,
+    updateuser: handleUpdateUser,
   };
   const handler = actionHandlers[query.action];
   if (handler) {
@@ -361,34 +362,49 @@ const handleUserStatsData = async (req, res) => {
   let matches = 0;
   let win = 0;
   let acs = 0;
-  UserValorantData.map((document) => {
-    let userValorantData = document.matchData.players.all_players.find(
-      (player) => player.puuid === UserData.valorant_puuid
-    );
-    const userteam = userValorantData.team.toLowerCase();
-    if (document.matchData.teams[userteam].has_won) {
-      win += 1;
-    }
-    matches += 1;
-    kills += userValorantData.stats.kills;
-    deaths += userValorantData.stats.deaths;
-    assists += userValorantData.stats.assists;
-    kdRatio += kills / deaths;
-    headshot += userValorantData.stats.headshots;
-    acs += userValorantData.stats.score;
-  });
+  let loss = 0;
+  if (UserValorantData.length <= 0) {
+    return res.status(200).json({
+      kills: 0,
+      deaths: 0,
+      assists: 0,
+      kdRatio: 0,
+      headshot: 0,
+      matches: 0,
+      win: win,
+      acs: 0,
+      loss: 0,
+    });
+  } else {
+    UserValorantData.map((document) => {
+      let userValorantData = document.matchData.players.all_players.find(
+        (player) => player.puuid === UserData.valorant_puuid
+      );
+      const userteam = userValorantData.team.toLowerCase();
+      if (document.matchData.teams[userteam].has_won) {
+        win += 1;
+      }
+      matches += 1;
+      kills += userValorantData.stats.kills;
+      deaths += userValorantData.stats.deaths;
+      assists += userValorantData.stats.assists;
+      kdRatio += kills / deaths;
+      headshot += userValorantData.stats.headshots;
+      acs += userValorantData.stats.score;
+    });
 
-  return res.status(200).json({
-    kills: kills,
-    deaths: deaths,
-    assists: assists,
-    kdRatio: kdRatio / matches,
-    headshot: headshot,
-    matches: matches,
-    win: win,
-    acs: acs / matches,
-    loss: matches - win,
-  });
+    return res.status(200).json({
+      kills: kills,
+      deaths: deaths,
+      assists: assists,
+      kdRatio: kdRatio / matches,
+      headshot: headshot,
+      matches: matches,
+      win: win,
+      acs: acs / matches,
+      loss: matches - win,
+    });
+  }
 };
 
 const handleUserLastFiveData = async (req, res) => {
@@ -477,19 +493,38 @@ const handleParticipateData = async (req, res) => {
 
 const handleChallengeHistory = async (req, res) => {
   const { db } = await connectToDatabase();
-  const { userId } = req.query;
+  const { email } = req.query;
+
+  const UserData = await db.collection("users").findOne({ email });
+
   try {
     const UserChallengeHistory = await db
       .collection("challengehistories")
       .aggregate([
         {
           $match: {
-            userId: new ObjectId(userId),
+            userId: new ObjectId(UserData._id),
           },
         },
       ])
       .toArray();
     return res.status(200).json(UserChallengeHistory);
+  } catch (error) {
+    return res.status(500).json(error);
+  }
+};
+
+const handleUpdateUser = async (req, res) => {
+  const { db } = await connectToDatabase();
+
+  const filter = { email: req.query.email };
+  const update = { $set: { name: req.query.name, phone: req.query.phone } };
+  const options = { returnOriginal: true };
+  try {
+    const UserUpdated = await db
+      .collection("users")
+      .findOneAndUpdate(filter, update, options);
+    return res.status(200).json(UserUpdated);
   } catch (error) {
     return res.status(500).json(error);
   }

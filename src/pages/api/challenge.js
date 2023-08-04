@@ -3,7 +3,7 @@ import { connectToDatabase } from "../../utils/mongodb";
 let CronJob = require("cron").CronJob;
 
 const Type = ["Easy", "Medium", "Hard"];
-const Game = ["Valorant", "Brawl Stars", "Clash of Clan", "Clash Royal"];
+const Game = ["Valorant", "Brawl Stars", "Clash Royal"];
 const Duration = ["Daily", "Week", "Month"];
 
 const handleRequests = async (req, res) => {
@@ -28,7 +28,6 @@ const handleGetRequests = async (req, res) => {
     forupdatedailychallenge: handleForUpdateDailyChallenge,
     forupdatecommunitychallenge: handleForUpdateCommunityChallenge,
     getValorantChallenges: handleGetValorantChallenges,
-    completetoday: handleCheckCompleteTodayChallenge,
     getvalorantcommunitychallenges: handleGetValorantCommunityChallenge,
     getchallengedata: handleGetChallengeData,
     getparticipatedata: handleParticipateData,
@@ -146,7 +145,13 @@ const handleForUpdateCommunityChallenge = async (req, res) => {
     const { db } = await connectToDatabase();
     await db.collection("runningcommunitychallenges").deleteMany({});
     for (const duration of Duration) {
-      const promises = Game.map(async (i) => {
+      let gamesForThisDuration;
+      if (duration === "Daily") {
+        gamesForThisDuration = Game;
+      } else {
+        gamesForThisDuration = ["Valorant"];
+      }
+      const promises = gamesForThisDuration.map(async (i) => {
         const data = await db.collection("communitychallenges").aggregate([
           {
             $match: {
@@ -251,44 +256,6 @@ const handleGetValorantCommunityChallenge = async (req, res) => {
       ])
       .toArray();
     return res.status(200).json(communityChallenges);
-  } catch (err) {
-    return res.status(500).json({ error: err.message || "There is an error" });
-  }
-};
-
-const handleCheckCompleteTodayChallenge = async (req, res) => {
-  try {
-    const { query } = req;
-
-    const dateStart = new Date();
-
-    dateStart.setUTCFullYear(parseInt(new Date().getFullYear(), 10));
-    dateStart.setUTCMonth(parseInt(new Date().getMonth(), 10));
-    dateStart.setUTCDate(parseInt(new Date().getDate(), 10));
-    dateStart.setUTCHours(0, 0, 0);
-
-    const dateMax = new Date();
-
-    dateMax.setUTCFullYear(parseInt(new Date().getFullYear(), 10));
-    dateMax.setUTCMonth(parseInt(new Date().getMonth(), 10));
-    dateMax.setUTCDate(parseInt(new Date().getDate(), 10));
-    dateMax.setUTCHours(23, 59, 59);
-
-    const { db } = await connectToDatabase();
-
-    const checkChallenge = await db
-      .collection("challengehistory")
-      .aggregate([
-        {
-          $match: {
-            UserId: new ObjectId(query.UserId),
-            createdAt: { $gte: dateStart, $lte: dateMax },
-          },
-        },
-      ])
-      .toArray();
-
-    return res.status(200).json(checkChallenge);
   } catch (err) {
     return res.status(500).json({ error: err.message || "There is an error" });
   }
