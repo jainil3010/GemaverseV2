@@ -62,7 +62,9 @@ const handleRequest = async (req, res) => {
     const changeStream = collection.watch();
 
     // Listen for changes
-    changeStream.on("change", (change) => handleChange(db, change));
+    changeStream.on("change", (change) => {
+      handleChange(db, change);
+    });
 
     // Handle errors
     changeStream.on("error", (error) => {
