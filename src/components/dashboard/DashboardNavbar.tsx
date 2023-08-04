@@ -62,7 +62,7 @@ const DashboardNavbar = () => {
           </div>
         </div>
 
-        <div className="flex justify-end">
+        {/* <div className="flex justify-end">
           <div className="flex items-center gap-12 w-48 mt-4 justify-center">
             <Tooltip hasArrow placement={"bottom"} label="Login with Discord">
               <Image src={discord} alt="" className=" cursor-pointer" />
@@ -72,7 +72,7 @@ const DashboardNavbar = () => {
               <Image src={riotId} alt="" className=" cursor-pointer w-6" />
             </Tooltip>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );
