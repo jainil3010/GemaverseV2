@@ -23,7 +23,7 @@ type offersDataARRType = {
 
 const InventoryIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-  const { data: session, status: sessionStatus } = useSession();
+  const { data: session } = useSession();
   const emailParam = session?.user?.email || "";
   const [InventoryData, setInventoryData] = useState<any>();
   const [HandleInventoryDetail, setHandleInventoryDetail] = useState(false);
