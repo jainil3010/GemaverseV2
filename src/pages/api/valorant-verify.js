@@ -39,6 +39,7 @@ const updateChallengeProgress = async (
   ChallengeCompleted,
   ChallengeData
 ) => {
+  const { db } = await connectToDatabase();
   if (UserProgress >= ChallengeData.Amount) {
     const newToken = User.Token + ChallengeData.Token;
     const newXP = User.XP + ChallengeData.XP;
@@ -78,7 +79,7 @@ const updateChallengeProgress = async (
 
 const DailyChallengeVerify = async (User, fullDocument) => {
   const ChallengeCompleted = User.ChallengeCompleted || [];
-
+  const { db } = await connectToDatabase();
   const TodaysMidnight_Time = Math.floor(
     new Date().setHours(0, 0, 0, 0) / 1000
   );

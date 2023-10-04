@@ -3,6 +3,7 @@ import coins from "../../assets/solochallengeCoin.svg";
 import avatar from "../../assets/soloChallengeAvatar2.png";
 import Image from "next/image";
 import pinktri from "./../../assets/homePinkTri.svg";
+import win from "./../../assets/weapon1.jpg"
 import browwnTri from "./../../assets/homeBrownTri.svg";
 import { MdLock } from "react-icons/md";
 import {
@@ -346,7 +347,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                           </div>
                         </div>
                         <Image
-                          src={item.challengeImage}
+                          src={win}
                           alt=""
                           quality={100}
                           className="relative -top-16 w-40 h-[13rem]"
