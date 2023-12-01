@@ -1,19 +1,27 @@
-import DashboardIndex from '@/components/dashboard/DashboardIndex'
-import React from 'react'
-import RequireAuth from "../RequireAuth";
+import DashboardIndex from "@/components/dashboard/DashboardIndex";
+import React from "react";
+import { GetServerSideProps } from "next";
+import { checkServerSideAuth } from "@/utils/auth";
 
-const index = () => {
-  const session = RequireAuth();
+interface IndexPageProps {
+  authenticated: boolean;
+  user?: { [key: string]: any };
+}
 
-  if (!session) {
-    return <div>Redirecting...</div>;
+const IndexPage: React.FC<IndexPageProps> = ({ authenticated, user }) => {
+  if (!authenticated) {
+    return <div>Loading...</div>;
   }
 
   return (
     <div>
       <DashboardIndex />
     </div>
-  )
-}
+  );
+};
 
-export default index
+export const getServerSideProps: GetServerSideProps = async (context) => {
+  return await checkServerSideAuth(context);
+};
+
+export default IndexPage;

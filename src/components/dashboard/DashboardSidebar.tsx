@@ -51,19 +51,7 @@ const DashboardSidebar = () => {
   };
 
   function handleLogout() {
-    fetch("http://localhost:7000/auth/logout", {
-      method: "POST",
-      credentials: "include", // to include cookies
-    })
-      .then((res) => {
-        if (res.ok) {
-          // Redirect or perform any other action after logout
-          router.push("/");
-        } else {
-          console.error("Logout failed");
-        }
-      })
-      .catch((err) => console.error("Error logging out:", err));
+    window.location.href = "http://localhost:7000/auth/logout";
   }
 
   return (
@@ -668,7 +656,7 @@ const DashboardSidebar = () => {
                 </button>
                 <button
                   className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                  //   onClick={() => signOut().then((res) => router.push("/"))}
+                  // onClick={() => signOut().then((res) => router.push("/"))}
                   onClick={handleLogout}
                 >
                   Yes
