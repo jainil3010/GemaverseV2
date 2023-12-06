@@ -1,46 +1,18 @@
+// pages/api/auth/nextauth.ts
 import NextAuth from "next-auth";
-import CredentialsProvider from "next-auth/providers/credentials";
+import GoogleProvider from "next-auth/providers/google";
 
 export default NextAuth({
   providers: [
-    CredentialsProvider({
-      name: "Credentials",
-      credentials: {},
-      authorize: async (credentials, req) => {
-        console.log("here");
-        const res = await fetch("http://localhost:7000/auth/check-session", {
-          credentials: "include",
-          headers: {
-            Cookie: req.headers.cookie || "",
-          },
-        });
-
-        if (!res.ok) {
-          console.log("error from backend");
-          throw new Error("Authentication failed");
-        }
-        console.log(res, "data error");
-        const user = await res.json();
-
-        // Assuming your backend returns a user object on successful authentication
-        if (user) {
-          return user; // Return user object
-        } else {
-          return null; // Return null if authentication fails
-        }
-      },
+    GoogleProvider({
+      clientId:
+        "128827144197-6t1mjm9l5hale3pim7elntvgc6h21dhp.apps.googleusercontent.com",
+      clientSecret: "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",
     }),
+    // Add other providers as needed
   ],
-  callbacks: {
-    async session({ session, user }) {
-      console.log("hereee");
-      if (user) {
-        session.user = user;
-      }
-      return session;
-    },
-  },
-  // Add additional NextAuth configuration as needed
+  secret: process.env.SECRET,
+  // Optional: Add custom configurations
 });
 
 // import NextAuth from "next-auth";

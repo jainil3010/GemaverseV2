@@ -9,6 +9,7 @@ interface IndexPageProps {
 }
 
 const IndexPage: React.FC<IndexPageProps> = ({ authenticated, user }) => {
+  console.log(user, "userData");
   if (!authenticated) {
     return <div>Loading...</div>;
   }

@@ -18,7 +18,7 @@ const truncateName = (name: string, maxLength: number) => {
 const DashboardNavbar = () => {
   // to get the First letter of the the user's name after login you can use "chartAt[0] to get the first letter and then replace it with ".k"
   const { data: session } = useSession();
-
+  console.log(session);
   const truncatedName = session?.user?.name
     ? truncateName(session.user.name, 12)
     : "";

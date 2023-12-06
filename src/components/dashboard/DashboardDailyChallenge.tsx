@@ -81,6 +81,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
       console.error("Error fetching challenges:", error);
     }
   };
+  
   const handleActivateClick = async (id: string) => {
     try {
       setIsLoading(true);
