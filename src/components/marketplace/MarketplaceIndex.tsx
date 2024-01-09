@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
+import { useRouter, NextRouter } from "next/router";
+
 import Image, { StaticImageData } from "next/image";
 import { BiFilter } from "react-icons/bi";
 import marketPlace1 from "../../assets/steam.png";
@@ -16,6 +18,7 @@ import {
   useDisclosure,
 } from "@chakra-ui/react";
 import { useSession } from "next-auth/react";
+import { emit } from "process";
 
 type offersDataARRType = {
   id: number;
@@ -27,6 +30,7 @@ type offersDataARRType = {
 };
 
 const MarketplaceIndex = () => {
+  const router: NextRouter = useRouter();
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const { data: session, status: sessionStatus } = useSession();
   const emailParam = session?.user?.email || "";
@@ -37,7 +41,7 @@ const MarketplaceIndex = () => {
   const fetchmarketplacedata = useCallback(async () => {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/market?action=getmarketplace`
+        `${API_BASE_URL}/market/getmarketplace`
       );
       if (response.ok) {
         const data = await response.json();
@@ -57,9 +61,7 @@ const MarketplaceIndex = () => {
   const handlePurchase = async () => {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/market?action=buyproduct&productId=${encodeURIComponent(
-          PurchasingId
-        )}&email=${encodeURIComponent(emailParam)}`,
+        `${API_BASE_URL}/market/buyproduct?productId=${encodeURIComponent(PurchasingId)}&email=${router.query.email}`,
         {
           method: "POST",
         }
