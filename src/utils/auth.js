@@ -1,4 +1,3 @@
-// utils/auth.js
 export async function checkServerSideAuth(context) {
   const res = await fetch("http://localhost:7000/auth/check-session", {
     credentials: "include",
@@ -18,5 +17,5 @@ export async function checkServerSideAuth(context) {
     };
   }
 
-  return { props: { authenticated: true, user: data.user || null } };
+  return { props: { authenticated: true, userId: data.userId || null } };
 }

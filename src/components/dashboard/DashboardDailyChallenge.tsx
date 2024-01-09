@@ -53,6 +53,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
       challengeImage: avatar,
     },
   ]);
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const [newDate, setnewDate] = useState([{ newDate: "1010101010" }]);
   const [isLoading, setIsLoading] = useState(false);
   const [UserData, setUserData] = useState<any>();
@@ -68,7 +69,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
   const fetchChallenges = async () => {
     try {
       const response = await fetch(
-        "api/challenge?action=getValorantChallenges"
+        `${API_BASE_URL}/challenge/getValorantChallenges`
       );
       if (response.ok) {
         const data = await response.json();
@@ -81,21 +82,20 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
       console.error("Error fetching challenges:", error);
     }
   };
-  
+
   const handleActivateClick = async (id: string) => {
     try {
       setIsLoading(true);
       if (UserData.ChallengeOngoing === null) {
         await fetch(
-          `api/user?action=activatechallenge&email=${encodeURIComponent(
+          `${API_BASE_URL}/user/activatechallenge?email=${encodeURIComponent(
             userdata.email
-          )}`,
+          )}&challengeId=${id}`,
           {
             method: "PUT",
             headers: {
               "Content-Type": "application/json",
             },
-            body: JSON.stringify(id),
           }
         )
           .then((response) => response.json())
@@ -159,7 +159,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
   const closeAuthVerifyModel = async () => {
     try {
       const response = await fetch(
-        `api/user?action=putuserdata&email=${encodeURIComponent(
+        `${API_BASE_URL}/user/putuserdata?email=${encodeURIComponent(
           userdata.email
         )}&game=Valorant`,
         {
@@ -205,6 +205,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
         <p className="text-lg font-semibold uppercase montestratFont soloChallengeHeader text-[#BFC6CC]">
           daily solo challenge
         </p>
+        <div className="dashboardDividerLine  w80percent mt-3 mb-7 hidden md:block"></div>
         <div>
           <span className="text-gray-400 text-sm">Reset in</span>{" "}
           <span className="text-sm text-red-600 font-semibold">

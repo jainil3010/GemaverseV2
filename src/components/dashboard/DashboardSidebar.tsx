@@ -32,9 +32,11 @@ import {
 import drawerCloseBtn from "../../assets/drawerCloseBtn.png";
 import { useRouter } from "next/router";
 import sidebarLogout from "../../assets/sidebarLogout.svg";
-import { signOut } from "next-auth/react";
+import { useDispatch } from "react-redux";
+import { clearUserId } from "../../utils/authSlice";
 
 const DashboardSidebar = () => {
+  const dispatch = useDispatch();
   const [tabState, setTabState] = useState("dashboard");
   const { isOpen, onOpen, onClose } = useDisclosure();
 
@@ -51,6 +53,7 @@ const DashboardSidebar = () => {
   };
 
   function handleLogout() {
+    dispatch(clearUserId());
     window.location.href = "http://localhost:7000/auth/logout";
   }
 

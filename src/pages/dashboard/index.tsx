@@ -2,16 +2,21 @@ import DashboardIndex from "@/components/dashboard/DashboardIndex";
 import React from "react";
 import { GetServerSideProps } from "next";
 import { checkServerSideAuth } from "@/utils/auth";
+import { useRouter } from "next/router";
+import { useDispatch } from "react-redux";
+import { setUserId } from "../../utils/authSlice";
 
 interface IndexPageProps {
   authenticated: boolean;
-  user?: { [key: string]: any };
+  userId: any;
 }
 
-const IndexPage: React.FC<IndexPageProps> = ({ authenticated, user }) => {
-  console.log(user, "userData");
+const IndexPage: React.FC<IndexPageProps> = ({ authenticated, userId }) => {
+  const router = useRouter();
+  const dispatch = useDispatch();
+  dispatch(setUserId(userId));
   if (!authenticated) {
-    return <div>Loading...</div>;
+    router.push("dashboard");
   }
 
   return (

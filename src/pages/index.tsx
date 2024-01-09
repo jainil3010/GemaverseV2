@@ -7,19 +7,39 @@ import HomePageMiddle2 from "@/components/homePage/HomePageMiddle2";
 import HomePageMiddle3 from "@/components/homePage/HomePageMiddle3";
 import HomeFooter from "@/components/homePage/HomeFooter";
 import Head from "next/head";
-import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
 
 export default function Home() {
   const router = useRouter();
-  const { data: session, status: sessionStatus } = useSession();
-  console.log(session, sessionStatus);
-  if (sessionStatus === "loading") {
-    // Render loading spinner or placeholder
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("http://localhost:7000/auth/get-user", {
+      method: "GET",
+      credentials: "include",
+    })
+      .then((response) => {
+        if (response.ok) {
+          return response.json();
+        }
+        throw new Error("Not authenticated");
+      })
+      .then((data) => {
+        setUser(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error("Error fetching user data:", error);
+      });
+  }, []);
+
+  if (loading) {
     return <div>Loading...</div>;
   }
 
-  if (session) {
+  if (user) {
     router.push("dashboard");
   } else {
     return (

@@ -138,7 +138,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
   const fetchChallenges = async () => {
     try {
       const response = await fetch(
-        "api/challenge?action=getvalorantcommunitychallenges"
+        "http://localhost:7000/challenge/getvalorantcommunitychallenges"
       );
       if (response.ok) {
         const data = await response.json();
@@ -155,7 +155,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
     if (userdata !== undefined) {
       try {
         const response = await fetch(
-          `api/user?action=getparticipatedata&userId=${userdata._id}`
+          `http://localhost:7000/user/getparticipatedata?userId=${userdata._id}`
         );
         if (response.ok) {
           const data = await response.json();
@@ -192,7 +192,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
   const fetchCOCUserData = async () => {
     try {
       const response = await fetch(
-        `api/user?action=getcocdata&mid=${encodeURIComponent(Mid)}`
+        `http://localhost:7000/user/getcocdata?mid=${encodeURIComponent(Mid)}`
       );
       const data = await response.json();
       setMobileGameUserData(data);
@@ -206,7 +206,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
   const fetchCRUserData = async () => {
     try {
       const response = await fetch(
-        `api/user?action=getcrdata&mid=${encodeURIComponent(Mid)}`
+        `http://localhost:7000/user/getcrdata?mid=${encodeURIComponent(Mid)}`
       );
       const data = await response.json();
       setMobileGameUserData(data);
@@ -220,7 +220,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
   const fetchBSUserData = async () => {
     try {
       const response = await fetch(
-        `api/user?action=getbsdata&mid=${encodeURIComponent(Mid)}`
+        `http://localhost:7000/user/getbsdata?mid=${encodeURIComponent(Mid)}`
       );
       const data = await response.json();
       setMobileGameUserData(data.data);
@@ -239,7 +239,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
     try {
       if (Game === "Valorant") {
         const response = await fetch(
-          `api/user?action=putuserdata&email=${encodeURIComponent(
+          `http://localhost:7000/user/putuserdata?email=${encodeURIComponent(
             userdata.email
           )}&game=${Game}`,
           {
@@ -261,7 +261,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
         }
       } else if (Game === "Clash of Clan") {
         const response = await fetch(
-          `api/user?action=putuserdata&email=${encodeURIComponent(
+          `http://localhost:7000/user/putuserdata?email=${encodeURIComponent(
             userdata.email
           )}&game=${Game}`,
           {
@@ -283,7 +283,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
         }
       } else if (Game === "Clash Royal") {
         const response = await fetch(
-          `api/user?action=putuserdata&email=${encodeURIComponent(
+          `http://localhost:7000/user/putuserdata?email=${encodeURIComponent(
             userdata.email
           )}&game=${Game}`,
           {
@@ -305,7 +305,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
         }
       } else if (Game === "Brawl Stars") {
         const response = await fetch(
-          `api/user?action=putuserdata&email=${encodeURIComponent(
+          `http://localhost:7000/user/putuserdata?email=${encodeURIComponent(
             userdata.email
           )}&game=${Game}`,
           {
@@ -336,7 +336,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
   const handleActivateClick = async (id: string) => {
     try {
       const response = await fetch(
-        `api/user?action=activatecommunitychallenge&challengeId=${id}&game=${Game}&duration=${Duration}&userId=${userdata._id}&userName=${userdata.name}`,
+        `http://localhost:7000/user/activatecommunitychallenge?challengeId=${id}&game=${Game}&duration=${Duration}&userId=${userdata._id}&userName=${userdata.name}`,
         {
           method: "PUT",
           headers: {
@@ -358,7 +358,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
   const joinfun = async (id: string, game: string, duration: string) => {
     try {
       const response = await fetch(
-        `api/user?action=activatecommunitychallenge&challengeId=${id}&game=${game}&duration=${duration}&userId=${userdata._id}&userName=${userdata.name}`,
+        `http://localhost:7000/user/activatecommunitychallenge?challengeId=${id}&game=${game}&duration=${duration}&userId=${userdata._id}&userName=${userdata.name}`,
         {
           method: "PUT",
           headers: {
