@@ -2,6 +2,7 @@
     "cSpell.words": [
         "acesstoken",
         "activatechallenge",
+        "activatecommunitychallenge",
         "allplayerdata",
         "BSAPI",
         "Btns",
@@ -9,6 +10,7 @@
         "Chakra",
         "challengehistories",
         "COCAPI",
+        "Communitychallenge",
         "communitychallenges",
         "completetoday",
         "CRAPI",

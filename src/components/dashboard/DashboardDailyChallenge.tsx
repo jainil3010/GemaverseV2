@@ -205,7 +205,6 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
         <p className="text-lg font-semibold uppercase montestratFont soloChallengeHeader text-[#BFC6CC]">
           daily solo challenge
         </p>
-        <div className="dashboardDividerLine  w80percent mt-3 mb-7 hidden md:block"></div>
         <div>
           <span className="text-gray-400 text-sm">Reset in</span>{" "}
           <span className="text-sm text-red-600 font-semibold">

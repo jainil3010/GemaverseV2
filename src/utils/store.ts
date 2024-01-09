@@ -1,18 +1,24 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { createWrapper } from 'next-redux-wrapper';
-import authReducer from './authSlice'; // assuming you have an auth slice
+import { combineReducers } from 'redux';
+import { persistStore, persistReducer } from 'redux-persist';
+import storage from 'redux-persist/lib/storage';
+import authReducer from './authSlice';
 
-export const makeStore = () => configureStore({
-  reducer: {
-    // ... your reducers
-    auth: authReducer,
-  },
+const persistConfig = {
+  key: 'root',
+  storage,
+};
+
+const rootReducer = combineReducers({
+  auth: authReducer,
 });
 
-export type AppStore = ReturnType<typeof makeStore>;
-export type AppState = ReturnType<AppStore['getState']>;
-export type AppDispatch = AppStore['dispatch'];
+const persistedReducer = persistReducer(persistConfig, rootReducer);
 
-const wrapper = createWrapper<AppStore>(makeStore);
+export const store = configureStore({
+  reducer: persistedReducer,
+});
 
-export default wrapper;
+export const persistor = persistStore(store);
+export type AppState = ReturnType<typeof store.getState>;
+

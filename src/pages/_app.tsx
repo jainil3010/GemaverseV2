@@ -1,17 +1,23 @@
 import "@/styles/globals.css";
 import { AppProps } from "next/app";
-import wrapper from "../utils/store";
+import { PersistGate } from "redux-persist/integration/react";
+import { store, persistor } from "../utils/store";
+import { Provider } from "react-redux";
 import { ChakraProvider } from "@chakra-ui/react";
 import { SessionProvider } from "next-auth/react";
 
 function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
   return (
-    <SessionProvider session={session}>
-      <ChakraProvider>
-        <Component {...pageProps} />
-      </ChakraProvider>
-    </SessionProvider>
+    <Provider store={store}>
+      <PersistGate loading={null} persistor={persistor}>
+        <SessionProvider session={session}>
+          <ChakraProvider>
+            <Component {...pageProps} />
+          </ChakraProvider>
+        </SessionProvider>
+      </PersistGate>
+    </Provider>
   );
 }
 
-export default wrapper.withRedux(App);
+export default App;
