@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import DashboardDailyChallenge from "./DashboardDailyChallenge";
 import DashboardCommunityChallenge from "./DashboardCommunityChallenge";
-import { useSession } from "next-auth/react";
 import { Modal, ModalBody, ModalContent, ModalOverlay } from "@chakra-ui/react";
 import Image from "next/image";
 import closeBtn from "../../assets/tipsModalCross.svg";
@@ -34,7 +33,6 @@ const DashboardHome: React.FC = () => {
   const [ValorantUserData, setValorantUserData] = useState<
     ValorantUserData | undefined
   >();
-
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -223,11 +221,14 @@ const DashboardHome: React.FC = () => {
       <br />
       <br />
 
-      <DashboardDailyChallenge userdata={userData} />
+      <DashboardDailyChallenge userdata={userData} setuserData={setUserData} />
 
       <br />
       <br />
-      <DashboardCommunityChallenge userdata={userData} />
+      <DashboardCommunityChallenge
+        userdata={userData}
+        setuserData={setUserData}
+      />
 
       <br />
       <br />

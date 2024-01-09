@@ -9,24 +9,10 @@ import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import modalTop from "../../assets/modalTop.svg";
 import Countdown from "react-countdown";
-import { ObjectId } from "mongoose";
-
-interface UserData {
-  _id: string;
-  email: string;
-  name: string;
-  image: string;
-  acesstoken: string;
-  valorant_connect: boolean;
-  clash_of_clan_connect: boolean;
-  clash_of_royal_connect: boolean;
-  brawl_stars_connect: boolean;
-  ChallengeActivate: string;
-  ChallengeOngoing: ObjectId;
-}
 
 interface DashboardDailyChallengeProps {
-  userdata: UserData;
+  userdata: any;
+  setuserData: React.Dispatch<React.SetStateAction<any>>;
 }
 interface ValorantUserData {
   name: string;
@@ -42,6 +28,7 @@ const headers: HeadersInit = {
 
 const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
   userdata,
+  setuserData,
 }) => {
   const [challenges, setchallenges] = useState([
     {
@@ -56,7 +43,6 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const [newDate, setnewDate] = useState([{ newDate: "1010101010" }]);
   const [isLoading, setIsLoading] = useState(false);
-  const [UserData, setUserData] = useState<any>();
   const [authModel, setAuthModel] = useState(false);
   const [userName, setUserName] = useState("");
   const [Tag, setTag] = useState("");
@@ -70,7 +56,6 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
     try {
       const response = await fetch(
         `${API_BASE_URL}/challenge/getValorantChallenges`
-
       );
       if (response.ok) {
         const data = await response.json();
@@ -87,7 +72,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
   const handleActivateClick = async (id: string) => {
     try {
       setIsLoading(true);
-      if (UserData.ChallengeOngoing === null) {
+      if (userdata.ChallengeOngoing === null) {
         await fetch(
           `${API_BASE_URL}/user/activatechallenge?email=${encodeURIComponent(
             userdata.email
@@ -101,7 +86,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
         )
           .then((response) => response.json())
           .then((data) => {
-            setUserData(data);
+            setuserData(data);
             setIsLoading(false);
           })
           .catch((error) => {
@@ -117,9 +102,6 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
     }
   };
 
-  useEffect(() => {
-    setUserData(userdata);
-  }, [userdata]);
   useEffect(() => {
     fetchChallenges();
   }, []);
@@ -264,15 +246,15 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                           </div>
 
                           <div className="challengeDivider mr-3 ml-3"></div>
-                          {UserData ? (
-                            !UserData?.valorant_connect ? (
+                          {userdata ? (
+                            !userdata?.valorant_connect ? (
                               <button
                                 className="text-white dashBoardHeroBtn uppercase h-9 w-28"
                                 onClick={() => openAuthModel(item._id)}
                               >
                                 {isLoading ? "Loading..." : "Activate"}
                               </button>
-                            ) : UserData?.ChallengeOngoing !== item?._id ? (
+                            ) : userdata?.ChallengeOngoing !== item?._id ? (
                               <button
                                 className="text-white dashBoardHeroBtn uppercase h-9 w-28"
                                 onClick={() => handleActivateClick(item._id)}
