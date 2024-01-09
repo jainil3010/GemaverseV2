@@ -80,7 +80,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
   const fetchChallenges = async () => {
     try {
       const response = await fetch(
-        "api/challenge?action=getValorantChallenges"
+        "http://localhost:7000/challenge/getValorantChallenges"
       );
       if (response.ok) {
         const data = await response.json();

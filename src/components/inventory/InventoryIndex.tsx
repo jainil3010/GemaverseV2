@@ -31,7 +31,7 @@ const InventoryIndex = () => {
   const fetchInventoryData = useCallback(async () => {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/market?action=getinventory&email=${encodeURIComponent(
+        `http://localhost:7000/market/getinventory?email=${encodeURIComponent(
           emailParam
         )}`
       );

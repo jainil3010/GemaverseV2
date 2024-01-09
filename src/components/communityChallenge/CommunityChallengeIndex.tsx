@@ -27,7 +27,7 @@ const CommunityChallengeIndex = () => {
     const fetchUserData = async () => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/user?action=getuserdata&email=${encodeURIComponent(
+          `http://localhost:7000/user/getuserdata?email=${encodeURIComponent(
             emailParam
           )}`
         );
@@ -61,7 +61,7 @@ const CommunityChallengeIndex = () => {
 
     const fetchParticipateData = () => {
       if (UserData !== null) {
-        const url = `${API_BASE_URL}/challenge?action=getparticipatedata&challengeId=${router.query.Id}&userId=${UserData._id}`;
+        const url = `http://localhost:7000/challenge/getparticipatedata?challengeId=${router.query.Id}&userId=${UserData._id}`;
         fetchData(url, (data: any) => {
           setParticipateData(data.allplayerdata);
           setuserDataPoint(data.userdata);
@@ -72,7 +72,7 @@ const CommunityChallengeIndex = () => {
 
     const fetchChallenge = () => {
       if (router.query.Id !== undefined) {
-        const url = `${API_BASE_URL}/challenge?action=getchallengedata&id=${router.query.Id}`;
+        const url = `http://localhost:7000/challenge/getchallengedata?id=${router.query.Id}`;
         fetchData(url, setChallengeData);
       }
     };
