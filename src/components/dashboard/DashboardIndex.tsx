@@ -26,10 +26,3 @@ const DashboardIndex = () => {
 }
 
 export default DashboardIndex
-
-/* 
-
-position: relative;
-    top: 8rem;
-    left: -3.4rem;
-*/

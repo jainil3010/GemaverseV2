@@ -1,27 +1,46 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import discord from "../../assets/discorLoginDashboard.svg";
 import riotId from "../../assets/riotDashboardLogin.svg";
 import { Tooltip } from "@chakra-ui/react";
 import Link from "next/link";
 import UserProfile from "../../assets/megaPrizeUserIon.png";
-import { useSession } from "next-auth/react";
+import { AppState } from "@/utils/store";
+import { useSelector } from "react-redux";
 
 const truncateName = (name: string, maxLength: number) => {
   if (name.length <= maxLength) {
-    return name; // No truncation needed
+    return name;
   } else {
-    return name.substring(0, maxLength) + "..."; // Truncate and add "..."
+    return name.substring(0, maxLength) + "...";
   }
 };
 
 const DashboardNavbar = () => {
-  // to get the First letter of the the user's name after login you can use "chartAt[0] to get the first letter and then replace it with ".k"
-  const { data: session } = useSession();
+  const [user, setUser] = useState<any>(null);
+  const [username, setUserName] = useState("BOB");
+  const userId = useSelector((state: AppState) => state.auth.userId);
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
-  const truncatedName = session?.user?.name
-    ? truncateName(session.user.name, 12)
-    : "";
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const response = await fetch(
+          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
+        );
+        if (response.ok) {
+          const data = await response.json();
+          setUser(data);
+          setUserName(data?.name ? truncateName(data?.name, 12) : "");
+        } else {
+          console.error("Error fetching users data:", response.status);
+        }
+      } catch (error) {
+        console.error("Error fetching users data:", error);
+      }
+    };
+    fetchUserData();
+  }, [API_BASE_URL, userId]);
 
   return (
     <div>
@@ -36,12 +55,12 @@ const DashboardNavbar = () => {
             <Link href={"/dashboard/Profile"}>
               <div className="flex items-center gap-4">
                 <p className=" uppercase font-semibold text-white text-sm">
-                  {truncatedName}
+                  {username}
                 </p>
                 <div>
-                  {session?.user?.image ? (
+                  {user?.image ? (
                     <Image
-                      src={session.user.image}
+                      src={user.image}
                       height={100}
                       width={100}
                       className="w-10 h-10 rounded-full object-cover"
@@ -49,7 +68,7 @@ const DashboardNavbar = () => {
                     />
                   ) : (
                     <Image
-                      src={UserProfile} // provide a default image source
+                      src={UserProfile}
                       height={100}
                       width={100}
                       className="w-10 h-10 rounded-full object-cover"

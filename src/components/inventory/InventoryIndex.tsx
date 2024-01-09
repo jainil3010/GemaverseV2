@@ -13,27 +13,20 @@ import {
   useDisclosure,
 } from "@chakra-ui/react";
 import closeBtn from "../../assets/tipsModalCross.svg";
-
-type offersDataARRType = {
-  id: number;
-  title: string;
-  subTitle: string;
-  image: HTMLImageElement | StaticImageData;
-};
+import { AppState } from "@/utils/store";
+import { useSelector } from "react-redux";
 
 const InventoryIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-  const { data: session } = useSession();
-  const emailParam = session?.user?.email || "";
+  const userId = useSelector((state: AppState) => state.auth.userId);
   const [InventoryData, setInventoryData] = useState<any>();
   const [HandleInventoryDetail, setHandleInventoryDetail] = useState(false);
   const [ProductData, setProductData] = useState<any>();
   const fetchInventoryData = useCallback(async () => {
     try {
       const response = await fetch(
-        `http://localhost:7000/market/getinventory?email=${encodeURIComponent(
-          emailParam
-        )}`
+        `${API_BASE_URL}/market/getinventory?uid=${userId}`
+
       );
       if (response.ok) {
         const data = await response.json();
@@ -44,7 +37,7 @@ const InventoryIndex = () => {
     } catch (error) {
       console.error("Error fetching users data:", error);
     }
-  }, [API_BASE_URL, emailParam]);
+  }, [API_BASE_URL]);
 
   useEffect(() => {
     fetchInventoryData();

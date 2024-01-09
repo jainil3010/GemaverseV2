@@ -4,7 +4,8 @@ import UserProfile from "../../assets/megaPrizeUserIon.png";
 import diamondPremium from "../../assets/megaPrizePremium.svg";
 import { AiFillStar } from "react-icons/ai";
 import { useRouter, NextRouter } from "next/router";
-import { useSession } from "next-auth/react";
+import { useSelector } from "react-redux";
+import { AppState } from "@/utils/store";
 
 type challengeDataType = {
   id: number;
@@ -14,9 +15,8 @@ type challengeDataType = {
 
 const CommunityChallengeIndex = () => {
   const router: NextRouter = useRouter();
-  const { data: session } = useSession();
+  const userId = useSelector((state: AppState) => state.auth.userId);
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-  const emailParam = session?.user?.email || "";
   const [UserData, setUserData] = useState<any>(null);
   const [ChallengeData, setChallengeData] = useState<any>(null);
   const [ParticipateData, setParticipateData] = useState<any>([]);
@@ -27,9 +27,8 @@ const CommunityChallengeIndex = () => {
     const fetchUserData = async () => {
       try {
         const response = await fetch(
-          `http://localhost:7000/user/getuserdata?email=${encodeURIComponent(
-            emailParam
-          )}`
+
+          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
         );
         if (response.ok) {
           const data = await response.json();
@@ -42,7 +41,7 @@ const CommunityChallengeIndex = () => {
       }
     };
     fetchUserData();
-  }, [API_BASE_URL, emailParam]);
+  }, [API_BASE_URL, userId]);
 
   useEffect(() => {
     const fetchData = async (url: any, handleData: any) => {
@@ -61,7 +60,8 @@ const CommunityChallengeIndex = () => {
 
     const fetchParticipateData = () => {
       if (UserData !== null) {
-        const url = `http://localhost:7000/challenge/getparticipatedata?challengeId=${router.query.Id}&userId=${UserData._id}`;
+        const url = `${API_BASE_URL}/challenge/getparticipatedata?challengeId=${router.query.Id}&userId=${UserData._id}`;
+
         fetchData(url, (data: any) => {
           setParticipateData(data.allplayerdata);
           setuserDataPoint(data.userdata);
@@ -72,7 +72,8 @@ const CommunityChallengeIndex = () => {
 
     const fetchChallenge = () => {
       if (router.query.Id !== undefined) {
-        const url = `http://localhost:7000/challenge/getchallengedata?id=${router.query.Id}`;
+        const url = `${API_BASE_URL}/challenge/getchallengedata?id=${router.query.Id}`;
+
         fetchData(url, setChallengeData);
       }
     };
