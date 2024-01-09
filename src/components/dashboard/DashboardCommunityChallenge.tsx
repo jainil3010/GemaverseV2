@@ -1,20 +1,13 @@
-import React, { useEffect, useCallback } from "react";
+import React, { useEffect, useCallback, useState } from "react";
 import valorant from "../../assets/CHchallengeVallorant.png";
 import Image, { StaticImageData } from "next/image";
 import tokens from "../../assets/solochallengeCoin.svg";
 import rightArrbox from "../../assets/communityRightArr.svg";
 import lefArrBox from "../../assets/communityLeftArr.svg";
 import { BsArrowRight, BsArrowLeft } from "react-icons/bs";
-import {
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalBody,
-  useDisclosure,
-} from "@chakra-ui/react";
+import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import modalTop from "../../assets/modalTop.svg";
-import { useState } from "react";
 import Countdown from "react-countdown";
 import { ObjectId } from "mongoose";
 import { NextRouter, useRouter } from "next/router";
@@ -46,6 +39,7 @@ interface UserData {
 
 interface DashboardDailyChallengeProps {
   userdata: UserData;
+  setuserData: React.Dispatch<React.SetStateAction<any>>;
 }
 
 interface ValorantUserData {
@@ -81,6 +75,7 @@ interface ParticipateItemType {
 
 const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
   userdata,
+  setuserData,
 }) => {
   const router: NextRouter = useRouter();
   const [firstModalIsOpen, setFirstModalIsOpen] = useState(false);
@@ -117,7 +112,6 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
     },
   ]);
   const [authModel, setAuthModel] = useState(false);
-  const [UserData, setUserData] = useState<any>();
   const [userName, setUserName] = useState("");
   const [Tag, setTag] = useState("");
   const [authVerifyModel, setAuthVerifyModel] = useState(false);
@@ -140,7 +134,6 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
     try {
       const response = await fetch(
         `${API_BASE_URL}/challenge/getvalorantcommunitychallenges`
-
       );
       if (response.ok) {
         const data = await response.json();
@@ -158,7 +151,6 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       try {
         const response = await fetch(
           `${API_BASE_URL}/user/getparticipatedata?userId=${userdata._id}`
-
         );
         if (response.ok) {
           const data = await response.json();
@@ -243,7 +235,6 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       if (Game === "Valorant") {
         const response = await fetch(
           `${API_BASE_URL}/user/putuserdata?email=${encodeURIComponent(
-
             userdata.email
           )}&game=${Game}`,
           {
@@ -266,7 +257,6 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       } else if (Game === "Clash of Clan") {
         const response = await fetch(
           `${API_BASE_URL}/user/putuserdata?email=${encodeURIComponent(
-
             userdata.email
           )}&game=${Game}`,
           {
@@ -289,7 +279,6 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       } else if (Game === "Clash Royal") {
         const response = await fetch(
           `${API_BASE_URL}/user/putuserdata?email=${encodeURIComponent(
-
             userdata.email
           )}&game=${Game}`,
           {
@@ -312,7 +301,6 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       } else if (Game === "Brawl Stars") {
         const response = await fetch(
           `${API_BASE_URL}/user/putuserdata?email=${encodeURIComponent(
-
             userdata.email
           )}&game=${Game}`,
           {
@@ -393,7 +381,6 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
     });
   };
   useEffect(() => {
-    setUserData(userdata);
     fetchParticipateData();
   }, [userdata, fetchParticipateData]);
 
@@ -547,7 +534,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
                     </p>
                   </div>
                   {item.Game === "Valorant" ? (
-                    UserData?.valorant_connect ? (
+                    userdata?.valorant_connect ? (
                       ParticipateData?.some(
                         (challenge: any) => challenge.challengeId === item._id
                       ) ? (
@@ -578,7 +565,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
                       </button>
                     )
                   ) : item.Game === "Clash of Clan" ? (
-                    UserData?.clash_of_clan_connect ? (
+                    userdata?.clash_of_clan_connect ? (
                       ParticipateData?.some(
                         (challenge: any) => challenge.challengeId === item._id
                       ) ? (
@@ -609,7 +596,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
                       </button>
                     )
                   ) : item.Game === "Clash Royal" ? (
-                    UserData?.clash_of_royal_connect ? (
+                    userdata?.clash_of_royal_connect ? (
                       ParticipateData?.some(
                         (challenge: any) => challenge.challengeId === item._id
                       ) ? (
@@ -640,7 +627,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
                       </button>
                     )
                   ) : item.Game === "Brawl Stars" ? (
-                    UserData?.brawl_stars_connect ? (
+                    userdata?.brawl_stars_connect ? (
                       ParticipateData?.some(
                         (challenge: any) => challenge.challengeId === item._id
                       ) ? (
