@@ -26,6 +26,7 @@ const InventoryIndex = () => {
     try {
       const response = await fetch(
         `${API_BASE_URL}/market/getinventory?uid=${userId}`
+
       );
       if (response.ok) {
         const data = await response.json();

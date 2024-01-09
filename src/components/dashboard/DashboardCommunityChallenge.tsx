@@ -140,6 +140,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
     try {
       const response = await fetch(
         `${API_BASE_URL}/challenge/getvalorantcommunitychallenges`
+
       );
       if (response.ok) {
         const data = await response.json();
@@ -157,6 +158,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       try {
         const response = await fetch(
           `${API_BASE_URL}/user/getparticipatedata?userId=${userdata._id}`
+
         );
         if (response.ok) {
           const data = await response.json();
@@ -241,6 +243,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       if (Game === "Valorant") {
         const response = await fetch(
           `${API_BASE_URL}/user/putuserdata?email=${encodeURIComponent(
+
             userdata.email
           )}&game=${Game}`,
           {
@@ -263,6 +266,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       } else if (Game === "Clash of Clan") {
         const response = await fetch(
           `${API_BASE_URL}/user/putuserdata?email=${encodeURIComponent(
+
             userdata.email
           )}&game=${Game}`,
           {
@@ -285,6 +289,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       } else if (Game === "Clash Royal") {
         const response = await fetch(
           `${API_BASE_URL}/user/putuserdata?email=${encodeURIComponent(
+
             userdata.email
           )}&game=${Game}`,
           {
@@ -307,6 +312,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       } else if (Game === "Brawl Stars") {
         const response = await fetch(
           `${API_BASE_URL}/user/putuserdata?email=${encodeURIComponent(
+
             userdata.email
           )}&game=${Game}`,
           {
@@ -338,6 +344,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
     try {
       const response = await fetch(
         `${API_BASE_URL}/user/activatecommunitychallenge?challengeId=${id}&game=${Game}&duration=${Duration}&userId=${userdata._id}&userName=${userdata.name}`,
+
         {
           method: "PUT",
           headers: {
@@ -360,6 +367,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
     try {
       const response = await fetch(
         `${API_BASE_URL}/user/activatecommunitychallenge?challengeId=${id}&game=${game}&duration=${duration}&userId=${userdata._id}&userName=${userdata.name}`,
+
         {
           method: "PUT",
           headers: {
