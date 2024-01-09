@@ -12,9 +12,9 @@ const IndexPage = () => {
   useEffect(() => {
     const fetchAuth = async () => {
       const { authenticated, userId } = await checkAuthClientSide();
-
+      console.log(authenticated);
       if (!authenticated) {
-        router.push("/"); // Redirect to login if not authenticated
+        router.push("/");
       } else {
         dispatch(setUserId(userId));
       }

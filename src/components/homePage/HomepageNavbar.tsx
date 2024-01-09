@@ -1,10 +1,8 @@
 import React from "react";
 import { FcGoogle } from "react-icons/fc";
-import { signIn } from "next-auth/react";
 import { useRouter } from "next/router";
 
 const HomepageNavbar = () => {
-  const router = useRouter();
 
   function handleLogIn() {
     window.location.href = "http://localhost:7000/auth/google";
@@ -17,7 +15,6 @@ const HomepageNavbar = () => {
           Gemaverse
         </p>
         <div className="login-button-container">
-          {/* <div onClick={() => signIn('google').then(res => router.push('dashboard'))} className="flex homepageNavbarLOginButton items-center relative z-10 md: gap-4 justify-evenly"> */}
           <div
             onClick={handleLogIn}
             className="flex homepageNavbarLOginButton items-center relative z-10 md: gap-4 justify-evenly"
