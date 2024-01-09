@@ -33,9 +33,9 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
   const [challenges, setchallenges] = useState([
     {
       _id: "1",
-      Title: "some",
+      Title: "Title",
       difficulty: "",
-      Token: "some",
+      Token: "token",
       isActive: false,
       challengeImage: avatar,
     },
