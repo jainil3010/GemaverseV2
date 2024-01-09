@@ -7,6 +7,8 @@ import Image from "next/image";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import modalTop from "../../assets/modalTop.svg";
 import { useRouter, NextRouter } from "next/router";
+import { useSelector } from "react-redux";
+import { AppState } from "../../utils/store";
 
 interface ValorantUserData {
   name: string;
@@ -22,8 +24,8 @@ const headers: HeadersInit = {
 
 const DashboardHome: React.FC = () => {
   const router: NextRouter = useRouter();
-  const { data: session } = useSession();
-  const emailParam = session?.user?.email ?? "";
+  const userId = useSelector((state: AppState) => state.auth.userId);
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const [userData, setUserData] = useState<any>();
   const [authModel, setAuthModel] = useState(false);
   const [userName, setUserName] = useState("");
@@ -33,11 +35,12 @@ const DashboardHome: React.FC = () => {
     ValorantUserData | undefined
   >();
 
+
   useEffect(() => {
     const fetchUserData = async () => {
       try {
         const response = await fetch(
-          `api/user?action=getuserdata&email=${encodeURIComponent(emailParam)}`
+          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
         );
         if (response.ok) {
           const data = await response.json();
@@ -50,7 +53,7 @@ const DashboardHome: React.FC = () => {
       }
     };
     fetchUserData();
-  }, [emailParam]);
+  }, [API_BASE_URL, userId]);
 
   const openAuthModel = () => {
     setAuthModel(true);
@@ -63,7 +66,9 @@ const DashboardHome: React.FC = () => {
   const closeAuthVerifyModel = async () => {
     try {
       const response = await fetch(
-        `api/user?action=putuserdata&email=${encodeURIComponent(emailParam)}`,
+        `http://localhost:7000/user/putuserdata&email=${encodeURIComponent(
+          userData.user.email
+        )}`,
         {
           method: "PUT",
           headers: {
@@ -74,7 +79,6 @@ const DashboardHome: React.FC = () => {
       );
       if (response.ok) {
         // TODO document why this block is empty
-              
       } else {
         console.error(
           "PUT request failed:",
@@ -110,6 +114,7 @@ const DashboardHome: React.FC = () => {
         )}/${encodeURIComponent(Tag)}`
       );
       const data = await response.json();
+      console.log(data);
       if (data.status === 200) {
         setValorantUserData(data.data);
         setAuthModel(false);
