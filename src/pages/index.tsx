@@ -9,13 +9,24 @@ import HomeFooter from "@/components/homePage/HomeFooter";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
+import mixpanel from "mixpanel-browser";
 
 export default function Home() {
+  mixpanel.init("037e447a24122ec727741a448f0a24a6", {
+    debug: true,
+    track_pageview: true,
+    persistence: "localStorage",
+  });
+
   const router = useRouter();
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    mixpanel.track("landing Page", {
+      "landing Page": "View",
+    });
+
     fetch("http://localhost:7000/auth/get-user", {
       method: "GET",
       credentials: "include",
@@ -27,6 +38,7 @@ export default function Home() {
         throw new Error("Not authenticated");
       })
       .then((data) => {
+        mixpanel.identify(data);
         setUser(data);
         setLoading(false);
       })
