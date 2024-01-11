@@ -6,6 +6,8 @@ import Link from "next/link";
 import Chart from "chart.js/auto";
 import { useSession } from "next-auth/react";
 import { NextRouter, useRouter } from "next/router";
+import { useSelector } from "react-redux";
+import { AppState } from "@/utils/store";
 
 type challendDataType = {
   id: number;
@@ -22,6 +24,7 @@ interface ChartCanvas extends HTMLCanvasElement {
 
 const ProfileIndex = () => {
   const router: NextRouter = useRouter();
+  const userId = useSelector((state: AppState) => state.auth.userId);
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const { data: session, status: sessionStatus } = useSession();
   const emailParam = session?.user?.email || "";
@@ -43,9 +46,7 @@ const ProfileIndex = () => {
     const fetchUserData = async () => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/user?action=getuserdata&email=${encodeURIComponent(
-            emailParam
-          )}`
+          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
         );
         if (response.ok) {
           const data = await response.json();
@@ -62,9 +63,7 @@ const ProfileIndex = () => {
     const fetchUserStats = async () => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/user?action=getuserstats&email=${encodeURIComponent(
-            emailParam
-          )}`
+          `${API_BASE_URL}/user/getuserstats?email=${router.query.email}`
         );
         if (response.ok) {
           const data = await response.json();
@@ -81,9 +80,7 @@ const ProfileIndex = () => {
     const fetchUserLastFiveData = async () => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/user?action=getuserlastfivedata&email=${encodeURIComponent(
-            emailParam
-          )}`
+          `${API_BASE_URL}/user/getuserlastfivedata?email=${router.query.email}`
         );
         if (response.ok) {
           const data = await response.json();
@@ -99,9 +96,7 @@ const ProfileIndex = () => {
     const fetchUserLastFiveKillData = async () => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/user?action=getuserlastfivekilldata&email=${encodeURIComponent(
-            emailParam
-          )}`
+          `${API_BASE_URL}/user/getuserlastfivekilldata?email=${router.query.email}`
         );
         if (response.ok) {
           const data = await response.json();
@@ -117,9 +112,7 @@ const ProfileIndex = () => {
     const fetchUserChallengeHistory = async () => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/user?action=getchallengehistory&email=${encodeURIComponent(
-            emailParam
-          )}`
+          `${API_BASE_URL}/user/getchallengehistory?email=${router.query.email}`
         );
         if (response.ok) {
           const data = await response.json();

@@ -6,9 +6,14 @@ import discord from "../../assets/discorLoginDashboard.svg";
 import riotId from "../../assets/riotDashboardLogin.svg";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
+import { NextRouter, useRouter } from "next/router";
+import { useSelector } from "react-redux";
+import { AppState } from "@/utils/store";
 
 const SettingsIndex = () => {
+  const router: NextRouter = useRouter();
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+  const userId = useSelector((state: AppState) => state.auth.userId);
   const { data: session, status: sessionStatus } = useSession();
   const emailParam = session?.user?.email || "";
   const [userData, setUserData] = useState<any>();
@@ -24,9 +29,7 @@ const SettingsIndex = () => {
     const fetchUserData = async () => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/user?action=getuserdata&email=${encodeURIComponent(
-            emailParam
-          )}`
+          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
         );
         if (response.ok) {
           const data = await response.json();
@@ -40,14 +43,12 @@ const SettingsIndex = () => {
       }
     };
     fetchUserData();
-  }, [API_BASE_URL, emailParam, sessionStatus]);
+  }, [API_BASE_URL, userId, sessionStatus]);
 
   const handleSave = async () => {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/user?action=updateuser&email=${encodeURIComponent(
-          emailParam
-        )}&name=${encodeURIComponent(userName)}&phone=${encodeURIComponent(
+        `${API_BASE_URL}/user/updateuser?email=${router.query.email}&name=${encodeURIComponent(userName)}&phone=${encodeURIComponent(
           phoneNumber
         )}`,
         { method: "PUT" }

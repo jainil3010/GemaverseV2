@@ -19,6 +19,7 @@ interface ValorantUserData {
   account_level: number;
   region: string;
   tag: string;
+  puuid:string;
   // Other properties...
 }
 
@@ -144,7 +145,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
       const response = await fetch(
         `${API_BASE_URL}/user/putuserdata?email=${encodeURIComponent(
           userdata.email
-        )}&game=Valorant`,
+        )}&game=Valorant&puuid=${ValorantUserData?.puuid}`,
         {
           method: "PUT",
           headers: {
