@@ -6,6 +6,15 @@ const nextConfig = {
 module.exports = nextConfig;
 module.exports = {
   images: {
-    unoptimized: true,
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+      },
+      {
+        protocol: "https",
+        hostname: "gemaverse.s3.ap-south-1.amazonaws.com",
+      },
+    ],
   },
 };

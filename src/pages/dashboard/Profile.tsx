@@ -4,14 +4,8 @@ import { IoChevronBackOutline } from "react-icons/io5"
 import Link from 'next/link'
 import DashboardNavbar from '@/components/dashboard/DashboardNavbar'
 import ProfileIndex from '@/components/profile/ProfileIndex'
-import RequireAuth from '../RequireAuth'
 
 const Profile = () => {
-  const session = RequireAuth();
-
-  if (!session) {
-    return <div>Redirecting...</div>;
-  }
 
   return (
     <div className='text-white'>
