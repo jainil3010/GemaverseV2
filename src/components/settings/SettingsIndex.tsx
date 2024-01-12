@@ -6,32 +6,28 @@ import discord from "../../assets/discorLoginDashboard.svg";
 import riotId from "../../assets/riotDashboardLogin.svg";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
+import { NextRouter, useRouter } from "next/router";
+import { useSelector } from "react-redux";
+import { AppState } from "@/utils/store";
 
 const SettingsIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-  const { data: session, status: sessionStatus } = useSession();
-  const emailParam = session?.user?.email || "";
+  const userId = useSelector((state: AppState) => state.auth.userId);
   const [userData, setUserData] = useState<any>();
   const [userName, setUserName] = useState("");
-  const [email, setEmail] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
 
   useEffect(() => {
-    if (sessionStatus === "loading") {
-      return;
-    }
-
     const fetchUserData = async () => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/user?action=getuserdata&email=${encodeURIComponent(
-            emailParam
-          )}`
+          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
         );
         if (response.ok) {
           const data = await response.json();
           setUserData(data);
-          console.log(data.valorant_name);
+          setUserName(data.name);
+          setPhoneNumber(data.phone);
         } else {
           console.error("Error fetching users data:", response.status);
         }
@@ -40,21 +36,18 @@ const SettingsIndex = () => {
       }
     };
     fetchUserData();
-  }, [API_BASE_URL, emailParam, sessionStatus]);
+  }, [API_BASE_URL, userId]);
 
   const handleSave = async () => {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/user?action=updateuser&email=${encodeURIComponent(
-          emailParam
-        )}&name=${encodeURIComponent(userName)}&phone=${encodeURIComponent(
-          phoneNumber
-        )}`,
+        `${API_BASE_URL}/user/updateuser?uid=${userId}&name=${encodeURIComponent(
+          userName
+        )}&phone=${encodeURIComponent(phoneNumber)}`,
         { method: "PUT" }
       );
       if (response.ok) {
         const data = await response.json();
-        console.log(data);
       } else {
         console.error("Error fetching users data:", response.status);
       }
@@ -82,7 +75,7 @@ const SettingsIndex = () => {
               className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
               value={userData?.name}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                setUserName(e.target.value)
+                e.target.value
               }
             />
           </div>

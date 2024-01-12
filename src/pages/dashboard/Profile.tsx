@@ -4,15 +4,15 @@ import { IoChevronBackOutline } from "react-icons/io5"
 import Link from 'next/link'
 import DashboardNavbar from '@/components/dashboard/DashboardNavbar'
 import ProfileIndex from '@/components/profile/ProfileIndex'
-import RequireAuth from '../RequireAuth'
+import useAuth from "../../hooks/useAuth";
 
 const Profile = () => {
-  const session = RequireAuth();
+  const isAuthenticated = useAuth();
 
-  if (!session) {
-    return <div>Redirecting...</div>;
+  if (!isAuthenticated) {
+    return <>Loading...</>; // Or a loading spinner
   }
-
+  
   return (
     <div className='text-white'>
       <div className="flex bgImage">

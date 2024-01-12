@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+
 import Image, { StaticImageData } from "next/image";
 import { BiFilter } from "react-icons/bi";
 import marketPlace1 from "../../assets/steam.png";
@@ -13,23 +14,13 @@ import {
   ModalOverlay,
   ModalContent,
   ModalBody,
-  useDisclosure,
 } from "@chakra-ui/react";
-import { useSession } from "next-auth/react";
-
-type offersDataARRType = {
-  id: number;
-  title: string;
-  subTitle: string;
-  image: HTMLImageElement | StaticImageData;
-  premiumprice: number;
-  regularPrice: number;
-};
+import { useSelector } from "react-redux";
+import { AppState } from "@/utils/store";
 
 const MarketplaceIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-  const { data: session, status: sessionStatus } = useSession();
-  const emailParam = session?.user?.email || "";
+  const userId = useSelector((state: AppState) => state.auth.userId);
   const [MarketPlaceData, setMarketPlaceData] = useState<any>();
   const [HandlePurchaseVerify, setHandlePurchaseVerify] = useState(false);
   const [PurchasingId, setPurchasingId] = useState<any>("");
@@ -37,7 +28,7 @@ const MarketplaceIndex = () => {
   const fetchmarketplacedata = useCallback(async () => {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/market?action=getmarketplace`
+        `${API_BASE_URL}/market/getmarketplace`
       );
       if (response.ok) {
         const data = await response.json();
@@ -57,9 +48,7 @@ const MarketplaceIndex = () => {
   const handlePurchase = async () => {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/market?action=buyproduct&productId=${encodeURIComponent(
-          PurchasingId
-        )}&email=${encodeURIComponent(emailParam)}`,
+        `${API_BASE_URL}/market/buyproduct?productId=${encodeURIComponent(PurchasingId)}&uid=${userId}`,
         {
           method: "POST",
         }
@@ -247,7 +236,7 @@ const MarketplaceIndex = () => {
                                   fill="#FFC700"
                                 />
                               </svg>
-                              <span className="text-xs">{item.Coin}</span>
+                              <span className="text-xs">{item.coin}</span>
                             </div>
                           </div>
                         </div>

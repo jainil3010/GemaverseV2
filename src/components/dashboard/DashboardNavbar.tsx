@@ -51,7 +51,6 @@ const DashboardNavbar = () => {
               <p className="userProfileLine w-1"></p>
               <p className="userProfileLine w-1"></p>
             </div>
-
             <Link href={"/dashboard/Profile"}>
               <div className="flex items-center gap-4">
                 <p className=" uppercase font-semibold text-white text-sm">

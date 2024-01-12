@@ -9,9 +9,9 @@ function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
-          <ChakraProvider>
-            <Component {...pageProps} />
-          </ChakraProvider>
+        <ChakraProvider>
+          <Component {...pageProps} />
+        </ChakraProvider>
       </PersistGate>
     </Provider>
   );
