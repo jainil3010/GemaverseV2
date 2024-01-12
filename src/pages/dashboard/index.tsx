@@ -4,15 +4,16 @@ import { useDispatch } from "react-redux";
 import { setUserId } from "../../utils/authSlice";
 import { checkAuthClientSide } from "@/utils/auth";
 import DashboardIndex from "@/components/dashboard/DashboardIndex";
+import useAuth from "@/hooks/useAuth";
 
 const IndexPage = () => {
   const router = useRouter();
   const dispatch = useDispatch();
-
+  const isAuthenticated = useAuth();
+  
   useEffect(() => {
     const fetchAuth = async () => {
       const { authenticated, userId } = await checkAuthClientSide();
-      console.log(authenticated);
       if (!authenticated) {
         router.push("/");
       } else {
@@ -22,6 +23,10 @@ const IndexPage = () => {
 
     fetchAuth();
   }, [dispatch, router]);
+
+  if (!isAuthenticated) {
+    return <>Loading...</>; // Or a loading spinner
+  }
 
   return (
     <div>

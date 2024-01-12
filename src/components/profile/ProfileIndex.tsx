@@ -50,7 +50,6 @@ const ProfileIndex = () => {
         if (response.ok) {
           const data = await response.json();
           setUserStats(data);
-          console.log(data.acs);
         } else {
           console.error("Error fetching users stats:", response.status);
         }
@@ -98,7 +97,6 @@ const ProfileIndex = () => {
         );
         if (response.ok) {
           const data = await response.json();
-          console.log(data, "challenge history data");
           setChallengeHistory(data);
         } else {
           console.error("Error fetching users challenge:", response.status);

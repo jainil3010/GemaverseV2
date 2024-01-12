@@ -4,9 +4,14 @@ import { IoChevronBackOutline } from "react-icons/io5"
 import Link from 'next/link'
 import DashboardNavbar from '@/components/dashboard/DashboardNavbar'
 import SettingsIndex from '@/components/settings/SettingsIndex'
+import useAuth from "../../hooks/useAuth";
 
 const Settings = () => {
+  const isAuthenticated = useAuth();
 
+  if (!isAuthenticated) {
+    return <>Loading...</>; // Or a loading spinner
+  }
   return (
     <div className="flex bgImage">
       <div className="w-24 relative min-h-full">

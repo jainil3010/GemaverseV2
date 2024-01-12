@@ -4,9 +4,15 @@ import { IoChevronBackOutline } from "react-icons/io5"
 import Link from 'next/link'
 import DashboardNavbar from '@/components/dashboard/DashboardNavbar'
 import ProfileIndex from '@/components/profile/ProfileIndex'
+import useAuth from "../../hooks/useAuth";
 
 const Profile = () => {
+  const isAuthenticated = useAuth();
 
+  if (!isAuthenticated) {
+    return <>Loading...</>; // Or a loading spinner
+  }
+  
   return (
     <div className='text-white'>
       <div className="flex bgImage">

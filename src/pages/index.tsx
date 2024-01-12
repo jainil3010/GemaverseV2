@@ -43,6 +43,7 @@ export default function Home() {
         setLoading(false);
       })
       .catch((error) => {
+        setLoading(false);
         console.error("Error fetching user data:", error);
       });
   }, []);

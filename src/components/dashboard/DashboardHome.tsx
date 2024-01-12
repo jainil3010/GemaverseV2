@@ -112,7 +112,6 @@ const DashboardHome: React.FC = () => {
         )}/${encodeURIComponent(Tag)}`
       );
       const data = await response.json();
-      console.log(data);
       if (data.status === 200) {
         setValorantUserData(data.data);
         setAuthModel(false);
