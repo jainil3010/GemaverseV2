@@ -54,7 +54,7 @@ const DashboardSidebar = () => {
 
   function handleLogout() {
     dispatch(clearUserId());
-    window.location.href = "http://localhost:7000/auth/logout";
+    window.location.href = "https://api.gemaverse.in/auth/logout";
   }
 
   return (

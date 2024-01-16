@@ -27,7 +27,7 @@ export default function Home() {
       "landing Page": "View",
     });
 
-    fetch("http://localhost:7000/auth/get-user", {
+    fetch("https://api.gemaverse.in/auth/get-user", {
       method: "GET",
       credentials: "include",
     })

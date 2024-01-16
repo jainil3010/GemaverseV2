@@ -1,6 +1,6 @@
 export async function checkAuthClientSide() {
   try {
-    const res = await fetch("http://localhost:7000/auth/check-session", {
+    const res = await fetch("https://api.gemaverse.in/auth/check-session", {
       credentials: "include",
     });
 
