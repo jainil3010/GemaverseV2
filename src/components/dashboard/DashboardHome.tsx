@@ -64,7 +64,7 @@ const DashboardHome: React.FC = () => {
   const closeAuthVerifyModel = async () => {
     try {
       const response = await fetch(
-        `http://localhost:7000/user/putuserdata&email=${encodeURIComponent(
+        `https://api.gemaverse.in/user/putuserdata&email=${encodeURIComponent(
           userData.user.email
         )}`,
         {
