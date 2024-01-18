@@ -21,13 +21,14 @@ export default function Home() {
   const router = useRouter();
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
   useEffect(() => {
     mixpanel.track("landing Page", {
       "landing Page": "View",
     });
 
-    fetch("https://api.gemaverse.in/auth/get-user", {
+    fetch(`${API_BASE_URL}/auth/get-user`, {
       method: "GET",
       credentials: "include",
     })

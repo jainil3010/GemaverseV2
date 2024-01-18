@@ -39,6 +39,7 @@ const DashboardSidebar = () => {
   const dispatch = useDispatch();
   const [tabState, setTabState] = useState("dashboard");
   const { isOpen, onOpen, onClose } = useDisclosure();
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
   const router = useRouter();
   const dashboarScreendName = router.pathname.split("/dashboard/")[1];
@@ -54,7 +55,7 @@ const DashboardSidebar = () => {
 
   function handleLogout() {
     dispatch(clearUserId());
-    window.location.href = "https://api.gemaverse.in/auth/logout";
+    window.location.href = `${API_BASE_URL}/auth/logout`;
   }
 
   return (
