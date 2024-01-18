@@ -25,6 +25,7 @@
     "eslint": "8.38.0",
     "eslint-config-next": "13.3.0",
     "framer-motion": "^10.12.4",
+    "mixpanel-browser": "^2.48.1",
     "mongoose": "^7.3.3",
     "next": "13.3.0",
     "next-auth": "^4.24.5",
@@ -44,5 +45,8 @@
     "toad-scheduler": "^3.0.0",
     "typescript": "5.0.4",
     "vercel": "^29.1.1"
+  },
+  "devDependencies": {
+    "@types/mixpanel-browser": "^2.48.1"
   }
 }

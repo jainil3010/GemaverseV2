@@ -1,12 +1,17 @@
 import React from 'react'
 import DashboardSidebar from '../../components/dashboard/DashboardSidebar'
-import DashboardHome from '../../components/dashboard/DashboardHome'
 import { IoChevronBackOutline } from "react-icons/io5"
 import Link from 'next/link'
 import MegaPrizeIndex from '@/components/megaPrize/MegaPrizeIndex'
 import DashboardNavbar from '@/components/dashboard/DashboardNavbar'
+import useAuth from "../../hooks/useAuth";
 
 const Megaprize = () => {
+    const isAuthenticated = useAuth();
+
+  if (!isAuthenticated) {
+    return <>Loading...</>; // Or a loading spinner
+  }
     return (
         <div className="flex bgImage">
             <div className="w-24 relative min-h-full">
@@ -43,15 +48,3 @@ const Megaprize = () => {
 }
 
 export default Megaprize
-
-/*
-
-const megaprize = () => {
-    return (
-       
-    )
-}
-
-export default megaprize
-
-*/

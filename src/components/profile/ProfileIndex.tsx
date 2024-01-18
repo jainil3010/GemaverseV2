@@ -2,21 +2,10 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import diamond from "../../assets/profileDiamond.svg";
 import chartLineBg from "../../assets/profileLine.svg";
-import Link from "next/link";
 import Chart from "chart.js/auto";
-import { useSession } from "next-auth/react";
 import { NextRouter, useRouter } from "next/router";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
-
-type challendDataType = {
-  id: number;
-  title: string;
-  points: number;
-  day: number;
-  month: number;
-  year: number;
-}[];
 
 interface ChartCanvas extends HTMLCanvasElement {
   chart?: any;
@@ -26,8 +15,6 @@ const ProfileIndex = () => {
   const router: NextRouter = useRouter();
   const userId = useSelector((state: AppState) => state.auth.userId);
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-  const { data: session, status: sessionStatus } = useSession();
-  const emailParam = session?.user?.email || "";
   const [userData, setUserData] = useState<any>();
   const [TokenUsage, setTokenUsage] = useState<number>();
   const [UserStats, setUserStats] = useState<any>();
@@ -38,11 +25,6 @@ const ProfileIndex = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (sessionStatus === "loading") {
-      // Render loading spinner or placeholder
-      return;
-    }
-
     const fetchUserData = async () => {
       try {
         const response = await fetch(
@@ -63,12 +45,11 @@ const ProfileIndex = () => {
     const fetchUserStats = async () => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/user/getuserstats?email=${router.query.email}`
+          `${API_BASE_URL}/user/getuserstats?uid=${userId}`
         );
         if (response.ok) {
           const data = await response.json();
           setUserStats(data);
-          console.log(data.acs);
         } else {
           console.error("Error fetching users stats:", response.status);
         }
@@ -80,7 +61,7 @@ const ProfileIndex = () => {
     const fetchUserLastFiveData = async () => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/user/getuserlastfivedata?email=${router.query.email}`
+          `${API_BASE_URL}/user/getuserlastfivedata?uid=${userId}`
         );
         if (response.ok) {
           const data = await response.json();
@@ -96,7 +77,7 @@ const ProfileIndex = () => {
     const fetchUserLastFiveKillData = async () => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/user/getuserlastfivekilldata?email=${router.query.email}`
+          `${API_BASE_URL}/user/getuserlastfivekilldata?uid=${userId}`
         );
         if (response.ok) {
           const data = await response.json();
@@ -112,11 +93,10 @@ const ProfileIndex = () => {
     const fetchUserChallengeHistory = async () => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/user/getchallengehistory?email=${router.query.email}`
+          `${API_BASE_URL}/user/getchallengehistory?uid=${userId}`
         );
         if (response.ok) {
           const data = await response.json();
-          console.log(data, "challenge history data");
           setChallengeHistory(data);
         } else {
           console.error("Error fetching users challenge:", response.status);
@@ -130,7 +110,7 @@ const ProfileIndex = () => {
     fetchUserLastFiveData();
     fetchUserLastFiveKillData();
     fetchUserChallengeHistory();
-  }, [API_BASE_URL, emailParam, sessionStatus]);
+  }, [API_BASE_URL]);
 
   useEffect(() => {
     if (canvasRef.current) {

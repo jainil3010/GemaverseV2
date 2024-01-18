@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import DashboardDailyChallenge from "./DashboardDailyChallenge";
 import DashboardCommunityChallenge from "./DashboardCommunityChallenge";
-import { useSession } from "next-auth/react";
 import { Modal, ModalBody, ModalContent, ModalOverlay } from "@chakra-ui/react";
 import Image from "next/image";
 import closeBtn from "../../assets/tipsModalCross.svg";
@@ -35,7 +34,6 @@ const DashboardHome: React.FC = () => {
     ValorantUserData | undefined
   >();
 
-
   useEffect(() => {
     const fetchUserData = async () => {
       try {
@@ -66,7 +64,7 @@ const DashboardHome: React.FC = () => {
   const closeAuthVerifyModel = async () => {
     try {
       const response = await fetch(
-        `http://localhost:7000/user/putuserdata&email=${encodeURIComponent(
+        `${API_BASE_URL}/user/putuserdata&email=${encodeURIComponent(
           userData.user.email
         )}`,
         {
@@ -114,7 +112,6 @@ const DashboardHome: React.FC = () => {
         )}/${encodeURIComponent(Tag)}`
       );
       const data = await response.json();
-      console.log(data);
       if (data.status === 200) {
         setValorantUserData(data.data);
         setAuthModel(false);
@@ -223,11 +220,14 @@ const DashboardHome: React.FC = () => {
       <br />
       <br />
 
-      <DashboardDailyChallenge userdata={userData} />
+      <DashboardDailyChallenge userdata={userData} setuserData={setUserData} />
 
       <br />
       <br />
-      <DashboardCommunityChallenge userdata={userData} />
+      <DashboardCommunityChallenge
+        userdata={userData}
+        setuserData={setUserData}
+      />
 
       <br />
       <br />
