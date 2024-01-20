@@ -1,0 +1,61 @@
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
+import agentHeroStats2 from "@/assets/agentHeroStats2.png";
+import dashboardProfileIcon from "@/assets/dashboardProfileIcon.png";
+
+const TournamentIndex = () => {
+  return (
+    <div className="">
+      <div className="flex justify-end">
+        <button className="text-white w-22 h-7 montestratFont text-xs md:text-base lg:w-[15rem] lg:h-7 dashBoardHeroBtn mb-2 mr-7">
+        CREATE TOURNAMENT
+        </button>
+      </div>
+      <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2">
+        <p className="text-lg font-semibold uppercase montestratFont soloChallengeHeader text-[#BFC6CC]">
+          TOURNAMENTS
+        </p>
+      </div>
+      <div className="dashboardDividerLine w80percent mt-3 mb-7 hidden md:block"></div>
+      {/* card */}
+
+      <div className=".soloTournamentHold flex justify-center p-2">
+        <div className="soloTournamentIndivitualCard text-white montestratFont text-sm p-2 overflow-hidden">
+          <div className="flex justify-between items-center">
+            <div className="logoContainer">
+              <Image
+                src={agentHeroStats2}
+                alt="Picture of the author"
+                height={100}
+                width={100}
+                className="w-10 h-10 object-cover"
+              ></Image>
+            </div>
+            <p className="rounded-full h-6 text-black uppercase bg-sky-500 p-2 flex items-center text-xs mt-1 mb-1">
+              UPCOMING
+            </p>
+          </div>
+          <div className="imageContainer flex justify-center items-center">
+            <Image
+              src={agentHeroStats2}
+              alt="Picture of the author"
+              className="bg-white object-cover"
+            ></Image>
+          </div>
+          <div className="flex justify-between items-end mt-2">
+            <div className="text-gray-500">
+              <h3 className="text-lg">Tournament Name</h3>
+              <h5 className="text-sm">30 teams participated</h5>
+              <p className="py-1">Start in: 00:45:05</p>
+            </div>
+            <button className="text-white w-22 h-7 montestratFont text-xs md:text-base lg:w-[6rem] lg:h-6 dashBoardHeroBtn mb-2">
+              JOIN
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default TournamentIndex;
