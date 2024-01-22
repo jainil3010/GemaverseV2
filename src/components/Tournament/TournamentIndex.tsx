@@ -6,8 +6,8 @@ import dashboardProfileIcon from "@/assets/dashboardProfileIcon.png";
 const TournamentIndex = () => {
   return (
     <div className="">
-      <div className="flex justify-end">
-        <button className="text-white w-22 h-7 montestratFont text-xs md:text-base lg:w-[15rem] lg:h-7 dashBoardHeroBtn mb-2 mr-7">
+      <div className="flex justify-end flex flex-wrap justify-end mx-auto w80percent mb-6 md:mb-2">
+        <button className="text-white w-22 h-7 montestratFont text-xs md:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn mb-2">
         CREATE TOURNAMENT
         </button>
       </div>
@@ -19,7 +19,7 @@ const TournamentIndex = () => {
       <div className="dashboardDividerLine w80percent mt-3 mb-7 hidden md:block"></div>
       {/* card */}
 
-      <div className=".soloTournamentHold flex justify-center p-2">
+      <div className=".soloTournamentHold flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2">
         <div className="soloTournamentIndivitualCard text-white montestratFont text-sm p-2 overflow-hidden">
           <div className="flex justify-between items-center">
             <div className="logoContainer">

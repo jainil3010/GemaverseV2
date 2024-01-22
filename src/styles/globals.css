@@ -111,6 +111,8 @@ body {
   transition: color 250ms;
 }
 
+
+
 @media(max-width:600px) {
   .dashBoardHeroBtn {
     font-size: 15px;
@@ -673,7 +675,7 @@ body {
 }
 
 .diamondSidebarIconsHold {
-  height: 22rem;
+  height: 25rem;
 }
 
 
@@ -914,7 +916,7 @@ body {
 }
 
 .w80percent {
-  width: 85%;
+  width: 80%;
 }
 
 .soloChallengeHeader {
@@ -5555,8 +5557,6 @@ svg {
   flex-direction: column;
   display: flex;
 }
-
-
 
 
 .number {
