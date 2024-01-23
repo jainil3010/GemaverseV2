@@ -111,6 +111,8 @@ body {
   transition: color 250ms;
 }
 
+
+
 @media(max-width:600px) {
   .dashBoardHeroBtn {
     font-size: 15px;
@@ -673,7 +675,7 @@ body {
 }
 
 .diamondSidebarIconsHold {
-  height: 18rem;
+  height: 25rem;
 }
 
 
@@ -914,7 +916,7 @@ body {
 }
 
 .w80percent {
-  width: 85%;
+  width: 80%;
 }
 
 .soloChallengeHeader {
@@ -933,6 +935,22 @@ body {
 
 }
 
+/* Tournament */
+.soloTournamentIndivitualCard {
+  width: 25rem;
+  height: 15rem;
+  background: rgb(0 0 0 / 20%);
+  border-image: linear-gradient(135.8deg, #2C98EB 2.53%, #1A3648 98.18%) 99;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.imageContainer{
+  width: 100px;
+  height: 100px; 
+  object-fit: cover;
+  object-position: center;
+}
 
 .soloChallengeIndivitualCard {
 
@@ -5541,8 +5559,6 @@ svg {
 }
 
 
-
-
 .number {
   text-shadow: 20px 20px 20px rgba(0, 0, 0, 0.2);
   padding: 0 0.2em;
@@ -6090,3 +6106,6 @@ svg {
     transform: scale(0.7);
   }
 }
+
+
+

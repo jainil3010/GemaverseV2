@@ -143,6 +143,30 @@ const DashboardSidebar = () => {
                     <AiOutlineBarChart className="text-xl cursor-pointer" />
                   </div>
                 </Link>
+
+                <Link href={"/dashboard/Tournament"}>
+                  <div
+                    className={`${
+                      dashboarScreendName === "Tournament"
+                        ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                        : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                    }`}
+                  >
+                    <AiOutlineBarChart className="text-xl cursor-pointer" />
+                  </div>
+                </Link>
+
+                <Link href={"/dashboard/Team"}>
+                  <div
+                    className={`${
+                      dashboarScreendName === "Team"
+                        ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                        : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                    }`}
+                  >
+                    <AiOutlineBarChart className="text-xl cursor-pointer" />
+                  </div>
+                </Link>
               </div>
             </div>
 
@@ -321,6 +345,52 @@ const DashboardSidebar = () => {
                               }`}
                             >
                               Stats
+                            </p>
+                          </div>
+                        </div>
+                      </Link>
+
+                      <Link href={"/dashboard/Tournament"}>
+                        <div className="flex gap-6 items-center">
+                          <div
+                            className={`${
+                              dashboarScreendName === "Tournament"
+                                ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                                : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                            }`}
+                          >
+                            <AiOutlineBarChart className="text-xl cursor-pointer" />
+                            <p
+                              className={`${
+                                dashboarScreendName === "Tournament"
+                                  ? "text-white interFont md:text-lg lg:text-xl drawerText text-sm"
+                                  : "sidebarText drawerText md:text-lg lg:text-xl text-sm interFont"
+                              }`}
+                            >
+                              Tournament
+                            </p>
+                          </div>
+                        </div>
+                      </Link>
+
+                      <Link href={"/dashboard/Team"}>
+                        <div className="flex gap-6 items-center">
+                          <div
+                            className={`${
+                              dashboarScreendName === "Team"
+                                ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                                : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                            }`}
+                          >
+                            <AiOutlineBarChart className="text-xl cursor-pointer" />
+                            <p
+                              className={`${
+                                dashboarScreendName === "Team"
+                                  ? "text-white interFont md:text-lg lg:text-xl drawerText text-sm"
+                                  : "sidebarText drawerText md:text-lg lg:text-xl text-sm interFont"
+                              }`}
+                            >
+                              Teams
                             </p>
                           </div>
                         </div>
@@ -551,6 +621,58 @@ const DashboardSidebar = () => {
                             }`}
                           >
                             Stats
+                          </p>
+                        </Link>
+                      </div>
+
+                      <div className="flex gap-6 items-center">
+                        <Link href={"/dashboard/Tournament"}>
+                          <div
+                            className={`${
+                              dashboarScreendName === "Tournament"
+                                ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                                : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                            }`}
+                          >
+                            <AiOutlineBarChart className="text-xl cursor-pointer" />
+                          </div>
+                        </Link>
+
+                        <Link href={"/dashboard/Tournament"}>
+                          <p
+                            className={`${
+                              dashboarScreendName === "Tournament"
+                                ? "text-white interFont md:text-lg lg:text-xl drawerText text-sm"
+                                : "sidebarText drawerText md:text-lg lg:text-xl text-sm interFont"
+                            }`}
+                          >
+                            Tournament
+                          </p>
+                        </Link>
+                      </div>
+
+                      <div className="flex gap-6 items-center">
+                        <Link href={"/dashboard/Team"}>
+                          <div
+                            className={`${
+                              dashboarScreendName === "Team"
+                                ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                                : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                            }`}
+                          >
+                            <AiOutlineBarChart className="text-xl cursor-pointer" />
+                          </div>
+                        </Link>
+
+                        <Link href={"/dashboard/Team"}>
+                          <p
+                            className={`${
+                              dashboarScreendName === "Team"
+                                ? "text-white interFont md:text-lg lg:text-xl drawerText text-sm"
+                                : "sidebarText drawerText md:text-lg lg:text-xl text-sm interFont"
+                            }`}
+                          >
+                            Teams
                           </p>
                         </Link>
                       </div>
