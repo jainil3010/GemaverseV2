@@ -17,7 +17,7 @@ const TeamNavbarIndex = () => {
                   TEAMS
                 </a>
               </li>
-              <li className="text-indigo-600">|</li>
+              <li>|</li>
               <li>
                 <a
                   href="#"
