@@ -2,11 +2,16 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import agentHeroStats2 from "@/assets/agentHeroStats2.png";
 import dashboardProfileIcon from "@/assets/dashboardProfileIcon.png";
-import { background, Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
+import { background } from "@chakra-ui/react";
 import { color } from "framer-motion";
+import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import modalTop from "../../assets/modalTop.svg";
-import TeamNavbar from "./TeamNavbar";
+import TeamNavbar from "./TeamNavbarIndex";
+import { useRouter } from 'next/router';
+import Link from "next/link";
+
+
 
 const TeamIndex = () => {
   const [TeamModel, setTeamModel] = useState(false);
@@ -46,7 +51,7 @@ const TeamIndex = () => {
       </form>
 
       <div className="mx-auto w80percent m-7">
-        <div className="p-0.5 bg-gradient-to-r from-purple-400 via-pink-600 to-indigo-500">
+        <div className="p-0.5 bg-gradient-to-r from-purple-400 via-pink-600 to-indigo-500 mb-5">
           <div className="bg-[#080312] flex items-center justify-between space-x-2 p-2">
             <div className="flex items-center space-x-2">
               <div className="bg-white p-1 rounded-full">
@@ -63,9 +68,11 @@ const TeamIndex = () => {
                 className="w-5 h-3 object-cover"
               />
             </div>
+            <Link href={"/dashboard/TeamComp"}>
             <button className="text-white montestratFont text-xs md:text-xs lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
-              REQUEST TO JOIN
+              REQUEST TO JOIN 
             </button>
+            </Link>
           </div>
         </div>
       </div>
@@ -207,6 +214,7 @@ const TeamIndex = () => {
               <h5 className="text-sm">30 teams participated</h5>
               <p className="py-1">Start in: 00:45:05</p>
             </div>
+            
             <button className="text-white w-22 h-7 montestratFont text-xs md:text-base lg:w-[6rem] lg:h-6 dashBoardHeroBtn mb-2">
               JOIN
             </button>
