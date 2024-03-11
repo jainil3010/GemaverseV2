@@ -1,19 +1,64 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import agentHeroStats2 from "@/assets/agentHeroStats2.png";
+import dashboardProfileIcon from "@/assets/dashboardProfileIcon.png";
+import { background } from "@chakra-ui/react";
+import { color } from "framer-motion";
 import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import modalTop from "../../assets/modalTop.svg";
 import TeamNavbar from "./TeamNavbarIndex";
-import { useRouter } from 'next/router';
+import { useRouter } from "next/router";
 import Link from "next/link";
-
-
+import { AppState } from "@/utils/store";
+import { useSelector } from "react-redux";
 
 const TeamIndex = () => {
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+  const userId = useSelector((state: AppState) => state.auth.userId);
+  const [teamName, setTeamName] = useState("");
+  const [country, setCountry] = useState("");
+  const [shortName, setShortName] = useState("");
+  const [admin, setAdmin] = useState("");
+  const [adminRole, setAdminRole] = useState("");
+  const [description, setDescription] = useState("");
+
   const [TeamModel, setTeamModel] = useState(false);
 
   const openAuthModel = () => {
     setTeamModel(true);
+  };
+
+  const handleCreateTeam = async () => {
+    // setAdmin(userId)
+    const teamData = {
+      teamName,
+      country,
+      shortName,
+      adminRole,
+      userId,
+      description,
+    };
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/team/createTeam`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(teamData),
+      });
+
+      if (!response.ok) {
+        const message = await response.text();
+        throw new Error("Request failed: " + message);
+      }
+
+      const data = await response.json();
+      console.log("Team created successfully", data);
+    } catch (error) {
+      console.error("Error creating Team", error);
+    }
   };
 
   const closeAuthModel = () => {
@@ -65,9 +110,9 @@ const TeamIndex = () => {
               />
             </div>
             <Link href={"/dashboard/TeamComp"}>
-            <button className="text-white montestratFont text-xs md:text-xs lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
-              REQUEST TO JOIN 
-            </button>
+              <button className="text-white montestratFont text-xs md:text-xs lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
+                REQUEST TO JOIN
+              </button>
             </Link>
           </div>
         </div>
@@ -105,16 +150,14 @@ const TeamIndex = () => {
                   <div className=" text-white w-[full] mx-auto">
                     <div className="flex justify-between w-[full]">
                       <p className=" uppercase text-lg tracking-[0.17em]">
-                        TEAMNAME
+                        TEAM NAME
                       </p>
                       <input
                         type="text"
                         className="md:w-[60%] block w-[100%] mx-3 bg-transparent border-0 placeholder-[#4E4E4E]  border-b-2 pb-2"
                         placeholder="GEMAVERSE"
-                        value=""
-                        // onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        //   setUserName(e.target.value)
-                        // }
+                        value={teamName}
+                        onChange={(e) => setTeamName(e.target.value)}
                       />
                     </div>
                     <br />
@@ -122,8 +165,12 @@ const TeamIndex = () => {
                       <p className=" uppercase text-lg tracking-[0.15em]">
                         COUNTRY
                       </p>
-                      <select className="md:w-[60%] block w-[100%] mx-3 bg-transparent border-0 placeholder-[#4E4E4E]  border-b-2 pb-2">
-                        <option>india</option>
+                      <select
+                        className="md:w-[60%] block w-[100%] mx-3 bg-transparent border-0 placeholder-[#4E4E4E]  border-b-2 pb-2"
+                        value={country}
+                        onChange={(e) => setCountry(e.target.value)}
+                      >
+                        <option value="India">India</option>
                       </select>
                     </div>
 
@@ -132,25 +179,27 @@ const TeamIndex = () => {
                       <p className=" uppercase text-lg tracking-[0.15em]">
                         SHORTNAME
                       </p>
-                      
-                        <input
-                          type="text"
-                          className="md:w-[60%] block w-[100%] mx-2 bg-transparent border-0 placeholder-[#4E4E4E]  border-b-2 pb-2"
-                          placeholder="GM"
-                          value=""
-                          // onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                          //   setTag(e.target.value)
-                          // }
-                        />
-                      
+
+                      <input
+                        type="text"
+                        className="md:w-[60%] block w-[100%] mx-2 bg-transparent border-0 placeholder-[#4E4E4E]  border-b-2 pb-2"
+                        placeholder="GM"
+                        value={shortName}
+                        onChange={(e) => setShortName(e.target.value)}
+                      />
                     </div>
                     <br />
                     <div className="flex justify-between w-[full]">
                       <p className=" uppercase text-lg tracking-[0.15em]">
                         ADMIN
                       </p>
-                      <select className="md:w-[60%] block w-[100%] mx-3 bg-transparent border-0  border-b-2 pb-2">
-                        <option>As a admin</option>
+                      <select
+                        className="md:w-[60%] block w-[100%] mx-3 bg-transparent border-0  border-b-2 pb-2"
+                        value={adminRole}
+                        onChange={(e) => setAdminRole(e.target.value)}
+                      >
+                        <option value="As a admin">As an admin</option>
+                        <option value="As a player">As a player</option>
                       </select>
                     </div>
 
@@ -159,13 +208,19 @@ const TeamIndex = () => {
                       <p className=" uppercase text-lg  tracking-[0.15em]">
                         DESCRIPTION
                       </p>
-                  </div>
-                  <textarea  rows={3} className="block p-1.5 w-full text-sm bg-transparent rounded-lg border border-gray-300 maxlength-250" placeholder="Write your thoughts here..."></textarea>
+                    </div>
+                    <textarea
+                      rows={3}
+                      className="block p-1.5 w-full text-sm bg-transparent rounded-lg border border-gray-300 maxlength-250"
+                      placeholder="Write your thoughts here..."
+                      value={description}
+                      onChange={(e) => setDescription(e.target.value)}
+                    ></textarea>
                   </div>
                   <br />
                   <div className="flex justify-center">
                     <button
-                      // onClick={valorantAuth}
+                      onClick={handleCreateTeam}
                       className="dashBoardHeroBtn text-white h-10"
                     >
                       CREATE
@@ -210,7 +265,7 @@ const TeamIndex = () => {
               <h5 className="text-sm">30 teams participated</h5>
               <p className="py-1">Start in: 00:45:05</p>
             </div>
-            
+
             <button className="text-white w-22 h-7 montestratFont text-xs md:text-base lg:w-[6rem] lg:h-6 dashBoardHeroBtn mb-2">
               JOIN
             </button>
