@@ -17,10 +17,10 @@ const TeamIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const userId = useSelector((state: AppState) => state.auth.userId);
   const [teamName, setTeamName] = useState("");
-  const [country, setCountry] = useState("");
+  const [country, setCountry] = useState("India");
   const [shortName, setShortName] = useState("");
   const [admin, setAdmin] = useState("");
-  const [adminRole, setAdminRole] = useState("");
+  const [admin_as_player, setAdminRole] = useState("");
   const [description, setDescription] = useState("");
 
   const [TeamModel, setTeamModel] = useState(false);
@@ -32,13 +32,13 @@ const TeamIndex = () => {
   };
 
   const handleCreateTeam = async () => {
-    // setAdmin(userId)
+    setAdmin(userId as string);
     const teamData = {
       teamName,
       country,
       shortName,
-      adminRole,
-      userId,
+      admin_as_player,
+      admin,
       description,
     };
 
@@ -237,8 +237,9 @@ const TeamIndex = () => {
                     <div className="flex justify-between w-[full]">
                       <p className=" text-lg tracking-[0.15em]">Admin</p>
                       <select
-                        className="md:w-[60%] block w-[100%] mx-3 bg-black border-0  border-b-2 pb-2"
-                        value={adminRole}
+
+                        className="md:w-[60%] block w-[100%] mx-3 bg-transparent border-0  border-b-2 pb-2"
+                        value={admin_as_player}
                         onChange={(e) => setAdminRole(e.target.value)}
                       >
                         <option value="As a admin">As an admin</option>
