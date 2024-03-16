@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import agentHeroStats2 from "@/assets/agentHeroStats2.png";
-import dashboardProfileIcon from "@/assets/dashboardProfileIcon.png";
 import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import modalTop from "../../assets/modalTop.svg";
+import marketPlace1 from "../../assets/steam.png";
+import { useRouter } from "next/router";
 
 const TournamentIndex = () => {
   const [TournamentModel, settournamentModel] = useState(false);
@@ -15,6 +15,12 @@ const TournamentIndex = () => {
 
   const closeAuthModel = () => {
     settournamentModel(false);
+  };
+
+  const router = useRouter();
+
+  const handleCardClick = () => {
+    router.push("/dashboard/TournamentComp"); // Replace '/your-target-page' with the path you want to navigate to
   };
 
   return (
@@ -35,28 +41,25 @@ const TournamentIndex = () => {
       <div className="dashboardDividerLine w80percent mt-3 mb-7 hidden md:block"></div>
       {/* card */}
 
-      <div className=".soloTournamentHold flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2">
+      <div
+        className=".soloTournamentHold flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2"
+        onClick={handleCardClick}
+      >
         <div className="soloTournamentIndivitualCard text-white montestratFont text-sm p-2 overflow-hidden">
-          <div className="flex justify-between items-center">
-            <div className="logoContainer">
-              <Image
-                src={agentHeroStats2}
-                alt="Picture of the author"
-                height={100}
-                width={100}
-                className="w-10 h-10 object-cover"
-              ></Image>
-            </div>
-            <p className="rounded-full h-6 text-black uppercase bg-sky-500 p-2 flex items-center text-xs mt-1 mb-1">
+          <div className="flex justify-end items-center">
+            <p className="rounded-full h-6 text-black uppercase bg-sky-500 px-2 py-1 flex items-center text-xs mt-1 mb-1">
               UPCOMING
             </p>
           </div>
-          <div className="imageContainer flex justify-center items-center">
+          <div className="relative w-full h-40">
+            {" "}
+            {/* Set a fixed height or as needed */}
             <Image
-              src={agentHeroStats2}
+              src={marketPlace1}
               alt="Picture of the author"
-              className="bg-white object-cover"
-            ></Image>
+              layout="fill"
+              objectFit="cover"
+            />
           </div>
           <div className="flex justify-between items-end mt-2">
             <div className="text-gray-500">
@@ -64,100 +67,99 @@ const TournamentIndex = () => {
               <h5 className="text-sm">30 teams participated</h5>
               <p className="py-1">Start in: 00:45:05</p>
             </div>
-            <button className="text-white w-22 h-7 montestratFont text-xs md:text-base lg:w-[6rem] lg:h-6 dashBoardHeroBtn mb-2">
-              JOIN
-            </button>
           </div>
         </div>
       </div>
-      
+
       <div className="relative top-16 ">
-      <Modal isOpen={TournamentModel} onClose={closeAuthModel}>
-        <ModalOverlay />
-        <ModalContent>
-          <div className="flex justify-center relative -top-[1.34rem]">
-            <div className="flex flex items-center">
-              <Image src={modalTop} alt="" quality={100} />
-            </div>
-          </div>
-
-          <div className="flex w-full justify-end cursor-pointer relative -top-5">
-            <Image
-              src={closeBtn}
-              alt=""
-              quality={100}
-              onClick={closeAuthModel}
-            />
-          </div>
-          <ModalBody>
-            <div className="flex justify-center">
-              <div>
-                <p className="text-[#EBEBEB] montestratFont text-center uppercase text-lg md:text-2xl whitespace-nowrap tracking-[0.065em]">
-                  CREATE TOURNAMENT
-                </p>
-                <div className="flex justify-center">
-                  <p className="purpleDividerModal"></p>
-                </div>
-                <br />
-                <div className=" text-white w-[82%] mx-auto">
-                  <div className="flex justify-center items-center w-[full]">
-                    <p className=" uppercase text-lg tracking-[0.17em]">Name</p>
-                    <input
-                      type="text"
-                      className="md:w-[full] w-[full] bg-transparent mx-2 border-1 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
-                      placeholder="Boogyman"
-                      value=""
-                      // onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                      //   setUserName(e.target.value)
-                      // }
-                    />
-                  </div>
-                  <br />
-                  <div className="flex justify-center items-start w-[full]">
-                      <p className=" uppercase text-base tracking-[0.17em]">
-                        MobNo
-                      </p>
-                    <input
-                      type="text"
-                      className="md:w-[full] w-[full] bg-transparent border-1 mx-2 outline-none placeholder-[#4E4E4E]  border-b-2 "
-                      placeholder="+91 9898989898"
-                      value=""
-                      // onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                      //   setTag(e.target.value)
-                      // }
-                    />
-                  </div>
-                  <br />
-                  <div className="flex justify-center w-[full]">
-                    <p className=" uppercase text-lg tracking-[0.17em]">
-                      Email
-                    </p>
-                    <input
-                      type="text"
-                      className="md:w-[full] w-[full] bg-transparent border-1 mx-2 placeholder-[#4E4E4E]  border-b-2 pb-2"
-                      placeholder="abcdefgh@gmail.com"
-                      value=""
-                      // onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                      //   setTag(e.target.value)
-                      // }
-                    />
-                  </div>
-                </div>
-
-                <br />
-                <br />
-                <div className="flex justify-center">
-                  <button className="dashBoardHeroBtn text-white h-10">
-                    CONTACT US
-                  </button>
-                </div>
-                <br />
+        <Modal isOpen={TournamentModel} onClose={closeAuthModel}>
+          <ModalOverlay />
+          <ModalContent>
+            <div className="flex justify-center relative -top-[1.34rem]">
+              <div className="flex flex items-center">
+                <Image src={modalTop} alt="" quality={100} />
               </div>
             </div>
-          </ModalBody>
-        </ModalContent>
-      </Modal>
-    </div>
+
+            <div className="flex w-full justify-end cursor-pointer relative -top-5">
+              <Image
+                src={closeBtn}
+                alt=""
+                quality={100}
+                onClick={closeAuthModel}
+              />
+            </div>
+            <ModalBody>
+              <div className="flex justify-center">
+                <div>
+                  <p className="text-[#EBEBEB] montestratFont text-center uppercase text-lg md:text-2xl whitespace-nowrap tracking-[0.065em]">
+                    CREATE TOURNAMENT
+                  </p>
+                  <div className="flex justify-center">
+                    <p className="purpleDividerModal"></p>
+                  </div>
+                  <br />
+                  <div className=" text-white w-[82%] mx-auto">
+                    <div className="flex justify-center items-center w-[full]">
+                      <p className="  text-lg tracking-[0.17em]">
+                        Name
+                      </p>
+                      <input
+                        type="text"
+                        className="md:w-[full] w-[full] bg-transparent mx-2 border-1 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
+                        placeholder="Boogyman"
+                        value=""
+                        // onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                        //   setUserName(e.target.value)
+                        // }
+                      />
+                    </div>
+                    <br />
+                    <div className="flex justify-center items-start w-[full]">
+                      <p className="  text-base tracking-[0.17em]">
+                        MobNo
+                      </p>
+                      <input
+                        type="text"
+                        className="md:w-[full] w-[full] bg-transparent border-1 mx-2 outline-none placeholder-[#4E4E4E]  border-b-2 "
+                        placeholder="+91 9898989898"
+                        value=""
+                        // onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                        //   setTag(e.target.value)
+                        // }
+                      />
+                    </div>
+                    <br />
+                    <div className="flex justify-center w-[full]">
+                      <p className="  text-lg tracking-[0.17em]">
+                        Email
+                      </p>
+                      <input
+                        type="text"
+                        className="md:w-[full] w-[full] bg-transparent border-1 mx-2 placeholder-[#4E4E4E]  border-b-2 pb-2"
+                        placeholder="abcdefgh@gmail.com"
+                        value=""
+                        // onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                        //   setTag(e.target.value)
+                        // }
+                      />
+                    </div>
+                  </div>
+
+                  <br />
+                  <br />
+                  <div className="flex justify-center">
+                    <button className="dashBoardHeroBtn text-white h-10">
+                      CONTACT US
+                    </button>
+                  </div>
+                  <br />
+                </div>
+              </div>
+            </ModalBody>
+          </ModalContent>
+        </Modal>
+      </div>
     </div>
   );
 };

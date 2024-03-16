@@ -675,7 +675,7 @@ body {
 }
 
 .diamondSidebarIconsHold {
-  height: 25rem;
+  height: 22rem;
 }
 
 
@@ -938,7 +938,7 @@ body {
 /* Tournament */
 .soloTournamentIndivitualCard {
   width: 25rem;
-  height: 15rem;
+  height: 18rem;
   background: rgb(0 0 0 / 20%);
   border-image: linear-gradient(135.8deg, #2C98EB 2.53%, #1A3648 98.18%) 99;
   border-width: 1px;
@@ -946,8 +946,11 @@ body {
 }
 
 .imageContainer{
-  width: 100px;
-  height: 100px; 
+  object-fit: cover;
+  object-position: center;
+}
+
+.imageContainer3{ 
   object-fit: cover;
   object-position: center;
 }
@@ -4475,7 +4478,7 @@ svg {
   border: 1px solid #113C57 !important;
   backdrop-filter: blur(29px) !important;
   position: relative !important;
-  top: 12rem;
+  top: 8rem;
 }
 
 .HealthChallenegModal {

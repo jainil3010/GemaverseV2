@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useState } from "react";
 import { IoChevronBackOutline } from "react-icons/io5";
 import Link from "next/link";
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
@@ -6,8 +6,7 @@ import TournamentIndex from "@/components/Tournament/TournamentIndex";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { RxUpload } from "react-icons/rx";
 import TeamNavbar2 from "@/components/Team/TeamNavbar2";
-import Head from 'next/head';
-
+import Head from "next/head";
 
 function TeamComp() {
   const fileInputRef = React.useRef(null);
@@ -16,6 +15,8 @@ function TeamComp() {
   const handleUploadClick = () => {
     fileInputRef.current.click();
   };
+
+  const [activeTab, setActiveTab] = useState("overview");
 
   const players = [
     {
@@ -87,72 +88,154 @@ function TeamComp() {
               </button>
             </div>
 
-            <TeamNavbar2 />
 
-            <div className="min-h-screen text-white">
-              <Head>
-                <meta
-                  name="viewport"
-                  content="initial-scale=1.0, width=device-width"
-                />
-              </Head>
+            <main className="flex-1 ">
+              {/* Tab navigation */}
 
-              <main className="p-4 w80percent mx-auto">
-                {/* Players Section */}
-                <section className="mb-10">
-                  <h2 className="text-2xl mb-6">PLAYERS_CATEGORY</h2>
-                  {players.map((player) => (
-                    <div
-                      key={player.id}
-                      className="flex flex-col md:flex-row md:items-center justify-between mb-4"
-                    >
-                      <div className="flex items-center mb-2 md:mb-0">
-                        <div className="bg-blue-500 w-10 h-10 flex items-center justify-center rounded-full text-lg font-medium mr-2">
-                          {player.initial}
-                        </div>
-                        <div>
-                          <p className="font-bold">{player.username}</p>
-                          <p>{player.name}</p>
-                        </div>
-                      </div>
-                      <div className="flex items-center">
-                        <span className="mr-2">{player.country}</span>
-                        <button className=" hover:bg-blue-700 text-sm py-2 px-4 rounded transition duration-300">
-                          VIEW PROFILE
+              <nav className="">
+                <div className="container flex flex-wrap justify-between w80percent items-center mx-auto ">
+                  <div className="w-full md:w-auto">
+                    <ul className="flex flex-wrap montestratFont font-semibold text-lg uppercase soloChallengeHeader  mt-4 md:flex-row space-x-2">
+                      <li
+                        className={`mr-2 ${
+                          activeTab === "overview"
+                            ? "text-blue-500 border-blue-500"
+                            : "text-[#BFC6CC]"
+                        }`}
+                      >
+                        <button onClick={() => setActiveTab("overview")}>
+                          OVERVIEW
                         </button>
-                      </div>
-                    </div>
-                  ))}
-                </section>
-
-                {/* admin Section */}
-                <section>
-                  <h2 className="text-2xl mb-6">ADMIN_CATEGORY</h2>
-                  {teamOwners.map((owner) => (
-                    <div
-                      key={owner.id}
-                      className="flex flex-col md:flex-row md:items-center justify-between mb-4"
-                    >
-                      <div className="flex items-center mb-2 md:mb-0">
-                        <div className="bg-blue-500 w-10 h-10 flex items-center justify-center rounded-full text-lg font-medium mr-2">
-                          {owner.initial}
-                        </div>
-                        <div>
-                          <p className="font-bold">{owner.username}</p>
-                          <p>{owner.name}</p>
-                        </div>
-                      </div>
-                      <div className="flex items-center">
-                        <span className="mr-2">{owner.country}</span>
-                        <button className=" hover:bg-blue-700 text-sm py-2 px-4 rounded transition duration-300">
-                          VIEW PROFILE
+                      </li>
+                      <li className="text-gray-500	">|</li>
+                      <li
+                        className={`mr-2 ${
+                          activeTab === "Member"
+                            ? "text-blue-500 border-blue-500"
+                            : "text-[#BFC6CC]"
+                        }`}
+                      >
+                        <button onClick={() => setActiveTab("Member")}>
+                        MEMBER
                         </button>
-                      </div>
-                    </div>
-                  ))}
-                </section>
-              </main>
-            </div>
+                      </li>
+                      <li className="text-gray-500">|</li>
+                      <li
+                        className={`mr-2 ${
+                          activeTab === "Matches"
+                            ? "text-blue-500 border-blue-500"
+                            : "text-[#BFC6CC]"
+                        }`}
+                      >
+                        <button onClick={() => setActiveTab("Matches")}>
+                        MATCHES
+                        </button>
+                      </li>
+                      <li className="text-gray-500	">|</li>
+                      <li
+                        className={`mr-2 ${
+                          activeTab === "Req"
+                            ? "text-blue-500 border-blue-500"
+                            : "text-[#BFC6CC]"
+                        }`}
+                      >
+                        <button onClick={() => setActiveTab("Req")}>
+                          REQUEST
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </nav>
+
+              <div className="dashboardDividerLine mt-3 mb-7 hidden md:block"></div>
+
+              {/* Content area based on active tab */}
+              <div className="w80percent items-center mx-auto">
+                {activeTab === "overview" && (
+                 <div className="min-h-screen text-white">
+                 <Head>
+                   <meta
+                     name="viewport"
+                     content="initial-scale=1.0, width=device-width"
+                   />
+                 </Head>
+   
+                 <main className="">
+                   {/* player section  */}
+                   <section className="mb-10 ">
+                     <div className="flex flex-col lg:flex-row">
+                       <div className="flex text-2xl mb-6 ">PLAYERS_CATEGORY</div>
+                       <div className="flex flex-col  justify-between w80percent mx-auto">
+                         {players.map((player) => (
+                           <div
+                             key={player.id}
+                             className="flex flex-col md:flex-row md:items-center justify-between mb-4 "
+                           >
+                             <div className="flex items-center mb-2 md:mb-0 ">
+                               <div className="bg-blue-500 w-10 h-10 flex items-center justify-center rounded-full text-lg font-medium mr-2">
+                                 {player.initial}
+                               </div>
+                               <div>
+                                 <p className="font-bold">{player.username}</p>
+                                 <p>{player.name}</p>
+                               </div>
+                             </div>
+                             <div className="flex items-center">
+                               <span className="mr-2">{player.country}</span>
+                               <button className=" hover:bg-blue-700 text-sm py-2 px-4 rounded transition duration-300">
+                                 VIEW PROFILE
+                               </button>
+                             </div>
+                           </div>
+                         ))}
+                       </div>
+                     </div>
+                   </section>
+   
+                  {/* admin section */}
+                   <section className="mb-10 ">
+                     <div className="flex flex-col lg:flex-row">
+                       <div className="flex text-2xl mb-6 ">ADMIN_CATEGORY</div>
+                       <div className="flex flex-col  justify-between w80percent mx-auto">
+                         {players.map((player) => (
+                           <div
+                             key={player.id}
+                             className="flex flex-col md:flex-row md:items-center justify-between mb-4"
+                           >
+                             <div className="flex items-center mb-2 md:mb-0 ">
+                               <div className="bg-blue-500 w-10 h-10 flex items-center justify-center rounded-full text-lg font-medium mr-2">
+                                 {player.initial}
+                               </div>
+                               <div>
+                                 <p className="font-bold">{player.username}</p>
+                                 <p>{player.name}</p>
+                               </div>
+                             </div>
+                             <div className="flex items-center">
+                               <span className="mr-2">{player.country}</span>
+                               <button className=" hover:bg-blue-700 text-sm py-2 px-4 rounded transition duration-300">
+                                 VIEW PROFILE
+                               </button>
+                             </div>
+                           </div>
+                         ))}
+                       </div>
+                     </div>
+                   </section>
+                 </main>
+               </div>
+                )}
+                {activeTab === "Member" && (
+                  <div>{/* Member tab content */}</div>
+                )}
+                 {activeTab === "Matches" && (
+                  <div>{/* Matches tab content */}</div>
+                )}
+                {activeTab === "Req" && <div>{/* Req tab content */}</div>}
+                {/* Add content for more tabs if necessary */}
+              </div>
+            </main>
           </div>
         </div>
       </div>
