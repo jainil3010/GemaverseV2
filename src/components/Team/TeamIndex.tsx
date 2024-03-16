@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import agentHeroStats2 from "@/assets/agentHeroStats2.png";
+import CHchallengeVallorant from "@/assets/CHchallengeVallorant.png";
 import dashboardProfileIcon from "@/assets/dashboardProfileIcon.png";
 import { background } from "@chakra-ui/react";
 import { color } from "framer-motion";
@@ -24,6 +24,8 @@ const TeamIndex = () => {
   const [description, setDescription] = useState("");
 
   const [TeamModel, setTeamModel] = useState(false);
+
+  const [activeTab, setActiveTab] = useState("Teams");
 
   const openAuthModel = () => {
     setTeamModel(true);
@@ -61,6 +63,12 @@ const TeamIndex = () => {
     }
   };
 
+  const router = useRouter();
+
+  const handleCardClick = () => {
+    router.push("/dashboard/TeamComp"); // Replace '/your-target-page' with the path you want to navigate to
+  };
+
   const closeAuthModel = () => {
     setTeamModel(false);
   };
@@ -74,49 +82,92 @@ const TeamIndex = () => {
           CREATE TEAM
         </button>
       </div>
-      <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2">
-        <p className="text-lg font-semibold uppercase montestratFont soloChallengeHeader text-[#BFC6CC]">
-          <TeamNavbar />
-        </p>
-      </div>
-      <div className="dashboardDividerLine w80percent mt-3 mb-7 hidden md:block"></div>
 
-      <form className="justify-between flex flex-wrap mx-auto w80percent">
-        <div className=" h-10 w-full p-0.5 mt-1.5 bg-gradient-to-r from-purple-400 via-pink-600 to-indigo-500">
-          <input
-            className="p-4 h-full w-full bg-[#080312] text-white uppercase focus:outline-none "
-            type="text"
-            placeholder="Search..."
-          />
-        </div>
-      </form>
+      <main className="flex-1 ">
+        {/* Tab navigation */}
 
-      <div className="mx-auto w80percent m-7">
-        <div className="p-0.5 bg-gradient-to-r from-purple-400 via-pink-600 to-indigo-500 mb-5">
-          <div className="bg-[#080312] flex items-center justify-between space-x-2 p-2">
-            <div className="flex items-center space-x-2">
-              <div className="bg-white p-1 rounded-full">
-                <Image
-                  src=""
-                  alt="Picture of the author"
-                  className="w-7 h-7 object-cover"
-                />
-              </div>
-              <p className="text-white font-semibold flex-grow">TEAM NAME</p>
-              <Image
-                src=""
-                alt="Picture of the author"
-                className="w-5 h-3 object-cover"
-              />
+        <nav className="">
+          <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2 ">
+            <div className="w-full md:w-auto">
+              <ul className="flex flex-wrap montestratFont font-semibold text-lg uppercase soloChallengeHeader mt-4 md:flex-row space-x-2">
+                <li
+                  className={`mr-2 ${
+                    activeTab === "Teams"
+                      ? "text-blue-500 border-blue-500"
+                      : "text-[#BFC6CC]"
+                  }`}
+                >
+                  <button onClick={() => setActiveTab("Teams")}>TEAMS</button>
+                </li>
+                <li className="text-gray-500">|</li>
+                <li
+                  className={`mr-2 ${
+                    activeTab === "players"
+                      ? "text-blue-500 border-blue-500"
+                      : "text-[#BFC6CC]"
+                  }`}
+                >
+                  <button onClick={() => setActiveTab("players")}>
+                    PLAYERS
+                  </button>
+                </li>
+              </ul>
             </div>
-            <Link href={"/dashboard/TeamComp"}>
-              <button className="text-white montestratFont text-xs md:text-xs lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
-                REQUEST TO JOIN
-              </button>
-            </Link>
           </div>
+        </nav>
+
+        <div className="dashboardDividerLine mt-3 mb-7 hidden md:block"></div>
+
+        {/* Content area based on active tab */}
+        <div className="w80percent items-center mx-auto">
+          {activeTab === "Teams" && (
+            <div>
+              <form className="justify-between flex flex-wrap">
+                <div className=" h-10 w-full p-0.5 mt-1.5 bg-gradient-to-r from-purple-400 via-pink-600 to-indigo-500">
+                  <input
+                    className="p-4 h-full w-full bg-[#080312] text-white uppercase focus:outline-none "
+                    type="text"
+                    placeholder="Search..."
+                  />
+                </div>
+              </form>
+
+              <div className="mt-3">
+                <div className="p-0.5 bg-gradient-to-r from-purple-400 via-pink-600 to-indigo-500 mb-5">
+                  <div className="bg-[#080312] flex items-center justify-between space-x-2 p-2">
+                    <div className="flex items-center space-x-2">
+                      <div className="bg-white p-1 rounded-full">
+                        <Image
+                          src={CHchallengeVallorant}
+                          alt="Picture of the author"
+                          className=" bg-black w-8 h-8 object-cover"
+                        />
+                      </div>
+                      <p
+                        className="text-white font-semibold flex-grow"
+                        onClick={handleCardClick}
+                      >
+                        TEAM NAME
+                      </p>
+                      <Image
+                        src=""
+                        alt="Picture of the author"
+                        className="w-5 h-3 object-cover"
+                      />
+                    </div>
+
+                    <button className="text-white montestratFont text-xs md:text-xs lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
+                      REQUEST TO JOIN
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+          {activeTab === "players" && <div>{/* Req tab content */}</div>}
+          {/* Add content for more tabs if necessary */}
         </div>
-      </div>
+      </main>
 
       <div className="relative top-16">
         <Modal isOpen={TeamModel} onClose={closeAuthModel}>
@@ -149,9 +200,7 @@ const TeamIndex = () => {
                   <br />
                   <div className=" text-white w-[full] mx-auto">
                     <div className="flex justify-between w-[full]">
-                      <p className=" uppercase text-lg tracking-[0.17em]">
-                        TEAM NAME
-                      </p>
+                      <p className="text-lg tracking-[0.17em]">TeamName</p>
                       <input
                         type="text"
                         className="md:w-[60%] block w-[100%] mx-3 bg-transparent border-0 placeholder-[#4E4E4E]  border-b-2 pb-2"
@@ -162,11 +211,9 @@ const TeamIndex = () => {
                     </div>
                     <br />
                     <div className="flex justify-between w-[full]">
-                      <p className=" uppercase text-lg tracking-[0.15em]">
-                        COUNTRY
-                      </p>
+                      <p className="text-lg tracking-[0.15em]">Country</p>
                       <select
-                        className="md:w-[60%] block w-[100%] mx-3 bg-transparent border-0 placeholder-[#4E4E4E]  border-b-2 pb-2"
+                        className="md:w-[60%] block w-[100%] mx-3 bg-black border-0 placeholder-[#4E4E4E]  border-b-2 pb-2"
                         value={country}
                         onChange={(e) => setCountry(e.target.value)}
                       >
@@ -176,9 +223,7 @@ const TeamIndex = () => {
 
                     <br />
                     <div className="flex justify-between w-[full]">
-                      <p className=" uppercase text-lg tracking-[0.15em]">
-                        SHORTNAME
-                      </p>
+                      <p className="  text-lg tracking-[0.15em]">ShortName</p>
 
                       <input
                         type="text"
@@ -190,10 +235,9 @@ const TeamIndex = () => {
                     </div>
                     <br />
                     <div className="flex justify-between w-[full]">
-                      <p className=" uppercase text-lg tracking-[0.15em]">
-                        ADMIN
-                      </p>
+                      <p className=" text-lg tracking-[0.15em]">Admin</p>
                       <select
+
                         className="md:w-[60%] block w-[100%] mx-3 bg-transparent border-0  border-b-2 pb-2"
                         value={admin_as_player}
                         onChange={(e) => setAdminRole(e.target.value)}
@@ -205,8 +249,8 @@ const TeamIndex = () => {
 
                     <br />
                     <div className="flex justify-between w-[full]">
-                      <p className=" uppercase text-lg  tracking-[0.15em]">
-                        DESCRIPTION
+                      <p className="  text-lg  tracking-[0.15em]">
+                        Description
                       </p>
                     </div>
                     <textarea
