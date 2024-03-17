@@ -11,9 +11,10 @@ import dashboardSidebarDiamond2 from "../../assets/dashboardSidebarDiamon2.png";
 import { BsBoxArrowInLeft } from "react-icons/bs";
 import { useState, useRef } from "react";
 import { MdWorkspacePremium } from "react-icons/md";
+import { FaUsers } from "react-icons/fa";
 import { BiUserCircle } from "react-icons/bi";
-import { AiOutlineBarChart } from "react-icons/ai";
 import { MdDashboard } from "react-icons/md";
+import { TbTournament } from "react-icons/tb";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import {
   Drawer,
@@ -152,7 +153,7 @@ const DashboardSidebar = () => {
                         : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                     }`}
                   >
-                    <AiOutlineBarChart className="text-xl cursor-pointer" />
+                    <TbTournament className="text-xl cursor-pointer" />
                   </div>
                 </Link>
 
@@ -164,7 +165,7 @@ const DashboardSidebar = () => {
                         : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                     }`}
                   >
-                    <AiOutlineBarChart className="text-xl cursor-pointer" />
+                    <FaUsers className="text-xl cursor-pointer" />
                   </div>
                 </Link>
               </div>
@@ -359,7 +360,7 @@ const DashboardSidebar = () => {
                                 : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                             }`}
                           >
-                            <AiOutlineBarChart className="text-xl cursor-pointer" />
+                            <TbTournament className="text-xl cursor-pointer" />
                             <p
                               className={`${
                                 dashboarScreendName === "Tournament"
@@ -382,7 +383,7 @@ const DashboardSidebar = () => {
                                 : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                             }`}
                           >
-                            <AiOutlineBarChart className="text-xl cursor-pointer" />
+                            <FaUsers className="text-xl cursor-pointer" />
                             <p
                               className={`${
                                 dashboarScreendName === "Team"
@@ -634,7 +635,7 @@ const DashboardSidebar = () => {
                                 : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                             }`}
                           >
-                            <AiOutlineBarChart className="text-xl cursor-pointer" />
+                            <TbTournament className="text-xl cursor-pointer" />
                           </div>
                         </Link>
 
@@ -660,7 +661,7 @@ const DashboardSidebar = () => {
                                 : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                             }`}
                           >
-                            <AiOutlineBarChart className="text-xl cursor-pointer" />
+                            <FaUsers className="text-xl cursor-pointer" />
                           </div>
                         </Link>
 
