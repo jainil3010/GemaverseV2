@@ -20,7 +20,7 @@ function TeamComp() {
 
   // Function to trigger the file input click event
   const handleUploadClick = () => {
-    fileInputRef.current.click();
+    // fileInputRef.current.click();
   };
 
   const [activeTab, setActiveTab] = useState("overview");
@@ -180,7 +180,7 @@ function TeamComp() {
                           </h2>
                           <p>
                             The Ladders will run until Sunday, 19th November.
-                            Based on your team's performance, you could be
+                            Based on your team&apos;s performance, you could be
                             invited to the BEACON Circuit Finals from 29th Nov –
                             3rd Dec, competing for a share of €10,000!
                           </p>

@@ -5,7 +5,6 @@ import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import TournamentIndex from "@/components/Tournament/TournamentIndex";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { RxUpload } from "react-icons/rx";
-import TeamNavbar2 from "@/components/Team/TeamNavbar2";
 import Head from "next/head";
 
 function TeamComp() {
@@ -13,7 +12,7 @@ function TeamComp() {
 
   // Function to trigger the file input click event
   const handleUploadClick = () => {
-    fileInputRef.current.click();
+    // fileInputRef.current.click();
   };
 
   const [activeTab, setActiveTab] = useState("overview");
