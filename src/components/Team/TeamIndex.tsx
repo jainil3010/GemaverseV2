@@ -16,10 +16,10 @@ const TeamIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const userId = useSelector((state: AppState) => state.auth.userId);
   const [teamName, setTeamName] = useState("");
-  const [country, setCountry] = useState("India");
+  const [country, setCountry] = useState("");
   const [shortName, setShortName] = useState("");
   const [admin, setAdmin] = useState("");
-  const [admin_as_player, setAdminRole] = useState("");
+  const [adminRole, setAdminRole] = useState("");
   const [description, setDescription] = useState("");
 
   const [TeamModel, setTeamModel] = useState(false);
@@ -31,13 +31,13 @@ const TeamIndex = () => {
   };
 
   const handleCreateTeam = async () => {
-    setAdmin(userId as string);
+    // setAdmin(userId)
     const teamData = {
       teamName,
       country,
       shortName,
-      admin_as_player,
-      admin,
+      adminRole,
+      userId,
       description,
     };
 
@@ -122,9 +122,9 @@ const TeamIndex = () => {
           {activeTab === "Teams" && (
             <div>
               <form className="justify-between flex flex-wrap">
-                <div className=" h-10 w-full p-0.5 mt-1.5 bg-gradient-to-r from-purple-400 via-pink-600 to-indigo-500">
+                <div className=" h-10 w-full p-0.5 bg-gradient-to-r from-purple-400 via-pink-600 to-indigo-500">
                   <input
-                    className="p-4 h-full w-full bg-[#080312] text-white uppercase focus:outline-none "
+                    className="p-4 h-full w-full bg-black uppercase focus:outline-none "
                     type="text"
                     placeholder="Search..."
                   />
@@ -236,9 +236,8 @@ const TeamIndex = () => {
                     <div className="flex justify-between w-[full]">
                       <p className=" text-lg tracking-[0.15em]">Admin</p>
                       <select
-
-                        className="md:w-[60%] block w-[100%] mx-3 bg-transparent border-0  border-b-2 pb-2"
-                        value={admin_as_player}
+                        className="md:w-[60%] block w-[100%] mx-3 bg-black border-0  border-b-2 pb-2"
+                        value={adminRole}
                         onChange={(e) => setAdminRole(e.target.value)}
                       >
                         <option value="As a admin">As an admin</option>
