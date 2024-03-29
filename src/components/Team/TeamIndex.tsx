@@ -62,15 +62,59 @@ const TeamIndex = () => {
     }
   };
 
+  const [isUserInTeam, setIsUserInTeam] = useState(false);
+
+  useEffect(() => {
+    // Check if user is in a team when component mounts
+    checkIfUserIsInTeam();
+  }, [userId]);
+
+  const checkIfUserIsInTeam = async () => {
+    // Here you replace this with a real API call to your backend
+    try {
+      const response = await fetch(`${API_BASE_URL}/team/checkUser/${userId}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch user team status");
+      }
+
+      const data = await response.json();
+      setIsUserInTeam(data.isUserInTeam);
+    } catch (error) {
+      console.error("Error checking user team status:", error);
+    }
+  };
+
   const router = useRouter();
 
-  const handleCardClick = () => {
+  const handleteamnameClick = () => {
     router.push("/dashboard/TeamComp"); // Replace '/your-target-page' with the path you want to navigate to
   };
 
   const closeAuthModel = () => {
     setTeamModel(false);
   };
+
+  const [teams, setTeams] = useState([
+    {
+      id: 1,
+      name: "TEAMNAME",
+      countryFlag: "🇮🇳",
+      imageUrl: { dashboardProfileIcon },
+    },
+    {
+      id: 2,
+      name: "TEAMNAME",
+      countryFlag: "🇮🇳",
+      imageUrl: { dashboardProfileIcon },
+    },
+  ]);
+
   return (
     <>
       <div className="flex  mx-auto w80percent justify-end">
@@ -90,23 +134,29 @@ const TeamIndex = () => {
             <div className="w-full md:w-auto">
               <ul className="flex flex-wrap montestratFont font-semibold text-lg uppercase soloChallengeHeader mt-4 md:flex-row space-x-2">
                 <li
-                  className={`mr-2 ${
-                    activeTab === "Teams"
-                      ? "text-blue-500 border-blue-500"
-                      : "text-[#BFC6CC]"
+                  className={`${
+                    activeTab === "Teams" ? "text-[#BFC6CC]" : "text-gray-500"
                   }`}
                 >
-                  <button onClick={() => setActiveTab("Teams")}>TEAMS</button>
+                  <div className="flex flex-wrap justify-between mx-auto mb-6 md:mb-2">
+                    <button
+                      onClick={() => setActiveTab("Teams")}
+                      style={{ letterSpacing: "3px" }}
+                    >
+                      TEAMS
+                    </button>
+                  </div>
                 </li>
                 <li className="text-gray-500">|</li>
                 <li
-                  className={`mr-2 ${
-                    activeTab === "players"
-                      ? "text-blue-500 border-blue-500"
-                      : "text-[#BFC6CC]"
+                  className={` ${
+                    activeTab === "players" ? "text-[#BFC6CC]" : "text-gray-500"
                   }`}
                 >
-                  <button onClick={() => setActiveTab("players")}>
+                  <button
+                    onClick={() => setActiveTab("players")}
+                    style={{ letterSpacing: "3px" }}
+                  >
                     PLAYERS
                   </button>
                 </li>
@@ -133,93 +183,48 @@ const TeamIndex = () => {
         <div className="w80percent items-center mx-auto">
           {activeTab === "Teams" && (
             <div>
-              <form className="justify-between flex flex-wrap">
-                <div className=" h-10 w-full p-0.5 bg-gradient-to-r from-purple-400 via-pink-600 to-indigo-500">
+              <div className="flex flex-col items-start">
+                <div className=" flex  h-10 justify-between items-center teamIndivitualRow text-white p-4">
                   <input
-                    className="p-4 h-full w-full bg-black fill-white "
+                    className="w-full bg-transparent uppercase focus:outline-none text-white"
                     type="text"
                     placeholder="Search..."
                   />
                 </div>
-              </form>
-
-              <div className="mt-3">
-                <div className="p-0.5 bg-gradient-to-r from-purple-400 via-pink-600 to-indigo-500 mb-5">
-                  <div className="bg-[#080312] flex items-center justify-between space-x-2 p-2">
-                    <div className="flex items-center space-x-2">
-                      <div className="bg-white p-1 rounded-full">
-                        <Image
-                          src={CHchallengeVallorant}
-                          alt="Picture of the author"
-                          className=" bg-black w-8 h-8 object-cover"
-                        />
+              </div>
+              <div>
+                {teams.map((team) => (
+                  <div key={team.id} className="flex flex-col items-start pt-4">
+                    <div className="flex h-14 justify-between items-center teamIndivitualRow text-white p-2">
+                      <div className="flex items-center space-x-2">
+                        <div className="bg-white p-1 rounded-full">
+                          <Image
+                            src={CHchallengeVallorant}
+                            alt="Team Image"
+                            className="bg-black w-10 h-10 object-cover"
+                          />
+                        </div>
+                        <p
+                          className="text-white font-semibold flex-grow"
+                          onClick={() => handleteamnameClick()}
+                        >
+                          {team.name}
+                        </p>
+                        <span>{team.countryFlag}</span>
                       </div>
-                      <p
-                        className="text-white font-semibold flex-grow"
-                        onClick={handleCardClick}
-                      >
-                        TEAM NAME
-                      </p>
-                      <Image
-                        src=""
-                        alt="Picture of the author"
-                        className="w-5 h-3 object-cover"
-                      />
+                      {!isUserInTeam && (
+                        <button className="text-white font-medium text-xs md:text-sm lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
+                          REQUEST TO JOIN
+                        </button>
+                      )}
                     </div>
-
-                    <button className="text-white montestratFont text-xs md:text-xs lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
-                      REQUEST TO JOIN
-                    </button>
                   </div>
-                </div>
+                ))}
               </div>
             </div>
           )}
-          {activeTab === "players" && (
-            <div>
-              <form className="justify-between flex flex-wrap">
-                <div className=" h-10 w-full p-0.5 bg-gradient-to-r from-purple-400 via-pink-600 to-indigo-500">
-                  <input
-                    className="p-4 h-full w-full bg-black uppercase focus:outline-none "
-                    type="text"
-                    placeholder="Search..."
-                  />
-                </div>
-              </form>
-
-              <div className="mt-3">
-                <div className="p-0.5 bg-gradient-to-r from-purple-400 via-pink-600 to-indigo-500 mb-5">
-                  <div className="bg-[#080312] flex items-center justify-between space-x-2 p-2">
-                    <div className="flex items-center space-x-2">
-                      <div className="bg-white p-1 rounded-full">
-                        <Image
-                          src={CHchallengeVallorant}
-                          alt="Picture of the author"
-                          className=" bg-black w-8 h-8 object-cover"
-                        />
-                      </div>
-                      <p
-                        className="text-white font-semibold flex-grow"
-                        onClick={handleCardClick}
-                      >
-                        Player NAME
-                      </p>
-                      <Image
-                        src=""
-                        alt="Picture of the author"
-                        className="w-5 h-3 object-cover"
-                      />
-                    </div>
-
-                    <button className="text-white montestratFont text-xs md:text-xs lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
-                      REQUEST TO JOIN
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-          {activeTab === "Request" && <div>{/* Req tab content */}</div>}
+          {activeTab === "players" && <div>{/* Req tab content */}</div>}
+          {/* Add content for more tabs if necessary */}
         </div>
       </main>
 
@@ -257,7 +262,7 @@ const TeamIndex = () => {
                       <p className="text-lg tracking-[0.17em]">TeamName</p>
                       <input
                         type="text"
-                        className="md:w-[60%] block w-[100%] mx-3 bg-transparent border-0 placeholder-[#4E4E4E]  border-b-2 pb-2"
+                        className="md:w-[full] block w-[100%] mx-2 bg-transparent border-0 placeholder-[#4E4E4E]  border-b-2 pb-2"
                         placeholder="GEMAVERSE"
                         value={teamName}
                         onChange={(e) => setTeamName(e.target.value)}
@@ -265,9 +270,9 @@ const TeamIndex = () => {
                     </div>
                     <br />
                     <div className="flex justify-between w-[full]">
-                      <p className="text-lg tracking-[0.15em]">Country</p>
+                      <p className="text-lg tracking-[0.17em]">Country</p>
                       <select
-                        className="md:w-[60%] block w-[100%] mx-3 bg-black border-0 placeholder-[#4E4E4E]  border-b-2 pb-2"
+                        className="md:w-[60%] block w-[100%] mx-2 bg-black border-0 placeholder-[#4E4E4E]  border-b-2 pb-2"
                         value={country}
                         onChange={(e) => setCountry(e.target.value)}
                       >
@@ -277,11 +282,11 @@ const TeamIndex = () => {
 
                     <br />
                     <div className="flex justify-between w-[full]">
-                      <p className="  text-lg tracking-[0.15em]">ShortName</p>
+                      <p className="  text-lg tracking-[0.17em]">ShortName</p>
 
                       <input
                         type="text"
-                        className="md:w-[60%] block w-[100%] mx-2 bg-transparent border-0 placeholder-[#4E4E4E]  border-b-2 pb-2"
+                        className="md:w-[full] block w-[100%] mx-2 bg-transparent border-0 placeholder-[#4E4E4E]  border-b-2 pb-2"
                         placeholder="GM"
                         value={shortName}
                         onChange={(e) => setShortName(e.target.value)}
@@ -289,9 +294,9 @@ const TeamIndex = () => {
                     </div>
                     <br />
                     <div className="flex justify-between w-[full]">
-                      <p className=" text-lg tracking-[0.15em]">Admin</p>
+                      <p className=" text-lg tracking-[0.17em]">Admin</p>
                       <select
-                        className="md:w-[60%] block w-[100%] mx-3 bg-black border-0  border-b-2 pb-2"
+                        className="md:w-[60%] block w-[100%] mx-2 bg-black border-0  border-b-2 pb-2"
                         value={adminRole}
                         onChange={(e) => setAdminRole(e.target.value)}
                       >
@@ -302,13 +307,13 @@ const TeamIndex = () => {
 
                     <br />
                     <div className="flex justify-between w-[full]">
-                      <p className="  text-lg  tracking-[0.15em]">
+                      <p className="  text-lg  tracking-[0.17em]">
                         Description
                       </p>
                     </div>
                     <textarea
                       rows={3}
-                      className="block p-1.5 w-full text-sm bg-transparent rounded-lg border border-gray-300 maxlength-250"
+                      className="block p-1 w-full text-sm bg-transparent rounded-lg border border-gray-300 maxlength-250"
                       placeholder="Write your thoughts here..."
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
@@ -332,7 +337,6 @@ const TeamIndex = () => {
       </div>
 
       {/* extra */}
-
       <div className=".soloTournamentHold flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2 invisible">
         <div className="soloTournamentIndivitualCard text-white montestratFont text-sm p-2 overflow-hidden">
           <div className="flex justify-between items-center">
