@@ -5,10 +5,7 @@ import closeBtn from "../../assets/tipsModalCross.svg";
 import modalTop from "../../assets/modalTop.svg";
 import marketPlace1 from "../../assets/steam.png";
 import { useRouter } from "next/router";
-import {
-  GoCheckCircleFill,
-} from "react-icons/go";
-import { FiExternalLink } from "react-icons/fi";
+import { GoCheckCircleFill } from "react-icons/go";
 
 const TournamentIndex = () => {
   const [showToast, setShowToast] = useState(false);
@@ -20,21 +17,33 @@ const TournamentIndex = () => {
     setTimeout(() => setShowToast(false), 3000); // Hide the toast after 3 seconds
   };
 
+  const [selectedCategory, setSelectedCategory] = useState("");
 
-  const [selectedCategory, setSelectedCategory] = useState('');
-
-  const items = [
-    { id: 1, name: 'Item 1', category: 'Category A' },
-    { id: 2, name: 'Item 2', category: 'Category B' },
-    { id: 3, name: 'Item 3', category: 'Category A' },
-    { id: 4, name: 'Item 4', category: 'Category C' },
+  const tournaments = [
+    {
+      id: 1,
+      name: "Tournament Name 1",
+      teamsParticipated: 30,
+      startTime: "00:45:05",
+      imageUrl: "/path/to/marketPlace1.jpg",
+      status: "UpComing",
+    },
+    {
+      id: 2,
+      name: "Tournament Name 2",
+      teamsParticipated: 25,
+      startTime: "01:30:00",
+      imageUrl: "/path/to/marketPlace2.jpg",
+      status: "OnGoing",
+    },
+    // Add more tournaments as needed...
   ];
 
-  const filteredItems = items.filter(item => {
+  const filteredTournaments = tournaments.filter((tournament) => {
     if (!selectedCategory) return true;
-    return item.category === selectedCategory;
+    return tournament.status === selectedCategory;
   });
-  
+
   const [TournamentModel, settournamentModel] = useState(false);
 
   const openAuthModel = () => {
@@ -54,10 +63,11 @@ const TournamentIndex = () => {
   return (
     <div className="">
       {showToast && (
-      <div className="fixed top-13 right-4 bg-green-500 text-white p-4 rounded-lg shadow-lg z-50 flex">
-        <GoCheckCircleFill className="mr-2 text-2xl"/>Form submitted successfully!
-      </div>
-    )}
+        <div className="fixed top-13 right-4 bg-green-500 text-white p-4 rounded-lg shadow-lg z-50 flex">
+          <GoCheckCircleFill className="mr-2 text-2xl" />
+          Form submitted successfully!
+        </div>
+      )}
       <div className="flex justify-end flex-wrap mx-auto w80percent mb-6 md:mb-2">
         <button
           className="text-white w-22 h-7 montestratFont text-xs md:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn mb-2"
@@ -71,128 +81,58 @@ const TournamentIndex = () => {
           TOURNAMENTS
         </p>
         <div>
-      <select
-        value={selectedCategory}
-        onChange={e => setSelectedCategory(e.target.value)}
-        className="border p-1 rounded bg-black text-white"
-      >
-        <option value="">All Categories</option>
-        <option value="Category A">UpComing</option>
-        <option value="Category B">OnGoing</option>
-      </select>
-
-      {/* <ul>
-        {filteredItems.map(item => (
-          <li key={item.id} className="mt-3">
-            {item.name} - {item.category}
-          </li>
-        ))}
-      </ul> */}
-    </div>
+          <select
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+            className="border p-1 rounded bg-black text-white"
+          >
+            <option value="">All Categories</option>
+            <option value="UpComing">UpComing</option>
+            <option value="OnGoing">OnGoing</option>
+          </select>
+        </div>
       </div>
       <div className="dashboardDividerLine w80percent mt-3 mb-7 hidden md:block"></div>
 
+      {/* Card section */}
       <div
-        className="w80percent mx-auto w-5/5  md:mb-2 "
+        className="w-5/5 w80percent mx-auto md:mb-2"
         onClick={handleCardClick}
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* Card 1 */}
-          <div className="soloTournamentIndivitualCard text-white montestratFont text-sm p-2 overflow-hidden">
-            <div className="flex justify-end items-center">
-              <p className="rounded-full h-6 text-black uppercase bg-sky-500 px-2 py-1 flex items-center text-xs mt-1 mb-1">
-                UPCOMING
-              </p>
-            </div>
-            <div className="relative w-full h-40">
-              <Image
-                src={marketPlace1}
-                alt="Picture of the author"
-                layout="fill"
-                objectFit="cover"
-              />
-            </div>
-            <div className="flex justify-between items-end mt-2">
-              <div className="text-gray-500">
-                <h3 className="text-lg">Tournament Name</h3>
-                <h5 className="text-sm">30 teams participated</h5>
-                <p className="py-1">Start in: 00:45:05</p>
+          {filteredTournaments.map((tournament) => (
+            <div
+              key={tournament.id}
+              className="soloTournamentIndivitualCard text-white montestratFont text-sm p-2 overflow-hidden"
+            >
+              <div className="flex justify-end items-center">
+                <p className="rounded-full h-6 text-black uppercase bg-sky-500 px-2 py-1 flex items-center text-xs mt-1 mb-1">
+                  {tournament.status}
+                </p>
+              </div>
+              <div className="relative w-full h-40">
+                <Image
+                  src={marketPlace1}
+                  alt={`Banner of ${tournament.name}`}
+                  layout="fill"
+                  objectFit="cover"
+                />
+              </div>
+              <div className="flex justify-between items-end mt-2">
+                <div className="text-gray-500">
+                  <h3 className="text-lg">{tournament.name}</h3>
+                  <h5 className="text-sm">
+                    {tournament.teamsParticipated} teams participated
+                  </h5>
+                  <p className="py-1">Start in: {tournament.startTime}</p>
+                </div>
               </div>
             </div>
-          </div>
-
-          {/* Cards 2 to 4 */}
-          <div className="soloTournamentIndivitualCard text-white montestratFont text-sm p-2 overflow-hidden">
-            <div className="flex justify-end items-center">
-              <p className="rounded-full h-6 text-black uppercase bg-sky-500 px-2 py-1 flex items-center text-xs mt-1 mb-1">
-                UPCOMING
-              </p>
-            </div>
-            <div className="relative w-full h-40">
-              <Image
-                src={marketPlace1}
-                alt="Picture of the author"
-                layout="fill"
-                objectFit="cover"
-              />
-            </div>
-            <div className="flex justify-between items-end mt-2">
-              <div className="text-gray-500">
-                <h3 className="text-lg">Tournament Name</h3>
-                <h5 className="text-sm">30 teams participated</h5>
-                <p className="py-1">Start in: 00:45:05</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="soloTournamentIndivitualCard text-white montestratFont text-sm p-2 overflow-hidden">
-            <div className="flex justify-end items-center">
-              <p className="rounded-full h-6 text-black uppercase bg-sky-500 px-2 py-1 flex items-center text-xs mt-1 mb-1">
-                UPCOMING
-              </p>
-            </div>
-            <div className="relative w-full h-40">
-              <Image
-                src={marketPlace1}
-                alt="Picture of the author"
-                layout="fill"
-                objectFit="cover"
-              />
-            </div>
-            <div className="flex justify-between items-end mt-2">
-              <div className="text-gray-500">
-                <h3 className="text-lg">Tournament Name</h3>
-                <h5 className="text-sm">30 teams participated</h5>
-                <p className="py-1">Start in: 00:45:05</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="soloTournamentIndivitualCard text-white montestratFont text-sm p-2 overflow-hidden">
-            <div className="flex justify-end items-center">
-              <p className="rounded-full h-6 text-black uppercase bg-sky-500 px-2 py-1 flex items-center text-xs mt-1 mb-1">
-                UPCOMING
-              </p>
-            </div>
-            <div className="relative w-full h-40">
-              <Image
-                src={marketPlace1}
-                alt="Picture of the author"
-                layout="fill"
-                objectFit="cover"
-              />
-            </div>
-            <div className="flex justify-between items-end mt-2">
-              <div className="text-gray-500">
-                <h3 className="text-lg">Tournament Name</h3>
-                <h5 className="text-sm">30 teams participated</h5>
-                <p className="py-1">Start in: 00:45:05</p>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
 
+      {/* modal */}
       <div className="relative top-16 ">
         <Modal isOpen={TournamentModel} onClose={closeAuthModel}>
           <ModalOverlay />
@@ -265,7 +205,10 @@ const TournamentIndex = () => {
                   <br />
                   <br />
                   <div className="flex justify-center">
-                    <button className="dashBoardHeroBtn text-white h-10" onClick={handleSubmit}>
+                    <button
+                      className="dashBoardHeroBtn text-white h-10"
+                      onClick={handleSubmit}
+                    >
                       CONTACT US
                     </button>
                   </div>

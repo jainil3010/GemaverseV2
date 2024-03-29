@@ -1,21 +1,10 @@
-import React, { useState } from "react";
-import { IoChevronBackOutline } from "react-icons/io5";
-import Link from "next/link";
-import Image from "next/image";
+import React from "react";
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
-import { RxUpload } from "react-icons/rx";
-import marketPlace1 from "../../assets/steam.png";
-import {
-  FaDiscord,
-  FaTwitch,
-  FaYoutube,
-  FaGamepad,
-  FaCalendarAlt,
-} from "react-icons/fa";
-import { FiExternalLink } from "react-icons/fi";
+import Tournamentindexcomp from "@/components/Tournament/Tournamentindexcomp";
 
 function TeamComp() {
+
   const fileInputRef = React.useRef(null);
 
   // Function to trigger the file input click event
@@ -24,15 +13,15 @@ function TeamComp() {
   };
 
   const [activeTab, setActiveTab] = useState("overview");
-
+ment
   return (
-    <div className="bg-black">
-      <div className="flex flex-col md:flex-row">
-        <div className="w-full md:w-24 bg-gray-800">
-          <div className="sticky top-0">
-            <DashboardSidebar />
-          </div>
+    <div className="flex bgImage">
+      <div className="w-24 relative min-h-full">
+        <div className="md:sticky top-0">
+          <DashboardSidebar />
         </div>
+      </div>
+
         <div className="flex-1">
           <DashboardNavbar />
           {/* Content Area */}
@@ -228,42 +217,10 @@ function TeamComp() {
                           <span>28 September 2023</span>
                         </div>
 
-                        {/* Links section */}
-                        <div className="border-t border-gray-700 pt-4 mt-4">
-                          <a
-                            href="https://discord.gg/example"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-between mb-4 px-4 py-2 bg-blue-600 rounded hover:bg-blue-700 transition-colors"
-                          >
-                            <FaDiscord className="mr-2" />
-                            DISCORD.GG/TYRF5S2ZN4
-                            <FiExternalLink />
-                          </a>
-                          <a
-                            href="https://youtu.be/example"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-between px-4 py-2 bg-blue-600 rounded hover:bg-blue-700 transition-colors"
-                          >
-                            <FaYoutube className="mr-2" />
-                            YOUTU.BE/VKBJJ_CSR8
-                            <FiExternalLink />
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-                {activeTab === "ladder" && (
-                  <div>{/* Ladder tab content */}</div>
-                )}
-                {activeTab === "Req" && <div>{/* Ladder tab content */}</div>}
-                {/* Add content for more tabs if necessary */}
-              </div>
-            </main>
-          </div>
-        </div>
+      <div className="w-full relative bgOverlay -left-[3.5rem] md:top-0 md:-left-0 ">
+        <DashboardNavbar />
+        <br />
+        <Tournamentindexcomp/>
       </div>
     </div>
   );
