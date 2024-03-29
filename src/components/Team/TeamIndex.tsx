@@ -7,7 +7,6 @@ import { color } from "framer-motion";
 import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import modalTop from "../../assets/modalTop.svg";
-import TeamNavbar from "./TeamNavbarIndex";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { AppState } from "@/utils/store";
