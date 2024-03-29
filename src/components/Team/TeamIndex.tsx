@@ -110,6 +110,18 @@ const TeamIndex = () => {
                     PLAYERS
                   </button>
                 </li>
+                <li className="text-gray-500">|</li>
+                <li
+                  className={`mr-2 ${
+                    activeTab === "Request"
+                      ? "text-blue-500 border-blue-500"
+                      : "text-[#BFC6CC]"
+                  }`}
+                >
+                  <button onClick={() => setActiveTab("Request")}>
+                    Request
+                  </button>
+                </li>
               </ul>
             </div>
           </div>
@@ -124,7 +136,7 @@ const TeamIndex = () => {
               <form className="justify-between flex flex-wrap">
                 <div className=" h-10 w-full p-0.5 bg-gradient-to-r from-purple-400 via-pink-600 to-indigo-500">
                   <input
-                    className="p-4 h-full w-full bg-black uppercase focus:outline-none "
+                    className="p-4 h-full w-full bg-black fill-white "
                     type="text"
                     placeholder="Search..."
                   />
@@ -163,8 +175,51 @@ const TeamIndex = () => {
               </div>
             </div>
           )}
-          {activeTab === "players" && <div>{/* Req tab content */}</div>}
-          {/* Add content for more tabs if necessary */}
+          {activeTab === "players" && (
+            <div>
+              <form className="justify-between flex flex-wrap">
+                <div className=" h-10 w-full p-0.5 bg-gradient-to-r from-purple-400 via-pink-600 to-indigo-500">
+                  <input
+                    className="p-4 h-full w-full bg-black uppercase focus:outline-none "
+                    type="text"
+                    placeholder="Search..."
+                  />
+                </div>
+              </form>
+
+              <div className="mt-3">
+                <div className="p-0.5 bg-gradient-to-r from-purple-400 via-pink-600 to-indigo-500 mb-5">
+                  <div className="bg-[#080312] flex items-center justify-between space-x-2 p-2">
+                    <div className="flex items-center space-x-2">
+                      <div className="bg-white p-1 rounded-full">
+                        <Image
+                          src={CHchallengeVallorant}
+                          alt="Picture of the author"
+                          className=" bg-black w-8 h-8 object-cover"
+                        />
+                      </div>
+                      <p
+                        className="text-white font-semibold flex-grow"
+                        onClick={handleCardClick}
+                      >
+                        Player NAME
+                      </p>
+                      <Image
+                        src=""
+                        alt="Picture of the author"
+                        className="w-5 h-3 object-cover"
+                      />
+                    </div>
+
+                    <button className="text-white montestratFont text-xs md:text-xs lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
+                      REQUEST TO JOIN
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+          {activeTab === "Request" && <div>{/* Req tab content */}</div>}
         </div>
       </main>
 
