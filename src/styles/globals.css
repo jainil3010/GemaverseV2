@@ -847,6 +847,157 @@ body {
   }
 }
 
+/* brackets */
+.playoff-table *{
+  box-sizing: border-box;
+}
+.playoff-table {
+  font-family: sans-serif;
+  font-size: 15px;
+  line-height: 1.42857143;
+  font-weight: 400;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.playoff-table .playoff-table-content {
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: -ms-flex;
+  display: flex;
+  padding: 20px;
+}
+.playoff-table .playoff-table-tour {
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: -ms-flex;
+  display: flex;
+  -webkit-align-items: center;
+  -ms-align-items: center;
+  align-items: center;
+  -webkit-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-justify-content: space-around;
+  -ms-justify-content: space-around;
+  justify-content: space-around;
+  position: relative;
+}
+.playoff-table .playoff-table-pair {
+  position: relative;
+}
+.playoff-table .playoff-table-pair:before {
+  content: '';
+  position: absolute;
+  top: 27px;
+  right: -12px;
+  width: 12px;
+  height: 1px;
+  background-color: blue;
+}
+.playoff-table .playoff-table-pair:after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 1000px;
+  background-color: black;
+  right: -12px;
+  z-index: 1; 
+}
+.playoff-table .playoff-table-pair:nth-child(even):after {
+  top: 28px;
+}
+.playoff-table .playoff-table-pair:nth-child(odd):after {
+  bottom: 28px;
+}
+.playoff-table .playoff-table-pair-style {
+  border: 1px solid #cccccc;
+  background-color: black;
+  color: white;
+  width: 160px;
+  margin-bottom: 20px;
+}
+.playoff-table .playoff-table-group {
+  padding-right: 11px;
+  padding-left: 10px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: -ms-flex;
+  display: flex;
+  -webkit-align-items: center;
+  -ms-align-items: center;
+  align-items: center;
+  -webkit-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-justify-content: space-around;
+  -ms-justify-content: space-around;
+  justify-content: space-around;
+}
+.playoff-table .playoff-table-group .playoff-table-pair-style:last-child {
+  margin-bottom: 0px;
+}
+.playoff-table .playoff-table-group:after {
+  content: '';
+  position: absolute;
+  top: 28px;
+  bottom: 29px;
+  right: 0px;
+  width: 1px;
+  background-color: blue;
+}
+.playoff-table .playoff-table-group:last-child {
+  margin-bottom: 0;
+}
+.playoff-table .playoff-table-left-player,
+.playoff-table .playoff-table-right-player {
+  min-height: 26px;
+  padding: 3px 5px;
+}
+.playoff-table .playoff-table-left-player {
+  border-bottom: 1px solid ;
+}
+.playoff-table .playoff-table-left-player:before {
+  content: '';
+  position: absolute;
+  bottom: 27px;
+  left: -12px;
+  width: 12px;
+  height: 1px;
+  background-color: blue;
+}
+.playoff-table .playoff-table-right-player {
+  margin-top: -1px;
+  border-top: 1px solid ;
+}
+.playoff-table .playoff-table-third-place {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-top: 100px;
+}
+.playoff-table .playoff-table-third-place .playoff-table-left-player:before {
+  display: none;
+}
+.playoff-table .playoff-table-tour:first-child .playoff-table-group {
+  padding-left: 0;
+}
+.playoff-table .playoff-table-tour:first-child .playoff-table-left-player:before {
+  display: none;
+}
+.playoff-table .playoff-table-tour:last-child .playoff-table-group:after {
+  display: none;
+}
+.playoff-table .playoff-table-tour:last-child .playoff-table-pair:after,
+.playoff-table .playoff-table-tour:last-child .playoff-table-pair:before {
+  display: none;
+}
+/*# sourceMappingURL=playoff-table.css.map */
 
 .heroDashboardContainer {
   background: rgba(0, 0, 0, 0.1);
@@ -931,16 +1082,6 @@ body {
   width: 0.1rem;
   height: 3rem;
 
-}
-
-/* Tournament */
-.soloTournamentIndivitualCard {
-  width: 28rem;
-  height: 18rem;
-  background: rgb(0 0 0 / 20%);
-  border-image: linear-gradient(135.8deg, #2C98EB 2.53%, #1A3648 98.18%) 99;
-  border-width: 1px;
-  border-style: solid;
 }
 
 .dropdown:hover .dropdown-menu {
@@ -6112,4 +6253,156 @@ svg {
 }
 
 
+/* team page */
+
+.teamIndivitualRow {
+  --border-color: linear-gradient(90deg, #4776E6 0%, #8E54E9 100%);
+  --border-width: 0.6px;
+  --bg: #080312;
+  border-style: solid;
+  width: 100%;
+  --curve-size: .5em;
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  box-shadow: 10px 10px 20px rgba(0, 0, 0, .6);
+  -webkit-clip-path: polygon(
+      /* Top-left */
+      0% var(--curve-size), var(--curve-size) 0,
+      /* top-right */
+      100% 0, 100% calc(100% - var(--curve-size)),
+      /* bottom-right 1 */
+      calc(100% - var(--curve-size)) 100%,
+      /* bottom-right 2 */
+      0 100%);
+  clip-path: polygon(
+      /* Top-left */
+      0% var(--curve-size), var(--curve-size) 0,
+      /* top-right */
+      100% 0, 100% calc(100% - var(--curve-size)),
+      /* bottom-right 1 */
+      calc(100% - var(--curve-size)) 100%,
+      /* bottom-right 2 */
+      0 100%);
+  transition: all ease-in 250ms;
+  cursor: pointer;
+
+}
+
+@media(max-width:650px) {
+  .teamIndivitualRow {
+    width: 95% !important;
+  }
+
+  .teamIndivitualRow {
+    width: 100% !important;
+  }
+}
+
+@media(max-width:1050px) {}
+
+
+.teamIndivitualRow::after,
+.teamIndivitualRow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.teamIndivitualRow::before {
+  background: var(--border-color);
+  background-size: 300% 300%;
+  z-index: -2;
+}
+
+
+.teamIndivitualRow::after {
+  background: var(--bg);
+  z-index: -1;
+  clip-path: polygon(
+      /* Top-left */
+      var(--border-width) calc(var(--curve-size) + var(--border-width) * .5),
+
+      calc(var(--curve-size) + var(--border-width) * .5) var(--border-width),
+
+      /* top-right */
+      calc(100% - var(--border-width)) var(--border-width),
+
+      calc(100% - var(--border-width)) calc(100% - calc(var(--curve-size) + var(--border-width) * .5)),
+
+      /* bottom-right 1 */
+      calc(100% - calc(var(--curve-size) + var(--border-width) * .5)) calc(100% - var(--border-width)),
+      /* bottom-right 2 */
+      var(--border-width) calc(100% - var(--border-width)));
+}
+
+/* Tournament card */
+.soloTournamentIndivitualCard {
+  --border-color: linear-gradient(90deg, #4776E6 0%, #8E54E9 100%);
+  --border-width: 0.6px;
+  --bg: #080312;
+  border-style: solid;
+  width: 28rem;
+  height: 18rem;
+  --curve-size: 1em;
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  box-shadow: 10px 10px 20px rgba(0, 0, 0, .6);
+  -webkit-clip-path: polygon(
+      /* Top-left */
+      100% var(--curve-size), var(--curve-size),
+      /* top-right */
+      100% 0, 100% calc(100% - var(--curve-size)),
+      /* bottom-right 1 */
+      calc(100% - var(--curve-size)) 100%,
+      /* bottom-right 2 */
+      0 100%);
+  clip-path: polygon(
+      /* Top-left */
+      0% var(--curve-size), var(--curve-size) 0,
+      /* top-right */
+      100% 0, 100% calc(100% - var(--curve-size)),
+      /* bottom-right 1 */
+      calc(100% - var(--curve-size)) 100%,
+      /* bottom-right 2 */
+      0 100%);
+  transition: all ease-in 250ms;
+  cursor: pointer;
+}
+
+
+.soloTournamentIndivitualCard::after,
+.soloTournamentIndivitualCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.soloTournamentIndivitualCard::before {
+  background: var(--border-color);
+  background-size: 300% 300%;
+  z-index: -2;
+}
+
+
+.soloTournamentIndivitualCard::after {
+  background: var(--bg);
+  z-index: -1;
+  clip-path: polygon(
+      /* Top-left */
+      var(--border-width) calc(var(--curve-size) + var(--border-width)),
+
+      calc(var(--curve-size) + var(--border-width) * 1) var(--border-width),
+
+      /* top-right */
+      calc(100% - var(--border-width)) var(--border-width),
+
+      calc(100% - var(--border-width)) calc(100% - calc(var(--curve-size) + var(--border-width) * 1)),
+
+      /* bottom-right 1 */
+      calc(100% - calc(var(--curve-size) + var(--border-width) * 1)) calc(100% - var(--border-width)),
+      /* bottom-right 2 */
+      var(--border-width) calc(100% - var(--border-width)));
+}
 
