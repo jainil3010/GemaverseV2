@@ -3,7 +3,7 @@ import Image from "next/image";
 import { RxUpload } from "react-icons/rx";
 import Head from "next/head";
 
-const Teamcomp = () => {
+const Teamindexcomp = () => {
   const fileInputRef = React.useRef(null);
 
   // Function to trigger the file input click event
@@ -272,4 +272,4 @@ const Teamcomp = () => {
 </>
     );
 };
-export default Teamcomp;
+export default Teamindexcomp;

@@ -7,7 +7,7 @@ import { FaDiscord, FaYoutube, FaGamepad, FaCalendarAlt } from "react-icons/fa";
 import { FiExternalLink } from "react-icons/fi";
 
 
-const Tournamentcomp = () => {
+const Tournamentindexcomp = () => {
     const fileInputRef = React.useRef(null);
 
     // Function to trigger the file input click event
@@ -383,4 +383,4 @@ const Tournamentcomp = () => {
 </>
     );
 };
-export default Tournamentcomp;
+export default Tournamentindexcomp;

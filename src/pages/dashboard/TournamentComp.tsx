@@ -3,7 +3,8 @@ import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 
 import Teamcomp from "@/components/Team/Teamcomp";
-import Tournamentcomp from "@/components/Tournament/Tournamentcomp";
+import Tournamentcomp from "@/components/Tournament/Tournamentindexcomp";
+import Tournamentindexcomp from "@/components/Tournament/Tournamentindexcomp";
 
 function TeamComp() {
   return (
@@ -17,7 +18,7 @@ function TeamComp() {
       <div className="w-full relative bgOverlay -left-[3.5rem] md:top-0 md:-left-0 ">
         <DashboardNavbar />
         <br />
-        <Tournamentcomp/>
+        <Tournamentindexcomp/>
       </div>
     </div>
   );
