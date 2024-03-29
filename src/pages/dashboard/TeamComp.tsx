@@ -1,8 +1,6 @@
 import React from "react";
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
-import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
-
-import Teamcomp from "@/components/Team/Teamcomp";
+import DashboardSidebar from "@/components/dashboard/DashboardSidebar"; 
 import Teamindexcomp from "@/components/Team/Teamindexcomp";
 
 function TeamComp() {
