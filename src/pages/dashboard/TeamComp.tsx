@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import Teamindexcomp from "@/components/Team/Teamindexcomp";
 import TournamentIndex from "@/components/Tournament/TournamentIndex";

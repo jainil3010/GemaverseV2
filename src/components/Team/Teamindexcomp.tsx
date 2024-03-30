@@ -8,7 +8,7 @@ const Teamindexcomp = () => {
 
   // Function to trigger the file input click event
   const handleUploadClick = () => {
-    fileInputRef.current.click();
+    // fileInputRef.current.click();
   };
 
   const [activeTab, setActiveTab] = useState("overview");
