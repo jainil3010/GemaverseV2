@@ -1,9 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import Image from 'next/image'
-import CHchallengeVallorant from '@/assets/CHchallengeVallorant.png'
-import dashboardProfileIcon from '@/assets/dashboardProfileIcon.png'
-import { background } from '@chakra-ui/react'
-import { color } from 'framer-motion'
 import { Modal, ModalOverlay, ModalContent, ModalBody } from '@chakra-ui/react'
 import closeBtn from '../../assets/tipsModalCross.svg'
 import modalTop from '../../assets/modalTop.svg'
@@ -11,6 +7,7 @@ import { useRouter } from 'next/router'
 import Link from 'next/link'
 import { AppState } from '@/utils/store'
 import { useSelector } from 'react-redux'
+import { debounce } from 'lodash'
 
 const TeamIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL
@@ -39,11 +36,14 @@ const TeamIndex = () => {
   const [teamPage, setTeamPage] = useState(1)
   const [playerPage, setPlayerPage] = useState(1)
   const [requestPage, setRequestPage] = useState(1)
+  const [teamSearch, setTeamSearch] = useState('')
+  const [playerSearch, setPlayerSearch] = useState('')
+  const [requestSearch, setRequestSearch] = useState('')
 
-  const fetchTeams = async (page: number) => {
+  const fetchTeams = async (page: number, search: string = '') => {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/team/allteams?page=${page}&pageSize=${pageSize}`,
+        `${API_BASE_URL}/team/allteams?page=${page}&pageSize=${pageSize}&search=${search}`,
       )
       const data = await response.json()
       return data
@@ -52,21 +52,10 @@ const TeamIndex = () => {
     }
   }
 
-  const fetchPlayers = async (page: number) => {
+  const fetchPlayers = async (page: number, search: string = '') => {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/user/valorant-connected?page=${page}&pageSize=${pageSize}`,
-      )
-      const data = await response.json()
-      return data
-    } catch (error) {
-      console.log(error, 'Error fetching Player Data')
-    }
-  }
-  const fetchRequest = async (page: number) => {
-    try {
-      const response = await fetch(
-        `${API_BASE_URL}/team/allrequests/${userId}?page=${page}&pageSize=${pageSize}`,
+        `${API_BASE_URL}/user/valorant-connected?page=${page}&pageSize=${pageSize}&search=${search}`,
       )
       const data = await response.json()
       return data
@@ -75,31 +64,65 @@ const TeamIndex = () => {
     }
   }
 
+  const fetchRequest = async (page: number, search: string = '') => {
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/team/allrequests/${userId}?page=${page}&pageSize=${pageSize}&search=${search}`,
+      )
+      const data = await response.json()
+      return data
+    } catch (error) {
+      console.log(error, 'Error fetching Player Data')
+    }
+  }
+
+  const debouncedGetInitialTeams = useCallback(
+    debounce((search) => {
+      getInitialTeams(search)
+    }, 1000),
+    [],
+  )
+
+  const debouncedGetInitialPlayers = useCallback(
+    debounce((search) => {
+      getInitialPlayers(search)
+    }, 1000),
+    [],
+  )
+
+  const debouncedGetInitialRequests = useCallback(
+    debounce((search) => {
+      getInitialRequest(search)
+    }, 1000),
+    [],
+  )
+
+  const getInitialTeams = async (search: string) => {
+    const initialTeams = await fetchTeams(teamPage, search)
+    setTeams({
+      totalTeams: initialTeams?.totalTeams,
+      teamsData: initialTeams?.teams,
+    })
+  }
+  const getInitialPlayers = async (search: string) => {
+    const initialPlayers = await fetchPlayers(playerPage, search)
+    setPlayers({
+      totalPlayers: initialPlayers?.totalCount,
+      playersData: initialPlayers?.users,
+    })
+  }
+  const getInitialRequest = async (search: string) => {
+    const initialRequests = await fetchRequest(requestPage, search)
+    setRequest({
+      totalRequest: initialRequests?.totalReq,
+      requestData: initialRequests?.requests,
+    })
+  }
+
   useEffect(() => {
-    const getInitialTeams = async () => {
-      const initialTeams = await fetchTeams(teamPage)
-      setTeams({
-        totalTeams: initialTeams?.totalTeams,
-        teamsData: initialTeams?.teams,
-      })
-    }
-    const getInitialPlayers = async () => {
-      const initialPlayers = await fetchPlayers(playerPage)
-      setPlayers({
-        totalPlayers: initialPlayers?.totalCount,
-        playersData: initialPlayers?.users,
-      })
-    }
-    const getInitialRequest = async () => {
-      const initialRequests = await fetchRequest(requestPage)
-      setRequest({
-        totalRequest: initialRequests?.totalReq,
-        requestData: initialRequests?.requests,
-      })
-    }
-    getInitialTeams()
-    getInitialPlayers()
-    getInitialRequest()
+    getInitialTeams('')
+    getInitialPlayers('')
+    getInitialRequest('')
   }, [])
 
   const openAuthModel = () => {
@@ -290,9 +313,14 @@ const TeamIndex = () => {
               <div className="flex flex-col items-start">
                 <div className=" flex  h-10 justify-between items-center teamIndivitualRow text-white p-4">
                   <input
-                    className="w-full bg-transparent uppercase focus:outline-none text-white"
+                    className="w-full bg-transparent focus:outline-none text-white"
                     type="text"
-                    placeholder="Search..."
+                    placeholder="SEARCH..."
+                    value={teamSearch}
+                    onChange={(e) => {
+                      setTeamSearch(e.target.value)
+                      debouncedGetInitialTeams(e.target.value)
+                    }}
                   />
                 </div>
               </div>
@@ -359,6 +387,11 @@ const TeamIndex = () => {
                     className="w-full bg-transparent uppercase focus:outline-none text-white"
                     type="text"
                     placeholder="Search..."
+                    value={playerSearch}
+                    onChange={(e) => {
+                      setPlayerSearch(e.target.value)
+                      debouncedGetInitialPlayers(e.target.value)
+                    }}
                   />
                 </div>
               </div>
@@ -404,15 +437,20 @@ const TeamIndex = () => {
               <div className="flex flex-col items-start">
                 <div className=" flex  h-10 justify-between items-center teamIndivitualRow text-white p-4">
                   <input
-                    className="w-full bg-transparent uppercase focus:outline-none text-white"
+                    className="w-full bg-transparent focus:outline-none text-white"
                     type="text"
-                    placeholder="Search..."
+                    placeholder="SEARCH..."
+                    value={requestSearch}
+                    onChange={(e) => {
+                      setRequestSearch(e.target.value)
+                      debouncedGetInitialRequests(e.target.value)
+                    }}
                   />
                 </div>
               </div>
               <div>
                 {request?.requestData?.map((team: any) => {
-                  console.log(team,"ttttt")
+                  console.log(team, 'ttttt')
                   const firstLetter =
                     team?.teamId?.teamName?.charAt(0).toUpperCase() || ''
 
