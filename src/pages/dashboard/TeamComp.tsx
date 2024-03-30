@@ -7,37 +7,6 @@ import { RxUpload } from "react-icons/rx";
 import Head from "next/head";
 
 function TeamComp() {
-  const fileInputRef = React.useRef(null);
-
-  // Function to trigger the file input click event
-  const handleUploadClick = () => {
-    // fileInputRef.current.click();
-  };
-
-  const [activeTab, setActiveTab] = useState("overview");
-
-  const players = [
-    {
-      id: 1,
-      initial: "G",
-      username: "ghosttyfps56",
-      name: "GHOSTY",
-      country: "🇮🇳",
-    },
-    { id: 2, initial: "W", username: "warrior", name: "soumit", country: "🇮🇳" },
-    // ... other players
-  ];
-
-  const teamOwners = [
-    {
-      id: 1,
-      initial: "R",
-      username: "rockmafia",
-      name: "Shayak Das Adhikari",
-      country: "🇮🇳",
-    },
-    // ... other team owners
-  ];
 
   return (
     <div className="flex bgImage">
