@@ -6396,3 +6396,37 @@ svg {
   border-width: 1px;
   border-style: solid;
 }
+
+.profilePicContainer {
+  position: relative;
+  width: 40px; 
+  height: 40px; 
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.imageContainer {
+  position: relative;
+  width: 40px; 
+  height: 40px; 
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white; 
+  font-weight: bold; 
+  background: rgba(0, 0, 0, 0.5);
+}
+
