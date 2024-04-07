@@ -38,7 +38,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
       difficulty: "",
       Token: "token",
       isActive: false,
-      challengeImage: avatar,
+      Image: avatar,
     },
   ]);
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -217,7 +217,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                   <div>
                     <div
                       className={`${
-                        item.difficulty === "medium"
+                        item?.difficulty === "medium"
                           ? "mediumBg rounded-full w-24 h-6 border-white border text-white uppercase blueTheme flex justify-center items-center text-xs font-semibold mt-4 "
                           : " mt-4 easyBg rounded-full w-24 h-6 border-white border text-white uppercase blueTheme flex justify-center items-center text-xs font-semibold"
                       }`}
@@ -281,7 +281,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                         </div>
                       </div>
                       <Image
-                        src={win}
+                        src={item?.Image}
                         alt=""
                         quality={100}
                         className="relative -top-16 w-40 h-[13rem]"
