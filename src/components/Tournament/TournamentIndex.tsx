@@ -9,15 +9,18 @@ import { GoCheckCircleFill } from "react-icons/go";
 
 const TournamentIndex = () => {
   const [showToast, setShowToast] = useState(false);
-
-  const handleSubmit = (e) => {
-    e.preventDefault(); // Prevent default form action
-    settournamentModel(false);
-    setShowToast(true); // Show toast notification
-    setTimeout(() => setShowToast(false), 3000); // Hide the toast after 3 seconds
-  };
-
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [TournamentModel, settournamentModel] = useState(false);
+
+  const handleSubmit = (e: any) => {
+    e.preventDefault();
+    settournamentModel(false);
+    setShowToast(true);
+    setTimeout(() => setShowToast(false), 3000);
+  };
 
   const tournaments = [
     {
@@ -44,8 +47,6 @@ const TournamentIndex = () => {
     return tournament.status === selectedCategory;
   });
 
-  const [TournamentModel, settournamentModel] = useState(false);
-
   const openAuthModel = () => {
     settournamentModel(true);
   };
@@ -68,14 +69,14 @@ const TournamentIndex = () => {
           Form submitted successfully!
         </div>
       )}
-      <div className="flex justify-end flex-wrap mx-auto w80percent mb-6 md:mb-2">
+      {/* <div className="flex justify-end flex-wrap mx-auto w80percent mb-6 md:mb-2">
         <button
           className="text-white w-22 h-7 montestratFont text-xs md:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn mb-2"
           onClick={openAuthModel}
         >
           CREATE TOURNAMENT
         </button>
-      </div>
+      </div> */}
       <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2">
         <p className="text-lg font-semibold uppercase montestratFont soloChallengeHeader text-[#BFC6CC]">
           TOURNAMENTS
@@ -168,10 +169,10 @@ const TournamentIndex = () => {
                         type="text"
                         className="md:w-[full] w-[full] bg-transparent mx-2 border-1 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
                         placeholder="Boogyman"
-                        value=""
-                        // onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        //   setUserName(e.target.value)
-                        // }
+                        value={name}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                          setName(e.target.value)
+                        }
                       />
                     </div>
                     <br />
@@ -181,10 +182,10 @@ const TournamentIndex = () => {
                         type="text"
                         className="md:w-[full] w-[full] bg-transparent border-1 mx-2 outline-none placeholder-[#4E4E4E]  border-b-2 "
                         placeholder="+91 9898989898"
-                        value=""
-                        // onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        //   setTag(e.target.value)
-                        // }
+                        value={phone}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                          setPhone(e.target.value)
+                        }
                       />
                     </div>
                     <br />
@@ -194,10 +195,10 @@ const TournamentIndex = () => {
                         type="text"
                         className="md:w-[full] w-[full] bg-transparent border-1 mx-2 placeholder-[#4E4E4E]  border-b-2 pb-2"
                         placeholder="abcdefgh@gmail.com"
-                        value=""
-                        // onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        //   setTag(e.target.value)
-                        // }
+                        value={email}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                          setEmail(e.target.value)
+                        }
                       />
                     </div>
                   </div>
@@ -218,45 +219,6 @@ const TournamentIndex = () => {
             </ModalBody>
           </ModalContent>
         </Modal>
-      </div>
-
-      {/* extra */}
-
-      <div className=".soloTournamentHold flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2 invisible">
-        <div className="soloTournamentIndivitualCard text-white montestratFont text-sm p-2 overflow-hidden">
-          <div className="flex justify-between items-center">
-            <div className="logoContainer">
-              <Image
-                src=""
-                alt="Picture of the author"
-                height={100}
-                width={100}
-                className="w-10 h-10 object-cover"
-              ></Image>
-            </div>
-            <p className="rounded-full h-6 text-black uppercase bg-sky-500 p-2 flex items-center text-xs mt-1 mb-1">
-              UPCOMING
-            </p>
-          </div>
-          <div className="imageContainer flex justify-center items-center">
-            <Image
-              src=""
-              alt="Picture of the author"
-              className="bg-white object-cover"
-            ></Image>
-          </div>
-          <div className="flex justify-between items-end mt-2">
-            <div className="text-gray-500">
-              <h3 className="text-lg">Tournament Name</h3>
-              <h5 className="text-sm">30 teams participated</h5>
-              <p className="py-1">Start in: 00:45:05</p>
-            </div>
-
-            <button className="text-white w-22 h-7 montestratFont text-xs md:text-base lg:w-[6rem] lg:h-6 dashBoardHeroBtn mb-2">
-              JOIN
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );

@@ -1,16 +1,13 @@
-import React, { useEffect, useState } from "react";
-import Image from "next/image";
-import CHchallengeVallorant from "@/assets/CHchallengeVallorant.png";
-import dashboardProfileIcon from "@/assets/dashboardProfileIcon.png";
-import { background } from "@chakra-ui/react";
-import { color } from "framer-motion";
-import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
-import closeBtn from "../../assets/tipsModalCross.svg";
-import modalTop from "../../assets/modalTop.svg";
-import { useRouter } from "next/router";
-import Link from "next/link";
-import { AppState } from "@/utils/store";
-import { useSelector } from "react-redux";
+import React, { useCallback, useEffect, useState } from 'react'
+import Image from 'next/image'
+import { Modal, ModalOverlay, ModalContent, ModalBody } from '@chakra-ui/react'
+import closeBtn from '../../assets/tipsModalCross.svg'
+import modalTop from '../../assets/modalTop.svg'
+import { useRouter } from 'next/router'
+import Link from 'next/link'
+import { AppState } from '@/utils/store'
+import { useSelector } from 'react-redux'
+import { debounce } from 'lodash'
 
 const TeamIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -21,10 +18,112 @@ const TeamIndex = () => {
   const [admin, setAdmin] = useState("");
   const [adminRole, setAdminRole] = useState("");
   const [description, setDescription] = useState("");
-
   const [TeamModel, setTeamModel] = useState(false);
-
   const [activeTab, setActiveTab] = useState("Teams");
+  const [teams, setTeams] = useState({
+    totalTeams: 0,
+    teamsData: [],
+  });
+  const [players, setPlayers] = useState({
+    totalPlayers: 0,
+    playersData: [],
+  });
+  const [request, setRequest] = useState({
+    totalRequest: 0,
+    requestData: [],
+  })
+  const [pageSize, setPageSize] = useState(1)
+  const [teamPage, setTeamPage] = useState(1)
+  const [playerPage, setPlayerPage] = useState(1)
+  const [requestPage, setRequestPage] = useState(1)
+  const [teamSearch, setTeamSearch] = useState('')
+  const [playerSearch, setPlayerSearch] = useState('')
+  const [requestSearch, setRequestSearch] = useState('')
+
+  const fetchTeams = async (page: number, search: string = '') => {
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/team/allteams?page=${page}&pageSize=${pageSize}&search=${search}`,
+      )
+      const data = await response.json()
+      return data
+    } catch (error) {
+      console.log(error, "Error fetching Team Data");
+    }
+  };
+
+  const fetchPlayers = async (page: number, search: string = '') => {
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/user/valorant-connected?page=${page}&pageSize=${pageSize}&search=${search}`,
+      )
+      const data = await response.json()
+      return data
+    } catch (error) {
+      console.log(error, "Error fetching Player Data");
+    }
+  };
+
+  const fetchRequest = async (page: number, search: string = '') => {
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/team/allrequests/${userId}?page=${page}&pageSize=${pageSize}&search=${search}`,
+      )
+      const data = await response.json()
+      return data
+    } catch (error) {
+      console.log(error, 'Error fetching Player Data')
+    }
+  }
+
+  const debouncedGetInitialTeams = useCallback(
+    debounce((search) => {
+      getInitialTeams(search)
+    }, 1000),
+    [],
+  )
+
+  const debouncedGetInitialPlayers = useCallback(
+    debounce((search) => {
+      getInitialPlayers(search)
+    }, 1000),
+    [],
+  )
+
+  const debouncedGetInitialRequests = useCallback(
+    debounce((search) => {
+      getInitialRequest(search)
+    }, 1000),
+    [],
+  )
+
+  const getInitialTeams = async (search: string) => {
+    const initialTeams = await fetchTeams(teamPage, search)
+    setTeams({
+      totalTeams: initialTeams?.totalTeams,
+      teamsData: initialTeams?.teams,
+    })
+  }
+  const getInitialPlayers = async (search: string) => {
+    const initialPlayers = await fetchPlayers(playerPage, search)
+    setPlayers({
+      totalPlayers: initialPlayers?.totalCount,
+      playersData: initialPlayers?.users,
+    })
+  }
+  const getInitialRequest = async (search: string) => {
+    const initialRequests = await fetchRequest(requestPage, search)
+    setRequest({
+      totalRequest: initialRequests?.totalReq,
+      requestData: initialRequests?.requests,
+    })
+  }
+
+  useEffect(() => {
+    getInitialTeams('')
+    getInitialPlayers('')
+    getInitialRequest('')
+  }, [])
 
   const openAuthModel = () => {
     setTeamModel(true);
@@ -65,7 +164,6 @@ const TeamIndex = () => {
   const [isUserInTeam, setIsUserInTeam] = useState(false);
 
   useEffect(() => {
-    // Check if user is in a team when component mounts
     checkIfUserIsInTeam();
   }, [userId]);
 
@@ -93,27 +191,56 @@ const TeamIndex = () => {
   const router = useRouter();
 
   const handleteamnameClick = () => {
-    router.push("/dashboard/TeamComp"); // Replace '/your-target-page' with the path you want to navigate to
+    router.push("/dashboard/TeamComp");
   };
 
   const closeAuthModel = () => {
     setTeamModel(false);
   };
 
-  const [teams, setTeams] = useState([
-    {
-      id: 1,
-      name: "TEAMNAME",
-      countryFlag: "🇮🇳",
-      imageUrl: { dashboardProfileIcon },
-    },
-    {
-      id: 2,
-      name: "TEAMNAME",
-      countryFlag: "🇮🇳",
-      imageUrl: { dashboardProfileIcon },
-    },
-  ]);
+  const loadMoreTeams = async () => {
+    try {
+      const nextPage = teamPage + 1;
+      setTeamPage(nextPage);
+      const moreTeams = await fetchTeams(nextPage);
+      console.log(moreTeams);
+      setTeams((prevTeamsState: any) => ({
+        ...prevTeamsState,
+        teamsData: [...prevTeamsState?.teamsData, ...moreTeams?.teams],
+      }));
+    } catch (error) {
+      console.error("Error fetching more teams:", error);
+    }
+  };
+
+  const loadMorePlayers = async () => {
+    try {
+      const nextPage = teamPage + 1;
+      setPlayerPage(nextPage);
+      const moreTeams = await fetchPlayers(nextPage);
+      console.log(moreTeams);
+      setPlayers((prevTeamsState: any) => ({
+        ...prevTeamsState,
+        playersData: [...prevTeamsState?.playersData, ...moreTeams?.users],
+      }));
+    } catch (error) {
+      console.error("Error fetching more teams:", error);
+    }
+  };
+
+  const loadMoreRequest = async () => {
+    try {
+      const nextPage = teamPage + 1;
+      setRequestPage(nextPage);
+      const moreTeams = await fetchRequest(nextPage);
+      setRequest((prevTeamsState: any) => ({
+        ...prevTeamsState,
+        requestData: [...prevTeamsState?.requestData, ...moreTeams?.requests],
+      }));
+    } catch (error) {
+      console.error("Error fetching more teams:", error);
+    }
+  };
 
   return (
     <>
@@ -128,7 +255,6 @@ const TeamIndex = () => {
 
       <main className="flex-1 ">
         {/* Tab navigation */}
-
         <nav className="">
           <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2 ">
             <div className="w-full md:w-auto">
@@ -160,6 +286,18 @@ const TeamIndex = () => {
                     PLAYERS
                   </button>
                 </li>
+                <li className="text-gray-500">|</li>
+                <li
+                  className={`mr-2 ${
+                    activeTab === "Request"
+                      ? "text-blue-500 border-blue-500"
+                      : "text-[#BFC6CC]"
+                  }`}
+                >
+                  <button onClick={() => setActiveTab("Request")}>
+                    REQUEST
+                  </button>
+                </li>
               </ul>
             </div>
           </div>
@@ -174,31 +312,110 @@ const TeamIndex = () => {
               <div className="flex flex-col items-start">
                 <div className=" flex  h-10 justify-between items-center teamIndivitualRow text-white p-4">
                   <input
-                    className="w-full bg-transparent uppercase focus:outline-none text-white"
+                    className="w-full bg-transparent focus:outline-none text-white"
                     type="text"
-                    placeholder="Search..."
+                    placeholder="SEARCH..."
+                    value={teamSearch}
+                    onChange={(e) => {
+                      setTeamSearch(e.target.value)
+                      debouncedGetInitialTeams(e.target.value)
+                    }}
                   />
                 </div>
               </div>
               <div>
-                {teams.map((team) => (
-                  <div key={team.id} className="flex flex-col items-start pt-4">
+                {teams?.teamsData?.map((team: any) => {
+                  const firstLetter =
+                    team?.teamName?.charAt(0).toUpperCase() || "";
+
+                  const svgImage = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+                      <rect width="100" height="100" fill="#fff"/>
+                      <text x="50" y="50" font-family="Arial, sans-serif" font-size="50" fill="#000" text-anchor="middle" alignment-baseline="central">${firstLetter}</text>
+                    </svg>
+                  `;
+
+                  const svgSrc = `data:image/svg+xml;base64,${Buffer.from(
+                    svgImage
+                  ).toString("base64")}`;
+
+                  return (
+                    <div
+                      key={team.id}
+                      className="flex flex-col items-start pt-4"
+                    >
+                      <div className="flex h-14 justify-between items-center teamIndivitualRow text-white p-2">
+                        <div className="flex items-center space-x-2">
+                          <div className="profile-pic-container">
+                            <Image
+                              src={svgSrc}
+                              alt={`${teamName} Team Image`}
+                              width={40}
+                              height={40}
+                              className="rounded-full"
+                            />
+                          </div>
+                          <p
+                            className="text-white font-semibold flex-grow"
+                            onClick={() => handleteamnameClick()}
+                          >
+                            {team?.teamName}
+                          </p>
+                          <span>{team.country}</span>
+                        </div>
+                        {!isUserInTeam && (
+                          <button className="text-white font-medium text-xs md:text-sm lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
+                            REQUEST TO JOIN
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              {teams?.totalTeams > teams?.teamsData?.length && (
+                <button onClick={loadMoreTeams}>Load More</button>
+              )}
+            </div>
+          )}
+          {activeTab === "players" && (
+            <div>
+              <div className="flex flex-col items-start">
+                <div className=" flex  h-10 justify-between items-center teamIndivitualRow text-white p-4">
+                  <input
+                    className="w-full bg-transparent uppercase focus:outline-none text-white"
+                    type="text"
+                    placeholder="Search..."
+                    value={playerSearch}
+                    onChange={(e) => {
+                      setPlayerSearch(e.target.value)
+                      debouncedGetInitialPlayers(e.target.value)
+                    }}
+                  />
+                </div>
+              </div>
+              <div>
+                {players?.playersData?.map((team: any) => (
+                  <div
+                    key={team?.id}
+                    className="flex flex-col items-start pt-4"
+                  >
                     <div className="flex h-14 justify-between items-center teamIndivitualRow text-white p-2">
                       <div className="flex items-center space-x-2">
-                        <div className="bg-white p-1 rounded-full">
+                        <div className={"profilePicContainer"}>
                           <Image
-                            src={CHchallengeVallorant}
+                            src={team?.image}
                             alt="Team Image"
-                            className="bg-black w-10 h-10 object-cover"
+                            layout="fill"
+                            objectFit="cover"
                           />
                         </div>
                         <p
                           className="text-white font-semibold flex-grow"
                           onClick={() => handleteamnameClick()}
                         >
-                          {team.name}
+                          {team?.name}
                         </p>
-                        <span>{team.countryFlag}</span>
                       </div>
                       {!isUserInTeam && (
                         <button className="text-white font-medium text-xs md:text-sm lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
@@ -209,9 +426,82 @@ const TeamIndex = () => {
                   </div>
                 ))}
               </div>
+              {players?.totalPlayers > players?.playersData?.length && (
+                <button onClick={loadMorePlayers}>Load More</button>
+              )}
             </div>
           )}
-          {activeTab === "players" && <div></div>}
+          {activeTab === "Request" && (
+            <div>
+              <div className="flex flex-col items-start">
+                <div className=" flex  h-10 justify-between items-center teamIndivitualRow text-white p-4">
+                  <input
+                    className="w-full bg-transparent focus:outline-none text-white"
+                    type="text"
+                    placeholder="SEARCH..."
+                    value={requestSearch}
+                    onChange={(e) => {
+                      setRequestSearch(e.target.value)
+                      debouncedGetInitialRequests(e.target.value)
+                    }}
+                  />
+                </div>
+              </div>
+              <div>
+                {request?.requestData?.map((team: any) => {
+                  const firstLetter =
+                    team?.teamId?.teamName?.charAt(0).toUpperCase() || "";
+
+                  const svgImage = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+                      <rect width="100" height="100" fill="#fff"/>
+                      <text x="50" y="50" font-family="Arial, sans-serif" font-size="50" fill="#000" text-anchor="middle" alignment-baseline="central">${firstLetter}</text>
+                    </svg>
+                  `;
+
+                  const svgSrc = `data:image/svg+xml;base64,${Buffer.from(
+                    svgImage
+                  ).toString("base64")}`;
+
+                  return (
+                    <div
+                      key={team?.teamId?.id}
+                      className="flex flex-col items-start pt-4"
+                    >
+                      <div className="flex h-14 justify-between items-center teamIndivitualRow text-white p-2">
+                        <div className="flex items-center space-x-2">
+                          <div className="profile-pic-container">
+                            <Image
+                              src={svgSrc}
+                              alt={`${teamName} Team Image`}
+                              width={40}
+                              height={40}
+                              className="rounded-full"
+                            />
+                          </div>
+                          <p
+                            className="text-white font-semibold flex-grow"
+                            onClick={() => handleteamnameClick()}
+                          >
+                            {team?.teamId?.teamName}
+                          </p>
+                          <span>{team?.teamId?.country}</span>
+                        </div>
+                        {!isUserInTeam && (
+                          <button className="text-white font-medium text-xs md:text-sm lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
+                            REQUEST TO JOIN
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+                {request?.totalRequest > request?.requestData?.length && (
+                  <button onClick={loadMoreRequest}>Load More</button>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       </main>
 
