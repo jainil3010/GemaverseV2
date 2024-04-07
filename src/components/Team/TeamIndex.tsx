@@ -1,13 +1,14 @@
-import React, { useCallback, useEffect, useState } from 'react'
-import Image from 'next/image'
-import { Modal, ModalOverlay, ModalContent, ModalBody } from '@chakra-ui/react'
-import closeBtn from '../../assets/tipsModalCross.svg'
-import modalTop from '../../assets/modalTop.svg'
-import { useRouter } from 'next/router'
-import Link from 'next/link'
-import { AppState } from '@/utils/store'
-import { useSelector } from 'react-redux'
-import { debounce } from 'lodash'
+import React, { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
+import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
+import closeBtn from "../../assets/tipsModalCross.svg";
+import modalTop from "../../assets/modalTop.svg";
+import { useRouter } from "next/router";
+import Link from "next/link";
+import { AppState } from "@/utils/store";
+import { useSelector } from "react-redux";
+import { debounce } from "lodash";
+import { TiInfoLarge } from "react-icons/ti";
 
 const TeamIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -31,99 +32,104 @@ const TeamIndex = () => {
   const [request, setRequest] = useState({
     totalRequest: 0,
     requestData: [],
-  })
-  const [pageSize, setPageSize] = useState(1)
-  const [teamPage, setTeamPage] = useState(1)
-  const [playerPage, setPlayerPage] = useState(1)
-  const [requestPage, setRequestPage] = useState(1)
-  const [teamSearch, setTeamSearch] = useState('')
-  const [playerSearch, setPlayerSearch] = useState('')
-  const [requestSearch, setRequestSearch] = useState('')
+  });
+  const [pageSize, setPageSize] = useState(1);
+  const [teamPage, setTeamPage] = useState(1);
+  const [playerPage, setPlayerPage] = useState(1);
+  const [requestPage, setRequestPage] = useState(1);
+  const [teamSearch, setTeamSearch] = useState("");
+  const [playerSearch, setPlayerSearch] = useState("");
+  const [requestSearch, setRequestSearch] = useState("");
+  const [showTooltip, setShowTooltip] = useState(false);
 
-  const fetchTeams = async (page: number, search: string = '') => {
+  const fetchTeams = async (page: number, search: string = "") => {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/team/allteams?page=${page}&pageSize=${pageSize}&search=${search}`,
-      )
-      const data = await response.json()
-      return data
+        `${API_BASE_URL}/team/allteams?page=${page}&pageSize=${pageSize}&search=${search}`
+      );
+      const data = await response.json();
+      return data;
     } catch (error) {
       console.log(error, "Error fetching Team Data");
     }
   };
 
-  const fetchPlayers = async (page: number, search: string = '') => {
+  const fetchPlayers = async (
+    page: number,
+    search: string = "",
+    valorant_name: string = ""
+  ) => {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/user/valorant-connected?page=${page}&pageSize=${pageSize}&search=${search}`,
-      )
-      const data = await response.json()
-      return data
+        `${API_BASE_URL}/user/valorant-connected?page=${page}&pageSize=${pageSize}&search=${search}&valorant_name=${valorant_name}`
+      );
+      const data = await response.json();
+      return data;
     } catch (error) {
       console.log(error, "Error fetching Player Data");
     }
   };
 
-  const fetchRequest = async (page: number, search: string = '') => {
+  const fetchRequest = async (page: number, search: string = "") => {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/team/allrequests/${userId}?page=${page}&pageSize=${pageSize}&search=${search}`,
-      )
-      const data = await response.json()
-      return data
+        `${API_BASE_URL}/team/allrequests/${userId}?page=${page}&pageSize=${pageSize}&search=${search}`
+      );
+      const data = await response.json();
+      return data;
     } catch (error) {
-      console.log(error, 'Error fetching Player Data')
+      console.log(error, "Error fetching Player Data");
     }
-  }
+  };
 
   const debouncedGetInitialTeams = useCallback(
     debounce((search) => {
-      getInitialTeams(search)
+      getInitialTeams(search);
     }, 1000),
-    [],
-  )
+    []
+  );
 
   const debouncedGetInitialPlayers = useCallback(
     debounce((search) => {
-      getInitialPlayers(search)
+      getInitialPlayers(search);
     }, 1000),
-    [],
-  )
+    []
+  );
 
   const debouncedGetInitialRequests = useCallback(
     debounce((search) => {
-      getInitialRequest(search)
+      getInitialRequest(search);
     }, 1000),
-    [],
-  )
+    []
+  );
 
   const getInitialTeams = async (search: string) => {
-    const initialTeams = await fetchTeams(teamPage, search)
+    const initialTeams = await fetchTeams(teamPage, search);
     setTeams({
       totalTeams: initialTeams?.totalTeams,
       teamsData: initialTeams?.teams,
-    })
-  }
+    });
+  };
   const getInitialPlayers = async (search: string) => {
-    const initialPlayers = await fetchPlayers(playerPage, search)
+    const initialPlayers = await fetchPlayers(playerPage, search);
     setPlayers({
       totalPlayers: initialPlayers?.totalCount,
       playersData: initialPlayers?.users,
-    })
-  }
+    });
+  };
   const getInitialRequest = async (search: string) => {
-    const initialRequests = await fetchRequest(requestPage, search)
+    const initialRequests = await fetchRequest(requestPage, search);
     setRequest({
       totalRequest: initialRequests?.totalReq,
       requestData: initialRequests?.requests,
-    })
-  }
+    });
+  };
 
   useEffect(() => {
-    getInitialTeams('')
-    getInitialPlayers('')
-    getInitialRequest('')
-  }, [])
+    getInitialTeams("");
+    getInitialPlayers("");
+    getInitialRequest("");
+  }, []);
 
   const openAuthModel = () => {
     setTeamModel(true);
@@ -289,9 +295,7 @@ const TeamIndex = () => {
                 <li className="text-gray-500">|</li>
                 <li
                   className={`mr-2 ${
-                    activeTab === "Request"
-                      ? "text-blue-500 border-blue-500"
-                      : "text-[#BFC6CC]"
+                    activeTab === "Request" ? "text-[#BFC6CC]" : "text-gray-500"
                   }`}
                 >
                   <button onClick={() => setActiveTab("Request")}>
@@ -317,8 +321,8 @@ const TeamIndex = () => {
                     placeholder="SEARCH..."
                     value={teamSearch}
                     onChange={(e) => {
-                      setTeamSearch(e.target.value)
-                      debouncedGetInitialTeams(e.target.value)
+                      setTeamSearch(e.target.value);
+                      debouncedGetInitialTeams(e.target.value);
                     }}
                   />
                 </div>
@@ -388,8 +392,8 @@ const TeamIndex = () => {
                     placeholder="Search..."
                     value={playerSearch}
                     onChange={(e) => {
-                      setPlayerSearch(e.target.value)
-                      debouncedGetInitialPlayers(e.target.value)
+                      setPlayerSearch(e.target.value);
+                      debouncedGetInitialPlayers(e.target.value);
                     }}
                   />
                 </div>
@@ -416,6 +420,12 @@ const TeamIndex = () => {
                         >
                           {team?.name}
                         </p>
+                        <p
+                          className="text-white font-semibold flex-grow"
+                          onClick={() => handleteamnameClick()}
+                        >
+                          {team?.valorant_name}
+                        </p>
                       </div>
                       {!isUserInTeam && (
                         <button className="text-white font-medium text-xs md:text-sm lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
@@ -441,8 +451,8 @@ const TeamIndex = () => {
                     placeholder="SEARCH..."
                     value={requestSearch}
                     onChange={(e) => {
-                      setRequestSearch(e.target.value)
-                      debouncedGetInitialRequests(e.target.value)
+                      setRequestSearch(e.target.value);
+                      debouncedGetInitialRequests(e.target.value);
                     }}
                   />
                 </div>
@@ -487,11 +497,15 @@ const TeamIndex = () => {
                           </p>
                           <span>{team?.teamId?.country}</span>
                         </div>
-                        {!isUserInTeam && (
-                          <button className="text-white font-medium text-xs md:text-sm lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
-                            REQUEST TO JOIN
+                        {/* Buttons Container */}
+                        <div className="flex items-center space-x-2">
+                          <button className="text-green-500 font-medium text-xs md:text-sm lg:text-base lg:w-[8rem] lg:h-8 dashBoardHeroBtn overflow-auto">
+                            &#10004;
                           </button>
-                        )}
+                          <button className="text-red-500 font-medium text-xs md:text-sm lg:text-base lg:w-[8rem] lg:h-8 dashBoardHeroBtn overflow-auto">
+                            &#10006;
+                          </button>
+                        </div>
                       </div>
                     </div>
                   );
@@ -571,7 +585,22 @@ const TeamIndex = () => {
                     </div>
                     <br />
                     <div className="flex justify-between w-[full]">
-                      <p className=" text-lg tracking-[0.17em]">Admin</p>
+                      <div className="flex items-center space-x-2 text-lg tracking-[0.17em]">
+                        <p>Admin</p>
+                        <div className="relative flex items-center">
+                          <TiInfoLarge
+                            className="text-xl cursor-pointer"
+                            onMouseEnter={() => setShowTooltip(true)}
+                            onMouseLeave={() => setShowTooltip(false)}
+                          />
+                          {showTooltip && (
+                            // Adjusted to display to the right of the icon
+                            <div className="absolute bottom-full py-1 bg-black text-white text-sm rounded flex">
+                              MoreInfo
+                            </div>
+                          )}
+                        </div>
+                      </div>
                       <select
                         className="md:w-[60%] block w-[100%] mx-2 bg-black border-0  border-b-2 pb-2"
                         value={adminRole}
