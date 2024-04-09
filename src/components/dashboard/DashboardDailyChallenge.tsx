@@ -255,6 +255,12 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                               >
                                 {isLoading ? "Loading..." : "Activate"}
                               </button>
+                            ) : userdata?.ChallengeCompleted?.includes(
+                                item?._id
+                              ) ? ( // Check if the challenge is completed
+                              <button className="text-white dashBoardHeroBtn uppercase h-9 w-28">
+                                Completed
+                              </button>
                             ) : userdata?.ChallengeOngoing !== item?._id ? (
                               <button
                                 className="text-white dashBoardHeroBtn uppercase h-9 w-28"
