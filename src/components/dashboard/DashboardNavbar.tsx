@@ -3,6 +3,7 @@ import Image from "next/image";
 import discord from "../../assets/discorLoginDashboard.svg";
 import riotId from "../../assets/riotDashboardLogin.svg";
 import { Tooltip } from "@chakra-ui/react";
+import coins from "../../assets/solochallengeCoin.svg";
 import Link from "next/link";
 import UserProfile from "../../assets/megaPrizeUserIon.png";
 import { AppState } from "@/utils/store";
@@ -53,9 +54,21 @@ const DashboardNavbar = () => {
             </div>
             <Link href={"/dashboard/Profile"}>
               <div className="flex items-center gap-4">
-                <p className=" uppercase font-semibold text-white text-sm">
-                  {username}
-                </p>
+                <div className="flex flex-col">
+                  {user && (
+                    <>
+                      <p className="uppercase font-semibold text-white text-sm">
+                        {username}
+                      </p>
+                      <div className="flex items-center justify-end space-x-2">
+                        <Image src={coins} alt="" className="w-4 h-4" />
+                        <p className="text-xs text-white uppercase">
+                          {user.tokens}
+                        </p>
+                      </div>
+                    </>
+                  )}
+                </div>
                 <div>
                   {user?.image ? (
                     <Image
