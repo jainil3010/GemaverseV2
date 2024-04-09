@@ -1,0 +1,48 @@
+
+
+.wrapper-animation {
+  /* padding-top: 100px; */
+  width: 40px; /* Adjusted for image size */
+  height: 40px; /* Adjusted for image size */
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%; /* Makes the wrapper circular */
+}
+
+.main-element-animation {
+  position: relative; /* Changed to relative */
+  width: 100%;
+  height: 100%;
+  display: flex; /* For centering */
+  justify-content: center; /* Centers horizontally */
+  align-items: center; /* Centers vertically */
+  background: transparent; /* No background */
+  z-index: 2; /* Above the border layer */
+}
+
+.profile-image {
+  border-radius: 50%; /* Makes the image circular */
+}
+
+.border-animation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1; /* Below the image */
+  height: 100%;
+  width: 100%;
+  border-radius: 50%; /* Ensures the shimmer effect is circular */
+  background: linear-gradient(to right, #fff 10%, #ECD08C 20%, #ECD08C 40%, #ECD08C 50%, #ECD08C 55%, #ECD08C 70%, #ECD08C 80%, #fff 100%);
+  background-size: 400% 100%;
+  animation: shine 10s linear infinite;
+  box-shadow: 0 0 8px 2px rgba(218,165,32, 0.7); /* Adjust color and size for desired glow */
+  filter: drop-shadow(0 0 5px rgba(218,165,32, 0.7)) drop-shadow(0 0 10px rgba(218,165,32, 0.7));
+
+}
+
+@keyframes shine {
+  to {
+    background-position: -200% center; /* Ensures the animation moves correctly */
+  }
+}
