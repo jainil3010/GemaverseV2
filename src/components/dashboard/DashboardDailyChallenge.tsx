@@ -19,7 +19,7 @@ interface ValorantUserData {
   account_level: number;
   region: string;
   tag: string;
-  puuid:string;
+  puuid: string;
   // Other properties...
 }
 
@@ -227,7 +227,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
 
                     <div className="flex gap-0 mt-7">
                       <div className="flex flex-col">
-                        <p className="text-white h-12 uppercase text-lg">
+                        <p className="text-white h-12 uppercase text-md">
                           {item?.Title}
                         </p>
                         <div className="flex gap-4 mt-4">
@@ -284,6 +284,8 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                         src={item?.Image}
                         alt=""
                         quality={100}
+                        width={100}
+                        height={100}
                         className="relative -top-16 w-40 h-[13rem]"
                       />
                     </div>
