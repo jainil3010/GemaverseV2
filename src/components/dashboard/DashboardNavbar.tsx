@@ -1,47 +1,47 @@
-import React, { useEffect, useState } from 'react'
-import Image from 'next/image'
-import discord from '../../assets/discorLoginDashboard.svg'
-import riotId from '../../assets/riotDashboardLogin.svg'
-import { Tooltip } from '@chakra-ui/react'
-import coins from '../../assets/solochallengeCoin.svg'
-import Link from 'next/link'
-import UserProfile from '../../assets/megaPrizeUserIon.png'
-import { AppState } from '@/utils/store'
-import { useSelector } from 'react-redux'
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
+import discord from "../../assets/discorLoginDashboard.svg";
+import riotId from "../../assets/riotDashboardLogin.svg";
+import { Tooltip } from "@chakra-ui/react";
+import coins from "../../assets/solochallengeCoin.svg";
+import Link from "next/link";
+import UserProfile from "../../assets/megaPrizeUserIon.png";
+import { AppState } from "@/utils/store";
+import { useSelector } from "react-redux";
 
 const truncateName = (name: string, maxLength: number) => {
   if (name.length <= maxLength) {
-    return name
+    return name;
   } else {
-    return name.substring(0, maxLength) + '...'
+    return name.substring(0, maxLength) + "...";
   }
-}
+};
 
 const DashboardNavbar = () => {
-  const [user, setUser] = useState<any>(null)
-  const [username, setUserName] = useState('BOB')
-  const userId = useSelector((state: AppState) => state.auth.userId)
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL
+  const [user, setUser] = useState<any>(null);
+  const [username, setUserName] = useState("BOB");
+  const userId = useSelector((state: AppState) => state.auth.userId);
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
   useEffect(() => {
     const fetchUserData = async () => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/user/getuserdata?uid=${userId}`,
-        )
+          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
+        );
         if (response.ok) {
-          const data = await response.json()
-          setUser(data)
-          setUserName(data?.name ? truncateName(data?.name, 12) : '')
+          const data = await response.json();
+          setUser(data);
+          setUserName(data?.name ? truncateName(data?.name, 12) : "");
         } else {
-          console.error('Error fetching users data:', response.status)
+          console.error("Error fetching users data:", response.status);
         }
       } catch (error) {
-        console.error('Error fetching users data:', error)
+        console.error("Error fetching users data:", error);
       }
-    }
-    fetchUserData()
-  }, [API_BASE_URL, userId])
+    };
+    fetchUserData();
+  }, [API_BASE_URL, userId]);
 
   return (
     <div>
@@ -52,7 +52,7 @@ const DashboardNavbar = () => {
               <p className="userProfileLine w-1"></p>
               <p className="userProfileLine w-1"></p>
             </div>
-            <Link href={'/dashboard/Profile'}>
+            <Link href={"/dashboard/Profile"}>
               <div className="flex items-center gap-4">
                 <div className="flex flex-col">
                   {user && (
@@ -69,7 +69,7 @@ const DashboardNavbar = () => {
                     </>
                   )}
                 </div>
-                {user.premium ? (
+                {user?.premium ? (
                   <div className="wrapper-animation">
                     <div className="border-animation"></div>
                     <div className="main-element-animation">
@@ -131,7 +131,7 @@ const DashboardNavbar = () => {
         </div> */}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default DashboardNavbar
+export default DashboardNavbar;
