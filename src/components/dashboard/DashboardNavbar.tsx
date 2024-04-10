@@ -69,25 +69,50 @@ const DashboardNavbar = () => {
                     </>
                   )}
                 </div>
-                <div>
-                  {user?.image ? (
-                    <Image
-                      src={user.image}
-                      height={100}
-                      width={100}
-                      className="w-10 h-10 rounded-full object-cover"
-                      alt=""
-                    />
-                  ) : (
-                    <Image
-                      src={UserProfile}
-                      height={100}
-                      width={100}
-                      className="w-10 h-10 rounded-full object-cover"
-                      alt=""
-                    />
-                  )}
-                </div>
+                {user?.premium ? (
+                  <div className="wrapper-animation">
+                    <div className="border-animation"></div>
+                    <div className="main-element-animation">
+                      {user?.image ? (
+                        <Image
+                          src={user.image}
+                          height={33}
+                          width={33}
+                          className="profile-image"
+                          alt="User Profile"
+                        />
+                      ) : (
+                        <Image
+                          src={UserProfile}
+                          height={33}
+                          width={33}
+                          className="profile-image"
+                          alt="Default Profile"
+                        />
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    {user?.image ? (
+                      <Image
+                        src={user.image}
+                        height={100}
+                        width={100}
+                        className="w-10 h-10 rounded-full object-cover"
+                        alt=""
+                      />
+                    ) : (
+                      <Image
+                        src={UserProfile}
+                        height={100}
+                        width={100}
+                        className="w-10 h-10 rounded-full object-cover"
+                        alt=""
+                      />
+                    )}
+                  </div>
+                )}
               </div>
             </Link>
           </div>

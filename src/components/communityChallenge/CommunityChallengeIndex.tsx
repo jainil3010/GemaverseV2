@@ -137,12 +137,50 @@ const CommunityChallengeIndex = () => {
           </div>
           <div className="flex justify-around md:gap-12 mt-6 w-full items-center">
             <div className="flex flex-col">
-              <Image
-                src={UserProfile}
-                alt=""
-                quality={100}
-                className="w-24 border-white border border-solid rounded-full"
-              />
+            {UserData?.premium ? (
+                  <div className="wrapper-animation">
+                    <div className="border-animation"></div>
+                    <div className="main-element-animation">
+                      {UserData?.image ? (
+                        <Image
+                          src={UserData.image}
+                          height={33}
+                          width={33}
+                          className="profile-image"
+                          alt="User Profile"
+                        />
+                      ) : (
+                        <Image
+                          src={UserProfile}
+                          height={33}
+                          width={33}
+                          className="profile-image"
+                          alt="Default Profile"
+                        />
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    {UserData?.image ? (
+                      <Image
+                        src={UserData.image}
+                        height={100}
+                        width={100}
+                        className="w-10 h-10 rounded-full object-cover"
+                        alt=""
+                      />
+                    ) : (
+                      <Image
+                        src={UserProfile}
+                        height={100}
+                        width={100}
+                        className="w-10 h-10 rounded-full object-cover"
+                        alt=""
+                      />
+                    )}
+                  </div>
+                )}
               <div className="flex justify-end">
                 <AiFillStar className="text-yellow-500 relative -top-4 -left-3" />
               </div>
