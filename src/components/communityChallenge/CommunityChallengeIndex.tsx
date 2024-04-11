@@ -9,7 +9,6 @@ import { AppState } from "@/utils/store";
 
 type challengeDataType = {
   id: number;
-  title: string;
   points: number;
 }[];
 
@@ -27,7 +26,6 @@ const CommunityChallengeIndex = () => {
     const fetchUserData = async () => {
       try {
         const response = await fetch(
-
           `${API_BASE_URL}/user/getuserdata?uid=${userId}`
         );
         if (response.ok) {
@@ -93,35 +91,17 @@ const CommunityChallengeIndex = () => {
   const megaChallengeData: challengeDataType = [
     {
       id: 1,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 500,
+      points: 40,
     },
 
     {
       id: 2,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 300,
+      points: 20,
     },
 
     {
       id: 3,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 100,
-    },
-    {
-      id: 4,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 50,
-    },
-    {
-      id: 5,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 30,
-    },
-    {
-      id: 6,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 20,
+      points: 10,
     },
   ];
 
@@ -137,6 +117,7 @@ const CommunityChallengeIndex = () => {
           </div>
           <div className="flex justify-around md:gap-12 mt-6 w-full items-center">
             <div className="flex flex-col">
+
             {UserData?.premium ? (
                   <div className="wrapper-animation">
                     <div className="border-animation"></div>
@@ -236,19 +217,17 @@ const CommunityChallengeIndex = () => {
                       key={item?.id}
                     >
                       <div className="flex gap-2 text-3xl items-center">
-                        {" "}
                         <span className="font-light text-white text-3xl ">
                           #
-                        </span>{" "}
-                        {item?.id}{" "}
+                        </span>
+                        {item?.id}
                       </div>
                       <div className="flex justify-evenly w-[45%] items-center gap-1">
                         <p className="font-light text-gray-200 text-sm">
                           TOKENS
                         </p>
                         <p className="blackBoxFont text-4xl  text-white">
-                          {" "}
-                          {item?.points}{" "}
+                          {item?.points}
                         </p>
                       </div>
                     </div>
@@ -293,11 +272,10 @@ const CommunityChallengeIndex = () => {
                     key={item._id}
                   >
                     <p className={rankClass}>
-                      {" "}
-                      {index < 3 && <span>#</span>} {index + 1}{" "}
+                      {index < 3 && <span>#</span>} {index + 1}
                     </p>
                     <p className="text-white font-light uppercase text-xl">
-                      {item?.userName}{" "}
+                      {item?.userName}
                     </p>
                     <p className="text-white"> {item?.points} </p>
                   </div>
@@ -306,9 +284,6 @@ const CommunityChallengeIndex = () => {
 
               <div className="flex flex-col text-xs">
                 <p className="text-white">.</p>
-                <p className="text-gray-500 -mt-2">.</p>
-                <p className="text-gray-500 -mt-2">.</p>
-                <p className="text-gray-500 -mt-2">.</p>
                 <p className="text-gray-500 -mt-2">.</p>
                 <p className="text-gray-500 -mt-2">.</p>
               </div>
@@ -326,7 +301,6 @@ const CommunityChallengeIndex = () => {
           </div>
         </div>
       </div>
-
       <br />
       <br />
     </div>
