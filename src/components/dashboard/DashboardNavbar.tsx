@@ -9,6 +9,7 @@ import UserProfile from "../../assets/megaPrizeUserIon.png";
 import { AppState } from "@/utils/store";
 import { useSelector } from "react-redux";
 
+
 const truncateName = (name: string, maxLength: number) => {
   if (name.length <= maxLength) {
     return name;

@@ -1,5 +1,5 @@
 import "@/styles/globals.css";
-import "@/components/dashboard/Animation.css"
+import "@/styles/Animation.css"
 import { AppProps } from "next/app";
 import { PersistGate } from "redux-persist/integration/react";
 import { store, persistor } from "../utils/store";
