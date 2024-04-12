@@ -14,7 +14,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [21.0.4]
+        node-version: [20.x]
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
@@ -29,4 +29,4 @@ jobs:
         touch .env
         echo "${{ secrets.PROD_ENV_FILE }}" > .env
     - run: npm run build
-    - run: pm2 restart Gemaverse_Frontend
+    - run: pm2 restart Frontend
