@@ -2,14 +2,12 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import UserProfile from "../../assets/megaPrizeUserIon.png";
 import diamondPremium from "../../assets/megaPrizePremium.svg";
-import { AiFillStar } from "react-icons/ai";
 import { useRouter, NextRouter } from "next/router";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
 
 type challengeDataType = {
   id: number;
-  title: string;
   points: number;
 }[];
 
@@ -27,7 +25,6 @@ const CommunityChallengeIndex = () => {
     const fetchUserData = async () => {
       try {
         const response = await fetch(
-
           `${API_BASE_URL}/user/getuserdata?uid=${userId}`
         );
         if (response.ok) {
@@ -93,35 +90,17 @@ const CommunityChallengeIndex = () => {
   const megaChallengeData: challengeDataType = [
     {
       id: 1,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 500,
+      points: 40,
     },
 
     {
       id: 2,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 300,
+      points: 20,
     },
 
     {
       id: 3,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 100,
-    },
-    {
-      id: 4,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 50,
-    },
-    {
-      id: 5,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 30,
-    },
-    {
-      id: 6,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 20,
+      points: 10,
     },
   ];
 
@@ -137,15 +116,50 @@ const CommunityChallengeIndex = () => {
           </div>
           <div className="flex justify-around md:gap-12 mt-6 w-full items-center">
             <div className="flex flex-col">
-              <Image
-                src={UserProfile}
-                alt=""
-                quality={100}
-                className="w-24 border-white border border-solid rounded-full"
-              />
-              <div className="flex justify-end">
-                <AiFillStar className="text-yellow-500 relative -top-4 -left-3" />
-              </div>
+              {UserData?.premium ? (
+                <div className="wrapper-animation-community">
+                  <div className="border-animation"></div>
+                  <div className="main-element-animation">
+                    {UserData?.image ? (
+                      <Image
+                        src={UserData.image}
+                        height={100}
+                        width={100}
+                        className="w-24 border-white border border-solid rounded-full profile-image"
+                        alt="User Profile"
+                      />
+                    ) : (
+                      <Image
+                        src={UserProfile}
+                        height={100}
+                        width={100}
+                        className="w-24 border-white border border-solid rounded-full profile-image"
+                        alt="Default Profile"
+                      />
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  {UserData?.image ? (
+                    <Image
+                      src={UserData.image}
+                      height={100}
+                      width={100}
+                      className="w-24 border-white border border-solid rounded-full profile-image"
+                      alt=""
+                    />
+                  ) : (
+                    <Image
+                      src={UserProfile}
+                      height={100}
+                      width={100}
+                      className="w-24 border-white border border-solid rounded-full profile-image"
+                      alt=""
+                    />
+                  )}
+                </div>
+              )}
               <p className="uppercase text-white text-lg">{UserData?.name}</p>
               {/* <p className='text-gray-500 text-sm'>silver rank</p> */}
             </div>
@@ -198,19 +212,17 @@ const CommunityChallengeIndex = () => {
                       key={item?.id}
                     >
                       <div className="flex gap-2 text-3xl items-center">
-                        {" "}
                         <span className="font-light text-white text-3xl ">
                           #
-                        </span>{" "}
-                        {item?.id}{" "}
+                        </span>
+                        {item?.id}
                       </div>
                       <div className="flex justify-evenly w-[45%] items-center gap-1">
                         <p className="font-light text-gray-200 text-sm">
                           TOKENS
                         </p>
                         <p className="blackBoxFont text-4xl  text-white">
-                          {" "}
-                          {item?.points}{" "}
+                          {item?.points}
                         </p>
                       </div>
                     </div>
@@ -255,11 +267,10 @@ const CommunityChallengeIndex = () => {
                     key={item._id}
                   >
                     <p className={rankClass}>
-                      {" "}
-                      {index < 3 && <span>#</span>} {index + 1}{" "}
+                      {index < 3 && <span>#</span>} {index + 1}
                     </p>
                     <p className="text-white font-light uppercase text-xl">
-                      {item?.userName}{" "}
+                      {item?.userName}
                     </p>
                     <p className="text-white"> {item?.points} </p>
                   </div>
@@ -268,9 +279,6 @@ const CommunityChallengeIndex = () => {
 
               <div className="flex flex-col text-xs">
                 <p className="text-white">.</p>
-                <p className="text-gray-500 -mt-2">.</p>
-                <p className="text-gray-500 -mt-2">.</p>
-                <p className="text-gray-500 -mt-2">.</p>
                 <p className="text-gray-500 -mt-2">.</p>
                 <p className="text-gray-500 -mt-2">.</p>
               </div>
@@ -288,7 +296,6 @@ const CommunityChallengeIndex = () => {
           </div>
         </div>
       </div>
-
       <br />
       <br />
     </div>

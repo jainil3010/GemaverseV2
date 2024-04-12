@@ -5,10 +5,11 @@ import { useRouter } from "next/router";
 const useAuth = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const router = useRouter();
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
   useEffect(() => {
     // Your authentication logic here
-    fetch("https://api.gemaverse.in/auth/get-user", {
+    fetch(`${API_BASE_URL}/auth/get-user`, {
       method: "GET",
       credentials: "include",
     })

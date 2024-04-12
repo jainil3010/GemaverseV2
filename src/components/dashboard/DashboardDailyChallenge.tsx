@@ -19,13 +19,9 @@ interface ValorantUserData {
   account_level: number;
   region: string;
   tag: string;
-  puuid:string;
+  puuid: string;
   // Other properties...
 }
-
-const headers: HeadersInit = {
-  Authorization: process.env.X_RIOT_Token as string,
-};
 
 const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
   userdata,
@@ -38,7 +34,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
       difficulty: "",
       Token: "token",
       isActive: false,
-      challengeImage: avatar,
+      Image: avatar,
     },
   ]);
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -217,7 +213,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                   <div>
                     <div
                       className={`${
-                        item.difficulty === "medium"
+                        item?.difficulty === "medium"
                           ? "mediumBg rounded-full w-24 h-6 border-white border text-white uppercase blueTheme flex justify-center items-center text-xs font-semibold mt-4 "
                           : " mt-4 easyBg rounded-full w-24 h-6 border-white border text-white uppercase blueTheme flex justify-center items-center text-xs font-semibold"
                       }`}
@@ -227,7 +223,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
 
                     <div className="flex gap-0 mt-7">
                       <div className="flex flex-col">
-                        <p className="text-white h-12 uppercase text-lg">
+                        <p className="text-white h-12 uppercase text-md">
                           {item?.Title}
                         </p>
                         <div className="flex gap-4 mt-4">
@@ -255,6 +251,12 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                               >
                                 {isLoading ? "Loading..." : "Activate"}
                               </button>
+                            ) : userdata?.ChallengeCompleted?.includes(
+                                item?._id
+                              ) ? ( // Check if the challenge is completed
+                              <button className="text-white dashBoardHeroBtn uppercase h-9 w-28">
+                                Completed
+                              </button>
                             ) : userdata?.ChallengeOngoing !== item?._id ? (
                               <button
                                 className="text-white dashBoardHeroBtn uppercase h-9 w-28"
@@ -281,9 +283,11 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                         </div>
                       </div>
                       <Image
-                        src={win}
+                        src={item?.Image}
                         alt=""
                         quality={100}
+                        width={100}
+                        height={100}
                         className="relative -top-16 w-40 h-[13rem]"
                       />
                     </div>

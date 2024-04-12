@@ -3,8 +3,10 @@ import { FcGoogle } from "react-icons/fc";
 import { useRouter } from "next/router";
 
 const HomepageNavbar = () => {
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+
   function handleLogIn() {
-    window.location.href = "https://api.gemaverse.in/auth/google";
+    window.location.href = `${API_BASE_URL}/auth/google`;
   }
 
   return (
