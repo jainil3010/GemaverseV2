@@ -11,9 +11,10 @@ import dashboardSidebarDiamond2 from "../../assets/dashboardSidebarDiamon2.png";
 import { BsBoxArrowInLeft } from "react-icons/bs";
 import { useState, useRef } from "react";
 import { MdWorkspacePremium } from "react-icons/md";
+import { FaUsers } from "react-icons/fa";
 import { BiUserCircle } from "react-icons/bi";
-import { AiOutlineBarChart } from "react-icons/ai";
 import { MdDashboard } from "react-icons/md";
+import { TbTournament } from "react-icons/tb";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import {
   Drawer,
@@ -39,6 +40,7 @@ const DashboardSidebar = () => {
   const dispatch = useDispatch();
   const [tabState, setTabState] = useState("dashboard");
   const { isOpen, onOpen, onClose } = useDisclosure();
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
   const router = useRouter();
   const dashboarScreendName = router.pathname.split("/dashboard/")[1];
@@ -54,7 +56,7 @@ const DashboardSidebar = () => {
 
   function handleLogout() {
     dispatch(clearUserId());
-    window.location.href = "https://api.gemaverse.in/auth/logout";
+    window.location.href = `${API_BASE_URL}/auth/logout`;
   }
 
   return (
@@ -131,7 +133,7 @@ const DashboardSidebar = () => {
                   </div>
                 </Link>
 
-                <Link href={"/dashboard/Stats"}>
+                {/* <Link href={"/dashboard/Stats"}>
                   <div
                     className={`${
                       dashboarScreendName === "Stats"
@@ -140,6 +142,30 @@ const DashboardSidebar = () => {
                     }`}
                   >
                     <AiOutlineBarChart className="text-xl cursor-pointer" />
+                  </div>
+                </Link> */}
+
+                <Link href={"/dashboard/Tournament"}>
+                  <div
+                    className={`${
+                      dashboarScreendName === "Tournament"
+                        ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                        : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                    }`}
+                  >
+                    <TbTournament className="text-xl cursor-pointer" />
+                  </div>
+                </Link>
+
+                <Link href={"/dashboard/Team"}>
+                  <div
+                    className={`${
+                      dashboarScreendName === "Team"
+                        ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                        : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                    }`}
+                  >
+                    <FaUsers className="text-xl cursor-pointer" />
                   </div>
                 </Link>
               </div>
@@ -302,7 +328,7 @@ const DashboardSidebar = () => {
                         </div>
                       </Link>
 
-                      <Link href={"/dashboard/Stats"}>
+                      {/* <Link href={"/dashboard/Stats"}>
                         <div className="flex gap-6 items-center">
                           <div
                             className={`${
@@ -320,6 +346,52 @@ const DashboardSidebar = () => {
                               }`}
                             >
                               Stats
+                            </p>
+                          </div>
+                        </div>
+                      </Link> */}
+
+                      <Link href={"/dashboard/Tournament"}>
+                        <div className="flex gap-6 items-center">
+                          <div
+                            className={`${
+                              dashboarScreendName === "Tournament"
+                                ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                                : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                            }`}
+                          >
+                            <TbTournament className="text-xl cursor-pointer" />
+                            <p
+                              className={`${
+                                dashboarScreendName === "Tournament"
+                                  ? "text-white interFont md:text-lg lg:text-xl drawerText text-sm"
+                                  : "sidebarText drawerText md:text-lg lg:text-xl text-sm interFont"
+                              }`}
+                            >
+                              Tournament
+                            </p>
+                          </div>
+                        </div>
+                      </Link>
+
+                      <Link href={"/dashboard/Team"}>
+                        <div className="flex gap-6 items-center">
+                          <div
+                            className={`${
+                              dashboarScreendName === "Team"
+                                ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                                : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                            }`}
+                          >
+                            <FaUsers className="text-xl cursor-pointer" />
+                            <p
+                              className={`${
+                                dashboarScreendName === "Team"
+                                  ? "text-white interFont md:text-lg lg:text-xl drawerText text-sm"
+                                  : "sidebarText drawerText md:text-lg lg:text-xl text-sm interFont"
+                              }`}
+                            >
+                              Teams
                             </p>
                           </div>
                         </div>
@@ -528,7 +600,7 @@ const DashboardSidebar = () => {
                         </Link>
                       </div>
 
-                      <div className="flex gap-6 items-center">
+                      {/* <div className="flex gap-6 items-center">
                         <Link href={"/dashboard/Stats"}>
                           <div
                             className={`${
@@ -550,6 +622,58 @@ const DashboardSidebar = () => {
                             }`}
                           >
                             Stats
+                          </p>
+                        </Link>
+                      </div> */}
+
+                      <div className="flex gap-6 items-center">
+                        <Link href={"/dashboard/Tournament"}>
+                          <div
+                            className={`${
+                              dashboarScreendName === "Tournament"
+                                ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                                : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                            }`}
+                          >
+                            <TbTournament className="text-xl cursor-pointer" />
+                          </div>
+                        </Link>
+
+                        <Link href={"/dashboard/Tournament"}>
+                          <p
+                            className={`${
+                              dashboarScreendName === "Tournament"
+                                ? "text-white interFont md:text-lg lg:text-xl drawerText text-sm"
+                                : "sidebarText drawerText md:text-lg lg:text-xl text-sm interFont"
+                            }`}
+                          >
+                            Tournament
+                          </p>
+                        </Link>
+                      </div>
+
+                      <div className="flex gap-6 items-center">
+                        <Link href={"/dashboard/Team"}>
+                          <div
+                            className={`${
+                              dashboarScreendName === "Team"
+                                ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                                : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                            }`}
+                          >
+                            <FaUsers className="text-xl cursor-pointer" />
+                          </div>
+                        </Link>
+
+                        <Link href={"/dashboard/Team"}>
+                          <p
+                            className={`${
+                              dashboarScreendName === "Team"
+                                ? "text-white interFont md:text-lg lg:text-xl drawerText text-sm"
+                                : "sidebarText drawerText md:text-lg lg:text-xl text-sm interFont"
+                            }`}
+                          >
+                            Teams
                           </p>
                         </Link>
                       </div>

@@ -165,7 +165,7 @@ const MarketplaceIndex = () => {
         <br />
         <br />
 
-        <div className="flex justify-center gap-16 flex-wrap marketPlaceOffersContainer">
+        <div className="flex justify-center gap-16 flex-wrap w80percent marketPlaceOffersContainer">
           {MarketPlaceData?.length > 0 ? (
             MarketPlaceData.map((item: any) => {
               return (
@@ -226,7 +226,7 @@ const MarketplaceIndex = () => {
                             <div className="flex items-center gap-1">
                               <svg
                                 width="11"
-                                height="11"
+                                height=""
                                 viewBox="0 0 11 11"
                                 fill="none"
                                 xmlns="http://www.w3.org/2000/svg"

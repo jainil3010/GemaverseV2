@@ -10,6 +10,8 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import mixpanel from "mixpanel-browser";
+import { logEvent } from "firebase/analytics";
+import { analytics } from "../utils/firebase";
 
 export default function Home() {
   mixpanel.init("037e447a24122ec727741a448f0a24a6", {
@@ -18,16 +20,23 @@ export default function Home() {
     persistence: "localStorage",
   });
 
+  useEffect(() => {
+    if (analytics) {
+      logEvent(analytics, "page_view", { page_title: "Landing Page" });
+    }
+  }, []);
+
   const router = useRouter();
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
   useEffect(() => {
     mixpanel.track("landing Page", {
       "landing Page": "View",
     });
 
-    fetch("https://api.gemaverse.in/auth/get-user", {
+    fetch(`${API_BASE_URL}/auth/get-user`, {
       method: "GET",
       credentials: "include",
     })

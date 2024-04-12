@@ -1,6 +1,7 @@
 export async function checkAuthClientSide() {
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   try {
-    const res = await fetch("https://api.gemaverse.in/auth/check-session", {
+    const res = await fetch(`${API_BASE_URL}/auth/check-session`, {
       credentials: "include",
     });
 

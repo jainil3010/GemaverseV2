@@ -17,9 +17,7 @@ interface ValorantUserData {
   // Other properties...
 }
 
-const headers: HeadersInit = {
-  Authorization: process.env.X_RIOT_Token as string,
-};
+
 
 const DashboardHome: React.FC = () => {
   const router: NextRouter = useRouter();
@@ -64,7 +62,7 @@ const DashboardHome: React.FC = () => {
   const closeAuthVerifyModel = async () => {
     try {
       const response = await fetch(
-        `https://api.gemaverse.in/user/putuserdata&email=${encodeURIComponent(
+        `${API_BASE_URL}/user/putuserdata&email=${encodeURIComponent(
           userData.user.email
         )}`,
         {
@@ -162,27 +160,27 @@ const DashboardHome: React.FC = () => {
                     <div className="flex gap-9 items-center ">
                       {userData?.valorant_connect ? (
                         <button
-                          onClick={openNextPage}
-                          className="text-white w-28 h-9 montestratFont text-sm md:text-base lg:w-[7.5rem] lg:h-9 dashBoardHeroBtn"
+                          // onClick={openNextPage}
+                          className="text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[10.5rem] lg:h-9 dashBoardHeroBtn"
                         >
-                          REGISTER
+                          COMING SOON
                         </button>
                       ) : (
                         <button
-                          onClick={openAuthModel}
-                          className="text-white w-28 h-9 montestratFont text-sm md:text-base lg:w-[7.5rem] lg:h-9 dashBoardHeroBtn"
+                          // onClick={openAuthModel}
+                          className="text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[10.5rem] lg:h-9 dashBoardHeroBtn"
                         >
-                          REGISTER
+                          COMING SOON
                         </button>
                       )}
-                      <div className="flex flex-col text-white items-start w-16 ml-1 md:w-auto md:ml-0">
+                      {/* <div className="flex flex-col text-white items-start w-16 ml-1 md:w-auto md:ml-0">
                         <p className="  text-gray-400 text-xs">
                           Already Registered
                         </p>
                         <p className="montestratFont">23k</p>
-                      </div>
+                      </div> */}
 
-                      <div className="flex gap-0 flex-col items-start">
+                      {/* <div className="flex gap-0 flex-col items-start">
                         <p className="  text-gray-400 text-xs">
                           Remaining Time
                         </p>
@@ -206,7 +204,7 @@ const DashboardHome: React.FC = () => {
                             </span>{" "}
                           </div>
                         </div>
-                      </div>
+                      </div> */}
                     </div>
                   </div>
                 </div>
