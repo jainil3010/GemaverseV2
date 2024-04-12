@@ -20,8 +20,16 @@ const Teamindexcomp = () => {
       username: "ghosttyfps56",
       name: "GHOSTY",
       country: "IN",
+      role: "player",
     },
-    { id: 2, initial: "W", username: "warrior", name: "soumit", country: "IN" },
+    {
+      id: 2,
+      initial: "W",
+      username: "warrior",
+      name: "soumit",
+      country: "IN",
+      role: "player",
+    },
     // ... other players
   ];
 
