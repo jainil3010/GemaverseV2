@@ -218,7 +218,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
         `${API_BASE_URL}/user/getbsdata?mid=${encodeURIComponent(Mid)}`
       );
       const data = await response.json();
-      setMobileGameUserData(data.data);
+      setMobileGameUserData(data);
       setAuthModel(false);
       setAuthVerifyModel(true);
     } catch (error) {
