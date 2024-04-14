@@ -14,7 +14,7 @@ const TeamIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const userId = useSelector((state: AppState) => state.auth.userId);
   const [teamName, setTeamName] = useState("");
-  const [country, setCountry] = useState("");
+  const [country, setCountry] = useState("India");
   const [shortName, setShortName] = useState("");
   const [admin, setAdmin] = useState("");
   const [adminRole, setAdminRole] = useState("");
@@ -145,7 +145,6 @@ const TeamIndex = () => {
       userId,
       description,
     };
-
     try {
       const response = await fetch(`${API_BASE_URL}/team/createTeam`, {
         method: "PUT",
@@ -550,7 +549,7 @@ const TeamIndex = () => {
                   <br />
                   <div className=" text-white w-[full] mx-auto">
                     <div className="flex justify-between w-[full]">
-                      <p className="text-lg tracking-[0.17em]">TeamName</p>
+                      <p className="text-lg tracking-[0.17em]">Name</p>
                       <input
                         type="text"
                         className="md:w-[full] block w-[100%] mx-2 bg-transparent border-0 placeholder-[#4E4E4E]  border-b-2 pb-2"

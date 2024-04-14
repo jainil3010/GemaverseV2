@@ -185,9 +185,11 @@ const CommunityChallengeIndex = () => {
             <div className="w-[38rem] h-[15rem] border-[#43E5F1]  bg-[#000000] SecondShapecss">
               <div className="flex marker:pl-3 md:pl-0 pt-8 md:pt-14 items-center text-gray-400 w-full h-full">
                 <div>
-                  <p className=" mx-auto">{ChallengeData?.Title}</p>
+                  <p className=" mx-auto pl-5 pr-5">{ChallengeData?.Title}</p>
                   <br />
-                  <p className="mx-auto pb-5">{ChallengeData?.Description}</p>
+                  <p className="mx-auto pl-5 pr-5 text-justify">
+                    {ChallengeData?.Description}
+                  </p>
                 </div>
               </div>
             </div>
