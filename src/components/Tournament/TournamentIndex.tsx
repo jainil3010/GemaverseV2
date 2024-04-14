@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import modalTop from "../../assets/modalTop.svg";
-import marketPlace1 from "../../assets/steam.png";
+import marketPlace1 from "../../assets/TournamentCover.webp";
 import { useRouter } from "next/router";
 import { GoCheckCircleFill } from "react-icons/go";
 
@@ -25,19 +25,11 @@ const TournamentIndex = () => {
   const tournaments = [
     {
       id: 1,
-      name: "Tournament Name 1",
-      teamsParticipated: 30,
-      startTime: "00:45:05",
+      name: "Coming Soon",
+      teamsParticipated: 0,
+      startTime: "00:00:00",
       imageUrl: "/path/to/marketPlace1.jpg",
       status: "UpComing",
-    },
-    {
-      id: 2,
-      name: "Tournament Name 2",
-      teamsParticipated: 25,
-      startTime: "01:30:00",
-      imageUrl: "/path/to/marketPlace2.jpg",
-      status: "OnGoing",
     },
     // Add more tournaments as needed...
   ];
@@ -98,7 +90,7 @@ const TournamentIndex = () => {
       {/* Card section */}
       <div
         className="w-5/5 w80percent mx-auto md:mb-2"
-        onClick={handleCardClick}
+        // onClick={handleCardClick}
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {filteredTournaments.map((tournament) => (
