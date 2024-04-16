@@ -15,7 +15,7 @@ const HomeFoooter = () => {
     window.location.href = `https://gemaverse.in/privacy-policy`;
   }
   function handleTerms() {
-    window.location.href = `https://gemaverse.in/terms-condu=itions`;
+    window.location.href = `https://gemaverse.in/terms-conditions`;
   }
   function handleCancel() {
     window.location.href = `https://gemaverse.in/Cancellation-Refund`;
