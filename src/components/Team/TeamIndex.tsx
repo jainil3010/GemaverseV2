@@ -33,7 +33,7 @@ const TeamIndex = () => {
     totalRequest: 0,
     requestData: [],
   });
-  const [pageSize, setPageSize] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
   const [teamPage, setTeamPage] = useState(1);
   const [playerPage, setPlayerPage] = useState(1);
   const [requestPage, setRequestPage] = useState(1);
@@ -48,7 +48,14 @@ const TeamIndex = () => {
         `${API_BASE_URL}/team/allteams?page=${page}&pageSize=${pageSize}&search=${search}`
       );
       const data = await response.json();
-      return data;
+      const filteredTeam = data.teams.filter((team: any) => {
+        return team.admin !== userId && !team.members.includes(userId);
+      });
+      const filteredData = {
+        ...data,
+        teams: filteredTeam,
+      };
+      return filteredData;
     } catch (error) {
       console.log(error, "Error fetching Team Data");
     }
@@ -64,7 +71,15 @@ const TeamIndex = () => {
         `${API_BASE_URL}/user/valorant-connected?page=${page}&pageSize=${pageSize}&search=${search}&valorant_name=${valorant_name}`
       );
       const data = await response.json();
-      return data;
+      const filteredUsers = data.users.filter(
+        (player: any) => player._id !== userId
+      );
+
+      const filteredData = {
+        ...data,
+        users: filteredUsers,
+      };
+      return filteredData;
     } catch (error) {
       console.log(error, "Error fetching Player Data");
     }
