@@ -1,7 +1,7 @@
 import HomepageNavbar from "@/components/homePage/HomepageNavbar";
 import React from "react";
 
-const ContactUs: React.FC = () => {
+const Contact: React.FC = () => {
   return (
     <>
       <HomepageNavbar />
@@ -38,4 +38,4 @@ const ContactUs: React.FC = () => {
   );
 };
 
-export default ContactUs;
+export default Contact;
