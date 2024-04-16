@@ -9,7 +9,7 @@ import Link from "next/link";
 
 const HomeFoooter = () => {
   function handleContact() {
-    window.location.href = `https://gemaverse.in/ContactUs`;
+    window.location.href = `https://gemaverse.in/Contactus`;
   }
   function handlePrivacy() {
     window.location.href = `https://gemaverse.in/privacy-policy`;
