@@ -9,10 +9,17 @@ const HomepageNavbar = () => {
     window.location.href = `${API_BASE_URL}/auth/google`;
   }
 
+  function handleHome() {
+    window.location.href = `https://gemaverse.in`;
+  }
+
   return (
     <div>
       <div className="flex w-full justify-between mt-4 navbarHold mx-auto items-center">
-        <p className="md:text-4xl text-2xl blackBoxFont text-white">
+        <p
+          className="md:text-4xl text-2xl blackBoxFont text-white cursor-pointer"
+          onClick={handleHome}
+        >
           Gemaverse
         </p>
         <div className="login-button-container">

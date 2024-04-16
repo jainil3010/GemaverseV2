@@ -8,22 +8,60 @@ import facebook from "../../assets/facebook 1.png";
 import Link from "next/link";
 
 const HomeFoooter = () => {
+  function handleContact() {
+    window.location.href = `https://gemaverse.in/ContactUs`;
+  }
+  function handlePrivacy() {
+    window.location.href = `https://gemaverse.in/privacy-policy`;
+  }
+  function handleTerms() {
+    window.location.href = `https://gemaverse.in/terms-condu=itions`;
+  }
+  function handleCancel() {
+    window.location.href = `https://gemaverse.in/Cancellation-Refund`;
+  }
+  function handleHome() {
+    window.location.href = `https://gemaverse.in`;
+  }
   return (
     <div className="HomeFoooterMainParent">
       <div className="flex flex-wrap mt-10 sm:mt-20 gap-10 sm:gap-[50%] pl-6 ">
         <div className="flex flex-col gap-8 w-72 ">
-          <p className="text-3xl blackBoxFont mb-5 pt-3 text-white">
+          <p
+            className="text-3xl blackBoxFont mb-5 pt-3 text-white"
+            onClick={handleHome}
+          >
             Gemaverse
           </p>
 
           <div>
             <div className="flex mb-4 flex-wrap justify-between text-white interFont text-lg">
-              <p className="cursor-pointer hover:underline">About us</p>
-              <p className="cursor-pointer hover:underline">Careers</p>
+              <p
+                className="cursor-pointer hover:underline"
+                onClick={handleContact}
+              >
+                Contact Us
+              </p>
+              <p
+                className="cursor-pointer hover:underline"
+                onClick={handlePrivacy}
+              >
+                Privacy Policy
+              </p>
             </div>
             <div className="flex flex-wrap mb-8 justify-between text-white interFont text-lg">
-              <p className="cursor-pointer hover:underline">Blog</p>
-              <p className="cursor-pointer hover:underline">Contact</p>
+              <p
+                className="cursor-pointer hover:underline"
+                onClick={handleTerms}
+              >
+                Terms and Conditions
+              </p>
+              <p
+                className="cursor-pointer hover:underline"
+                onClick={handleCancel}
+              >
+                Cancellation & Refund Policy
+              </p>
             </div>
           </div>
         </div>
