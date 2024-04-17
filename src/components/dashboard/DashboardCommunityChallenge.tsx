@@ -11,6 +11,8 @@ import modalTop from "../../assets/modalTop.svg";
 import Countdown from "react-countdown";
 import { ObjectId } from "mongoose";
 import { NextRouter, useRouter } from "next/router";
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 type challengeDataType = {
   id: number;
@@ -172,15 +174,21 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
         )}/${encodeURIComponent(Tag)}`
       );
       const data = await response.json();
-      if (data.status === 200) {
+      if (response.ok && data.status === 200 && data.data) {
         setValorantUserData(data.data);
         setAuthModel(false);
         setAuthVerifyModel(true);
       } else {
         console.log("Error");
+        toast.error("Invalid. Please check your credentials.");
+        setAuthModel(true);
+        setAuthVerifyModel(false);
       }
     } catch (error) {
-      console.log(error, "Error fetching User Valorant Data");
+      console.error("Error fetching User Valorant Data", error);
+        toast.error("Invalid. Please try again.");
+        setAuthModel(true);
+        setAuthVerifyModel(false);
     }
   };
 
@@ -190,11 +198,18 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
         `${API_BASE_URL}/user/getcocdata?mid=${encodeURIComponent(Mid)}`
       );
       const data = await response.json();
+      if (response.ok && data) {
       setMobileGameUserData(data);
       setAuthModel(false);
       setAuthVerifyModel(true);
+      }else {
+        throw new Error('No data received');
+    }
     } catch (error) {
-      console.log(error, "Error fetching User COC Data");
+      console.error("Error fetching User COC Data", error);
+        toast.error("Invalid Clash of Clans data. Please try again.");
+        setAuthModel(true);
+        setAuthVerifyModel(false);
     }
   };
 
@@ -204,11 +219,18 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
         `${API_BASE_URL}/user/getcrdata?mid=${encodeURIComponent(Mid)}`
       );
       const data = await response.json();
+      if (response.ok && data) {
       setMobileGameUserData(data);
       setAuthModel(false);
       setAuthVerifyModel(true);
+    }else {
+      throw new Error('No data received');
+  }
     } catch (error) {
-      console.log(error, "Error fetching User Clash Royal Data");
+      console.error("Error fetching User Clash Royal Data", error);
+        toast.error("Invalid Clash Royal data. Please try again.");
+        setAuthModel(true);
+        setAuthVerifyModel(false);
     }
   };
 
@@ -218,11 +240,18 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
         `${API_BASE_URL}/user/getbsdata?mid=${encodeURIComponent(Mid)}`
       );
       const data = await response.json();
+      if (response.ok && data) {
       setMobileGameUserData(data);
       setAuthModel(false);
       setAuthVerifyModel(true);
+      }else {
+        throw new Error('No data received');
+    }
     } catch (error) {
-      console.log(error, "Error fetching User Brawl Star Data");
+      console.error("Error fetching User Brawl Stars Data", error);
+        toast.error("Invalid Brawl Stars data. Please try again.");
+        setAuthModel(true);
+        setAuthVerifyModel(false);
     }
   };
 
@@ -376,19 +405,41 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
 
   const valorantAuth = (game: string) => {
     setTag(newTag(Tag));
-    if (game === "Valorant") {
-      fetchUserValorantData();
-    } else if (game === "Clash of Clan") {
-      fetchCOCUserData();
-    } else if (game === "Clash Royal") {
-      fetchCRUserData();
-    } else if (game === "Brawl Stars") {
-      fetchBSUserData();
-    }
+    if (game === "Valorant" && (!userName.trim() || !Tag.trim())) {
+      toast.error("Username and Tag must be filled out for Valorant");
+      setAuthModel(true);
+      setAuthVerifyModel(false);
+      return;
+  } else if (!Mid.trim() && game !== "Valorant") {
+      toast.error(`Account ID must be filled out for ${game}`);
+      setAuthModel(true);
+      setAuthVerifyModel(false);
+      return;
+  }
+
+  switch (game) {
+      case "Valorant":
+          fetchUserValorantData();
+          break;
+      case "Clash of Clans":
+          fetchCOCUserData();
+          break;
+      case "Clash Royal":
+          fetchCRUserData();
+          break;
+      case "Brawl Stars":
+          fetchBSUserData();
+          break;
+      default:
+          toast.error("Invalid game selection");
+          setAuthModel(true);
+          setAuthVerifyModel(false);
+  }
   };
 
   return (
     <div className="">
+  <ToastContainer position="top-right" autoClose={5000} hideProgressBar={false} newestOnTop={false} closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover />
       <div className="w92percent">
         <div className="flex justify-end">
           <p className="activePlayersMonthly">
