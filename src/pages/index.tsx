@@ -20,11 +20,11 @@ export default function Home() {
     persistence: "localStorage",
   });
 
-  // useEffect(() => {
-  //   if (analytics) {
-  //     logEvent(analytics, "page_view", { page_title: "Landing Page" });
-  //   }
-  // }, []);
+  useEffect(() => {
+    if (analytics) {
+      logEvent(analytics, "page_view", { page_title: "Landing Page" });
+    }
+  }, []);
 
   const router = useRouter();
   const [user, setUser] = useState(null);

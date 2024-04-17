@@ -6,7 +6,6 @@ import Image from "next/image";
 const PremiumIndex = () => {
   return (
     <div>
-      
       <div className="flex relative -left-1 md:-left-0  justify-evenly items-center gap-[7.5rem] lg:gap-0 mb-12 mt-16 lg:mt-0 lg:mb-0 flex-wrap-reverse">
         {/* box 1 */}
         <div className="relative bg-transparent w-[26rem] h-[39rem] mb-16 md:mb-8 lg:mb-0 ">
@@ -19,35 +18,33 @@ const PremiumIndex = () => {
             <div className="h-[100%] w-[100%] bg-[#000000] opacity-[99] premiumBox2 flex-col gap-7 md:pt-16 pt-24 flex justify-center  items-center text-white ">
               <div className="flex gap-7 justify-evenly items-center">
                 <Image src={tick} alt="" quality={100} />
+                <p className="text-white capitalize">+5 Monthly Token</p>
+              </div>
+
+              <div className="flex gap-7 justify-evenly items-center">
+                <Image src={tick} alt="" quality={100} />
                 <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
+                  Normal Game Earning Token
                 </p>
               </div>
 
               <div className="flex gap-7 justify-evenly items-center">
                 <Image src={tick} alt="" quality={100} />
                 <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
+                  Normal Items on Marketplace
                 </p>
               </div>
 
               <div className="flex gap-7 justify-evenly items-center">
                 <Image src={tick} alt="" quality={100} />
                 <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
-                </p>
-              </div>
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
+                  0% Discount Items on Marketplace
                 </p>
               </div>
 
               {/* CROSS  */}
 
-              <div className="flex gap-7 justify-evenly items-center">
+              {/* <div className="flex gap-7 justify-evenly items-center">
                 <Image src={wrong} alt="" quality={100} />
                 <p className="text-white capitalize">
                   GET abcd 10 amount with dash rupee
@@ -73,7 +70,7 @@ const PremiumIndex = () => {
                 <p className="text-white capitalize">
                   GET abcd 10 amount with dash rupee
                 </p>
-              </div>
+              </div> */}
 
               <div>
                 <button className="text-white dashBoardHeroBtn uppercase h-11 whitespace-nowrap w-48">
@@ -98,67 +95,64 @@ const PremiumIndex = () => {
           </p>
 
           <div className=" h-[100%] w-[100%] bg-[#FFC700] border-[#FFC700]  sm:border-1 border-[1px]  premiumBox secBox ">
-            <div className="h-[100%] w-[100%] bg-[#000000] opacity-[99] premiumBox2 flex-col gap-7 md:pt-16 pt-24 flex justify-center  items-center text-white ">
+            <div className="h-[100%] w-[100%] bg-[#000000] opacity-[99] premiumBox2 flex-col gap-7 md:pt-16 pt-24 pl-5 pr-5 flex justify-center  items-center text-white ">
               <div className="flex gap-7 justify-evenly items-center">
                 <Image src={tick} alt="" quality={100} />
                 <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
+                  Stand out from the crowd with an exclusive badge and profile
+                  frame.
+                </p>
+              </div>
+
+              {/* <div className="flex gap-7 justify-evenly items-center">
+                <Image src={tick} alt="" quality={100} />
+                <p className="text-white capitalize">
+                  Check in ahead of time to secure your slot in popular
+                  tournaments.
+                </p>
+              </div> */}
+
+              <div className="flex gap-7 justify-evenly items-center">
+                <Image src={tick} alt="" quality={100} />
+                <p className="text-white capitalize">
+                  Enjoy priority live support from our admins and community
+                  managers.
+                </p>
+              </div>
+
+              <div className="flex gap-7 justify-evenly items-center">
+                <Image src={tick} alt="" quality={100} />
+                <p className="text-white capitalize">+50 Monthly Token</p>
+              </div>
+
+              <div className="flex gap-7 justify-evenly items-center">
+                <Image src={tick} alt="" quality={100} />
+                <p className="text-white capitalize">150% Game Earning Token</p>
+              </div>
+
+              <div className="flex gap-7 justify-evenly items-center">
+                <Image src={tick} alt="" quality={100} />
+                <p className="text-white capitalize">
+                  Premium Items on Marketplace
                 </p>
               </div>
 
               <div className="flex gap-7 justify-evenly items-center">
                 <Image src={tick} alt="" quality={100} />
                 <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
+                  Up to 50% Discount on Marketplace
                 </p>
               </div>
 
               <div className="flex gap-7 justify-evenly items-center">
                 <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
-                </p>
-              </div>
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
-                </p>
-              </div>
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
-                </p>
-              </div>
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
-                </p>
-              </div>
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
-                </p>
-              </div>
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
-                </p>
+                <p className="text-white capitalize">Premium Challenges</p>
               </div>
 
               <br />
               <div>
-                <button className="text-white dashBoardHeroBtn uppercase h-11 whitespace-nowrap w-48">
-                  current plan
+                <button className="text-white dashBoardHeroBtn h-11 whitespace-nowrap w-48">
+                  Pay 199 INR/Month
                 </button>
               </div>
 
