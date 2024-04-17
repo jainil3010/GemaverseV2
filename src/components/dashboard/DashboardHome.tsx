@@ -17,9 +17,7 @@ interface ValorantUserData {
   // Other properties...
 }
 
-const headers: HeadersInit = {
-  Authorization: process.env.X_RIOT_Token as string,
-};
+
 
 const DashboardHome: React.FC = () => {
   const router: NextRouter = useRouter();

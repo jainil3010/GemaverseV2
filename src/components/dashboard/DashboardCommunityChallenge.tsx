@@ -218,7 +218,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
         `${API_BASE_URL}/user/getbsdata?mid=${encodeURIComponent(Mid)}`
       );
       const data = await response.json();
-      setMobileGameUserData(data.data);
+      setMobileGameUserData(data);
       setAuthModel(false);
       setAuthVerifyModel(true);
     } catch (error) {
@@ -254,51 +254,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
             response.statusText
           );
         }
-      } else if (Game === "Clash of Clan") {
-        const response = await fetch(
-          `${API_BASE_URL}/user/putuserdata?email=${encodeURIComponent(
-            userdata.email
-          )}&game=${Game}`,
-          {
-            method: "PUT",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(MobileGameUserData),
-          }
-        );
-        if (response.ok) {
-          handleActivateClick(clickid);
-        } else {
-          console.error(
-            "PUT request failed:",
-            response.status,
-            response.statusText
-          );
-        }
-      } else if (Game === "Clash Royal") {
-        const response = await fetch(
-          `${API_BASE_URL}/user/putuserdata?email=${encodeURIComponent(
-            userdata.email
-          )}&game=${Game}`,
-          {
-            method: "PUT",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(MobileGameUserData),
-          }
-        );
-        if (response.ok) {
-          handleActivateClick(clickid);
-        } else {
-          console.error(
-            "PUT request failed:",
-            response.status,
-            response.statusText
-          );
-        }
-      } else if (Game === "Brawl Stars") {
+      } else {
         const response = await fetch(
           `${API_BASE_URL}/user/putuserdata?email=${encodeURIComponent(
             userdata.email

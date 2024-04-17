@@ -16,7 +16,7 @@ const ProfileIndex = () => {
   const userId = useSelector((state: AppState) => state.auth.userId);
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const [userData, setUserData] = useState<any>();
-  const [TokenUsage, setTokenUsage] = useState<number>();
+  const [TokenTotal, setTokenTotal] = useState<number>();
   const [UserStats, setUserStats] = useState<any>();
   const [UserLastFiveData, setUserLastFiveData] = useState<any>();
   const [UserLastFiveKillData, setUserLastFiveKillData] = useState<any>();
@@ -33,7 +33,7 @@ const ProfileIndex = () => {
         if (response.ok) {
           const data = await response.json();
           setUserData(data);
-          setTokenUsage(data.totalTokens - data.tokens);
+          setTokenTotal(data.usedTokens + data.tokens);
         } else {
           console.error("Error fetching users data:", response.status);
         }
@@ -413,14 +413,14 @@ const ProfileIndex = () => {
                       <div className="flex items-center gap-6 flex-col">
                         <p>Total</p>
                         <p className="blackBoxFont md:text-7xl text-4xl">
-                          {userData?.totalTokens}
+                          {TokenTotal}
                         </p>
                       </div>
 
                       <div className="flex items-center gap-6 flex-col">
                         <p>Usage</p>
                         <p className="blackBoxFont md:text-7xl text-4xl">
-                          {TokenUsage}
+                          {userData?.usedTokens}
                         </p>
                       </div>
                     </div>

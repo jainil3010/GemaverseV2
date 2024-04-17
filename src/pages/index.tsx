@@ -10,6 +10,8 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import mixpanel from "mixpanel-browser";
+import { logEvent } from "firebase/analytics";
+import { analytics } from "../utils/firebase";
 
 export default function Home() {
   mixpanel.init("037e447a24122ec727741a448f0a24a6", {
@@ -17,6 +19,12 @@ export default function Home() {
     track_pageview: true,
     persistence: "localStorage",
   });
+
+  // useEffect(() => {
+  //   if (analytics) {
+  //     logEvent(analytics, "page_view", { page_title: "Landing Page" });
+  //   }
+  // }, []);
 
   const router = useRouter();
   const [user, setUser] = useState(null);
@@ -63,6 +71,10 @@ export default function Home() {
           <meta
             name="viewport"
             content="width=device-width, initial-scale=1"
+          ></meta>
+          <meta
+            name="google-adsense-account"
+            content="ca-pub-4461655815801545"
           ></meta>
           <meta
             name="description"

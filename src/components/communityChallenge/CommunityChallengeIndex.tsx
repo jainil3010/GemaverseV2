@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import UserProfile from "../../assets/megaPrizeUserIon.png";
 import diamondPremium from "../../assets/megaPrizePremium.svg";
-import { AiFillStar } from "react-icons/ai";
 import { useRouter, NextRouter } from "next/router";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
@@ -117,54 +116,50 @@ const CommunityChallengeIndex = () => {
           </div>
           <div className="flex justify-around md:gap-12 mt-6 w-full items-center">
             <div className="flex flex-col">
-
-            {UserData?.premium ? (
-                  <div className="wrapper-animation">
-                    <div className="border-animation"></div>
-                    <div className="main-element-animation">
-                      {UserData?.image ? (
-                        <Image
-                          src={UserData.image}
-                          height={33}
-                          width={33}
-                          className="profile-image"
-                          alt="User Profile"
-                        />
-                      ) : (
-                        <Image
-                          src={UserProfile}
-                          height={33}
-                          width={33}
-                          className="profile-image"
-                          alt="Default Profile"
-                        />
-                      )}
-                    </div>
-                  </div>
-                ) : (
-                  <div>
+              {UserData?.premium ? (
+                <div className="wrapper-animation-community">
+                  <div className="border-animation"></div>
+                  <div className="main-element-animation">
                     {UserData?.image ? (
                       <Image
                         src={UserData.image}
                         height={100}
                         width={100}
-                        className="w-10 h-10 rounded-full object-cover"
-                        alt=""
+                        className="w-24 border-white border border-solid rounded-full profile-image"
+                        alt="User Profile"
                       />
                     ) : (
                       <Image
                         src={UserProfile}
                         height={100}
                         width={100}
-                        className="w-10 h-10 rounded-full object-cover"
-                        alt=""
+                        className="w-24 border-white border border-solid rounded-full profile-image"
+                        alt="Default Profile"
                       />
                     )}
                   </div>
-                )}
-              <div className="flex justify-end">
-                <AiFillStar className="text-yellow-500 relative -top-4 -left-3" />
-              </div>
+                </div>
+              ) : (
+                <div>
+                  {UserData?.image ? (
+                    <Image
+                      src={UserData.image}
+                      height={100}
+                      width={100}
+                      className="w-24 border-white border border-solid rounded-full profile-image"
+                      alt=""
+                    />
+                  ) : (
+                    <Image
+                      src={UserProfile}
+                      height={100}
+                      width={100}
+                      className="w-24 border-white border border-solid rounded-full profile-image"
+                      alt=""
+                    />
+                  )}
+                </div>
+              )}
               <p className="uppercase text-white text-lg">{UserData?.name}</p>
               {/* <p className='text-gray-500 text-sm'>silver rank</p> */}
             </div>
@@ -190,9 +185,11 @@ const CommunityChallengeIndex = () => {
             <div className="w-[38rem] h-[15rem] border-[#43E5F1]  bg-[#000000] SecondShapecss">
               <div className="flex marker:pl-3 md:pl-0 pt-8 md:pt-14 items-center text-gray-400 w-full h-full">
                 <div>
-                  <p className=" mx-auto">{ChallengeData?.Title}</p>
+                  <p className=" mx-auto pl-5 pr-5">{ChallengeData?.Title}</p>
                   <br />
-                  <p className="mx-auto pb-5">{ChallengeData?.Description}</p>
+                  <p className="mx-auto pl-5 pr-5 text-justify">
+                    {ChallengeData?.Description}
+                  </p>
                 </div>
               </div>
             </div>
