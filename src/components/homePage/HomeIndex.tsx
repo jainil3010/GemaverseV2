@@ -70,7 +70,7 @@ const HomeIndex = () => {
       </div>
 
       <div className="relative bottom-10">
-        {/*<Image src={mouse} alt='mouse' quality={100} className='mx-auto' />*/}
+        {/* <Image src={mouse} alt="mouse" quality={100} className="mx-auto" /> */}
         <div className="mouse">
           <div className="roll"></div>
           <div className="rollshadow"></div>

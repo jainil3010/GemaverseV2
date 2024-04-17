@@ -9,12 +9,7 @@ import purpleTRI from "../../assets/purpleTRI.svg";
 import purpleTRI2 from "../../assets/purpleTRI2.svg";
 import ornageTRI from "../../assets/orangeTRI.svg";
 import closeBtn from "../../assets/tipsModalCross.svg";
-import {
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalBody,
-} from "@chakra-ui/react";
+import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
 
@@ -27,9 +22,7 @@ const MarketplaceIndex = () => {
 
   const fetchmarketplacedata = useCallback(async () => {
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/market/getmarketplace`
-      );
+      const response = await fetch(`${API_BASE_URL}/market/getmarketplace`);
       if (response.ok) {
         const data = await response.json();
         setMarketPlaceData(data);
@@ -47,19 +40,25 @@ const MarketplaceIndex = () => {
 
   const handlePurchase = async () => {
     try {
+      console.log("purchase");
       const response = await fetch(
-        `${API_BASE_URL}/market/buyproduct?productId=${encodeURIComponent(PurchasingId)}&uid=${userId}`,
+        `${API_BASE_URL}/market/buyproduct?productId=${encodeURIComponent(
+          PurchasingId
+        )}&uid=${userId}`,
         {
           method: "POST",
         }
-      );
-      if (response.ok) {
-        fetchmarketplacedata();
-        setHandlePurchaseVerify(false);
-        setPurchasingId("");
-      } else {
-        console.error("Error fetching users data:", response.status);
-      }
+      )
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.redirectUrl) {
+            fetchmarketplacedata();
+            setHandlePurchaseVerify(false);
+            setPurchasingId("");
+            window.location.href = data.redirectUrl; // Perform the redirection on the client-side
+          }
+        })
+        .catch((error) => console.error("Error:", error));
     } catch (error) {
       console.log(error, "ERROR");
     }
@@ -169,32 +168,27 @@ const MarketplaceIndex = () => {
           {MarketPlaceData?.length > 0 ? (
             MarketPlaceData.map((item: any) => {
               return (
-                <div key={item._id} className="rgba">
-                  <div className="imageContainer">
+                <div
+                  key={item._id}
+                  className="MarketplaceCard text-white montestratFont text-sm p-2 overflow-hidden"
+                >
+                  <div className="relative w-full h-48">
                     <Image
-                      src={marketPlace1}
-                      alt="Game Image"
-                      quality={100}
-                      className="offerImage"
+                      src={item.Image}
+                      alt={`Banner of Hello`}
+                      layout="fill"
                     />
-                    <div className="marketPLaceContentHold h-2 ">
-                      <div className="ml-4 mb-2">
-                        <div className="uppercase text-xl textShadow MarketPlaceCardTitle">
-                          {item.Name}
-                        </div>
-                        {/* <div className="marketPlaceSubtitle w-80 textShadow">
-                      {item.subTitle} ....
-                      <span className="font-semibold underline ml-1 moreText">
-                        More
-                      </span>
-                    </div> */}
-                      </div>
-
-                      <div className="marketPlaceCardBtnsHold flex gap-4">
-                        {/* <div className="marketPlaceCardBtn1">
+                  </div>
+                  <div className="flex justify-between items-end mt-1">
+                    <div className="text-white-500">
+                      <h3 className="text-lg">{item.Name}</h3>
+                    </div>
+                  </div>
+                  <div className="marketPlaceCardBtnsHold flex gap-4">
+                    <div className="marketPlaceCardBtn1">
                       <div className="flex flex-col items-center">
-                        <p className="uppercase text-yellow-400 text-xs mb-0">
-                        premium
+                        <p className="uppercase text-yellow-400 text-xs">
+                          premium
                         </p>
                         <div className="flex items-center gap-1">
                           <svg
@@ -210,45 +204,35 @@ const MarketplaceIndex = () => {
                             />
                           </svg>
 
-                          <p className="text-xs">{item.Coin} + 50</p>
-                        </div>
-                      </div>
-                    </div> */}
-
-                        <div
-                          className="marketPlaceCardBtn2 cursor-pointer"
-                          onClick={() => handlePurchaseVerify(item._id)}
-                        >
-                          <div className="flex flex-col items-center">
-                            <span className="uppercase text-white text-xs mb-0">
-                              regular
-                            </span>
-                            <div className="flex items-center gap-1">
-                              <svg
-                                width="11"
-                                height=""
-                                viewBox="0 0 11 11"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <path
-                                  d="M4 9.5C2.88333 9.5 1.9375 9.1125 1.1625 8.3375C0.3875 7.5625 0 6.61667 0 5.5C0 4.38333 0.3875 3.4375 1.1625 2.6625C1.9375 1.8875 2.88333 1.5 4 1.5C5.11667 1.5 6.0625 1.8875 6.8375 2.6625C7.6125 3.4375 8 4.38333 8 5.5C8 6.61667 7.6125 7.5625 6.8375 8.3375C6.0625 9.1125 5.11667 9.5 4 9.5ZM3.5 7.25H4.5V4.75H5.5V4H2.5V4.75H3.5V7.25ZM9 4L8.375 2.625L7 2L8.375 1.375L9 0L9.625 1.375L11 2L9.625 2.625L9 4ZM9 11L8.375 9.625L7 9L8.375 8.375L9 7L9.625 8.375L11 9L9.625 9.625L9 11Z"
-                                  fill="#FFC700"
-                                />
-                              </svg>
-                              <span className="text-xs">{item.coin}</span>
-                            </div>
-                          </div>
+                          <p className="text-xs">{item.Coin}</p>
                         </div>
                       </div>
                     </div>
-                  </div>
-                  <div className="flex justify-end marketPlaceCardTri">
-                    {item.id % 2 === 0 ? (
-                      <Image src={greenTRI2} alt="" quality={100} />
-                    ) : (
-                      <Image src={purpleTRI2} alt="" quality={100} />
-                    )}
+                    <div
+                      className="marketPlaceCardBtn2 cursor-pointer"
+                      onClick={() => handlePurchaseVerify(item._id)}
+                    >
+                      <div className="flex flex-col items-center">
+                        <span className="uppercase text-white text-xs mb-0">
+                          regular
+                        </span>
+                        <div className="flex items-center gap-1">
+                          <svg
+                            width="11"
+                            height=""
+                            viewBox="0 0 11 11"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M4 9.5C2.88333 9.5 1.9375 9.1125 1.1625 8.3375C0.3875 7.5625 0 6.61667 0 5.5C0 4.38333 0.3875 3.4375 1.1625 2.6625C1.9375 1.8875 2.88333 1.5 4 1.5C5.11667 1.5 6.0625 1.8875 6.8375 2.6625C7.6125 3.4375 8 4.38333 8 5.5C8 6.61667 7.6125 7.5625 6.8375 8.3375C6.0625 9.1125 5.11667 9.5 4 9.5ZM3.5 7.25H4.5V4.75H5.5V4H2.5V4.75H3.5V7.25ZM9 4L8.375 2.625L7 2L8.375 1.375L9 0L9.625 1.375L11 2L9.625 2.625L9 4ZM9 11L8.375 9.625L7 9L8.375 8.375L9 7L9.625 8.375L11 9L9.625 9.625L9 11Z"
+                              fill="#FFC700"
+                            />
+                          </svg>
+                          <span className="text-xs">{item.Coin}</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               );
