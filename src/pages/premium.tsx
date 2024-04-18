@@ -6,47 +6,49 @@ import HomepageNavbar from "@/components/homePage/HomepageNavbar";
 const premium = () => {
   return (
     <>
-    <HomepageNavbar />
-    <div className="mt-20">
-      <div className="flex relative -left-1 md:-left-0  justify-evenly items-center gap-[7.5rem] lg:gap-0 mb-12 mt-20 lg:mt-0 lg:mb-0 flex-wrap-reverse">
-        {/* box 1 */}
-        <div className="relative bg-transparent w-[26rem] h-[39rem] mb-16 md:mb-8 lg:mb-0 ">
-          <div className="w-[90%] h-[8%] bg-[#0B111F] premiumBox3 absolute top-2 right-[8%] "></div>
-          <p className="  text-xl text-[#A3C7D7] text-center w-[93%] top-5 tracking-widest relative ">
-            FREE
-          </p>
-          {/* start shape code  */}
-          <div className=" h-[100%] w-[100%] bg-[#43E5F1] border-[#43E5F1]   sm:border-1 border-[1px]  premiumBox firsBox ">
-            <div className="h-[100%] w-[100%] bg-[#000000] opacity-[99] premiumBox2 flex-col gap-7 md:pt-16 pt-24 flex justify-center  items-center text-white ">
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">+5 Monthly Token</p>
-              </div>
+      <HomepageNavbar />
+      <div className="mt-20">
+        <div className="flex relative -left-1 md:-left-0  justify-evenly items-center gap-[7.5rem] lg:gap-0 mb-12 mt-20 lg:mt-0 lg:mb-0 flex-wrap-reverse">
+          {/* box 1 */}
+          <div className="relative bg-transparent w-[26rem] h-[39rem] mb-16 md:mb-8 lg:mb-0 ">
+            <div className="w-[90%] h-[8%] bg-[#0B111F] premiumBox3 absolute top-2 right-[8%] "></div>
+            <p className="  text-xl text-[#A3C7D7] text-center w-[93%] top-5 tracking-widest relative ">
+              FREE
+            </p>
+            {/* start shape code  */}
+            <div className=" h-[100%] w-[100%] bg-[#43E5F1] border-[#43E5F1]   sm:border-1 border-[1px]  premiumBox firsBox ">
+              <div className="h-[100%] w-[100%] bg-[#000000] opacity-[99] premiumBox2 flex-col gap-7 md:pt-16 pt-24 flex justify-center  items-center text-white ">
+                <div className="flex gap-7 items-center w-full px-5">
+                  <Image src={tick} alt="" quality={100} />
+                  <p className="text-white capitalize text-left flex-1">
+                    +5 Monthly Token
+                  </p>
+                </div>
 
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  Normal Game Earning Token
-                </p>
-              </div>
+                <div className="flex gap-7 items-center w-full px-5">
+                  <Image src={tick} alt="" quality={100} />
+                  <p className="text-white capitalize text-left flex-1">
+                    Normal Game Earning Token
+                  </p>
+                </div>
 
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  Normal Items on Marketplace
-                </p>
-              </div>
+                <div className="flex gap-7 items-center w-full px-5">
+                  <Image src={tick} alt="" quality={100} />
+                  <p className="text-white capitalize text-left flex-1">
+                    Normal Items on Marketplace
+                  </p>
+                </div>
 
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  0% Discount Items on Marketplace
-                </p>
-              </div>
+                <div className="flex gap-7 items-center w-full px-5">
+                  <Image src={tick} alt="" quality={100} />
+                  <p className="text-white capitalize text-left flex-1">
+                    0% Discount on Marketplace
+                  </p>
+                </div>
 
-              {/* CROSS  */}
+                {/* CROSS  */}
 
-              {/* <div className="flex gap-7 justify-evenly items-center">
+                {/* <div className="flex gap-7 justify-evenly items-center">
                 <Image src={wrong} alt="" quality={100} />
                 <p className="text-white capitalize">
                   GET abcd 10 amount with dash rupee
@@ -74,96 +76,87 @@ const premium = () => {
                 </p>
               </div> */}
 
-              {/* <div>
+                {/* <div>
                 <button className="text-white dashBoardHeroBtn uppercase h-11 whitespace-nowrap w-48">
                   current plan
                 </button>
               </div> */}
 
-              <br />
+                <br />
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* divider */}
-        <div className="premiumDivider hidden lg:block"></div>
+          {/* divider */}
+          <div className="premiumDivider hidden lg:block"></div>
 
-        {/* box 2  */}
+          {/* box 2  */}
 
-        <div className="relative  bg-transparent w-[26rem] h-[39rem] ">
-          <div className="w-[90%] h-[8%] bg-[#FFC700] premiumBox3 absolute top-2 right-[8%] "></div>
-          <p className=" text-xl text-[#ffffff] font-bold text-center w-[93%] top-5 tracking-widest relative ">
-            PREMIUM
-          </p>
+          <div className="relative bg-transparent w-[26rem] h-[39rem]">
+            <div className="w-[90%] h-[8%] bg-[#FFC700] premiumBox3 absolute top-2 right-[8%]"></div>
+            <p className="text-xl text-[#ffffff] font-bold text-center w-[93%] top-5 tracking-widest relative">
+              PREMIUM
+            </p>
 
-          <div className=" h-[100%] w-[100%] bg-[#FFC700] border-[#FFC700]  sm:border-1 border-[1px]  premiumBox secBox ">
-            <div className="h-[100%] w-[100%] bg-[#000000] opacity-[99] premiumBox2 flex-col gap-7 md:pt-16 pt-24 pl-5 pr-5 flex justify-center  items-center text-white ">
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  Stand out from the crowd with an exclusive badge and profile
-                  frame.
-                </p>
+            <div className="h-[100%] w-[100%] bg-[#FFC700] border-[#FFC700] sm:border-1 border-[1px] premiumBox secBox">
+              <div className="h-[100%] w-[100%] bg-[#000000] opacity-[99] premiumBox2 flex-col gap-7 md:pt-16 pt-24 pl-5 pr-5 flex justify-center items-center text-white">
+                <div className="flex gap-7 items-center w-full px-5">
+                  <Image src={tick} alt="" quality={100} />
+                  <p className="text-white capitalize text-left flex-1">
+                    Stand out from the crowd with an exclusive badge and profile
+                    frame.
+                  </p>
+                </div>
+
+                <div className="flex gap-7 items-center w-full px-5">
+                  <Image src={tick} alt="" quality={100} />
+                  <p className="text-white capitalize text-left flex-1">
+                    Enjoy priority live support from our admins and community
+                    managers.
+                  </p>
+                </div>
+
+                <div className="flex gap-7 items-center w-full px-5">
+                  <Image src={tick} alt="" quality={100} />
+                  <p className="text-white capitalize text-left flex-1">
+                    +50 Monthly Token
+                  </p>
+                </div>
+
+                <div className="flex gap-7 items-center w-full px-5">
+                  <Image src={tick} alt="" quality={100} />
+                  <p className="text-white capitalize text-left flex-1">
+                    Premium Items on Marketplace
+                  </p>
+                </div>
+
+                <div className="flex gap-7 items-center w-full px-5">
+                  <Image src={tick} alt="" quality={100} />
+                  <p className="text-white capitalize text-left flex-1">
+                    Up to 50% Discount on Marketplace
+                  </p>
+                </div>
+
+                <div className="flex gap-7 items-center w-full px-5">
+                  <Image src={tick} alt="" quality={100} />
+                  <p className="text-white capitalize text-left flex-1">
+                    Premium Challenges
+                  </p>
+                </div>
+
+                <br />
+                <div>
+                  <button className="text-white dashBoardHeroBtn h-11 whitespace-nowrap w-48">
+                    Pay 199 INR/Month
+                  </button>
+                </div>
+
+                <br />
               </div>
-
-              {/* <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  Check in ahead of time to secure your slot in popular
-                  tournaments.
-                </p>
-              </div> */}
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  Enjoy priority live support from our admins and community
-                  managers.
-                </p>
-              </div>
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">+50 Monthly Token</p>
-              </div>
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">150% Game Earning Token</p>
-              </div>
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  Premium Items on Marketplace
-                </p>
-              </div>
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  Up to 50% Discount on Marketplace
-                </p>
-              </div>
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">Premium Challenges</p>
-              </div>
-
-              <br />
-              {/* <div>
-                <button className="text-white dashBoardHeroBtn h-11 whitespace-nowrap w-48">
-                  Pay 199 INR/Month
-                </button>
-              </div> */}
-
-              <br />
             </div>
           </div>
         </div>
       </div>
-    </div>
     </>
   );
 };

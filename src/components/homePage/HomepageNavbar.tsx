@@ -37,27 +37,27 @@ const HomepageNavbar = () => {
     //   </div>
     // </div>
     <div>
-    <div className="flex w-full justify-between mt-4 navbarHold mx-auto items-center">
-      {/* Use Link for internal navigation */}
-      <Link href="/">
-        <p className="md:text-4xl text-2xl blackBoxFont text-white cursor-pointer">
-          Gemaverse
-        </p>
-      </Link>
-      <div className="flex items-center space-x-5">
-        {/* Add the additional links for Premium and About Us */}
+      <div className="flex w-full justify-between mt-4 navbarHold mx-auto items-center">
+        {/* Use Link for internal navigation */}
         <Link href="/">
-          <p className="text-white uppercase cursor-pointer">Home</p>
+          <p className="md:text-4xl text-2xl blackBoxFont text-white cursor-pointer">
+            Gemaverse
+          </p>
         </Link>
-        <Link href="/premium">
-          <p className="text-white uppercase cursor-pointer">Premium</p>
-        </Link>
-        <Link href="/aboutus">
-          <p className="text-white uppercase cursor-pointer">About Us</p>
-        </Link>
-        <Link href="/Contactus">
-          <p className="text-white uppercase cursor-pointer">Contact us</p>
-        </Link>
+        <div className="flex items-center space-x-5">
+          {/* Add the additional links for Premium and About Us */}
+          <Link href="/">
+            <p className="text-white cursor-pointer">Home</p>
+          </Link>
+          <Link href="/premium">
+            <p className="text-white cursor-pointer">Pricing</p>
+          </Link>
+          <Link href="/aboutus">
+            <p className="text-white cursor-pointer">About Us</p>
+          </Link>
+          <Link href="/ContactUs">
+            <p className="text-white cursor-pointer">Contact us</p>
+          </Link>
         </div>
         {/* Login button remains the same */}
         <div
@@ -69,8 +69,8 @@ const HomepageNavbar = () => {
             <FcGoogle className="md:text-2xl text-xl" />
           </div>
         </div>
+      </div>
     </div>
-  </div>
   );
 };
 
