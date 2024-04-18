@@ -4,7 +4,7 @@ import { FcGoogle } from "react-icons/fc";
 import React from "react";
 import { useRouter } from "next/router";
 
-const HomepageNavbar = () =>  {
+const HomepageNavbar = () => {
   const [isOpen, setIsOpen] = useState(false); // State for mobile menu toggle
 
   // Function to toggle the mobile menu
@@ -13,17 +13,16 @@ const HomepageNavbar = () =>  {
   };
 
   const router = useRouter();
-    const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-  
-    function handleLogIn() {
-      window.location.href = `${API_BASE_URL}/auth/google`;
-    }
-  
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+
+  function handleLogIn() {
+    window.location.href = `${API_BASE_URL}/auth/google`;
+  }
+
   return (
     <nav className=" text-white bg-transparent shadow-lg p-2">
       <div className="max-w-6xl mx-auto px-4">
         <div className="flex justify-between items-center">
-         
           <Link href="/">
             <p className="md:text-5xl text-3xl blackBoxFont text-white cursor-pointer">
               {" "}
@@ -35,26 +34,29 @@ const HomepageNavbar = () =>  {
           <div className="flex items-center space-x-7">
             <div className="hidden md:flex items-center space-x-1">
               <Link href="/">
-                <p className="py-4 px-2 text-white uppercase font-bold tracking-wider hover:text-blue-400">
+                <p className="py-4 px-2 text-white font-bold tracking-wider hover:text-blue-400">
                   Home
                 </p>
               </Link>
               <Link href="/premium">
-                <p className="py-4 px-2 text-white uppercase font-bold tracking-wider hover:text-blue-400">
-                Premium
+                <p className="py-4 px-2 text-white font-bold tracking-wider hover:text-blue-400">
+                  Pricing
                 </p>
               </Link>
               <Link href="/aboutus">
-                <p className="py-4 px-2 text-white uppercase font-bold tracking-wider hover:text-blue-400">
+                <p className="py-4 px-2 text-white font-bold tracking-wider hover:text-blue-400">
                   About Us
                 </p>
               </Link>
-              <Link href="/Contactus">
-                <p className="py-4 px-2 text-white uppercase font-bold tracking-wider hover:text-blue-400">
+              <Link href="/ContactUs">
+                <p className="py-4 px-2 text-white font-bold tracking-wider hover:text-blue-400">
                   Contact Us
                 </p>
               </Link>
-              <div  onClick={handleLogIn} className="flex homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-evenly ml-20">
+              <div
+                onClick={handleLogIn}
+                className="flex homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-evenly ml-20"
+              >
                 <p className="text-white uppercase cursor-pointer hover:text-blue-500">
                   log in with
                 </p>
@@ -89,26 +91,29 @@ const HomepageNavbar = () =>  {
       {/* Mobile Menu */}
       <div className={`md:hidden ${isOpen ? "block" : "hidden"}`}>
         <Link href="/">
-          <p className="block text-sm px-2 py-4 text-white uppercase font-bold tracking-wider transition duration-300">
+          <p className="block text-sm px-2 py-4 text-white font-bold tracking-wider transition duration-300">
             Home
           </p>
         </Link>
         <Link href="/premium">
-          <p className="block text-sm px-2 py-4 text-white uppercase font-bold tracking-wider  transition duration-300">
-          Premium
+          <p className="block text-sm px-2 py-4 text-white font-bold tracking-wider  transition duration-300">
+            Pricing
           </p>
         </Link>
         <Link href="/aboutus">
-          <p className="block text-sm px-2 py-4 text-white uppercase font-bold tracking-wider transition duration-300">
+          <p className="block text-sm px-2 py-4 text-white font-bold tracking-wider transition duration-300">
             About Us
           </p>
         </Link>
-        <Link href="/Contactus">
-          <p className="block text-sm px-2 py-4 text-white uppercase font-bold tracking-wider  transition duration-300">
+        <Link href="/ContactUs">
+          <p className="block text-sm px-2 py-4 text-white font-bold tracking-wider  transition duration-300">
             Contact Us
           </p>
         </Link>
-        <div  onClick={handleLogIn} className= "flex homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-evenly">
+        <div
+          onClick={handleLogIn}
+          className="flex homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-evenly"
+        >
           <p className="text-white uppercase cursor-pointer hover:text-blue-500">
             log in with
           </p>
@@ -119,6 +124,6 @@ const HomepageNavbar = () =>  {
       </div>
     </nav>
   );
-}
+};
 
 export default HomepageNavbar;

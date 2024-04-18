@@ -13,9 +13,6 @@ const About: React.FC = () => {
           <h1 className="text-3xl md:text-4xl font-semibold pb-2">About Us</h1>
         </header>
         <hr className="w-8 border-t-4 border-blue-600" />
-        <h3 className="text-gray-500 mt-2 font-bold">
-          Last updated on Apr 3rd 2024
-        </h3>
         <main className="flex-grow">
           <section className="py-6">
             <h1 className="text-xl md:text-2xl font-semibold mb-3">
