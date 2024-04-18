@@ -21,7 +21,7 @@ const ProfileIndex = () => {
   const [UserLastFiveData, setUserLastFiveData] = useState<any>();
   const [UserLastFiveKillData, setUserLastFiveKillData] = useState<any>();
   const [ChallengeHistory, setChallengeHistory] = useState<any>();
-
+  const [isPremium, setIsPremium] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -224,10 +224,18 @@ const ProfileIndex = () => {
             <div className="profileBox1b h-[100%] w-[100%] bg-[#000000] opacity-[99]">
               <div className="pt-12">
                 <div className="flex justify-end">
-                  <div className="flex rounded-full w-24 h-8 justify-center mr-4 border-yellow-500 border-2 bg-black items-center gap-2">
-                    <Image src={diamond} alt="" quality={100} />
-                    <p className="text-xs text-gray-300">PREMIUM</p>
-                  </div>
+                  {isPremium && (
+                    <div className="flex rounded-full w-24 h-8 justify-center mr-4 border-yellow-500 border-2 bg-black items-center gap-2">
+                      <Image
+                        src={diamond}
+                        alt=""
+                        quality={100}
+                        width={20}
+                        height={20}
+                      />
+                      <p className="text-xs text-gray-300">PREMIUM</p>
+                    </div>
+                  )}
                 </div>
 
                 {/* user details */}

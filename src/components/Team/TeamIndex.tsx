@@ -9,6 +9,8 @@ import { AppState } from "@/utils/store";
 import { useSelector } from "react-redux";
 import { debounce } from "lodash";
 import { TiInfoLarge } from "react-icons/ti";
+import { ToastContainer,toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const TeamIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -151,6 +153,10 @@ const TeamIndex = () => {
   };
 
   const handleCreateTeam = async () => {
+    if (!teamName || !country || !shortName || !adminRole || !userId || !description) {
+      toast.error("Please fill in all fields.");
+      return;
+  }
     // setAdmin(userId)
     const teamData = {
       teamName,
@@ -176,8 +182,10 @@ const TeamIndex = () => {
 
       const data = await response.json();
       console.log("Team created successfully", data);
+      toast.success("Team created successfully!");
     } catch (error) {
       console.error("Error creating Team", error);
+      toast.error(`Error creating team: ${error.message}`);
     }
   };
 
@@ -264,6 +272,7 @@ const TeamIndex = () => {
 
   return (
     <>
+    <ToastContainer position="top-right" autoClose={5000} hideProgressBar={false} newestOnTop={false} closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover />
       <div className="flex  mx-auto w80percent justify-end">
         <button
           className="text-white montestratFont text-xs md:text-base lg:w-[11rem] lg:h-8 dashBoardHeroBtn mb-2"

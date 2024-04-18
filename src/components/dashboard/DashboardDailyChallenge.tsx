@@ -9,6 +9,8 @@ import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import modalTop from "../../assets/modalTop.svg";
 import Countdown from "react-countdown";
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 interface DashboardDailyChallengeProps {
   userdata: any;
@@ -48,6 +50,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
     ValorantUserData | undefined
   >();
   const [clickid, setclickid] = useState<string>("id");
+  const [errorMessage, setErrorMessage] = useState('');
 
   const fetchChallenges = async () => {
     try {
@@ -128,11 +131,23 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
         setValorantUserData(data.data);
         setAuthModel(false);
         setAuthVerifyModel(true);
-      } else if (data.status === 404) {
-        console.log("Error"); //Toast
+      } else if (data.status === 404){
+        // console.log("Error"); //Toast
+        toast.error("Username or tag not found. Please verify and try again.", {
+          position: "top-right"
+      });
       }
+      else {
+        toast.error("Invalid. Please try again.", {
+            position: "top-right"
+        });
+    }
     } catch (error) {
       console.log(error, "Error fetching User Valorant Data");
+      toast.error("Error fetching User Valorant Data", {
+        position: "top-center"
+    });
+       setIsLoading(false);
     }
   };
 
@@ -175,12 +190,19 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
   const newTag = (Tag: string): string => Tag.replace("#", "");
 
   const valorantAuth = () => {
+    if (!userName.trim() || !Tag.trim()) {
+      toast.error("Username and Tag must be filled out.", {
+          position: "top-right"
+      });
+      return;
+  }
     setTag(newTag(Tag));
     fetchUserValorantData();
   };
 
   return (
     <div className="">
+       <ToastContainer />
       <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2">
         <p className="text-lg font-semibold uppercase montestratFont soloChallengeHeader text-[#BFC6CC]">
           daily solo challenge
@@ -385,11 +407,12 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                   <br />
                   <br />
                   <div className="flex justify-center">
-                    <button
-                      onClick={valorantAuth}
-                      className="dashBoardHeroBtn text-white h-10"
+                  <button
+                        onClick={valorantAuth}
+                        className="dashBoardHeroBtn text-white h-10"
+                        disabled={isLoading}
                     >
-                      AUTHENTICATE
+                        AUTHENTICATE
                     </button>
                   </div>
                   <br />

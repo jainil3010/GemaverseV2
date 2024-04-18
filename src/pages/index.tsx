@@ -73,10 +73,6 @@ export default function Home() {
             content="width=device-width, initial-scale=1"
           ></meta>
           <meta
-            name="google-adsense-account"
-            content="ca-pub-4461655815801545"
-          ></meta>
-          <meta
             name="description"
             content="Gemaverse - Level up your gaming skills and health. Take on our Gamer’s Health challenge revolution and earn rewards for your victories on our platform "
           />
