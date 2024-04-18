@@ -16,29 +16,31 @@ const PremiumIndex = () => {
           {/* start shape code  */}
           <div className=" h-[100%] w-[100%] bg-[#43E5F1] border-[#43E5F1]   sm:border-1 border-[1px]  premiumBox firsBox ">
             <div className="h-[100%] w-[100%] bg-[#000000] opacity-[99] premiumBox2 flex-col gap-7 md:pt-16 pt-24 flex justify-center  items-center text-white ">
-              <div className="flex gap-7 justify-evenly items-center">
+              <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">+5 Monthly Token</p>
+                <p className="text-white capitalize text-left flex-1">
+                  +5 Monthly Token
+                </p>
               </div>
 
-              <div className="flex gap-7 justify-evenly items-center">
+              <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
+                <p className="text-white capitalize text-left flex-1">
                   Normal Game Earning Token
                 </p>
               </div>
 
-              <div className="flex gap-7 justify-evenly items-center">
+              <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
+                <p className="text-white capitalize text-left flex-1">
                   Normal Items on Marketplace
                 </p>
               </div>
 
-              <div className="flex gap-7 justify-evenly items-center">
+              <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  0% Discount Items on Marketplace
+                <p className="text-white capitalize text-left flex-1">
+                  0% Discount on Marketplace
                 </p>
               </div>
 
@@ -72,11 +74,11 @@ const PremiumIndex = () => {
                 </p>
               </div> */}
 
-              <div>
+              {/* <div>
                 <button className="text-white dashBoardHeroBtn uppercase h-11 whitespace-nowrap w-48">
                   current plan
                 </button>
-              </div>
+              </div> */}
 
               <br />
             </div>
@@ -94,59 +96,50 @@ const PremiumIndex = () => {
             PREMIUM
           </p>
 
-          <div className=" h-[100%] w-[100%] bg-[#FFC700] border-[#FFC700]  sm:border-1 border-[1px]  premiumBox secBox ">
-            <div className="h-[100%] w-[100%] bg-[#000000] opacity-[99] premiumBox2 flex-col gap-7 md:pt-16 pt-24 pl-5 pr-5 flex justify-center  items-center text-white ">
-              <div className="flex gap-7 justify-evenly items-center">
+          <div className="h-[100%] w-[100%] bg-[#FFC700] border-[#FFC700] sm:border-1 border-[1px] premiumBox secBox">
+            <div className="h-[100%] w-[100%] bg-[#000000] opacity-[99] premiumBox2 flex-col gap-7 md:pt-16 pt-24 pl-5 pr-5 flex justify-center items-center text-white">
+              <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
+                <p className="text-white capitalize text-left flex-1">
                   Stand out from the crowd with an exclusive badge and profile
                   frame.
                 </p>
               </div>
 
-              {/* <div className="flex gap-7 justify-evenly items-center">
+              <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  Check in ahead of time to secure your slot in popular
-                  tournaments.
-                </p>
-              </div> */}
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
+                <p className="text-white capitalize text-left flex-1">
                   Enjoy priority live support from our admins and community
                   managers.
                 </p>
               </div>
 
-              <div className="flex gap-7 justify-evenly items-center">
+              <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">+50 Monthly Token</p>
+                <p className="text-white capitalize text-left flex-1">
+                  +50 Monthly Token
+                </p>
               </div>
 
-              <div className="flex gap-7 justify-evenly items-center">
+              <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">150% Game Earning Token</p>
-              </div>
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
+                <p className="text-white capitalize text-left flex-1">
                   Premium Items on Marketplace
                 </p>
               </div>
 
-              <div className="flex gap-7 justify-evenly items-center">
+              <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">
+                <p className="text-white capitalize text-left flex-1">
                   Up to 50% Discount on Marketplace
                 </p>
               </div>
 
-              <div className="flex gap-7 justify-evenly items-center">
+              <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
-                <p className="text-white capitalize">Premium Challenges</p>
+                <p className="text-white capitalize text-left flex-1">
+                  Premium Challenges
+                </p>
               </div>
 
               <br />

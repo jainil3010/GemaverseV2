@@ -47,7 +47,7 @@ const HomepageNavbar = () => {
                   About Us
                 </p>
               </Link>
-              <Link href="/ContactUs">
+              <Link href="/Contactus">
                 <p className="py-4 px-2 text-white font-bold tracking-wider hover:text-blue-400">
                   Contact Us
                 </p>
