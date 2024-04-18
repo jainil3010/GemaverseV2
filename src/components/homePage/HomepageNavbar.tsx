@@ -20,12 +20,11 @@ const HomepageNavbar = () => {
   }
 
   return (
-    <nav className=" text-white bg-transparent shadow-lg p-2">
+    <nav className=" text-white bg-transparent p-2">
       <div className="max-w-6xl mx-auto px-4">
         <div className="flex justify-between items-center">
           <Link href="/">
             <p className="md:text-5xl text-3xl blackBoxFont text-white cursor-pointer">
-              {" "}
               Gemaverse
             </p>
           </Link>
@@ -33,11 +32,11 @@ const HomepageNavbar = () => {
           {/* Primary Navbar items */}
           <div className="flex items-center space-x-7">
             <div className="hidden md:flex items-center space-x-1">
-              <Link href="/">
+              {/* <Link href="/">
                 <p className="py-4 px-2 text-white font-bold tracking-wider hover:text-blue-400">
                   Home
                 </p>
-              </Link>
+              </Link> */}
               <Link href="/premium">
                 <p className="py-4 px-2 text-white font-bold tracking-wider hover:text-blue-400">
                   Pricing
@@ -90,11 +89,11 @@ const HomepageNavbar = () => {
 
       {/* Mobile Menu */}
       <div className={`md:hidden ${isOpen ? "block" : "hidden"}`}>
-        <Link href="/">
+        {/* <Link href="/">
           <p className="block text-sm px-2 py-4 text-white font-bold tracking-wider transition duration-300">
             Home
           </p>
-        </Link>
+        </Link> */}
         <Link href="/premium">
           <p className="block text-sm px-2 py-4 text-white font-bold tracking-wider  transition duration-300">
             Pricing
