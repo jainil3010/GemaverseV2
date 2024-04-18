@@ -10,13 +10,6 @@ import Head from "next/head";
 function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
   return (
     <>
-      <Head>
-        <script
-          data-ad-client="ca-pub-your-client-id"
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
-        ></script>
-      </Head>
       <Provider store={store}>
         <PersistGate loading={null} persistor={persistor}>
           <ChakraProvider>

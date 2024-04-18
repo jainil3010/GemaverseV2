@@ -31,25 +31,7 @@ const IndexPage = () => {
 
   return (
     <>
-      <Head>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4461655815801545"
-          crossOrigin="anonymous"
-        ></script>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-      </Head>
-      <div>
-        <ins
-          className="adsbygoogle"
-          style={{ display: "block" }}
-          data-ad-client="ca-pub-4461655815801545"
-          data-ad-slot="8286677728"
-          data-ad-format="auto"
-          data-full-width-responsive="true"
-        ></ins>
-        <DashboardIndex />
-      </div>
+      <DashboardIndex />
     </>
   );
 };
