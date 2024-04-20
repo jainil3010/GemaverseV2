@@ -33,7 +33,7 @@ const ProfileIndex = () => {
         if (response.ok) {
           const data = await response.json();
           setUserData(data);
-          setTokenTotal(data.usedTokens + data.tokens);
+          setTokenTotal(data.totalTokens - data.tokens);
         } else {
           console.error("Error fetching users data:", response.status);
         }
@@ -298,7 +298,7 @@ const ProfileIndex = () => {
                 </div>
 
                 {/*  match stats */}
-                <div className="flex flex-wrap items-center mt-8 justify-center gap-10">
+                {/* <div className="flex flex-wrap items-center mt-8 justify-center gap-10">
                   {statsData?.map((item: any) => {
                     return (
                       <div
@@ -312,7 +312,7 @@ const ProfileIndex = () => {
                       </div>
                     );
                   })}
-                </div>
+                </div> */}
               </div>
             </div>
           </div>
@@ -421,14 +421,14 @@ const ProfileIndex = () => {
                       <div className="flex items-center gap-6 flex-col">
                         <p>Total</p>
                         <p className="blackBoxFont md:text-7xl text-4xl">
-                          {TokenTotal}
+                          {userData?.totalTokens}
                         </p>
                       </div>
 
                       <div className="flex items-center gap-6 flex-col">
                         <p>Usage</p>
                         <p className="blackBoxFont md:text-7xl text-4xl">
-                          {userData?.usedTokens}
+                          {TokenTotal}
                         </p>
                       </div>
                     </div>
@@ -477,8 +477,7 @@ const ProfileIndex = () => {
                                 {item.tokensAwarded}
                               </p>
                               <p className=" text-[10px] text-[#555454]">
-                                {" "}
-                                TOKENS EARNED{" "}
+                                TOKENS EARNED
                               </p>
                             </div>
                           </div>
@@ -508,12 +507,12 @@ const ProfileIndex = () => {
                     {UserLastFiveData?.length > 0 ? (
                       UserLastFiveData.map((item: any, index: number) => (
                         <div
-                          onClick={() => {
-                            router.push({
-                              pathname: "/Tips",
-                              query: { Id: item._id },
-                            });
-                          }}
+                          // onClick={() => {
+                          //   router.push({
+                          //     pathname: "/Tips",
+                          //     query: { Id: item._id },
+                          //   });
+                          // }}
                           className="flex  h-12 justify-evenly items-center megaChallengeIndivitualRow text-white"
                           key={item.id}
                         >

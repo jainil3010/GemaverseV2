@@ -522,12 +522,10 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
               <div className="flex justify-around">
                 <div className="flex flex-col gap-3">
                   <p className=" uppercase text-white text-lg">
-                    {" "}
-                    {item.Title}{" "}
+                    {item.Title}
                   </p>
                   <p className="text-white uppercase text-xs">
-                    {" "}
-                    community challenge{" "}
+                    community challenge
                   </p>
                 </div>
 

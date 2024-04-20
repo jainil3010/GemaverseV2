@@ -1819,10 +1819,6 @@ body {
   .marketPlaceBtnsContainer {
     width: 92.3%;
   }
-
-  .offerImage {
-    height: 17rem;
-  }
 }
 
 .marketPlaceFilterBtn {
@@ -6289,4 +6285,24 @@ svg {
   color: white;
   font-weight: bold;
   background: rgba(0, 0, 0, 0.5);
+}
+
+.image-container {
+  position: relative;
+  display: inline-block;
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, #1a1a1a, transparent);
 }

@@ -19,6 +19,7 @@ const TeamIndex = () => {
   const [country, setCountry] = useState("India");
   const [shortName, setShortName] = useState("");
   const [admin, setAdmin] = useState("");
+  const [userData, setUserData] = useState<any>();
   const [adminRole, setAdminRole] = useState("");
   const [description, setDescription] = useState("");
   const [TeamModel, setTeamModel] = useState(false);
@@ -43,6 +44,8 @@ const TeamIndex = () => {
   const [playerSearch, setPlayerSearch] = useState("");
   const [requestSearch, setRequestSearch] = useState("");
   const [showTooltip, setShowTooltip] = useState(false);
+  const [isAdmin, setisAdmin] = useState(false);
+  const [pendingReceiverIds, setpendingReceiverIds] = useState<any>([]);
 
   const fetchTeams = async (page: number, search: string = "") => {
     try {
@@ -148,10 +151,6 @@ const TeamIndex = () => {
     getInitialRequest("");
   }, []);
 
-  const openAuthModel = () => {
-    setTeamModel(true);
-  };
-
   const handleCreateTeam = async () => {
     if (
       !teamName ||
@@ -186,10 +185,10 @@ const TeamIndex = () => {
         const message = await response.text();
         throw new Error("Request failed: " + message);
       }
-
-      const data = await response.json();
-      console.log("Team created successfully", data);
       toast.success("Team created successfully!");
+      getInitialTeams("");
+      getInitialPlayers("");
+      getInitialRequest("");
     } catch (error) {
       console.error("Error creating Team", error);
       toast.error(`Error creating team`);
@@ -203,7 +202,6 @@ const TeamIndex = () => {
   }, [userId]);
 
   const checkIfUserIsInTeam = async () => {
-    // Here you replace this with a real API call to your backend
     try {
       const response = await fetch(`${API_BASE_URL}/team/checkUser/${userId}`, {
         method: "GET",
@@ -215,9 +213,11 @@ const TeamIndex = () => {
       if (!response.ok) {
         throw new Error("Failed to fetch user team status");
       }
-
       const data = await response.json();
-      setIsUserInTeam(data.isUserInTeam);
+      setUserData(data.userData);
+      setIsUserInTeam(data.isPartOfTeam);
+      setisAdmin(data.isAdmin);
+      setpendingReceiverIds(data.pendingReceiverIds);
     } catch (error) {
       console.error("Error checking user team status:", error);
     }
@@ -225,8 +225,97 @@ const TeamIndex = () => {
 
   const router = useRouter();
 
-  const handleteamnameClick = () => {
-    router.push("/dashboard/TeamComp");
+  const handleteamnameClick = (id: any) => {
+    router.push({
+      pathname: "/dashboard/TeamComp/",
+      query: { Id: id },
+    });
+  };
+
+  const handleApproval = async (Id: any) => {
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/team/approveJoinRequest/${Id}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to send req.");
+      }
+      toast.success("Successfully Accepted");
+      checkIfUserIsInTeam();
+      getInitialTeams("");
+      getInitialPlayers("");
+      getInitialRequest("");
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleReject = async (Id: any) => {
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/team/rejectJoinRequest/${Id}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to send req.");
+      }
+      toast.success("Successfully Rejected");
+      checkIfUserIsInTeam();
+      getInitialTeams("");
+      getInitialPlayers("");
+      getInitialRequest("");
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handlesendReq = async (
+    recID: any,
+    senID: any,
+    Model: String,
+    teamId: any
+  ) => {
+    try {
+      const raw = JSON.stringify({
+        senderId: senID,
+        receiverId: recID,
+        teamId: teamId,
+        status: "pending",
+        onModel: Model,
+      });
+
+      const response = await fetch(`${API_BASE_URL}/team/requestJoin`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: raw,
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send req.");
+      }
+      toast.success("Request send.");
+      checkIfUserIsInTeam();
+      getInitialTeams("");
+      getInitialPlayers("");
+      getInitialRequest("");
+    } catch (error) {
+      console.error("Error checking user team status:", error);
+    }
   };
 
   const closeAuthModel = () => {
@@ -238,7 +327,6 @@ const TeamIndex = () => {
       const nextPage = teamPage + 1;
       setTeamPage(nextPage);
       const moreTeams = await fetchTeams(nextPage);
-      console.log(moreTeams);
       setTeams((prevTeamsState: any) => ({
         ...prevTeamsState,
         teamsData: [...prevTeamsState?.teamsData, ...moreTeams?.teams],
@@ -291,12 +379,21 @@ const TeamIndex = () => {
         pauseOnHover
       />
       <div className="flex  mx-auto w80percent justify-end">
-        <button
-          className="text-white montestratFont text-xs md:text-base lg:w-[11rem] lg:h-8 dashBoardHeroBtn mb-2"
-          onClick={openAuthModel}
-        >
-          CREATE TEAM
-        </button>
+        {isUserInTeam ? (
+          <button
+            className="text-white montestratFont text-xs md:text-base lg:w-[11rem] lg:h-8 dashBoardHeroBtn mb-2"
+            onClick={() => handleteamnameClick(userData.teamId)}
+          >
+            MY TEAM
+          </button>
+        ) : (
+          <button
+            className="text-white montestratFont text-xs md:text-base lg:w-[11rem] lg:h-8 dashBoardHeroBtn mb-2"
+            onClick={() => setTeamModel(true)}
+          >
+            CREATE TEAM
+          </button>
+        )}
       </div>
 
       <main className="flex-1 ">
@@ -401,14 +498,24 @@ const TeamIndex = () => {
                           </div>
                           <p
                             className="text-white font-semibold flex-grow"
-                            onClick={() => handleteamnameClick()}
+                            onClick={() => handleteamnameClick(team.id)}
                           >
                             {team?.teamName}
                           </p>
                           <span>{team.country}</span>
                         </div>
                         {!isUserInTeam && (
-                          <button className="text-white font-medium text-xs md:text-sm lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
+                          <button
+                            className="text-white font-medium text-xs md:text-sm lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto"
+                            onClick={() =>
+                              handlesendReq(
+                                team?.admin,
+                                userId,
+                                "User",
+                                team?._id
+                              )
+                            }
+                          >
                             REQUEST TO JOIN
                           </button>
                         )}
@@ -439,16 +546,16 @@ const TeamIndex = () => {
                 </div>
               </div>
               <div>
-                {players?.playersData?.map((team: any) => (
+                {players?.playersData?.map((player: any) => (
                   <div
-                    key={team?.id}
+                    key={player?._id}
                     className="flex flex-col items-start pt-4"
                   >
                     <div className="flex h-14 justify-between items-center teamIndivitualRow text-white p-2">
                       <div className="flex items-center space-x-2">
                         <div className={"profilePicContainer"}>
                           <Image
-                            src={team?.image}
+                            src={player?.image}
                             alt="Team Image"
                             layout="fill"
                             objectFit="cover"
@@ -456,19 +563,29 @@ const TeamIndex = () => {
                         </div>
                         <p
                           className="text-white font-semibold flex-grow"
-                          onClick={() => handleteamnameClick()}
+                          // onClick={() => handleteamnameClick()}
                         >
-                          {team?.name}
+                          {player?.name}
                         </p>
                         <p
                           className="text-white font-semibold flex-grow"
-                          onClick={() => handleteamnameClick()}
+                          // onClick={() => handleteamnameClick()}
                         >
-                          {team?.valorant_name}
+                          {player?.valorant_name}
                         </p>
                       </div>
-                      {!isUserInTeam && (
-                        <button className="text-white font-medium text-xs md:text-sm lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto">
+                      {isAdmin && !pendingReceiverIds.includes(player?._id) && (
+                        <button
+                          className="text-white font-medium text-xs md:text-sm lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto"
+                          onClick={() =>
+                            handlesendReq(
+                              player?._id,
+                              userId,
+                              "Team",
+                              userData?.teamId
+                            )
+                          }
+                        >
                           REQUEST TO JOIN
                         </button>
                       )}
@@ -498,9 +615,9 @@ const TeamIndex = () => {
                 </div>
               </div>
               <div>
-                {request?.requestData?.map((team: any) => {
+                {request?.requestData?.map((req: any) => {
                   const firstLetter =
-                    team?.teamId?.teamName?.charAt(0).toUpperCase() || "";
+                    req?.teamId?.teamName?.charAt(0).toUpperCase() || "";
 
                   const svgImage = `
                     <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
@@ -515,11 +632,14 @@ const TeamIndex = () => {
 
                   return (
                     <div
-                      key={team?.teamId?.id}
+                      key={req?.teamId?._id}
                       className="flex flex-col items-start pt-4"
                     >
                       <div className="flex h-14 justify-between items-center teamIndivitualRow text-white p-2">
-                        <div className="flex items-center space-x-2">
+                        <div
+                          className="flex items-center space-x-2"
+                          onClick={() => handleteamnameClick(req?.teamId?._id)}
+                        >
                           <div className="profile-pic-container">
                             <Image
                               src={svgSrc}
@@ -529,23 +649,28 @@ const TeamIndex = () => {
                               className="rounded-full"
                             />
                           </div>
-                          <p
-                            className="text-white font-semibold flex-grow"
-                            onClick={() => handleteamnameClick()}
-                          >
-                            {team?.teamId?.teamName}
+                          <p className="text-white font-semibold flex-grow">
+                            {req?.teamId?.teamName}
                           </p>
-                          <span>{team?.teamId?.country}</span>
+                          <span>{req?.teamId?.country}</span>
                         </div>
                         {/* Buttons Container */}
-                        <div className="flex items-center space-x-2">
-                          <button className="text-green-500 font-medium text-xs md:text-sm lg:text-base lg:w-[8rem] lg:h-8 dashBoardHeroBtn overflow-auto">
-                            &#10004;
-                          </button>
-                          <button className="text-red-500 font-medium text-xs md:text-sm lg:text-base lg:w-[8rem] lg:h-8 dashBoardHeroBtn overflow-auto">
-                            &#10006;
-                          </button>
-                        </div>
+                        {!isUserInTeam && (
+                          <div className="flex items-center space-x-2">
+                            <button
+                              className="text-green-500 font-medium text-xs md:text-sm lg:text-base lg:w-[8rem] lg:h-8 dashBoardHeroBtn overflow-auto"
+                              onClick={() => handleApproval(req?._id)}
+                            >
+                              &#10004;
+                            </button>
+                            <button
+                              className="text-red-500 font-medium text-xs md:text-sm lg:text-base lg:w-[8rem] lg:h-8 dashBoardHeroBtn overflow-auto"
+                              onClick={() => handleReject(req?._id)}
+                            >
+                              &#10006;
+                            </button>
+                          </div>
+                        )}
                       </div>
                     </div>
                   );
@@ -680,44 +805,6 @@ const TeamIndex = () => {
             </ModalBody>
           </ModalContent>
         </Modal>
-      </div>
-
-      {/* extra */}
-      <div className=".soloTournamentHold flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2 invisible">
-        <div className="soloTournamentIndivitualCard text-white montestratFont text-sm p-2 overflow-hidden">
-          <div className="flex justify-between items-center">
-            <div className="logoContainer">
-              <Image
-                src=""
-                alt="Picture of the author"
-                height={100}
-                width={100}
-                className="w-10 h-10 object-cover"
-              ></Image>
-            </div>
-            <p className="rounded-full h-6 text-black uppercase bg-sky-500 p-2 flex items-center text-xs mt-1 mb-1">
-              UPCOMING
-            </p>
-          </div>
-          <div className="imageContainer flex justify-center items-center">
-            <Image
-              src=""
-              alt="Picture of the author"
-              className="bg-white object-cover"
-            ></Image>
-          </div>
-          <div className="flex justify-between items-end mt-2">
-            <div className="text-gray-500">
-              <h3 className="text-lg">Tournament Name</h3>
-              <h5 className="text-sm">30 teams participated</h5>
-              <p className="py-1">Start in: 00:45:05</p>
-            </div>
-
-            <button className="text-white w-22 h-7 montestratFont text-xs md:text-base lg:w-[6rem] lg:h-6 dashBoardHeroBtn mb-2">
-              JOIN
-            </button>
-          </div>
-        </div>
       </div>
     </>
   );

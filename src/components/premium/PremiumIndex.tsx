@@ -3,7 +3,15 @@ import tick from "../../assets//premiumTick.svg";
 import wrong from "../../assets/premiumWrong.svg";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import Image from "next/image";
+import { analytics } from "@/utils/firebase";
+import { logEvent } from "firebase/analytics";
 const PremiumIndex = () => {
+  const handlePayment = async () => {
+    if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
+      logEvent(analytics, "select_item", { page_title: "Premium click" });
+    }
+  };
+
   return (
     <div>
       <div className="flex relative -left-1 md:-left-0  justify-evenly items-center gap-[7.5rem] lg:gap-0 mb-12 mt-16 lg:mt-0 lg:mb-0 flex-wrap-reverse">
@@ -144,7 +152,10 @@ const PremiumIndex = () => {
 
               <br />
               <div>
-                <button className="text-white dashBoardHeroBtn h-11 whitespace-nowrap w-48">
+                <button
+                  className="text-white dashBoardHeroBtn h-11 whitespace-nowrap w-48"
+                  onClick={() => handlePayment()}
+                >
                   Pay 199 INR/Month
                 </button>
               </div>
