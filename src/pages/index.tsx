@@ -21,7 +21,7 @@ export default function Home() {
   });
 
   useEffect(() => {
-    if (analytics) {
+    if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
       logEvent(analytics, "page_view", { page_title: "Landing Page" });
     }
   }, []);

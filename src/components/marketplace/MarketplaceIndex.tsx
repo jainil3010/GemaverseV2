@@ -2,16 +2,15 @@ import React, { useState, useEffect, useCallback } from "react";
 
 import Image, { StaticImageData } from "next/image";
 import { BiFilter } from "react-icons/bi";
-import marketPlace1 from "../../assets/steam.png";
 import greenTRI from "../../assets/greenTRI.svg";
-import greenTRI2 from "../../assets/greenTRI2.svg";
 import purpleTRI from "../../assets/purpleTRI.svg";
-import purpleTRI2 from "../../assets/purpleTRI2.svg";
 import ornageTRI from "../../assets/orangeTRI.svg";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const MarketplaceIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -40,7 +39,6 @@ const MarketplaceIndex = () => {
 
   const handlePurchase = async () => {
     try {
-      console.log("purchase");
       const response = await fetch(
         `${API_BASE_URL}/market/buyproduct?productId=${encodeURIComponent(
           PurchasingId
@@ -52,10 +50,14 @@ const MarketplaceIndex = () => {
         .then((response) => response.json())
         .then((data) => {
           if (data.redirectUrl) {
+            toast.info("Successfully Purchased and Email sent!");
             fetchmarketplacedata();
             setHandlePurchaseVerify(false);
             setPurchasingId("");
             window.location.href = data.redirectUrl; // Perform the redirection on the client-side
+          } else {
+            console.log(data);
+            toast.error(data);
           }
         })
         .catch((error) => console.error("Error:", error));
@@ -75,6 +77,18 @@ const MarketplaceIndex = () => {
 
   return (
     <>
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
+
       <div className="text-white relative md:-top-14">
         {/* HERO SECTION */}
 

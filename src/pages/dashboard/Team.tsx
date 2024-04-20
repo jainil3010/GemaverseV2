@@ -1,9 +1,16 @@
-import DashboardSidebar from '../../components/dashboard/DashboardSidebar'
-import DashboardNavbar from '@/components/dashboard/DashboardNavbar'
-import React from 'react'
-import  TeamIndex from '@/components/Team/TeamIndex'
+import DashboardSidebar from "../../components/dashboard/DashboardSidebar";
+import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
+import React, { useEffect } from "react";
+import TeamIndex from "@/components/Team/TeamIndex";
+import { logEvent } from "firebase/analytics";
+import { analytics } from "@/utils/firebase";
 
 const Team = () => {
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
+      logEvent(analytics, "page_view", { page_title: "Team search Page" });
+    }
+  }, []);
   return (
     <div className="flex bgImage">
       <div className="w-24 relative min-h-full">
@@ -18,7 +25,7 @@ const Team = () => {
         <TeamIndex />
       </div>
     </div>
-  )
+  );
 };
 
 export default Team;

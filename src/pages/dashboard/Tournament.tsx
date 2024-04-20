@@ -1,11 +1,20 @@
-import DashboardSidebar from '../../components/dashboard/DashboardSidebar'
-import { IoChevronBackOutline } from "react-icons/io5"
-import Link from 'next/link'
-import DashboardNavbar from '@/components/dashboard/DashboardNavbar'
-import React from 'react'
-import  TournamentIndex from '@/components/Tournament/TournamentIndex'
+import DashboardSidebar from "../../components/dashboard/DashboardSidebar";
+import { IoChevronBackOutline } from "react-icons/io5";
+import Link from "next/link";
+import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
+import React, { useEffect } from "react";
+import TournamentIndex from "@/components/Tournament/TournamentIndex";
+import { logEvent } from "firebase/analytics";
+import { analytics } from "@/utils/firebase";
 
 const Tournament = () => {
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
+      logEvent(analytics, "page_view", {
+        page_title: "Tournament search Page",
+      });
+    }
+  }, []);
   return (
     <div className="flex bgImage">
       <div className="w-24 relative min-h-full">
@@ -20,7 +29,7 @@ const Tournament = () => {
         <TournamentIndex />
       </div>
     </div>
-  )
+  );
 };
 
 export default Tournament;

@@ -26,7 +26,6 @@ const InventoryIndex = () => {
     try {
       const response = await fetch(
         `${API_BASE_URL}/market/getinventory?uid=${userId}`
-
       );
       if (response.ok) {
         const data = await response.json();
@@ -59,12 +58,15 @@ const InventoryIndex = () => {
               return (
                 <div key={item._id} className="rgba">
                   <div className="imageContainer">
-                    <Image
-                      src={marketPlace1}
-                      alt="Game Image"
-                      quality={100}
-                      className="offerImage"
-                    />
+                    <div className="relative w-full h-60 image-container">
+                      <Image
+                        src={item.productData.Image}
+                        alt={`Banner of Hello`}
+                        className="Shadow-img"
+                        layout="fill"
+                      />
+                      <div className="overlay"></div>
+                    </div>
                     <div className="marketPLaceContentHold h-2 ">
                       <div className="ml-4 mb-2">
                         <div className="uppercase text-xl textShadow MarketPlaceCardTitle">
@@ -113,20 +115,32 @@ const InventoryIndex = () => {
               />
             </div>
             <ModalBody>
-              <div className="Title-logout mt-10">
-                <p className="blackBoxFont text-center offWhite text-6xl mt-2 font-normal">
+              <div className="Title-logout mt-10 mb-10">
+                <p className="proxonFont text-center offWhite text-6xl mt-2 font-normal">
                   Detail!
                 </p>
               </div>
-              <div className="Subtitle-logout">
-                <p className="proxonFont text-center offWhite text-xl mt-2 font-normal">
-                  Name:- {ProductData?.productData?.Name}
+              <div className="Subtitle-logout pl-5 pr-5">
+                <p className=" offWhite text-xl mt-2 font-normal">
+                  Name:-{ProductData?.productData?.Name}
                 </p>
-                <p className="proxonFont text-center offWhite text-xl mt-2 font-normal">
-                  Game-Key:- {ProductData?.productData?.Key}
+                <p className="offWhite text-xl mt-2 font-normal">
+                  Key:- {ProductData?.productData?.Key}
+                </p>
+                <p className=" offWhite text-xl mt-2 font-normal">
+                  PIN:- {ProductData?.productData?.PIN}
+                </p>
+                <p className=" offWhite text-xl mt-2 font-normal">
+                  How to Redeem:-
+                  <a
+                    target="_blank"
+                    href={ProductData?.productData?.How_to_Reedem}
+                  >
+                    {ProductData?.productData?.How_to_Reedem}
+                  </a>
                 </p>
               </div>
-              <div className="Buttons mt-10 justify-evenly flex">
+              <div className="Buttons mt-10 justify-evenly flex mb-10">
                 <button
                   className="text-white dashBoardHeroBtn uppercase h-9 w-28"
                   onClick={handleCloseModel}
