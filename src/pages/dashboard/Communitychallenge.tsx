@@ -1,14 +1,22 @@
-import React from "react";
+import React, { useEffect } from "react";
 import DashboardSidebar from "../../components/dashboard/DashboardSidebar";
 import { IoChevronBackOutline } from "react-icons/io5";
 import Link from "next/link";
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import CommunityChallengeIndex from "@/components/communityChallenge/CommunityChallengeIndex";
 import useAuth from "../../hooks/useAuth";
+import { logEvent } from "firebase/analytics";
+import { analytics } from "@/utils/firebase";
 
 const Communitychallenge = () => {
   const isAuthenticated = useAuth();
-
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
+      logEvent(analytics, "page_view", {
+        page_title: "Community Challenge Page",
+      });
+    }
+  }, []);
   if (!isAuthenticated) {
     return <>Loading...</>; // Or a loading spinner
   }

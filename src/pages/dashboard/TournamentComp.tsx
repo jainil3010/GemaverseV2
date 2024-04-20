@@ -1,12 +1,19 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import Tournamentindexcomp from "@/components/Tournament/Tournamentindexcomp";
-
+import { logEvent } from "firebase/analytics";
+import { analytics } from "@/utils/firebase";
 
 function TournamentComp() {
   const [activeTab, setActiveTab] = useState("overview");
-
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
+      logEvent(analytics, "page_view", {
+        page_title: "Tournament Dashboard Page",
+      });
+    }
+  }, []);
   return (
     <div className="flex bgImage">
       <div className="w-24 relative min-h-full">
