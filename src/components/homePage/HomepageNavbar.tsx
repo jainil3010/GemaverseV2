@@ -19,7 +19,7 @@ const HomepageNavbar = () => {
   //   window.location.href = `${API_BASE_URL}/auth/google`;
   // }
   function handleLogIn() {
-    window.location.href = `http://localhost:3000/dashboard`;
+    window.location.href = `https://gemaverse.in/dashboard`;
   }
   
   return (
