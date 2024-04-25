@@ -57,9 +57,9 @@ export default function Home() {
       });
   }, []);
 
-  if (loading) {
-    return <div>Loading...</div>;
-  }
+  // if (loading) {
+  //   return <div>Loading...</div>;
+  // }
 
   if (user) {
     router.push("dashboard");
