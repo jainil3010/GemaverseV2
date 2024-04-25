@@ -15,9 +15,9 @@ const Inventory = () => {
       logEvent(analytics, "page_view", { page_title: "Inventory Page" });
     }
   }, []);
-  if (!isAuthenticated) {
-    return <>Loading...</>; // Or a loading spinner
-  }
+  // if (!isAuthenticated) {
+  //   return <>Loading...</>; // Or a loading spinner
+  // }
   return (
     <div className="flex bgImage">
       <div className="w-24 relative min-h-full">

@@ -17,9 +17,9 @@ const Communitychallenge = () => {
       });
     }
   }, []);
-  if (!isAuthenticated) {
-    return <>Loading...</>; // Or a loading spinner
-  }
+  // if (!isAuthenticated) {
+  //   return <>Loading...</>; // Or a loading spinner
+  // }
 
   return (
     <div className="flex bgImage">

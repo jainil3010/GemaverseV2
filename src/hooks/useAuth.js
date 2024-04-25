@@ -21,7 +21,7 @@ const useAuth = () => {
         }
       })
       .catch(() => {
-        router.push("/");
+        // router.push("/");
       });
   }, [router]);
 
