@@ -15,10 +15,13 @@ const HomepageNavbar = () => {
   const router = useRouter();
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
+  // function handleLogIn() {
+  //   window.location.href = `${API_BASE_URL}/auth/google`;
+  // }
   function handleLogIn() {
-    window.location.href = `${API_BASE_URL}/auth/google`;
+    window.location.href = `https://gemaverse.in/dashboard`;
   }
-
+  
   return (
     <nav className=" text-white bg-transparent p-2">
       <div className="max-w-6xl mx-auto px-4">
