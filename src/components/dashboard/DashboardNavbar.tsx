@@ -9,7 +9,6 @@ import UserProfile from "../../assets/megaPrizeUserIon.png";
 import { AppState } from "@/utils/store";
 import { useSelector } from "react-redux";
 
-
 const truncateName = (name: string, maxLength: number) => {
   if (name.length <= maxLength) {
     return name;
@@ -43,6 +42,10 @@ const DashboardNavbar = () => {
     };
     fetchUserData();
   }, [API_BASE_URL, userId]);
+
+  function handleLogIn() {
+    window.location.href = `${API_BASE_URL}/auth/riot`;
+  }
 
   return (
     <div>
@@ -119,17 +122,22 @@ const DashboardNavbar = () => {
           </div>
         </div>
 
-        {/* <div className="flex justify-end">
+        <div className="flex justify-end">
           <div className="flex items-center gap-12 w-48 mt-4 justify-center">
             <Tooltip hasArrow placement={"bottom"} label="Login with Discord">
               <Image src={discord} alt="" className=" cursor-pointer" />
             </Tooltip>
 
             <Tooltip hasArrow placement={"bottom"} label="Login with Riot">
-              <Image src={riotId} alt="" className=" cursor-pointer w-6" />
+              <Image
+                onClick={handleLogIn}
+                src={riotId}
+                alt=""
+                className=" cursor-pointer w-6"
+              />
             </Tooltip>
           </div>
-        </div> */}
+        </div>
       </div>
     </div>
   );
