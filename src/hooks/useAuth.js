@@ -8,7 +8,6 @@ const useAuth = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
   useEffect(() => {
-    // Your authentication logic here
     fetch(`${API_BASE_URL}/auth/get-user`, {
       method: "GET",
       credentials: "include",
@@ -21,7 +20,7 @@ const useAuth = () => {
         }
       })
       .catch(() => {
-        // router.push("/");
+        router.push("/");
       });
   }, [router]);
 

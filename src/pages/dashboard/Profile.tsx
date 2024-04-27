@@ -15,9 +15,9 @@ const Profile = () => {
       logEvent(analytics, "page_view", { page_title: "Profile page" });
     }
   }, []);
-  // if (!isAuthenticated) {
-  //   return <>Loading...</>; // Or a loading spinner
-  // }
+  if (!isAuthenticated) {
+    return <>Loading...</>; // Or a loading spinner
+  }
 
   return (
     <div className="text-white">

@@ -20,28 +20,24 @@ const IndexPage = () => {
     }
   }, []);
 
-  // useEffect(() => {
-  //   const fetchAuth = async () => {
-  //     const { authenticated, userId } = await checkAuthClientSide();
-  //     if (!authenticated) {
-  //       router.push("/");
-  //     } else {
-  //       dispatch(setUserId(userId));
-  //     }
-  //   };
+  useEffect(() => {
+    const fetchAuth = async () => {
+      const { authenticated, userId } = await checkAuthClientSide();
+      if (!authenticated) {
+        router.push("/");
+      } else {
+        dispatch(setUserId(userId));
+      }
+    };
 
-  //   fetchAuth();
-  // }, [dispatch, router]);
+    fetchAuth();
+  }, [dispatch, router]);
 
-  // if (!isAuthenticated) {
-  //   return <>Loading...</>; // Or a loading spinner
-  // }
+  if (!isAuthenticated) {
+    return <>Loading...</>; // Or a loading spinner
+  }
 
-  return (
-    <>
-      <DashboardIndex />
-    </>
-  );
+  return <DashboardIndex />;
 };
 
 export default IndexPage;
