@@ -5,9 +5,8 @@ import React from "react";
 import { useRouter } from "next/router";
 
 const HomepageNavbar = () => {
-  const [isOpen, setIsOpen] = useState(false); // State for mobile menu toggle
+  const [isOpen, setIsOpen] = useState(false); 
 
-  // Function to toggle the mobile menu
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
@@ -15,11 +14,8 @@ const HomepageNavbar = () => {
   const router = useRouter();
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
-  // function handleLogIn() {
-  //   window.location.href = `${API_BASE_URL}/auth/google`;
-  // }
   function handleLogIn() {
-    window.location.href = `https://gemaverse.in/dashboard`;
+    window.location.href = `${API_BASE_URL}/auth/google`;
   }
   
   return (
@@ -32,14 +28,8 @@ const HomepageNavbar = () => {
             </p>
           </Link>
 
-          {/* Primary Navbar items */}
           <div className="flex items-center space-x-7">
             <div className="hidden md:flex items-center space-x-1">
-              {/* <Link href="/">
-                <p className="py-4 px-2 text-white font-bold tracking-wider hover:text-blue-400">
-                  Home
-                </p>
-              </Link> */}
               <Link href="/premium">
                 <p className="py-4 px-2 text-white font-bold tracking-wider hover:text-blue-400">
                   Pricing
