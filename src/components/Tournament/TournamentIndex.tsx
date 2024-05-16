@@ -90,7 +90,7 @@ const TournamentIndex = () => {
       {/* Card section */}
       <div
         className="w-5/5 w80percent mx-auto md:mb-2"
-        // onClick={handleCardClick}
+        onClick={handleCardClick}
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {filteredTournaments.map((tournament) => (
