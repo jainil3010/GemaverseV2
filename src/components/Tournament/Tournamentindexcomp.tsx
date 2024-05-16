@@ -6,30 +6,31 @@ import { FiEdit, FiExternalLink } from "react-icons/fi";
 import { FaGamepad, FaCalendarAlt, FaDiscord, FaYoutube } from "react-icons/fa";
 import marketPlace1 from "../../assets/steam.png";
 import ReactMarkdown from "react-markdown";
+import { GiHamburgerMenu } from "react-icons/gi";
 import { RxUpload } from "react-icons/rx";
 
 const ToggleButton = ({ checked, onChange, label, description }) => {
-  return (
-    <div className="flex items-center justify-between mb-4">
-      <div className="flex flex-col">
-        <span className="text-white text-lg font-semibold">{label}</span>
-        <span className="text-gray-400">{description}</span>
-      </div>
-      <button
-        onClick={onChange}
-        className={`w-14 h-8 flex items-center rounded-full p-1 transition-colors ${
-          checked ? "bg-blue-600" : "bg-gray-700"
-        }`}
-      >
-        <div
-          className={`transform transition-all duration-300 bg-white w-6 h-6 rounded-full shadow ${
-            checked ? "translate-x-6" : "translate-x-0"
+    return (
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-col">
+          <span className="text-white text-lg font-semibold">{label}</span>
+          <span className="text-gray-400">{description}</span>
+        </div>
+        <button
+          onClick={onChange}
+          className={`w-14 h-8 flex items-center rounded-full p-1 transition-colors ${
+            checked ? "bg-blue-600" : "bg-gray-700"
           }`}
-        />
-      </button>
-    </div>
-  );
-};
+        >
+          <div
+            className={`transform transition-all duration-300 bg-white w-6 h-6 rounded-full shadow ${
+              checked ? "translate-x-6" : "translate-x-0"
+            }`}
+          />
+        </button>
+      </div>
+    );
+  };
 
 const Tournamentindexcomp = ({ isAdmin }) => {
   const fileInputRef = React.useRef(null);
@@ -46,7 +47,8 @@ const Tournamentindexcomp = ({ isAdmin }) => {
   const [contacturl, setContacturl] = useState("");
   const [activeTab, setActiveTab] = useState("about");
   const [aactiveTab, asetActiveTab] = useState("write");
-  const [oactiveTab,osetactiveTab] = useState("overview");
+  const [oactiveTab,setoactiveTab] = useState("overview")
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const [teamSize, setTeamSize] = useState("5v5");
   const [substitutes, setSubstitutes] = useState("None");
@@ -76,69 +78,81 @@ const Tournamentindexcomp = ({ isAdmin }) => {
     setMaps(maps.filter((map) => map.id !== mapId));
   };
 
+  const handleTabClick = (tab) => {
+    setActiveTab(tab);
+    setMenuOpen(false);
+  };
+
   return (
     <div className="mx-auto">
       {isAdmin ? (
-        <div className="flex">
+        <div className="mx-auto w-full md:w-4/5">
+        <div className="flex flex-col md:flex-row">
           {/* Sidebar for navigation */}
-          <div className="w-64 text-white h-screen ">
-            <div className="flex items-center justify-center">
+          <div className="w-full md:w-64 text-white h-auto md:h-screen  md:bg-transparent">
+            <div className="flex items-center justify-between p-4 md:p-0 md:flex-col md:items-center">
               <Image
                 src={marketPlace1}
                 alt="image"
-                className="rounded-full  w-32 h-32 object-cover"
+                className="hidden md:block rounded-full w-32 h-32 object-cover"
               />
+              <div className="hidden md:block text-center p-2 text-lg">
+                USER NAME
+              </div>
+              <button
+                className="md:hidden text-3xl"
+                onClick={() => setMenuOpen(!menuOpen)}
+              >
+                <GiHamburgerMenu />
+              </button>
             </div>
-            <div className="text-center p-2 text-lg">USER NAME</div>
-
-            <ul className="space-y-2">
+            <ul
+              className={`space-y-2 p-2 md:p-0 ${menuOpen ? "block" : "hidden"} md:block`}
+            >
               <div className="text-sm uppercase">General</div>
               <li
                 className={`${
                   activeTab === "about" ? "bg-blue-700 border-blue-500" : ""
-                } p-2 flex items-center cursor-pointer  rounded-lg`}
-                onClick={() => setActiveTab("about")}
+                } p-2 flex items-center cursor-pointer rounded-lg`}
+                onClick={() => handleTabClick("about")}
               >
-                <FaRegEdit className="text-xl mr-2" />{" "}
-                {/* Icon with margin-right to add space */}
+                <FaRegEdit className="text-xl mr-2" />
                 <span>About</span>
               </li>
               <li
                 className={`${
-                  activeTab === "general" ? "bg-blue-700 border-blue-500" : " "
-                } p-2 flex items-center cursor-pointer  rounded-lg`}
-                onClick={() => setActiveTab("general")}
+                  activeTab === "general" ? "bg-blue-700 border-blue-500" : ""
+                } p-2 flex items-center cursor-pointer rounded-lg`}
+                onClick={() => handleTabClick("general")}
               >
-                <IoSettingsOutline className="text-xl mr-2" />{" "}
-                {/* Icon with margin-right to add space */}
+                <IoSettingsOutline className="text-xl mr-2" />
                 <span>General</span>
               </li>
               <li
                 className={`${
                   activeTab === "game" ? "bg-blue-700 border-blue-500" : ""
-                } p-2 flex items-center cursor-pointer  rounded-lg`}
-                onClick={() => setActiveTab("game")}
+                } p-2 flex items-center cursor-pointer rounded-lg`}
+                onClick={() => handleTabClick("game")}
               >
-                <IoGameControllerOutline className="text-xl mr-2" />{" "}
-                {/* Icon with margin-right to add space */}
+                <IoGameControllerOutline className="text-xl mr-2" />
                 <span>Game</span>
               </li>
             </ul>
           </div>
-
+  
           {/* Main content area */}
-          <div className="flex-1 p-2">
+          <div className="flex-1 p-2 md:p-4">
             {/* about section */}
             {activeTab === "about" && (
               <div className="text-white ">
-                <div className=" p-6 min-h-screen text-white">
+                <div className="p-4 md:p-6 min-h-screen text-white">
                   <div className="max-w-4xl mx-auto">
                     <h1 className="text-3xl mb-6 font-bold">About</h1>
                     <p className="mb-4">
                       Let others learn more about this tournament by adding
                       relevant information.
                     </p>
-
+  
                     <div className="space-y-6">
                       <div>
                         <label
@@ -156,7 +170,7 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                           className="w-full p-2 bg-gray-800 rounded-md border border-gray-700"
                         />
                       </div>
-
+  
                       <div>
                         <label
                           htmlFor="region"
@@ -175,7 +189,7 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                           {/* Add more regions as needed */}
                         </select>
                       </div>
-
+  
                       <div className="pt-2">
                         <div className="flex justify-between items-center mb-4 w-full">
                           <button
@@ -210,24 +224,19 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                         {aactiveTab === "preview" && (
                           <div className="bg-gray-800 p-4 flex flex-col items-center justify-center rounded-lg">
                             <div className="flex flex-col items-center text-center text-white">
-                              <FiEdit className="text-2xl mb-1" />{" "}
-                              {/* Smaller icon and reduced margin */}
-                              <h1 className="text-base font-semibold">
-                                No text
-                              </h1>{" "}
-                              {/* Smaller headline */}
+                              <FiEdit className="text-2xl mb-1" />
+                              <h1 className="text-base font-semibold">No text</h1>
                               <p className="text-sm">
                                 You have not entered any text.
-                              </p>{" "}
-                              {/* Smaller paragraph text */}
+                              </p>
                             </div>
                           </div>
                         )}
                       </div>
-
+  
                       <div>
                         <label
-                          htmlFor="name"
+                          htmlFor="videourl"
                           className="block text-sm font-semibold mb-2"
                         >
                           Video URL
@@ -241,10 +250,10 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                           className="w-full p-2 bg-gray-800 rounded-md border border-gray-700"
                         />
                       </div>
-
+  
                       <div>
                         <label
-                          htmlFor="name"
+                          htmlFor="contacturl"
                           className="block text-sm font-semibold mb-2"
                         >
                           Contact URL
@@ -258,7 +267,7 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                           className="w-full p-2 bg-gray-800 rounded-md border border-gray-700"
                         />
                       </div>
-
+  
                       <div className="flex justify-end">
                         <button className="bg-blue-500 w-40 p-2 rounded-xl">
                           Save
@@ -269,22 +278,20 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                 </div>
               </div>
             )}
-
+  
             {/* general section */}
             {activeTab === "general" && (
-              <div className=" min-h-screen p-8">
+              <div className="min-h-screen p-4 md:p-8">
                 <div className="max-w-4xl mx-auto">
                   <h1 className="text-3xl font-bold text-white mb-6">General</h1>
-                  <p className="text-gray-400 mb-4">
-                    Edit general settings here.
-                  </p>
-
+                  <p className="text-gray-400 mb-4">Edit general settings here.</p>
+  
                   {/* Team Settings */}
-                  <div className=" p-4 rounded-lg mb-4">
+                  <div className="p-4 rounded-lg mb-4">
                     <div className="text-2xl font-semibold text-white mb-2">
                       Team settings
                     </div>
-                    <div className="grid grid-cols-3 gap-4 mb-4">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                       <select
                         className="bg-gray-800 rounded p-2 text-white"
                         value={teamSize}
@@ -323,9 +330,9 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                       description="Allow the coach or team captain to ready up their own team members for them."
                     />
                   </div>
-
+  
                   {/* Visibility Section */}
-                  <div className=" p-4 rounded-lg mb-4">
+                  <div className="p-4 rounded-lg mb-4">
                     <div className="text-2xl font-bold text-white mb-2">
                       Visibility
                     </div>
@@ -336,9 +343,9 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                       description="Unlisted tournaments are hidden for other users and can only be accessed via a direct link."
                     />
                   </div>
-
+  
                   {/* Other Section */}
-                  <div className=" p-4 rounded-lg mb-4">
+                  <div className="p-4 rounded-lg mb-4">
                     <div className="font-semibold text-2xl text-white mb-2">
                       Other
                     </div>
@@ -349,10 +356,10 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                       description="Enable a chat room for the tournament."
                     />
                     <label
-                      htmlFor="name"
+                      htmlFor="customprize"
                       className="block text-sm font-semibold mb-2"
                     >
-                      Name
+                      Custom Prize
                     </label>
                     <input
                       id="customprize"
@@ -363,7 +370,7 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                       className="w-full p-2 bg-gray-800 rounded-md border border-gray-700"
                     />
                   </div>
-
+  
                   {/* Save Button */}
                   <div className="flex justify-end px-4">
                     <button className="bg-blue-500 px-4 py-2 rounded-xl text-white w-40">
@@ -373,11 +380,11 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                 </div>
               </div>
             )}
-
+  
             {/* game section */}
             {activeTab === "game" && (
               <div className="text-white">
-                <div className=" min-h-screen p-8">
+                <div className="min-h-screen p-4 md:p-8">
                   <div className="max-w-4xl mx-auto">
                     <h1 className="text-3xl font-bold text-white mb-6">Game</h1>
                     <p className="text-gray-400 mb-4">Edit game settings here.</p>
@@ -410,7 +417,7 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                         Game mode
                       </label>
                       <input
-                        id="customprize"
+                        id="gamemode"
                         type="text"
                         value={gamemode}
                         onChange={(e) => setGamemode(e.target.value)}
@@ -418,7 +425,7 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                         className="w-full p-2 bg-gray-800 rounded-md border border-gray-700"
                       />
                     </div>
-                    <div className="flex justify-end ">
+                    <div className="flex justify-end">
                       <button className="bg-blue-500 px-4 py-2 rounded-xl text-white w-40">
                         Save
                       </button>
@@ -429,6 +436,7 @@ const Tournamentindexcomp = ({ isAdmin }) => {
             )}
           </div>
         </div>
+      </div>
       ) : (
         <div className="flex-1">
           <div
@@ -485,7 +493,7 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                           : "text-gray-500"
                       }`}
                     >
-                      <button onClick={() => osetactiveTab("overview")}>
+                      <button onClick={() => setoactiveTab("overview")}>
                         OVERVIEW
                       </button>
                     </li>
@@ -497,7 +505,7 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                           : "text-gray-500"
                       }`}
                     >
-                      <button onClick={() => osetactiveTab("participants")}>
+                      <button onClick={() => setoactiveTab("participants")}>
                         PARTICIPANTS
                       </button>
                     </li>
@@ -509,7 +517,7 @@ const Tournamentindexcomp = ({ isAdmin }) => {
                           : "text-gray-500"
                       }`}
                     >
-                      <button onClick={() => osetactiveTab("brackets")}>
+                      <button onClick={() => setoactiveTab("brackets")}>
                         BRACKETS
                       </button>
                     </li>
