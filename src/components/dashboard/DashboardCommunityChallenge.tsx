@@ -11,8 +11,8 @@ import modalTop from "../../assets/modalTop.svg";
 import Countdown from "react-countdown";
 import { ObjectId } from "mongoose";
 import { NextRouter, useRouter } from "next/router";
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 type challengeDataType = {
   id: number;
@@ -87,8 +87,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       _id: "6484ce13af99923801c9db1e",
       Title: "Daily Trophy Grind",
       Duration: "Daily",
-      Image:
-        "https://gemaverse.s3.ap-south-1.amazonaws.com/dynamics_assets/br.png",
+      Image: "https://gemaverse-assets.s3.ap-south-1.amazonaws.com/br.png",
       Description: "Get The Most Trophy by Playing BR",
       Type: "Game",
       Game: "Brawl Stars",
@@ -186,9 +185,9 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       }
     } catch (error) {
       console.error("Error fetching User Valorant Data", error);
-        toast.error("Invalid. Please try again.");
-        setAuthModel(true);
-        setAuthVerifyModel(false);
+      toast.error("Invalid. Please try again.");
+      setAuthModel(true);
+      setAuthVerifyModel(false);
     }
   };
 
@@ -199,17 +198,17 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       );
       const data = await response.json();
       if (response.ok && data) {
-      setMobileGameUserData(data);
-      setAuthModel(false);
-      setAuthVerifyModel(true);
-      }else {
-        throw new Error('No data received');
-    }
+        setMobileGameUserData(data);
+        setAuthModel(false);
+        setAuthVerifyModel(true);
+      } else {
+        throw new Error("No data received");
+      }
     } catch (error) {
       console.error("Error fetching User COC Data", error);
-        toast.error("Invalid Clash of Clans data. Please try again.");
-        setAuthModel(true);
-        setAuthVerifyModel(false);
+      toast.error("Invalid Clash of Clans data. Please try again.");
+      setAuthModel(true);
+      setAuthVerifyModel(false);
     }
   };
 
@@ -220,17 +219,17 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       );
       const data = await response.json();
       if (response.ok && data) {
-      setMobileGameUserData(data);
-      setAuthModel(false);
-      setAuthVerifyModel(true);
-    }else {
-      throw new Error('No data received');
-  }
+        setMobileGameUserData(data);
+        setAuthModel(false);
+        setAuthVerifyModel(true);
+      } else {
+        throw new Error("No data received");
+      }
     } catch (error) {
       console.error("Error fetching User Clash Royal Data", error);
-        toast.error("Invalid Clash Royal data. Please try again.");
-        setAuthModel(true);
-        setAuthVerifyModel(false);
+      toast.error("Invalid Clash Royal data. Please try again.");
+      setAuthModel(true);
+      setAuthVerifyModel(false);
     }
   };
 
@@ -241,17 +240,17 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       );
       const data = await response.json();
       if (response.ok && data) {
-      setMobileGameUserData(data);
-      setAuthModel(false);
-      setAuthVerifyModel(true);
-      }else {
-        throw new Error('No data received');
-    }
+        setMobileGameUserData(data);
+        setAuthModel(false);
+        setAuthVerifyModel(true);
+      } else {
+        throw new Error("No data received");
+      }
     } catch (error) {
       console.error("Error fetching User Brawl Stars Data", error);
-        toast.error("Invalid Brawl Stars data. Please try again.");
-        setAuthModel(true);
-        setAuthVerifyModel(false);
+      toast.error("Invalid Brawl Stars data. Please try again.");
+      setAuthModel(true);
+      setAuthVerifyModel(false);
     }
   };
 
@@ -410,36 +409,46 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       setAuthModel(true);
       setAuthVerifyModel(false);
       return;
-  } else if (!Mid.trim() && game !== "Valorant") {
+    } else if (!Mid.trim() && game !== "Valorant") {
       toast.error(`Account ID must be filled out for ${game}`);
       setAuthModel(true);
       setAuthVerifyModel(false);
       return;
-  }
+    }
 
-  switch (game) {
+    switch (game) {
       case "Valorant":
-          fetchUserValorantData();
-          break;
+        fetchUserValorantData();
+        break;
       case "Clash of Clans":
-          fetchCOCUserData();
-          break;
+        fetchCOCUserData();
+        break;
       case "Clash Royal":
-          fetchCRUserData();
-          break;
+        fetchCRUserData();
+        break;
       case "Brawl Stars":
-          fetchBSUserData();
-          break;
+        fetchBSUserData();
+        break;
       default:
-          toast.error("Invalid game selection");
-          setAuthModel(true);
-          setAuthVerifyModel(false);
-  }
+        toast.error("Invalid game selection");
+        setAuthModel(true);
+        setAuthVerifyModel(false);
+    }
   };
 
   return (
     <div className="">
-  <ToastContainer position="top-right" autoClose={5000} hideProgressBar={false} newestOnTop={false} closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover />
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
       <div className="w92percent">
         <div className="flex justify-end">
           <p className="activePlayersMonthly">
@@ -521,9 +530,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
               {item.ending_date ? <br /> : <p className="mt-3"></p>}
               <div className="flex justify-around">
                 <div className="flex flex-col gap-3">
-                  <p className=" uppercase text-white text-lg">
-                    {item.Title}
-                  </p>
+                  <p className=" uppercase text-white text-lg">{item.Title}</p>
                   <p className="text-white uppercase text-xs">
                     community challenge
                   </p>
