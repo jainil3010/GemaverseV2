@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { HiPencil } from "react-icons/hi";
 import flag from "../../assets/flagSettings.png";
 import Image from "next/image";
@@ -16,6 +16,10 @@ const SettingsIndex = () => {
   const [userData, setUserData] = useState<any>();
   const [userName, setUserName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
+  const [isEditingUserName, setIsEditingUserName] = useState(false);
+  const userNameInputRef = useRef<HTMLInputElement>(null);
+  const phoneNumberInputRef = useRef<HTMLInputElement>(null);
+  const [isEditingPhoneNumber, setIsEditingPhoneNumber] = useState(false);
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -55,6 +59,19 @@ const SettingsIndex = () => {
       console.error("Error fetching users data:", error);
     }
   };
+  const handleEditUserNameClick = () => {
+    setIsEditingUserName(true);
+    setTimeout(() => {
+      userNameInputRef.current?.focus();
+    }, 0);
+  };
+
+  const handleEditPhoneNumberClick = () => {
+    setIsEditingPhoneNumber(true);
+    setTimeout(() => {
+      phoneNumberInputRef.current?.focus();
+    }, 0);
+  };
 
   return (
     <div className="text-white relative left-2">
@@ -68,16 +85,22 @@ const SettingsIndex = () => {
           <div className="flex flex-col gap-4">
             <div className="flex justify-between w-[60%]">
               <p className=" uppercase text-lg tracking-[0.17em]">USERNAME</p>
-              <HiPencil className="text-2xl text-white" />
+              <HiPencil
+                className="text-2xl text-white cursor-pointer"
+                onClick={handleEditUserNameClick}
+              />
             </div>
-            <input
-              type="text"
-              className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
-              value={userData?.name}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                e.target.value
-              }
-            />
+            {isEditingUserName ? (
+              <input
+                type="text"
+                ref={userNameInputRef}
+                className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E] border-b-2 pb-2"
+                value={userName}
+                onChange={(e) => setUserName(e.target.value)}
+              />
+            ) : (
+              <p className="md:w-[60%] w-[85%] pb-2 border-b-2">{userName}</p>
+            )}
           </div>
           <br />
           <div className="flex flex-col gap-4">
@@ -100,18 +123,28 @@ const SettingsIndex = () => {
           <div className="flex flex-col gap-4">
             <div className="flex justify-between w-[60%]">
               <p className=" uppercase text-lg tracking-[0.17em]">Phone no</p>
-              <HiPencil className="text-2xl text-white" />
+              <HiPencil
+                className="text-2xl text-white cursor-pointer"
+                onClick={handleEditPhoneNumberClick}
+              />
             </div>
-            <input
-              type="tel"
-              name="telphone"
-              pattern="[0-9]{3} [0-9]{3} [0-9]{4}"
-              maxLength={12}
-              className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
-              value={userData?.phone}
-              onChange={(e: any) => setPhoneNumber(e.target.value)}
-              placeholder="+91 8989898989"
-            />
+            {isEditingPhoneNumber ? (
+              <input
+                type="tel"
+                ref={phoneNumberInputRef}
+                name="telphone"
+                pattern="[0-9]{3} [0-9]{3} [0-9]{4}"
+                maxLength={13}
+                className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E] border-b-2 pb-2"
+                value={phoneNumber}
+                onChange={(e) => setPhoneNumber(e.target.value)}
+                placeholder="+91 8989898989"
+              />
+            ) : (
+              <p className="md:w-[60%] w-[85%] pb-2 border-b-2">
+                {phoneNumber}
+              </p>
+            )}
           </div>
           <br />
           <br />
