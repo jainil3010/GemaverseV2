@@ -189,16 +189,9 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
   const handleOngoingClick = (id: String) => {};
   const newTag = (Tag: string): string => Tag.replace("#", "");
 
-  const valorantAuth = () => {
-    if (!userName.trim() || !Tag.trim()) {
-      toast.error("Username and Tag must be filled out.", {
-          position: "top-right"
-      });
-      return;
+  function handleLogIn() {
+    window.location.href = `${API_BASE_URL}/auth/riot`;
   }
-    setTag(newTag(Tag));
-    fetchUserValorantData();
-  };
 
   return (
     <div className="">
@@ -364,58 +357,23 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
               <div className="flex justify-center">
                 <div>
                   <p className="text-[#EBEBEB] montestratFont text-center uppercase text-lg md:text-2xl whitespace-nowrap tracking-[0.065em]">
-                    AUTHENTICATE WITH RIOT ID
+                    AUTHENTICATE WITH RIOT
                   </p>
                   <div className="flex justify-center">
                     <p className="purpleDividerModal"></p>
                   </div>
                   <br />
                   <br />
-                  <div className=" text-white w-[82%] mx-auto">
-                    <div className="flex justify-between w-[60%]">
-                      <p className=" uppercase text-lg tracking-[0.17em]">
-                        USERNAME
-                      </p>
-                    </div>
-                    <input
-                      type="text"
-                      className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
-                      placeholder="GEMAVERSE"
-                      value={userName}
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        setUserName(e.target.value)
-                      }
-                    />
-                    <br />
-                    <br />
-                    <div className="flex justify-between w-[60%]">
-                      <p className=" uppercase text-lg tracking-[0.17em]">
-                        TAG
-                      </p>
-                    </div>
-                    <input
-                      type="text"
-                      className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
-                      placeholder="#GAME"
-                      value={Tag}
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        setTag(e.target.value)
-                      }
-                    />
-                  </div>
-
-                  <br />
-                  <br />
+                    
                   <div className="flex justify-center">
                   <button
-                        onClick={valorantAuth}
+                        onClick={handleLogIn}
                         className="dashBoardHeroBtn text-white h-10"
                         disabled={isLoading}
                     >
                         AUTHENTICATE
                     </button>
                   </div>
-                  <br />
                 </div>
               </div>
             </ModalBody>
