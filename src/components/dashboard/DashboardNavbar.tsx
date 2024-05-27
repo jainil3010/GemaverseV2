@@ -50,79 +50,88 @@ const DashboardNavbar = () => {
   return (
     <div>
       <div className="w-full">
-        <div className="flex justify-end">
-          <div className="flex items-center w-56 h-12 overflow-hidden justify-center userProfileHold">
-            <div className="flex">
-              <p className="userProfileLine w-1"></p>
-              <p className="userProfileLine w-1"></p>
-            </div>
-            <Link href={"/dashboard/Profile"}>
-              <div className="flex items-center gap-4">
-                <div className="flex flex-col">
-                  {user && (
-                    <>
-                      <p className="uppercase font-semibold text-white text-sm">
-                        {username}
-                      </p>
-                      <div className="flex items-center justify-end space-x-2">
-                        <Image src={coins} alt="" className="w-4 h-4" />
-                        <p className="text-xs text-white uppercase">
-                          {user.tokens}
+        <div className="flex justify-between items-center w-full">
+          <div className="flex justify-center w-full pl-28">
+          <button
+                                className="dashBoardRedBtn text-red-500 uppercase "
+                                onClick={handleLogIn}
+                              >
+                              Connect with Roit</button>
+          </div>
+          <div className="flex justify-end">
+            <div className="flex items-center w-56 h-12 overflow-hidden justify-center userProfileHold">
+              <div className="flex">
+                <p className="userProfileLine w-1"></p>
+                <p className="userProfileLine w-1"></p>
+              </div>
+              <Link href={"/dashboard/Profile"}>
+                <div className="flex items-center gap-4">
+                  <div className="flex flex-col">
+                    {user && (
+                      <>
+                        <p className="uppercase font-semibold text-white text-sm">
+                          {username}
                         </p>
+                        <div className="flex items-center justify-end space-x-2">
+                          <Image src={coins} alt="" className="w-4 h-4" />
+                          <p className="text-xs text-white uppercase">
+                            {user.tokens}
+                          </p>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                  {user?.premium ? (
+                    <div className="wrapper-animation">
+                      <div className="border-animation"></div>
+                      <div className="main-element-animation">
+                        {user?.image ? (
+                          <Image
+                            src={user.image}
+                            height={33}
+                            width={33}
+                            className="profile-image"
+                            alt="User Profile"
+                          />
+                        ) : (
+                          <Image
+                            src={UserProfile}
+                            height={33}
+                            width={33}
+                            className="profile-image"
+                            alt="Default Profile"
+                          />
+                        )}
                       </div>
-                    </>
-                  )}
-                </div>
-                {user?.premium ? (
-                  <div className="wrapper-animation">
-                    <div className="border-animation"></div>
-                    <div className="main-element-animation">
+                    </div>
+                  ) : (
+                    <div>
                       {user?.image ? (
                         <Image
                           src={user.image}
-                          height={33}
-                          width={33}
-                          className="profile-image"
-                          alt="User Profile"
+                          height={100}
+                          width={100}
+                          className="w-10 h-10 rounded-full object-cover"
+                          alt=""
                         />
                       ) : (
                         <Image
                           src={UserProfile}
-                          height={33}
-                          width={33}
-                          className="profile-image"
-                          alt="Default Profile"
+                          height={100}
+                          width={100}
+                          className="w-10 h-10 rounded-full object-cover"
+                          alt=""
                         />
                       )}
                     </div>
-                  </div>
-                ) : (
-                  <div>
-                    {user?.image ? (
-                      <Image
-                        src={user.image}
-                        height={100}
-                        width={100}
-                        className="w-10 h-10 rounded-full object-cover"
-                        alt=""
-                      />
-                    ) : (
-                      <Image
-                        src={UserProfile}
-                        height={100}
-                        width={100}
-                        className="w-10 h-10 rounded-full object-cover"
-                        alt=""
-                      />
-                    )}
-                  </div>
-                )}
-              </div>
-            </Link>
+                  )}
+                </div>
+              </Link>
+            </div>
           </div>
         </div>
 
-        <div className="flex justify-end">
+        {/* <div className="flex justify-end">
           <div className="flex items-center gap-12 w-48 mt-4 justify-center">
             <Tooltip hasArrow placement={"bottom"} label="Login with Discord">
               <Image src={discord} alt="" className=" cursor-pointer" />
@@ -137,7 +146,7 @@ const DashboardNavbar = () => {
               />
             </Tooltip>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );

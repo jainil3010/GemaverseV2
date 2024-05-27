@@ -14,6 +14,11 @@ import { NextRouter, useRouter } from "next/router";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+function handleLogIn() {
+  window.location.href = `${API_BASE_URL}/auth/riot`;
+}
+
 type challengeDataType = {
   id: number;
   title: string;
@@ -715,88 +720,80 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
             <ModalBody>
               <div className="flex justify-center">
                 <div>
-                  <p className="text-[#EBEBEB] montestratFont text-center uppercase text-lg md:text-2xl whitespace-nowrap tracking-[0.065em]">
-                    AUTHENTICATE your Game ID
-                  </p>
-                  <div className="flex justify-center">
-                    <p className="purpleDividerModal"></p>
-                  </div>
-                  <br />
-                  <br />
-                  {Game === "Valorant" ? (
-                    <div className=" text-white w-[82%] mx-auto">
-                      <div className="flex justify-between w-[60%]">
-                        <p className=" uppercase text-lg tracking-[0.17em]">
-                          USERNAME
-                        </p>
+                  {Game !== "Valorant" ? (
+                    <div>
+                      <p className="text-[#EBEBEB] montestratFont text-center uppercase text-lg md:text-2xl whitespace-nowrap tracking-[0.065em]">
+                        AUTHENTICATE your Game ID
+                      </p>
+                      <div className="flex justify-center">
+                        <p className="purpleDividerModal"></p>
                       </div>
-                      <input
-                        type="text"
-                        className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
-                        placeholder="GEMAVERSE"
-                        value={userName}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                          setUserName(e.target.value)
-                        }
-                      />
+
                       <br />
                       <br />
-                      <div className="flex justify-between w-[60%]">
-                        <p className=" uppercase text-lg tracking-[0.17em]">
-                          TAG
+                      <div className=" text-white w-[82%] mx-auto">
+                        <p>
+                          <p className="uppercase">
+                            Enter your {Game} account id{" "}
+                          </p>
+                          <br />
+                          1) Login to {Game} on your phone
+                          <br />
+                          <br />
+                          2) From the main menu, click on your player tag
+                          <br />
+                          <br />
+                          3) Under your player icon, you should see your account
+                          id, it starts with a #<br />
+                          <br />
+                          4) Enter the ID below
                         </p>
+                        <br />
+                        <input
+                          type="text"
+                          className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
+                          placeholder="#GEMA1VERSE2"
+                          value={Mid}
+                          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                            setMid(e.target.value)
+                          }
+                        />
                       </div>
-                      <input
-                        type="text"
-                        className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
-                        placeholder="#GAME"
-                        value={Tag}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                          setTag(e.target.value)
-                        }
-                      />
+                      <br />
+                      <br />
+                      <div className="flex justify-center">
+                        <button
+                          onClick={() => valorantAuth(Game)}
+                          className="dashBoardHeroBtn text-white h-10"
+                        >
+                          AUTHENTICATE
+                        </button>
+                      </div>
                     </div>
                   ) : (
-                    <div className=" text-white w-[82%] mx-auto">
-                      <p>
-                        <p className="uppercase">
-                          Enter your {Game} account id{" "}
+                    <div className="flex justify-center">
+                      <div>
+                        <p className="text-[#EBEBEB] montestratFont text-center uppercase text-lg md:text-2xl whitespace-nowrap tracking-[0.065em]">
+                          AUTHENTICATE WITH RIOT
                         </p>
-                        <br />
-                        1) Login to {Game} on your phone
-                        <br />
-                        <br />
-                        2) From the main menu, click on your player tag
+                        <div className="flex justify-center">
+                          <p className="purpleDividerModal"></p>
+                        </div>
                         <br />
                         <br />
-                        3) Under your player icon, you should see your account
-                        id, it starts with a #<br />
-                        <br />
-                        4) Enter the ID below
-                      </p>
-                      <br />
-                      <input
-                        type="text"
-                        className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
-                        placeholder="#GEMA1VERSE2"
-                        value={Mid}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                          setMid(e.target.value)
-                        }
-                      />
+
+                        <div className="flex justify-center">
+                          <button
+                            onClick={handleLogIn}
+                            className="dashBoardHeroBtn text-white h-10"
+                          >
+                            AUTHENTICATE
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   )}
 
-                  <br />
-                  <br />
-                  <div className="flex justify-center">
-                    <button
-                      onClick={() => valorantAuth(Game)}
-                      className="dashBoardHeroBtn text-white h-10"
-                    >
-                      AUTHENTICATE
-                    </button>
-                  </div>
                   <br />
                 </div>
               </div>
