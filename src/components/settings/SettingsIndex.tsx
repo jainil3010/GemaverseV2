@@ -149,10 +149,9 @@ const SettingsIndex = () => {
           <br />
           <div className="flex justify-center  md:gap-16 gap-4 w-full items-center">
             <button className="blueButton w-36" onClick={() => handleSave()}>
-              Save{" "}
+              Save
             </button>
           </div>
-          <br />
           {/* <p className='text-xl text-gray-400 mb-3 tracking-[0.17em] uppercase font-bold'>Subscription</p>
                     <div className='settingsHorizontalDivider mb-8'></div>
                     <div className="settingsSubscriptionBoxHold relative -left-[0.2rem] md:-left-0">
@@ -166,7 +165,6 @@ const SettingsIndex = () => {
                             <button className='blueButton w-36'>View </button>
                         </div>
                     </div> */}
-          <br />
         </div>
         <div className="flex flex-col lg:w-[45%] w-full">
           <p className=" uppercase text-xl mb-2 text-gray-400 tracking-[0.17em] font-bold">

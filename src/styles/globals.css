@@ -179,29 +179,33 @@ body {
   color: #fff;
 }
 .dashBoardRedBtn {
-  --border-color: linear-gradient(319deg, #ffcb43 10%, #ff6425 37%, #ff0016 50%);
+  --border-color: linear-gradient(
+    319deg,
+    #ffcb43 10%,
+    #ff6425 37%,
+    #ff0016 50%
+  );
   --border-width: 0.125em;
   --curve-size: 0.5em;
   --blur: 30px;
   --bg: #080312;
   --color: #afffff;
-  /* use position: relative; so that BG is only for .btn */
   position: relative;
   isolation: isolate;
-  display: inline-grid;
-  place-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.5em 1.5em;
   font-size: 17px;
   border: 0;
-  /* text-transform: uppercase; */
   box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.6);
   clip-path: polygon(
-    /* Top-left */ 0% var(--curve-size),
+    0% var(--curve-size),
     var(--curve-size) 0,
-    /* top-right */ 100% 0,
+    100% 0,
     100% calc(100% - var(--curve-size)),
-    /* bottom-right 1 */ calc(100% - var(--curve-size)) 100%,
-    /* bottom-right 2 */ 0 100%
+    calc(100% - var(--curve-size)) 100%,
+    0 100%
   );
   transition: color 250ms;
 }

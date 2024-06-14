@@ -13,6 +13,7 @@ import { ObjectId } from "mongoose";
 import { NextRouter, useRouter } from "next/router";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import riotId from "../../assets/riotDashboardLogin.svg";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 function handleLogIn() {
@@ -169,32 +170,6 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       }
     }
   }, [userdata]);
-
-  const fetchUserValorantData = async () => {
-    try {
-      const response = await fetch(
-        `https://api.henrikdev.xyz/valorant/v1/account/${encodeURIComponent(
-          userName
-        )}/${encodeURIComponent(Tag)}`
-      );
-      const data = await response.json();
-      if (response.ok && data.status === 200 && data.data) {
-        setValorantUserData(data.data);
-        setAuthModel(false);
-        setAuthVerifyModel(true);
-      } else {
-        console.log("Error");
-        toast.error("Invalid. Please check your credentials.");
-        setAuthModel(true);
-        setAuthVerifyModel(false);
-      }
-    } catch (error) {
-      console.error("Error fetching User Valorant Data", error);
-      toast.error("Invalid. Please try again.");
-      setAuthModel(true);
-      setAuthVerifyModel(false);
-    }
-  };
 
   const fetchCOCUserData = async () => {
     try {
@@ -422,9 +397,6 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
     }
 
     switch (game) {
-      case "Valorant":
-        fetchUserValorantData();
-        break;
       case "Clash of Clans":
         fetchCOCUserData();
         break;
@@ -734,7 +706,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
                       <div className=" text-white w-[82%] mx-auto">
                         <p>
                           <p className="uppercase">
-                            Enter your {Game} account id{" "}
+                            Enter your {Game} account id
                           </p>
                           <br />
                           1) Login to {Game} on your phone
@@ -777,17 +749,34 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
                           AUTHENTICATE WITH RIOT
                         </p>
                         <div className="flex justify-center">
-                          <p className="purpleDividerModal"></p>
+                          <p className="purpleDividerModal "></p>
                         </div>
-                        <br />
+                        <div>
+                          <p className="text-[#EBEBEB] flex justify-center text-center mt-4 pl-2 pr-2">
+                            Connect your Valorant account to participate in
+                            exclusive challenges and events! By linking your
+                            Riot account, you&apos;ll gain access to
+                            personalized competitions and can start climbing the
+                            leaderboards. Click &apos;Authenticate with
+                            Riot&apos; to begin.
+                          </p>
+                        </div>
                         <br />
 
                         <div className="flex justify-center">
                           <button
                             onClick={handleLogIn}
-                            className="dashBoardHeroBtn text-white h-10"
+                            className="dashBoardRedBtn text-white h-10"
                           >
-                            AUTHENTICATE
+                            AUTHENTICATE WITH RIOT
+                            <span aria-hidden="true" className="ml-2">
+                              <Image
+                                onClick={handleLogIn}
+                                src={riotId}
+                                alt=""
+                                className="cursor-pointer w-6"
+                              />
+                            </span>
                           </button>
                         </div>
                       </div>
@@ -895,7 +884,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
                 <div className="flex justify-center">
                   <div>
                     <p className="text-[#EBEBEB] montestratFont text-center uppercase text-lg md:text-2xl tracking-[0.065em]">
-                      VERIFY YOUR VALORANT ACCOUNT
+                      VERIFY YOUR {Game} ACCOUNT
                     </p>
                     <div className="flex justify-center">
                       <p className="purpleDividerModal"></p>
