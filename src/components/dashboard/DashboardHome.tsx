@@ -97,7 +97,7 @@ const DashboardHome: React.FC = () => {
 
   const newTag = (Tag: string): string => Tag.replace("#", "");
 
-  const valorantAuth = () => {
+  const handleLogIn = () => {
     setTag(newTag(Tag));
     fetchUserValorantData();
   };
@@ -298,7 +298,7 @@ const DashboardHome: React.FC = () => {
                   <br />
                   <div className="flex justify-center">
                     <button
-                      onClick={valorantAuth}
+                      onClick={handleLogIn}
                       className="dashBoardHeroBtn text-white h-10"
                     >
                       AUTHENTICATE
