@@ -33,6 +33,7 @@ const DashboardNavbar = () => {
           const data = await response.json();
           setUser(data);
           setUserName(data?.name ? truncateName(data?.name, 12) : "");
+          console.log(data.valorant_connect);
         } else {
           console.error("Error fetching users data:", response.status);
         }
@@ -49,51 +50,56 @@ const DashboardNavbar = () => {
 
   return (
     <div>
-      <div className="relative isolate flex items-center gap-x-6 overflow-hidden bg-black px-6 py-2.5 sm:px-3.5 sm:before:flex-1">
-        <div
-          className="absolute left-[max(-7rem,calc(50%-52rem))] top-1/2 -z-10 -translate-y-1/2 transform-gpu blur-2xl"
-          aria-hidden="true"
-        ></div>
-        <div
-          className="absolute left-[max(45rem,calc(50%+8rem))] top-1/2 -z-10 -translate-y-1/2 transform-gpu blur-2xl"
-          aria-hidden="true"
-        ></div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p className="text-lg leading-6 text-white">
-            <strong className="font-semibold">Connect Riot</strong>
-            <svg
-              viewBox="0 0 2 2"
-              className="mx-2 inline h-0.5 w-0.5 fill-current"
-              aria-hidden="true"
+      {user?.valorant_connect ? (
+        <></>
+      ) : (
+        <div className="relative isolate flex items-center gap-x-6 overflow-hidden bg-black px-6 py-2.5 sm:px-3.5 sm:before:flex-1">
+          <div
+            className="absolute left-[max(-7rem,calc(50%-52rem))] top-1/2 -z-10 -translate-y-1/2 transform-gpu blur-2xl"
+            aria-hidden="true"
+          ></div>
+          <div
+            className="absolute left-[max(45rem,calc(50%+8rem))] top-1/2 -z-10 -translate-y-1/2 transform-gpu blur-2xl"
+            aria-hidden="true"
+          ></div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p className="text-lg leading-6 text-white">
+              <strong className="font-semibold">Connect Riot</strong>
+              <svg
+                viewBox="0 0 2 2"
+                className="mx-2 inline h-0.5 w-0.5 fill-current"
+                aria-hidden="true"
+              >
+                <circle cx={1} cy={1} r={1} />
+              </svg>
+              Connect your valorant account with us.
+            </p>
+            <button
+              onClick={handleLogIn}
+              className="dashBoardRedBtn flex items-center justify-center text-white uppercase"
             >
-              <circle cx={1} cy={1} r={1} />
-            </svg>
-            Connect your valorant account with us.
-          </p>
-          <button
-            onClick={handleLogIn}
-            className="dashBoardRedBtn flex items-center justify-center text-white uppercase"
-          >
-            Authenticate with Riot
-            <span aria-hidden="true" className="ml-2">
-              <Image
-                onClick={handleLogIn}
-                src={riotId}
-                alt=""
-                className="cursor-pointer w-6"
-              />
-            </span>
-          </button>
+              Authenticate with Riot
+              <span aria-hidden="true" className="ml-2">
+                <Image
+                  onClick={handleLogIn}
+                  src={riotId}
+                  alt="Riot Logo"
+                  className="cursor-pointer w-6"
+                />
+              </span>
+            </button>
+          </div>
+          <div className="flex flex-1 justify-end">
+            <button
+              type="button"
+              className="-m-3 p-3 focus-visible:outline-offset-[-4px]"
+            >
+              <span className="sr-only">Dismiss</span>
+            </button>
+          </div>
         </div>
-        <div className="flex flex-1 justify-end">
-          <button
-            type="button"
-            className="-m-3 p-3 focus-visible:outline-offset-[-4px]"
-          >
-            <span className="sr-only">Dismiss</span>
-          </button>
-        </div>
-      </div>
+      )}
+
       <div className="w-full">
         <div className="flex justify-end">
           <div className="flex items-center w-56 h-12 overflow-hidden justify-center userProfileHold">
