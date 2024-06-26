@@ -519,7 +519,7 @@ const ProfileIndex = () => {
                           <p className="text-sm md:text-base">#{++index} </p>
                           <div className="flex items-center font-light text-gray-500 text-sm md:text-base">
                             <span>
-                              {item.matchData.metadata.game_start_patched}
+                              {item.matchData.matchInfo.gameStartMillis}
                             </span>
                           </div>
                         </div>
