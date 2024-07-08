@@ -20,7 +20,7 @@ const Megaprize = () => {
         </div>
       </div>
 
-      <div className="w-full relative top-4 bgOverlay -left-14 md:top-0 md:-left-0 ">
+      <div className="w-full relative top-4 bgOverlay -left-[2.5rem] md:top-0 md:-left-0 ">
         <div className="mb-8 md:mb-1">
           <DashboardNavbar />
         </div>
