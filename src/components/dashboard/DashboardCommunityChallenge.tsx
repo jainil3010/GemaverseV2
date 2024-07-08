@@ -9,7 +9,6 @@ import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import modalTop from "../../assets/modalTop.svg";
 import Countdown from "react-countdown";
-import { ObjectId } from "mongoose";
 import { NextRouter, useRouter } from "next/router";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -42,7 +41,7 @@ interface UserData {
   clash_of_royal_connect: boolean;
   brawl_stars_connect: boolean;
   ChallengeActivate: string;
-  ChallengeOngoing: ObjectId;
+  ChallengeOngoing: Object;
 }
 
 interface DashboardDailyChallengeProps {

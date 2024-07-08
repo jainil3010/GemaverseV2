@@ -4,7 +4,7 @@ import { BiFilter } from "react-icons/bi";
 import marketPlace1 from "../../assets/steam.png";
 import greenTRI2 from "../../assets/greenTRI2.svg";
 import purpleTRI2 from "../../assets/purpleTRI2.svg";
-import { useSession } from "next-auth/react";
+
 import {
   Modal,
   ModalOverlay,

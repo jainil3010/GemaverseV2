@@ -9,17 +9,10 @@ import HomeFooter from "@/components/homePage/HomeFooter";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import mixpanel from "mixpanel-browser";
 import { logEvent } from "firebase/analytics";
 import { analytics } from "../utils/firebase";
 
 export default function Home() {
-  mixpanel.init("037e447a24122ec727741a448f0a24a6", {
-    debug: true,
-    track_pageview: true,
-    persistence: "localStorage",
-  });
-
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
       logEvent(analytics, "page_view", { page_title: "Landing Page" });
@@ -32,10 +25,6 @@ export default function Home() {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
   useEffect(() => {
-    mixpanel.track("landing Page", {
-      "landing Page": "View",
-    });
-
     fetch(`${API_BASE_URL}/auth/get-user`, {
       method: "GET",
       credentials: "include",
@@ -47,7 +36,6 @@ export default function Home() {
         throw new Error("Not authenticated");
       })
       .then((data) => {
-        mixpanel.identify(data);
         setUser(data);
         setLoading(false);
       })
