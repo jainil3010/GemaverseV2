@@ -4,12 +4,17 @@ import Script from "next/script";
 const scriptContent = `
   function isInWebView() {
     var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+    console.log(userAgent,userAgent.indexOf)
     return (userAgent.indexOf('Instagram') > -1 || userAgent.indexOf('FBAN') > -1 || userAgent.indexOf('FBAV') > -1);
   }
 
   if (isInWebView()) {
     document.body.innerHTML = '<div style="padding: 20px; text-align: center;">Please open this link in your browser for authentication: <a href="https://YOUR_URL" target="_blank" style="color: blue;">Open in Browser</a></div>';
   }
+    else{
+        console.log("userAgent",userAgent)
+
+    }
 `;
 
 export default function Document() {

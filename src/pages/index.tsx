@@ -43,7 +43,7 @@ export default function Home() {
         setLoading(false);
         console.error("Error fetching user data:", error);
       });
-  }, []);
+  }, [API_BASE_URL]);
 
   if (loading) {
     return <div>Loading...</div>;

@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import discord from "../../assets/discorLoginDashboard.svg";
 import riotId from "../../assets/riotDashboardLogin.svg";
-import { Tooltip } from "@chakra-ui/react";
 import coins from "../../assets/solochallengeCoin.svg";
 import Link from "next/link";
 import UserProfile from "../../assets/megaPrizeUserIon.png";
