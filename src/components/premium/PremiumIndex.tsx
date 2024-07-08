@@ -1,14 +1,99 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import tick from "../../assets//premiumTick.svg";
 import wrong from "../../assets/premiumWrong.svg";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import Image from "next/image";
 import { analytics } from "@/utils/firebase";
 import { logEvent } from "firebase/analytics";
+import { useSelector } from "react-redux";
+import { AppState } from "@/utils/store";
+
 const PremiumIndex = () => {
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+  const userId = useSelector((state: AppState) => state.auth.userId);
+  const [userData, setUserData] = useState<any>();
+
+  useEffect(() => {
+    const loadRazorpay = () => {
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.async = true;
+      document.body.appendChild(script);
+    };
+
+    const fetchUserData = async () => {
+      try {
+        const response = await fetch(
+          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
+        );
+        if (response.ok) {
+          const data = await response.json();
+          setUserData(data);
+        } else {
+          console.error("Error fetching users data:", response.status);
+        }
+      } catch (error) {
+        console.error("Error fetching users data:", error);
+      }
+    };
+    fetchUserData();
+    loadRazorpay();
+  }, []);
+
   const handlePayment = async () => {
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
       logEvent(analytics, "select_item", { page_title: "Premium click" });
+    }
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/payment/subscription?uid=${userId}`,
+        { method: "PUT" }
+      );
+      const data = await response.json();
+      if (data.success) {
+        const options = {
+          key_id:
+            process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ??
+            "rzp_test_dCU1F7CWik7KpJ",
+          key:
+            process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ??
+            "rzp_test_dCU1F7CWik7KpJ",
+          subscription_id: data.subscription.id,
+          name: "Gemaverse",
+          description:
+            "Unlock the full potential of Gamaverse with our exclusive subscription plan. Designed to help gamers cultivate healthier habits, this plan provides access to premium challenges.",
+          // image: "https://your-logo-url.com",
+          handler: async function (response: any) {
+            const verifyResponse = await fetch(
+              `${API_BASE_URL}/payment/verify-payment?uid=${userId}`,
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify(response),
+              }
+            );
+
+            const verification = await verifyResponse.json();
+
+            if (verification.status === "success") {
+              console.log(verification);
+              alert("Payment verified successfully");
+            } else {
+              alert("Payment verification failed");
+            }
+          },
+        };
+
+        const rzp = new window.Razorpay(options);
+
+        rzp.open();
+      } else {
+        console.log("Error");
+      }
+    } catch (error) {
+      console.log(error, "Error in payment");
     }
   };
 
@@ -152,12 +237,18 @@ const PremiumIndex = () => {
 
               <br />
               <div>
-                <button
-                  className="text-white dashBoardHeroBtn h-11 whitespace-nowrap w-48"
-                  onClick={() => handlePayment()}
-                >
-                  Pay 199 INR/Month
-                </button>
+                {!userData?.premium ? (
+                  <button
+                    className="text-white dashBoardHeroBtn h-11 whitespace-nowrap w-48"
+                    onClick={() => handlePayment()}
+                  >
+                    Pay 199 INR/Month
+                  </button>
+                ) : (
+                  <button className="text-white dashBoardHeroBtn h-11 whitespace-nowrap w-48">
+                    Current Plan
+                  </button>
+                )}
               </div>
 
               <br />

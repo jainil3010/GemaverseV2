@@ -34,6 +34,7 @@ const ProfileIndex = () => {
           const data = await response.json();
           setUserData(data);
           setTokenTotal(data.totalTokens - data.tokens);
+          setIsPremium(data.premium);
         } else {
           console.error("Error fetching users data:", response.status);
         }

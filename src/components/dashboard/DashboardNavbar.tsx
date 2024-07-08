@@ -173,22 +173,13 @@ const DashboardNavbar = () => {
           </div>
         </div>
 
-        {/* <div className="flex justify-end">
+        <div className="flex justify-end">
           <div className="flex items-center gap-12 w-48 mt-4 justify-center">
-            <Tooltip hasArrow placement={"bottom"} label="Login with Discord">
-              <Image src={discord} alt="" className=" cursor-pointer" />
-            </Tooltip>
-
-            <Tooltip hasArrow placement={"bottom"} label="Login with Riot">
-              <Image
-                onClick={handleLogIn}
-                src={riotId}
-                alt=""
-                className=" cursor-pointer w-6"
-              />
-            </Tooltip>
+            <Link href="https://discord.gg/Jzed6pEmYz" target="_blank">
+              <Image src={discord} alt="Discord" className=" cursor-pointer" />
+            </Link>
           </div>
-        </div> */}
+        </div>
       </div>
     </div>
   );
