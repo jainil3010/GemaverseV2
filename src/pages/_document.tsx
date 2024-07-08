@@ -1,29 +1,20 @@
 import { Html, Head, Main, NextScript } from "next/document";
 
 export default function Document() {
+  const scriptContent = `
+    function isInWebView() {
+      var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+      return (userAgent.indexOf('Instagram') > -1 || userAgent.indexOf('FBAN') > -1 || userAgent.indexOf('FBAV') > -1);
+    }
+
+    if (isInWebView()) {
+      document.body.innerHTML = '<div style="padding: 20px; text-align: center;">Please open this link in your browser for authentication: <a href="YOUR_URL" target="_blank" style="color: blue;">Open in Browser</a></div>';
+    }
+  `;
+
   return (
     <Html lang="en">
       <Head>
-        {typeof window !== "undefined" &&
-          window.location.hostname.includes("13.233.105.179") && (
-            <>
-              {" "}
-              <script
-                async
-                src={`https://www.googletagmanager.com/gtag/js?id=G-86W7HEDWK0`}
-              ></script>
-              <script
-                dangerouslySetInnerHTML={{
-                  __html: `
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-86W7HEDWK0');
-    `,
-                }}
-              ></script>
-            </>
-          )}
         <meta
           name="viewport"
           content="minimum-scale=1, initial-scale=1, width=device-width, shrink-to-fit=no, user-scalable=no, viewport-fit=cover"
@@ -93,17 +84,27 @@ export default function Document() {
         <meta property="og:description" content="Compete in Challenge" />
         <meta property="og:site_name" content="Gemaverse" />
         <meta property="og:url" content="https://gemaverse.in" />
-       
 
-        {/* <!-- apple splash screen images --> */}
-
-        {/* <link rel='apple-touch-startup-image' href='/images/apple_splash_2048.png' sizes='2048x2732' />
-<link rel='apple-touch-startup-image' href='/images/apple_splash_1668.png' sizes='1668x2224' />
-<link rel='apple-touch-startup-image' href='/images/apple_splash_1536.png' sizes='1536x2048' />
-<link rel='apple-touch-startup-image' href='/images/apple_splash_1125.png' sizes='1125x2436' />
-<link rel='apple-touch-startup-image' href='/images/apple_splash_1242.png' sizes='1242x2208' />
-<link rel='apple-touch-startup-image' href='/images/apple_splash_750.png' sizes='750x1334' />
-<link rel='apple-touch-startup-image' href='/images/apple_splash_640.png' sizes='640x1136' /> */}
+        {typeof window !== "undefined" &&
+          window.location.hostname.includes("13.233.105.179") && (
+            <>
+              <script
+                async
+                src={`https://www.googletagmanager.com/gtag/js?id=G-86W7HEDWK0`}
+              ></script>
+              <script
+                dangerouslySetInnerHTML={{
+                  __html: `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                  gtag('config', 'G-86W7HEDWK0');
+                `,
+                }}
+              ></script>
+            </>
+          )}
+        <script dangerouslySetInnerHTML={{ __html: scriptContent }}></script>
       </Head>
       <body>
         <Main />
