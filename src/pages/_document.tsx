@@ -8,7 +8,7 @@ export default function Document() {
     }
 
     if (isInWebView()) {
-      document.body.innerHTML = '<div style="padding: 20px; text-align: center;">Please open this link in your browser for authentication: <a href="YOUR_URL" target="_blank" style="color: blue;">Open in Browser</a></div>';
+      document.body.innerHTML = '<div style="padding: 20px; text-align: center;">Please open this link in your browser for authentication: <a href="https://gemaverse.in" target="_blank" style="color: blue;">Open in Browser</a></div>';
     }
   `;
 
