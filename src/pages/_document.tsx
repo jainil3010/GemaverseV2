@@ -29,7 +29,7 @@ const scriptContent = `
     // Create a message element
     var message = document.createElement('div');
     message.style.marginBottom = '20px';
-    message.innerText = 'Please open this link in your browser.';
+    message.innerText = 'Please open this link in your browser for authentication:';
     
     // Create a button element
     var button = document.createElement('button');
@@ -43,12 +43,35 @@ const scriptContent = `
 
     // Add click event to the button to open the link in a new tab
     button.onclick = function() {
-      window.open('https://gemaverse.in', '_blank');
+      var a = document.createElement('a');
+      a.href = 'https://gemaverse.in';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.click();
     };
 
-    // Append message and button to the div
+    // Create a copy link button
+    var copyButton = document.createElement('button');
+    copyButton.innerText = 'Copy Link';
+    copyButton.style.padding = '10px 20px';
+    copyButton.style.marginTop = '10px';
+    copyButton.style.backgroundColor = '#28a745';
+    copyButton.style.color = '#fff';
+    copyButton.style.border = 'none';
+    copyButton.style.borderRadius = '5px';
+    copyButton.style.cursor = 'pointer';
+
+    // Add click event to copy the link to clipboard
+    // copyButton.onclick = function() {
+    //   navigator.clipboard.writeText('https://gemaverse.in').then(function() {
+    //     alert('Link copied to clipboard. Please paste it in your browser.');
+    //   });
+    // };
+
+    // Append message and buttons to the div
     div.appendChild(message);
     div.appendChild(button);
+    // div.appendChild(copyButton);
 
     // Append the div to the body
     document.body.appendChild(div);
