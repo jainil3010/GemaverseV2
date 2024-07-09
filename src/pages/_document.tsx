@@ -1,24 +1,40 @@
 import { Html, Head, Main, NextScript } from "next/document";
-import Script from "next/script";
 
 const scriptContent = `
   function isInWebView() {
     var userAgent = navigator.userAgent || navigator.vendor || window.opera;
-    console.log(userAgent,userAgent.indexOf)
     return (userAgent.indexOf('Instagram') > -1 || userAgent.indexOf('FBAN') > -1 || userAgent.indexOf('FBAV') > -1);
   }
 
-  if (isInWebView()) {
+   if (isInWebView()) {
     alert('Please open this link in your browser for authentication: https://gemaverse.in');
+    
+    // Ensure the body is visible
+    document.body.style.display = 'block';
+
+    // Create a div element
+    var div = document.createElement('div');
+    div.style.position = 'fixed';
+    div.style.top = '0';
+    div.style.left = '0';
+    div.style.width = '100%';
+    div.style.height = '100%';
+    div.style.backgroundColor = 'white';
+    div.style.zIndex = '10000';
+    div.style.display = 'flex';
+    div.style.justifyContent = 'center';
+    div.style.alignItems = 'center';
+    div.style.flexDirection = 'column';
+
+    // Create a message element
+    var message = document.createElement('div');
+    message.style.marginBottom = '20px';
+    message.innerText = 'Please open this link in your browser.';
     
     // Create a button element
     var button = document.createElement('button');
     button.innerText = 'Open in Browser';
     button.style.padding = '10px 20px';
-    button.style.marginTop = '20px';
-    button.style.display = 'block';
-    button.style.marginLeft = 'auto';
-    button.style.marginRight = 'auto';
     button.style.backgroundColor = '#007bff';
     button.style.color = '#fff';
     button.style.border = 'none';
@@ -30,13 +46,13 @@ const scriptContent = `
       window.open('https://gemaverse.in', '_blank');
     };
 
-    // Append the button to the body
-    document.body.appendChild(button);
-  }
-    else{
-        console.log("userAgent",userAgent)
+    // Append message and button to the div
+    div.appendChild(message);
+    div.appendChild(button);
 
-    }
+    // Append the div to the body
+    document.body.appendChild(div);
+  }
 `;
 
 export default function Document() {
@@ -65,7 +81,7 @@ export default function Document() {
         <link rel="manifest" href="/manifest.json" />
         <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#5bbad5" />
         <link rel="shortcut icon" href="/favicon.ico" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500&display=optional" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500" />
 
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Gemaverse" />
