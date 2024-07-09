@@ -9,7 +9,29 @@ const scriptContent = `
   }
 
   if (isInWebView()) {
-    document.body.innerHTML = '<div style="padding: 20px; text-align: center;">Please open this link in your browser for authentication: <a href="https://YOUR_URL" target="_blank" style="color: blue;">Open in Browser</a></div>';
+    alert('Please open this link in your browser for authentication: https://gemaverse.in');
+    
+    // Create a button element
+    var button = document.createElement('button');
+    button.innerText = 'Open in Browser';
+    button.style.padding = '10px 20px';
+    button.style.marginTop = '20px';
+    button.style.display = 'block';
+    button.style.marginLeft = 'auto';
+    button.style.marginRight = 'auto';
+    button.style.backgroundColor = '#007bff';
+    button.style.color = '#fff';
+    button.style.border = 'none';
+    button.style.borderRadius = '5px';
+    button.style.cursor = 'pointer';
+
+    // Add click event to the button to open the link in a new tab
+    button.onclick = function() {
+      window.open('https://gemaverse.in', '_blank');
+    };
+
+    // Append the button to the body
+    document.body.appendChild(button);
   }
     else{
         console.log("userAgent",userAgent)
@@ -43,7 +65,7 @@ export default function Document() {
         <link rel="manifest" href="/manifest.json" />
         <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#5bbad5" />
         <link rel="shortcut icon" href="/favicon.ico" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500&display=optional" />
 
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Gemaverse" />
@@ -74,7 +96,7 @@ export default function Document() {
       <body>
         <Main />
         <NextScript />
-        <Script id="detect-webview" dangerouslySetInnerHTML={{ __html: scriptContent }} />
+        <script id="detect-webview" dangerouslySetInnerHTML={{ __html: scriptContent }} />
       </body>
     </Html>
   );
