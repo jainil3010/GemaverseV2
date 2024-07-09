@@ -54,10 +54,10 @@ const PremiumIndex = () => {
         const options = {
           key_id:
             process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ??
-            "rzp_test_dCU1F7CWik7KpJ",
+            "rzp_live_R0KM9N3eDad0lW",
           key:
             process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ??
-            "rzp_test_dCU1F7CWik7KpJ",
+            "rzp_live_R0KM9N3eDad0lW",
           subscription_id: data.subscription.id,
           name: "Gemaverse",
           description:
