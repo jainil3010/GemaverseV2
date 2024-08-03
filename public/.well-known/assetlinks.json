@@ -1,0 +1,14 @@
+[
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "in.gemaverse.twa",
+            "sha256_cert_fingerprints": [
+                "90:6A:0A:3A:73:34:92:8F:54:6F:A4:B9:62:D4:53:B0:F3:EA:60:35:63:72:50:20:6D:C0:10:D5:22:87:97:BC"
+            ]
+        }
+    }
+]
