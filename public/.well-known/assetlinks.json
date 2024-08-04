@@ -7,7 +7,8 @@
             "namespace": "android_app",
             "package_name": "in.gemaverse.twa",
             "sha256_cert_fingerprints": [
-                "E7:E2:9C:B7:89:6E:CA:38:59:09:B5:E2:FE:CA:09:4F:0F:9E:0B:00:36:1A:3B:83:22:BC:B3:3C:E8:B7:FF:1F"
+                "E7:E2:9C:B7:89:6E:CA:38:59:09:B5:E2:FE:CA:09:4F:0F:9E:0B:00:36:1A:3B:83:22:BC:B3:3C:E8:B7:FF:1F",
+                "91:24:64:E2:1E:C5:34:2E:83:BF:9C:41:F3:B8:01:18:F9:A9:11:00:9B:10:31:B5:74:C0:B8:84:1C:9D:89:56"
             ]
         }
     }
