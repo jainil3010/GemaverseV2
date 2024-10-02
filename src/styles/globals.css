@@ -59,6 +59,9 @@ body {
 .proxonFont {
   font-family: "Proxon", sans-serif;
 }
+.americanCaptainFont{
+  font-family: "American Captain", sans-serif;
+}
 
 .offWhite {
   color: #dddddd;
@@ -288,6 +291,21 @@ body {
   color: #fff;
 }
 /*  HELPER STYLES END */
+
+/*HomePage Text*/
+.textLine1{
+  font-size: 16px;
+}
+.textLine2{
+  font-size: 70px;
+}
+.textLine3{
+  font-size: 24px;
+}
+
+
+
+
 
 /*  Homepage styles */
 /* NAVBAR STYLES */

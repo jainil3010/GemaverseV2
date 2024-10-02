@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from "react";
 import Image from "next/image";
 import Controller from "../../assets/controller.png";
-
+import Valorant from "../../assets/Group 16126.png"
 const HomeIndex = () => {
   const controllerRef = useRef<HTMLImageElement>(null);
 
@@ -44,22 +44,37 @@ const HomeIndex = () => {
 
   return (
     <div className="homeIndexMainParent">
-      <div>
-        <p className="heroIntroduceFont font-extralight interFont text-center text-sm">
-          INTRODUCING GEMAVERSE
+    <div className="grid grid-cols-2 ">
+       <div> <p className=" proxonFont">
+          THE HOME OF INDIAN GAMING COMMUNITIES
         </p>
         <br />
-        <div className="heroText lg:text-9xl  md:text-7xl text-7xl text-center">
-          GAME ON GET FIT
+        <div className="heroText lg:text-9xl  md:text-7xl text-xl text-center">
+          UNLEASE YOUR GAMING POTENTIAL
         </div>
-        <p className="proxonFont text-center offWhite text-xl mt-2 font-normal">
+        <div className="flex justify-start">
+          <button
+            className="flex justify-center items-center w-36 h-10 homePageButton orbitronFont text-xl -mt-14 ml-7"
+          >
+            JOIN THE BATTLE
+          </button>
+        </div>
+      </div>
+        {/* <p className="proxonFont text-center offWhite text-xl mt-2 font-normal">
           Level up your gaming skill and health, and earn rewards for
           <br />
           your victories on our platform.
-        </p>
+        </p> */}
+      <div className="container">
+        <Image
+          src={Valorant}
+          alt="{Valorant"
+          quality={100}
+        />
+      </div>
       </div>
 
-      <div className="container">
+      {/* <div className="container">
         <Image
           src={Controller}
           alt="Controller"
@@ -67,7 +82,7 @@ const HomeIndex = () => {
           className="mx-auto controller"
           ref={controllerRef}
         />
-      </div>
+      </div> */}
 
       <div className="relative bottom-10">
         {/* <Image src={mouse} alt="mouse" quality={100} className="mx-auto" /> */}

@@ -23,25 +23,25 @@ const HomepageNavbar = () => {
       <div className="max-w-6xl mx-auto px-4">
         <div className="flex justify-between items-center">
           <Link href="/">
-            <p className="md:text-5xl text-3xl blackBoxFont text-white cursor-pointer">
-              Gemaverse
+            <p className="md:text-5xl text-3xl proxonFont text-white cursor-pointer">
+              GEMAVERSE
             </p>
           </Link>
 
           <div className="flex items-center space-x-7">
             <div className="hidden md:flex items-center space-x-1">
               <Link href="/premium">
-                <p className="py-4 px-2 text-white font-bold tracking-wider hover:text-blue-400">
+                <p className="py-4 px-6 text-white proxonFont font-bold tracking-wider hover:text-blue-400">
                   Pricing
                 </p>
               </Link>
               <Link href="/aboutus">
-                <p className="py-4 px-2 text-white font-bold tracking-wider hover:text-blue-400">
+                <p className="py-4 px-6 text-white proxonFont font-bold tracking-wider hover:text-blue-400">
                   About Us
                 </p>
               </Link>
               <Link href="/Contactus">
-                <p className="py-4 px-2 text-white font-bold tracking-wider hover:text-blue-400">
+                <p className="py-4 px-7 text-white proxonFont font-bold tracking-wider hover:text-blue-400">
                   Contact Us
                 </p>
               </Link>
@@ -49,7 +49,7 @@ const HomepageNavbar = () => {
                 onClick={handleLogIn}
                 className="flex homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-evenly ml-20"
               >
-                <p className="text-white uppercase cursor-pointer hover:text-blue-500">
+                <p className="text-white uppercase proxonFont cursor-pointer hover:text-blue-500">
                   log in with
                 </p>
                 <div className="bg-white rounded cursor-pointer md:w-9 h-8 flex justify-center items-center md:h-9 w-8">
