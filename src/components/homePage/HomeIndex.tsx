@@ -1,7 +1,8 @@
 import React, { useRef, useEffect } from "react";
 import Image from "next/image";
 import Controller from "../../assets/controller.png";
-import Valorant from "../../assets/Group 16126.png"
+import Valorant from "../../assets/Group 16126.png";
+import clashroyal from "../../assets/loading_screen_the_flood_4k 1.png";
 const HomeIndex = () => {
   const controllerRef = useRef<HTMLImageElement>(null);
 
@@ -45,33 +46,73 @@ const HomeIndex = () => {
   return (
     <div className="homeIndexMainParent">
     <div className="grid grid-cols-2 ">
-       <div> <p className=" proxonFont">
+       <div> <p className=" proxonFont textline1 text-white ml-5">
           THE HOME OF INDIAN GAMING COMMUNITIES
         </p>
         <br />
-        <div className="heroText lg:text-9xl  md:text-7xl text-xl text-center">
-          UNLEASE YOUR GAMING POTENTIAL
+        <div className="text-start textLine2 americanCaptainFont text-white ml-5">
+          <p>UNLEASE YOUR GAMING</p><p>POTENTIAL</p> 
         </div>
-        <div className="flex justify-start">
+        {/* <div className="flex justify-start text-white">
           <button
             className="flex justify-center items-center w-36 h-10 homePageButton orbitronFont text-xl -mt-14 ml-7"
           >
             JOIN THE BATTLE
           </button>
+        </div> */}
+        {/* <div className="flex justify-start text-white">
+          <button
+            className="flex justify-center items-center w-36 h-10 homePageButton orbitronFont text-xl -mt-14 ml-7"
+          >
+            JOIN THE BATTLE
+          </button>
+        </div> */}
+
+        <div>
+        <button
+            className="flex homePageButton items-center ml-5"
+          >
+            <p className="uppercase proxonFont cursor-pointer text-lg "> 
+            JOIN THE BATTLE
+          </p>
+          </button>
         </div>
+        <div className="flex justify-end w-full">
+        <button
+            className="flex homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-end w-auto mr-5"
+          >
+            <p className="text-white uppercase proxonFont cursor-pointer hover:text-blue-500 ">
+            JOIN ANDROID TESTING
+          </p>
+          </button>
+        </div>
+      
+
       </div>
+      
         {/* <p className="proxonFont text-center offWhite text-xl mt-2 font-normal">
           Level up your gaming skill and health, and earn rewards for
           <br />
           your victories on our platform.
         </p> */}
-      <div className="container">
+        <div>
+        <div className="grid grid-cols-2 ">
+      <div className="flex container justify-end">
         <Image
           src={Valorant}
           alt="{Valorant"
           quality={100}
         />
       </div>
+      <div className="flex container justify-end">
+        <Image
+          src={clashroyal}
+          alt="{Valorant"
+          quality={100}
+        />
+      </div>
+      </div></div>
+
       </div>
 
       {/* <div className="container">

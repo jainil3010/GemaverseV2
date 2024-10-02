@@ -9,7 +9,7 @@ const HomePageMiddle4 = () => {
     window.location.href = `${API_BASE_URL}/auth/google`;
   }
   return (
-    <div>
+    <div className="mx-5 my-5">
     <div className="grid grid-cols-2 gap-4">
       <div className="text-white">
         <div>
@@ -27,17 +27,19 @@ const HomePageMiddle4 = () => {
           </p>
           </button>
         </div>
+        </div>
         <div className=" text-white">
-        {/* <div className="flex justify-center">
+        <div className="flex justify-center m-5">
           <Image
             src={redeem}
             alt="button"
             quality={100}
             className=""
+            height={350}
           />
-        </div> */}
-       </div>
-      </div>
+        </div>
+       </div> 1 
+     
     </div>
     </div>
   );

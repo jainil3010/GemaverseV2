@@ -59,9 +59,30 @@ body {
 .proxonFont {
   font-family: "Proxon", sans-serif;
 }
-.americanCaptainFont{
-  font-family: "American Captain", sans-serif;
+
+@font-face {
+  font-family: 'AmericanCaption';
+  src: url('/fonts/AmericanCaption.woff2') format('woff2'),
+       url('/fonts/AmericanCaption.woff') format('woff');
 }
+
+/* .americanCaptainFont {
+  font-family: 'AmericanCaption', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(254, 255, 254, 0.903);
+} */
+.americanCaptainFont {
+  font-family: 'Anton', sans-serif;
+  font-weight: bold;
+  font-size: 2.5rem; /* Slightly larger size */
+  letter-spacing: 1.5px; /* More spacing for impact */
+  text-transform: uppercase;
+  color: #fff; /* Solid black for strong contrast */
+  margin-bottom: 10px;
+}
+
 
 .offWhite {
   color: #dddddd;

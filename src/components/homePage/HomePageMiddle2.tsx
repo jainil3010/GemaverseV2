@@ -11,7 +11,7 @@ const HomePageMiddle2 = () => {
   }
   return (
 
-    <div>
+    <div className="mx-5 my-5">
     <div className="grid grid-cols-2 gap-4">
       <div className="text-white">
         <div>

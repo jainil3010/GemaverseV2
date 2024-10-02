@@ -1,7 +1,8 @@
 import React from "react";
 import Image from "next/image";
 import Spring from "./../../assets/spring.png";
-import Rectangle from "../../assets/Rectangle 98.png"
+import Rectangle from "../../assets/Rectangle 98.png";
+import BgElement from "../../assets/bg element.png";
 const HomePageMiddle1 = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -9,15 +10,24 @@ const HomePageMiddle1 = () => {
     window.location.href = `${API_BASE_URL}/auth/google`;
   }
   return (
-    <div>
-      <div className="grid grid-cols-2 gap-4">
-       <div className=" text-white">
-        <div className="flex justify-center">
+    <div className="mx-5 my-5">
+      <div className="flex justify-end">
           <Image
-            src={Rectangle}
-            alt="button"
+            src={BgElement}
+            alt="BgElement"
             quality={100}
             className=""
+          />
+        </div>
+      <div className="grid grid-cols-2 gap-4">
+       <div className=" text-white">
+        <div className="flex justify-center m-5 mt-5">
+          <Image
+            src={Rectangle}
+            alt="Rectangle"
+            quality={100}
+            className=""
+            height={250}
           />
         </div>
        </div>

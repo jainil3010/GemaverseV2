@@ -10,10 +10,10 @@ const HomePageMiddle3 = () => {
     window.location.href = `${API_BASE_URL}/auth/google`;
   }
   return (
-    <div>
+    <div className="mx-5 my-5">
     <div className="grid grid-cols-2 gap-4">
        <div className=" text-white">
-        <div className="flex justify-center">
+        <div className="flex justify-center m-5">
           <Image
             src={Asset3}
             alt="button"
