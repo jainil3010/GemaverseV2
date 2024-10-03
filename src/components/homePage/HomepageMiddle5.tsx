@@ -7,6 +7,11 @@ import img3 from '../../assets/Rectangle 99 (2).png';
 import Image from 'next/image';
 
 const HomePageMiddle5 = () => { 
+  const images = [
+    { src: img1, alt: "First Slide"},
+    { src: img2, alt: "Second Slide"},
+    { src: img3, alt: "Third Slide"}
+  ];
   return (
     <div>
             <div className="textLine2 americanCaptainFont text-white text-center ">
@@ -20,32 +25,26 @@ const HomePageMiddle5 = () => {
       showIndicators={true}   // Optional: Show/Hide slide indicators
       showStatus={true}       // Optional: Show/Hide status (slide number)
     >
-      <div >
-        <Image src={img1} 
-         alt="First Slide" 
-         width={100} 
-         height={50}/>
+     {images.map((image,index)=>(
+      <div key={index}>
+       <Image
+          src={image.src}
+          alt={image.alt}
+          width={100}
+          height={50}
+       />
+       
       </div>
-      <div>
-        <Image src={img2} 
-        alt="Second Slide" 
-        width={100} 
-        height={50}/>
-      </div>
-      <div>
-        <Image src={img3} 
-         alt="Third Slide" 
-         width={100}
-         height={50} />
-      </div>
+     ))}
+       
     </Carousel>
-    <style jsx>{`
+    {/* <style jsx>{`
         .carouselImageWrapper {
           width: 100%;
           max-width: 300px;   // Set max width for small images
           margin: 0 auto;     // Center images in the container
         }
-      `}</style>
+      `}</style> */}
     </div>
   );
 };
