@@ -475,7 +475,7 @@ body {
 }
 
 .heroNavbarHold {
-  background: url("../assets/homepageHexagonBG.png");
+  /* background: url("../assets/homepageHexagonBG.png"); */
   background-repeat: no-repeat;
   background-position: top;
   height: 100vh;
