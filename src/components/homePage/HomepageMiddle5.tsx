@@ -7,44 +7,40 @@ import img3 from '../../assets/Rectangle 99 (2).png';
 import Image from 'next/image';
 
 const HomePageMiddle5 = () => { 
-  const images = [
-    { src: img1, alt: "First Slide"},
-    { src: img2, alt: "Second Slide"},
-    { src: img3, alt: "Third Slide"}
+  const imageGroups = [
+    [img1, img2, img3]  
   ];
+
   return (
     <div>
             <div className="textLine2 americanCaptainFont text-white text-center ">
           <p>GAMES WE PLAY</p>
         </div>
-    <Carousel
-      showArrows={false}      // Hides the navigation arrows
-      showThumbs={false}      // Hides the thumbnail navigation
-      autoPlay={false}        // Disables automatic transition
-      infiniteLoop={false}    // Disables infinite looping
-      showIndicators={true}   // Optional: Show/Hide slide indicators
-      showStatus={true}       // Optional: Show/Hide status (slide number)
-    >
-     {images.map((image,index)=>(
-      <div key={index}>
-       <Image
-          src={image.src}
-          alt={image.alt}
-          width={100}
-          height={50}
-       />
-       
-      </div>
-     ))}
-       
-    </Carousel>
-    {/* <style jsx>{`
-        .carouselImageWrapper {
-          width: 100%;
-          max-width: 300px;   // Set max width for small images
-          margin: 0 auto;     // Center images in the container
-        }
-      `}</style> */}
+   <Carousel
+        showArrows={false}
+        showThumbs={false}
+        autoPlay={false}
+        infiniteLoop={false}
+        showIndicators={true}
+        showStatus={false}
+        className="custom-carousel"
+      >
+        {imageGroups.map((group, index) => (
+          <div key={index} className="flex justify-center space-x-4">
+            {group.map((img, idx) => (
+              <div key={idx} className="w-1/5 p-10">
+                <Image
+                  src={img}
+                  alt={`Game ${index * 3 + idx + 1}`}
+                  width={300}
+                  height={200} 
+                  className="object-cover rounded"
+                />
+              </div>
+            ))}
+          </div>
+        ))}
+      </Carousel>
     </div>
   );
 };
