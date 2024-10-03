@@ -1,8 +1,9 @@
 import React, { useRef, useEffect } from "react";
 import Image from "next/image";
-import Controller from "../../assets/controller.png";
+// import Controller from "../../assets/controller.png";
 import Valorant from "../../assets/Group 16126.png";
 import clashroyal from "../../assets/loading_screen_the_flood_4k 1.png";
+import coin from "../../assets/Asset 3 1.png";
 const HomeIndex = () => {
   const controllerRef = useRef<HTMLImageElement>(null);
 
@@ -100,10 +101,17 @@ const HomeIndex = () => {
       <div className="flex container justify-end">
         <Image
           src={Valorant}
-          alt="{Valorant"
+          alt="Valorant"
           quality={100}
         />
       </div>
+      {/* <div className="flex container justify-end">
+        <Image
+          src={coin}
+          alt="coin"
+          quality={100}
+        />
+      </div> */}
       <div className="flex container justify-end">
         <Image
           src={clashroyal}

@@ -99,11 +99,11 @@ export default function Home() {
             <HomePageMiddle3 />
 
             <HomePageMiddle4/>
-
+ 
             <HomePageMiddle5/>
 
             <HomeFooter />
-          </div>
+          </div> 
         </div>
       </div>
     );

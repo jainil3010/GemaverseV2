@@ -271,7 +271,9 @@ body {
     background-position: 31% 0%;
   }
 }
-
+.text-black{
+  color: #000000;
+}
 .dashBoardRedBtn::after {
   background: var(--bg);
   z-index: -1;
@@ -473,7 +475,7 @@ body {
 }
 
 .heroNavbarHold {
-  background: url("../assets/homepageHexagonBG.png");
+  /* background: url("../assets/homepageHexagonBG.png"); */
   background-repeat: no-repeat;
   background-position: top;
   height: 100vh;
