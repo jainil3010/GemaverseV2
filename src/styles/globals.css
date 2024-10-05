@@ -36,11 +36,11 @@ body {
 
 /*  HELPER STYLES */
 
-.blackBoxFont {
+.americanCaptainFontText {
   font-family: "Blackbox", sans-serif;
 }
 
-.blackBoxFontOutline {
+.americanCaptainFontTextOutline {
   font-family: "BlackboxOutline", sans-serif;
 }
 
@@ -61,20 +61,16 @@ body {
 }
 
 @font-face {
-  font-family: 'AmericanCaption';
-  src: url('/fonts/AmericanCaption.woff2') format('woff2'),
-       url('/fonts/AmericanCaption.woff') format('woff');
+  font-family: "AmericanCaption";
+  src: url("../fonts/AmericanCaptain.ttf") format("truetype");
 }
 
-/* .americanCaptainFont {
+.americanCaptainFontText {
   font-family: 'AmericanCaption', sans-serif;
-  font-size: 2rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: rgba(254, 255, 254, 0.903);
-} */
+}
+
 .americanCaptainFont {
-  font-family: 'Anton', sans-serif;
+  font-family: "AmericanCaption", sans-serif;
   font-weight: bold;
   font-size: 2.5rem; /* Slightly larger size */
   letter-spacing: 1.5px; /* More spacing for impact */
@@ -82,7 +78,6 @@ body {
   color: #fff; /* Solid black for strong contrast */
   margin-bottom: 10px;
 }
-
 
 .offWhite {
   color: #dddddd;
@@ -271,7 +266,7 @@ body {
     background-position: 31% 0%;
   }
 }
-.text-black{
+.text-black {
   color: #000000;
 }
 .dashBoardRedBtn::after {
@@ -316,19 +311,15 @@ body {
 /*  HELPER STYLES END */
 
 /*HomePage Text*/
-.textLine1{
+.textLine1 {
   font-size: 16px;
 }
-.textLine2{
+.textLine2 {
   font-size: 70px;
 }
-.textLine3{
+.textLine3 {
   font-size: 24px;
 }
-
-
-
-
 
 /*  Homepage styles */
 /* NAVBAR STYLES */

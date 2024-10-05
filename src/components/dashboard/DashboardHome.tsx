@@ -148,7 +148,7 @@ const DashboardHome: React.FC = () => {
               {
                 <div className="heroDashboardContainer md:mt-8 lg:mt-0 pb-10 relative top-12 md:ml-8 bg-black bg-opacity-40 heroGlassBox rounded">
                   <div className="flex flex-col gap-4 md:ml-5 ml-2 pt-2 pb-6 rounded-md ">
-                    <p className="blackBoxFont text-white text-7xl">
+                    <p className="americanCaptainFontText text-white text-7xl">
                       Mega prize
                     </p>
                     <p className="text-gray-400 mt-[-0.2rem] md:-mt-5 montestratFont lg:w-1/2 md:w-[79%]">

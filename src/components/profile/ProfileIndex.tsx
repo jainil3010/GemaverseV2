@@ -255,7 +255,7 @@ const ProfileIndex = () => {
                       <p className="text-gray-400 font-light relative -top-3 tracking-widest">
                         TOKENS
                       </p>
-                      <p className=" blackBoxFont text-7xl ">
+                      <p className=" americanCaptainFontText text-7xl ">
                         {userData?.tokens}
                       </p>
                     </div>
@@ -271,28 +271,28 @@ const ProfileIndex = () => {
                 <div className="flex justify-center mt-4 items-center flex-wrap gap-5">
                   <div className="profileStatsButton flex flex-col items-center justify-center">
                     <p className="text-xs text-[#8F8F8F] font-light">WIN</p>
-                    <p className="text-3xl -mt-2 blackBoxFont">
+                    <p className="text-3xl -mt-2 americanCaptainFontText">
                       {UserStats?.win}
                     </p>
                   </div>
 
                   <div className="profileStatsButton flex flex-col items-center justify-center">
                     <p className="text-xs text-[#8F8F8F] font-light">KILLS</p>
-                    <p className="text-3xl -mt-2 blackBoxFont">
+                    <p className="text-3xl -mt-2 americanCaptainFontText">
                       {UserStats?.kills}
                     </p>
                   </div>
 
                   <div className="profileStatsButton flex flex-col items-center justify-center">
                     <p className="text-xs text-[#8F8F8F] font-light">ACS</p>
-                    <p className="text-3xl -mt-2 blackBoxFont">
+                    <p className="text-3xl -mt-2 americanCaptainFontText">
                       {UserStats?.acs}
                     </p>
                   </div>
 
                   <div className="profileStatsButton flex flex-col items-center justify-center">
                     <p className="text-xs text-[#8F8F8F] font-light">DEATHS</p>
-                    <p className="text-3xl -mt-2 blackBoxFont">
+                    <p className="text-3xl -mt-2 americanCaptainFontText">
                       {UserStats?.deaths}
                     </p>
                   </div>
@@ -309,7 +309,7 @@ const ProfileIndex = () => {
                         <p className="text-gray-200 capitalize font-light tracking-wide text-xs">
                           {item?.type}
                         </p>
-                        <p className="blackBoxFont text-3xl">{item?.count}</p>
+                        <p className="americanCaptainFontText text-3xl">{item?.count}</p>
                       </div>
                     );
                   })}
@@ -414,21 +414,21 @@ const ProfileIndex = () => {
                     <div className="flex items-center md:gap-28 gap-8 flex-wrap justify-around">
                       <div className="flex items-center gap-6 flex-col">
                         <p>Current</p>
-                        <p className="blackBoxFont md:text-7xl text-4xl">
+                        <p className="americanCaptainFontText md:text-7xl text-4xl">
                           {userData?.tokens}
                         </p>
                       </div>
 
                       <div className="flex items-center gap-6 flex-col">
                         <p>Total</p>
-                        <p className="blackBoxFont md:text-7xl text-4xl">
+                        <p className="americanCaptainFontText md:text-7xl text-4xl">
                           {userData?.totalTokens}
                         </p>
                       </div>
 
                       <div className="flex items-center gap-6 flex-col">
                         <p>Usage</p>
-                        <p className="blackBoxFont md:text-7xl text-4xl">
+                        <p className="americanCaptainFontText md:text-7xl text-4xl">
                           {TokenTotal}
                         </p>
                       </div>
