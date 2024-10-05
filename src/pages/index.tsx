@@ -5,13 +5,15 @@ import Line from "../assets/homePageLine.svg";
 import HomePageMiddle1 from "@/components/homePage/HomePageMiddle1";
 import HomePageMiddle2 from "@/components/homePage/HomePageMiddle2";
 import HomePageMiddle3 from "@/components/homePage/HomePageMiddle3";
+import HomePageMiddle4 from "@/components/homePage/HomePageMiddle4";
+import HomePageMiddle5 from "@/components/homePage/HomepageMiddle5";
 import HomeFooter from "@/components/homePage/HomeFooter";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { logEvent } from "firebase/analytics";
 import { analytics } from "../utils/firebase";
-
+/*Diya */
 export default function Home() {
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
@@ -96,8 +98,12 @@ export default function Home() {
 
             <HomePageMiddle3 />
 
+            <HomePageMiddle4/>
+ 
+            <HomePageMiddle5/>
+
             <HomeFooter />
-          </div>
+          </div> 
         </div>
       </div>
     );

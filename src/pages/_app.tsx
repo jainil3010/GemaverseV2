@@ -7,6 +7,7 @@ import { Provider } from "react-redux";
 import { ChakraProvider } from "@chakra-ui/react";
 import Head from "next/head";
 
+
 function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
   return (
     <>
