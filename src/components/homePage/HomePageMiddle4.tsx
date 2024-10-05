@@ -13,7 +13,7 @@ const HomePageMiddle4 = () => {
     <div className="grid grid-cols-2 gap-4">
       <div className="text-white">
         <div>
-        <p className="textLine2 americanCaptainFont ">REDEEM AT THE MARKETPLACE</p>
+        <p className="textLine2 AmericanCaptain ">REDEEM AT THE MARKETPLACE</p>
         </div>
         <div>
         <p className=" proxonFont textLine3">FROM VALORANT POINTS TO AMAZON AND SWIGGY GIFT CARDS, GAMING GEAR, AND STEAM KEYS-REDEEM YOUR GG COINS WITH GEMAVERSE!</p>

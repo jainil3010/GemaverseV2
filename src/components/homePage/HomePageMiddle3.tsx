@@ -27,7 +27,7 @@ const HomePageMiddle3 = () => {
         <p className=" proxonFont textLine1">GG COINS FOR EVERYONE</p>
         </div>
         <div>
-        <p className="textLine2 americanCaptainFont ">EARN GG COINS WHILE YOU GAME</p>
+        <p className="textLine2 AmericanCaptain">EARN GG COINS WHILE YOU GAME</p>
         </div>
         <div>
         <p className=" proxonFont textLine3">THE BETTER YOU PLAY.THE MORE GG COINS YOU EARN-RECOGNIZING AND REWARDING YOUR DEDICATION</p>

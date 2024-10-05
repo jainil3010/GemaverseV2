@@ -18,7 +18,7 @@ const HomePageMiddle2 = () => {
         <p className=" proxonFont textLine1">START COMPETING IN CHALLENGES</p>
         </div>
         <div>
-        <p className="textLine2 americanCaptainFont ">JOIN COMMUNITY CHALLENGES</p>
+        <p className="textLine2  AmericanCaptain">JOIN COMMUNITY CHALLENGES</p>
         </div>
         <div>
         <p className=" proxonFont textLine3">DIVE INTO THRILLING COMMUNITY CHALLENGES WHERE GAMERS UNITE TO CONQUER EPIC QUESTS TOGETHER. COLLABORATE, COMPETE, AND EARN!</p>

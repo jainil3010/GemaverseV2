@@ -51,7 +51,7 @@ const HomeIndex = () => {
           THE HOME OF INDIAN GAMING COMMUNITIES
         </p>
         <br />
-        <div className="text-start textLine2 americanCaptainFont text-white ml-5">
+        <div className="text-start textLine2 AmericanCaptain text-white ml-5">
           <p>UNLEASE YOUR GAMING</p><p>POTENTIAL</p> 
         </div>
         {/* <div className="flex justify-start text-white">

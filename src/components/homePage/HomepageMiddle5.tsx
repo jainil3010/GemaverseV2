@@ -13,7 +13,7 @@ const HomePageMiddle5 = () => {
 
   return (
     <div>
-            <div className="textLine2 americanCaptainFont text-white text-center ">
+            <div className="textLine2 AmericanCaptain text-white text-center ">
           <p>GAMES WE PLAY</p>
         </div>
    <Carousel

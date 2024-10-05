@@ -33,7 +33,7 @@
 //        </div>
 //       <div className="text-white">
 //         <div>
-//         <p className="textLine2 americanCaptainFont ">WE'VE UPGRADED YOUR PLAY</p>
+//         <p className="textLine2 AmericanCaptain ">WE'VE UPGRADED YOUR PLAY</p>
 //         </div>
 //         <div>
 //         <p className=" proxonFont textLine3">DON'T JUST PLAY THE GAME-CHANGE THE GAME.EMBRACE THE FUTURE OF GAMING REWARDS WITH GEMAVERSE AND MAKE EVERY SESSION COUNT!</p>
@@ -111,7 +111,7 @@ const HomePageMiddle1 = () => {
 
             {/* Overlaying text on the image */}
             <div className="absolute inset-0 flex flex-col justify-center items-center">
-              <h1 className="text-9xl americanCaptainFont font-bold text-black m-5 textLine2">Image</h1>
+              <h1 className="text-9xl AmericanCaptain font-bold text-black m-5 textLine2">Image</h1>
             </div>
           </div>
         </div>
@@ -119,7 +119,7 @@ const HomePageMiddle1 = () => {
         {/* Right Column */}
         <div className="text-white">
           <div>
-            <p className="textLine2 americanCaptainFont ">
+            <p className="textLine2 AmericanCaptain ">
               WE'VE UPGRADED YOUR PLAY
             </p>
           </div>
