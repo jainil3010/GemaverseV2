@@ -12,8 +12,8 @@ const HomePageMiddle5 = () => {
   ];
 
   return (
-    <div>
-            <div className="textLine2 AmericanCaptain text-white text-center ">
+    <div className='mt-[109px] mb-[153px]'>
+            <div className="textLine2 AmericanCaptain tracking-widest text-white text-center   mb-[46px]">
           <p>GAMES WE PLAY</p>
         </div>
    <Carousel
@@ -28,7 +28,7 @@ const HomePageMiddle5 = () => {
         {imageGroups.map((group, index) => (
           <div key={index} className="flex justify-center space-x-4">
             {group.map((img, idx) => (
-              <div key={idx} className="w-1/5 p-10">
+              <div key={idx} className="w-1/3 p-10">
                 <Image
                   src={img}
                   alt={`Game ${index * 3 + idx + 1}`}

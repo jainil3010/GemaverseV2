@@ -97,40 +97,40 @@ const HomePageMiddle1 = () => {
   }
 
   return (
-    <div className="mx-5 my-5">
-      <div className="flex justify-end">
+    <div className="">
+      <div className="flex justify-end mt-[40px] mr-[166px]">
         <Image src={BgElement} alt="BgElement" quality={100} />
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4 mt-[90px]">
         {/* Left Column */}
         <div className="text-white">
-          <div className="relative flex justify-center m-5 mt-5">
+          <div className="relative flex justify-center mr-[68px] mt-[72px] mb-[93px] ml-[104px]">
             {/* Image */}
-            <Image src={Rectangle} alt="Rectangle" quality={100} height={250} />
+            <Image src={Rectangle} alt="Rectangle" quality={100} height={300} width={500}/>
 
             {/* Overlaying text on the image */}
-            <div className="absolute inset-0 flex flex-col justify-center items-center">
-              <h1 className="text-9xl AmericanCaptain font-bold text-black m-5 textLine2">Image</h1>
+            <div className="absolute inset-0 flex flex-col justify-center items-center w ">
+              <p className="AmericanCaptain text-black textLine2 text-[96px] tracking-widest">Video</p>
             </div>
           </div>
         </div>
 
         {/* Right Column */}
-        <div className="text-white">
+        <div className="text-white justify-start mr-[122px]">
           <div>
-            <p className="textLine2 AmericanCaptain ">
+            <p className="textLine2 AmericanCaptain tracking-widest ">
               WE'VE UPGRADED YOUR PLAY
             </p>
           </div>
           <div>
-            <p className="proxonFont textLine3">
+            <p className="proxonFont textLine3 mt-[30px] mb-[44px]">
               DON'T JUST PLAY THE GAME-CHANGE THE GAME. EMBRACE THE FUTURE OF
               GAMING REWARDS WITH GEMAVERSE AND MAKE EVERY SESSION COUNT!
             </p>
           </div>
           <div>
-            <button className="flex homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-evenly w-auto">
+            <button className="flex homepageNavbarLOginButton relative z-10 md:gap-4 justify-evenly w-auto">
               <p className="text-white uppercase proxonFont cursor-pointer hover:text-blue-500 ">
                 SIGN UP NOW
               </p>

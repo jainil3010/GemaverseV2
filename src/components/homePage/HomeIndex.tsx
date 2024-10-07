@@ -47,12 +47,12 @@ const HomeIndex = () => {
   return (
     <div className="homeIndexMainParent">
     <div className="grid grid-cols-2 ">
-       <div> <p className=" proxonFont textline1 text-white ml-5">
+       <div> <p className=" proxonFont textline1 text-white mt-[110px] ml-[163px] ">
           THE HOME OF INDIAN GAMING COMMUNITIES
         </p>
         <br />
-        <div className="text-start textLine2 AmericanCaptain text-white ml-5">
-          <p>UNLEASE YOUR GAMING</p><p>POTENTIAL</p> 
+        <div className="text-start textLine2 AmericanCaptain text-white ml-[101px] tracking-widest ">
+          <p>UNLEASE YOUR GAMING POTENTIAL</p> 
         </div>
         {/* <div className="flex justify-start text-white">
           <button
@@ -71,7 +71,7 @@ const HomeIndex = () => {
 
         <div>
         <button
-            className="flex homePageButton items-center ml-5"
+            className="flex homePageButton items-center  ml-[101px] mt-[40px]"
           >
             <p className="uppercase proxonFont cursor-pointer text-lg "> 
             JOIN THE BATTLE
@@ -98,12 +98,24 @@ const HomeIndex = () => {
         </p> */}
         <div>
         <div className="grid grid-cols-2 ">
-      <div className="flex container justify-end">
+      <div className="flex container justify-end relative ml-[180px]">
         <Image
           src={Valorant}
           alt="Valorant"
           quality={100}
+          height={522}
+          width={298}
         />
+        <div className="w-[70px] h-[70px] absolute right-[-30px] top-[-16px] z-[-1]" >
+
+        <Image
+          src={coin}
+          alt="Valorant"
+          quality={100}
+
+          
+        />
+        </div>
       </div>
       {/* <div className="flex container justify-end">
         <Image
@@ -117,6 +129,8 @@ const HomeIndex = () => {
           src={clashroyal}
           alt="{Valorant"
           quality={100}
+          height={522}
+          
         />
       </div>
       </div></div>
