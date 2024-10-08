@@ -54,21 +54,7 @@ const HomeIndex = () => {
         <div className="text-start textLine2 AmericanCaptain text-white ml-[101px] tracking-widest ">
           <p>UNLEASE YOUR GAMING POTENTIAL</p> 
         </div>
-        {/* <div className="flex justify-start text-white">
-          <button
-            className="flex justify-center items-center w-36 h-10 homePageButton orbitronFont text-xl -mt-14 ml-7"
-          >
-            JOIN THE BATTLE
-          </button>
-        </div> */}
-        {/* <div className="flex justify-start text-white">
-          <button
-            className="flex justify-center items-center w-36 h-10 homePageButton orbitronFont text-xl -mt-14 ml-7"
-          >
-            JOIN THE BATTLE
-          </button>
-        </div> */}
-
+       
         <div>
         <button
             className="flex homePageButton items-center  ml-[101px] mt-[40px]"
@@ -87,15 +73,8 @@ const HomeIndex = () => {
           </p>
           </button>
         </div>
-      
-
       </div>
       
-        {/* <p className="proxonFont text-center offWhite text-xl mt-2 font-normal">
-          Level up your gaming skill and health, and earn rewards for
-          <br />
-          your victories on our platform.
-        </p> */}
         <div>
         <div className="grid grid-cols-2 ">
       <div className="flex container justify-end relative ml-[180px]">
@@ -117,13 +96,7 @@ const HomeIndex = () => {
         />
         </div>
       </div>
-      {/* <div className="flex container justify-end">
-        <Image
-          src={coin}
-          alt="coin"
-          quality={100}
-        />
-      </div> */}
+      
       <div className="flex container justify-end">
         <Image
           src={clashroyal}
@@ -133,22 +106,11 @@ const HomeIndex = () => {
           
         />
       </div>
-      </div></div>
-
+      </div>
+      </div>
       </div>
 
-      {/* <div className="container">
-        <Image
-          src={Controller}
-          alt="Controller"
-          quality={100}
-          className="mx-auto controller"
-          ref={controllerRef}
-        />
-      </div> */}
-
       <div className="relative bottom-10">
-        {/* <Image src={mouse} alt="mouse" quality={100} className="mx-auto" /> */}
         <div className="mouse">
           <div className="roll"></div>
           <div className="rollshadow"></div>
