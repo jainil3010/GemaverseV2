@@ -9,14 +9,14 @@ const HomePageMiddle4 = () => {
     window.location.href = `${API_BASE_URL}/auth/google`;
   }
   return (
-    <div className="mx-5 my-5">
-    <div className="grid grid-cols-2 gap-4">
+    <div className="">
+    <div className="grid grid-cols-2 gap-4 ml-[103px] mr-[166px]">
       <div className="text-white">
         <div>
-        <p className="textLine2 americanCaptainFont ">REDEEM AT THE MARKETPLACE</p>
+        <p className="textLine2 AmericanCaptain tracking-widest ">REDEEM AT THE MARKETPLACE</p>
         </div>
         <div>
-        <p className=" proxonFont textLine3">FROM VALORANT POINTS TO AMAZON AND SWIGGY GIFT CARDS, GAMING GEAR, AND STEAM KEYS-REDEEM YOUR GG COINS WITH GEMAVERSE!</p>
+        <p className=" proxonFont textLine3 mt-[33px] mb-[40px]">FROM VALORANT POINTS TO AMAZON AND SWIGGY GIFT CARDS, GAMING GEAR, AND STEAM KEYS-REDEEM YOUR GG COINS WITH GEMAVERSE!</p>
         </div>
         <div>
         <button
@@ -29,16 +29,17 @@ const HomePageMiddle4 = () => {
         </div>
         </div>
         <div className=" text-white">
-        <div className="flex justify-center m-5">
+        <div className="flex justify-center ml-[166px] " >
           <Image
             src={redeem}
-            alt="button"
+            alt="redeem"
             quality={100}
             className=""
-            height={350}
+            height={400}
+            
           />
         </div>
-       </div> 1 
+       </div> 
      
     </div>
     </div>

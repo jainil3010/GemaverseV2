@@ -30,6 +30,11 @@ Image {
   src: url("../fonts/PROXON.ttf") format("truetype");
 }
 
+@font-face {
+  font-family: 'AmericanCaptain';
+  src:  url('../fonts/AmericanCaptain-MdEY.ttf') format('truetype');
+}
+
 body {
   background: #151515 !important;
 }
@@ -60,23 +65,8 @@ body {
   font-family: "Proxon", sans-serif;
 }
 
-@font-face {
-  font-family: "AmericanCaption";
-  src: url("../fonts/AmericanCaptain.ttf") format("truetype");
-}
-
-.americanCaptainFontText {
-  font-family: 'AmericanCaption', sans-serif;
-}
-
-.americanCaptainFont {
-  font-family: "AmericanCaption", sans-serif;
-  font-weight: bold;
-  font-size: 2.5rem; /* Slightly larger size */
-  letter-spacing: 1.5px; /* More spacing for impact */
-  text-transform: uppercase;
-  color: #fff; /* Solid black for strong contrast */
-  margin-bottom: 10px;
+.AmericanCaptain{
+  font-family: "AmericanCaptain" ,sans-serif;
 }
 
 .offWhite {
@@ -311,11 +301,12 @@ body {
 /*  HELPER STYLES END */
 
 /*HomePage Text*/
-.textLine1 {
-  font-size: 16px;
+.textLine1{
+  font-size: 20px;
 }
-.textLine2 {
-  font-size: 70px;
+.textLine2{
+  font-size: 80px;
+
 }
 .textLine3 {
   font-size: 24px;

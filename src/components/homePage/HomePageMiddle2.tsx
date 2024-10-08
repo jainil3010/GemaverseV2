@@ -11,17 +11,17 @@ const HomePageMiddle2 = () => {
   }
   return (
 
-    <div className="mx-5 my-5">
-    <div className="grid grid-cols-2 gap-4">
+    <div className="mt-[179px]">
+    <div className="grid grid-cols-2 gap-4 ml-[104px]">
       <div className="text-white">
         <div>
         <p className=" proxonFont textLine1">START COMPETING IN CHALLENGES</p>
         </div>
         <div>
-        <p className="textLine2 americanCaptainFont ">JOIN COMMUNITY CHALLENGES</p>
+        <p className="textLine2  AmericanCaptain tracking-widest mt-[21px]">JOIN COMMUNITY CHALLENGES</p>
         </div>
         <div>
-        <p className=" proxonFont textLine3">DIVE INTO THRILLING COMMUNITY CHALLENGES WHERE GAMERS UNITE TO CONQUER EPIC QUESTS TOGETHER. COLLABORATE, COMPETE, AND EARN!</p>
+        <p className=" proxonFont textLine3 mt-[33px] mb-[40px]">DIVE INTO THRILLING COMMUNITY CHALLENGES WHERE GAMERS UNITE TO CONQUER EPIC QUESTS TOGETHER. COLLABORATE, COMPETE, AND EARN!</p>
         </div>
         <div>
         <button
