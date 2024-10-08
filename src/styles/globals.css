@@ -41,11 +41,11 @@ body {
 
 /*  HELPER STYLES */
 
-.blackBoxFont {
+.americanCaptainFontText {
   font-family: "Blackbox", sans-serif;
 }
 
-.blackBoxFontOutline {
+.americanCaptainFontTextOutline {
   font-family: "BlackboxOutline", sans-serif;
 }
 
@@ -68,6 +68,7 @@ body {
 .AmericanCaptain{
   font-family: "AmericanCaptain" ,sans-serif;
 }
+
 .offWhite {
   color: #dddddd;
 }
@@ -255,7 +256,7 @@ body {
     background-position: 31% 0%;
   }
 }
-.text-black{
+.text-black {
   color: #000000;
 }
 .dashBoardRedBtn::after {
@@ -305,14 +306,11 @@ body {
 }
 .textLine2{
   font-size: 80px;
+
 }
-.textLine3{
+.textLine3 {
   font-size: 24px;
 }
-
-
-
-
 
 /*  Homepage styles */
 /* NAVBAR STYLES */

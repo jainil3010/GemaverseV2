@@ -84,6 +84,7 @@
 
 // export default HomePageMiddle1;
 // //
+
 import React from "react";
 import Image from "next/image";
 import Rectangle from "../../assets/Rectangle 98.png";
@@ -110,8 +111,10 @@ const HomePageMiddle1 = () => {
             <Image src={Rectangle} alt="Rectangle" quality={100} height={300} width={500}/>
 
             {/* Overlaying text on the image */}
+
             <div className="absolute inset-0 flex flex-col justify-center items-center w ">
               <p className="AmericanCaptain text-black textLine2 text-[96px] tracking-widest">Video</p>
+
             </div>
           </div>
         </div>
@@ -127,6 +130,7 @@ const HomePageMiddle1 = () => {
             <p className="proxonFont textLine3 mt-[30px] mb-[44px]">
               DON'T JUST PLAY THE GAME-CHANGE THE GAME. EMBRACE THE FUTURE OF
               GAMING REWARDS WITH GEMAVERSE AND MAKE EVERY SESSION COUNT!
+
             </p>
           </div>
           <div>

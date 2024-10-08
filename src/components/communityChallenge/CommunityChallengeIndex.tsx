@@ -168,7 +168,7 @@ const CommunityChallengeIndex = () => {
 
             <div className="flex flex-col items-center">
               <p className="uppercase text-xl text-gray-500">RANK</p>
-              <p className="text-8xl text-white blackBoxFont">{userRank}</p>
+              <p className="text-8xl text-white americanCaptainFontText">{userRank}</p>
             </div>
           </div>
         </div>
@@ -223,7 +223,7 @@ const CommunityChallengeIndex = () => {
                         <p className="font-light text-gray-200 text-sm">
                           TOKENS
                         </p>
-                        <p className="blackBoxFont text-4xl  text-white">
+                        <p className="americanCaptainFontText text-4xl  text-white">
                           {item?.points}
                         </p>
                       </div>

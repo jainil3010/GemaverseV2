@@ -5,7 +5,7 @@ import React from "react";
 import { useRouter } from "next/router";
 
 const HomepageNavbar = () => {
-  const [isOpen, setIsOpen] = useState(false); 
+  const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -17,7 +17,7 @@ const HomepageNavbar = () => {
   function handleLogIn() {
     window.location.href = `${API_BASE_URL}/auth/google`;
   }
-  
+
   return (
     <nav className=" text-white bg-transparent p-2">
       <div className="max-w-6xl mx-auto px-4">
@@ -106,7 +106,7 @@ const HomepageNavbar = () => {
           onClick={handleLogIn}
           className="flex homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-evenly"
         >
-          <p className="text-white uppercase cursor-pointer hover:text-blue-500">
+          <p className="text-white uppercase cursor-pointer hover:text-blue-500 pr-5">
             log in with
           </p>
           <div className="bg-white rounded cursor-pointer md:w-9 h-8 flex justify-center items-center md:h-9 w-8">

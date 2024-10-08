@@ -28,7 +28,7 @@ const HomeFoooter = () => {
       <div className="flex flex-wrap mt-10 sm:mt-20 gap-10 sm:gap-[50%] pl-6 ">
         <div className="flex flex-col gap-8 w-72 ">
           <p
-            className="text-3xl blackBoxFont mb-5 pt-3 text-white"
+            className="text-3xl americanCaptainFontText mb-5 pt-3 text-white"
             onClick={handleHome}
           >
             Gemaverse

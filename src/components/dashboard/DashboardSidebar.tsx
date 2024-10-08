@@ -765,7 +765,7 @@ const DashboardSidebar = () => {
             </div>
             <ModalBody>
               <div className="Title-logout mt-10">
-                <p className="blackBoxFont text-center offWhite text-6xl mt-2 font-normal">
+                <p className="americanCaptainFontText text-center offWhite text-6xl mt-2 font-normal">
                   LOG OUT NOW!
                 </p>
               </div>
