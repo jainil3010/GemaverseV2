@@ -10,27 +10,29 @@ const HomePageMiddle3 = () => {
     window.location.href = `${API_BASE_URL}/auth/google`;
   }
   return (
-    <div className="mx-5 my-5">
+    <div className="mt-[170px] mb-[158px]">
     <div className="grid grid-cols-2 gap-4">
        <div className=" text-white">
-        <div className="flex justify-center m-5">
+        <div className="flex justify-center mt-[98px] ml-[165px] mb-[84px] mr-[204px]">
           <Image
             src={Asset3}
             alt="button"
             quality={100}
             className=""
+            height={300}
+            width={300}
           />
         </div>
        </div>
-      <div className="text-white">
+      <div className="text-white mr-[147px]">
         <div>
         <p className=" proxonFont textLine1">GG COINS FOR EVERYONE</p>
         </div>
         <div>
-        <p className="textLine2 americanCaptainFont ">EARN GG COINS WHILE YOU GAME</p>
+        <p className="textLine2 AmericanCaptain tracking-widest">EARN GG COINS WHILE YOU GAME</p>
         </div>
         <div>
-        <p className=" proxonFont textLine3">THE BETTER YOU PLAY.THE MORE GG COINS YOU EARN-RECOGNIZING AND REWARDING YOUR DEDICATION</p>
+        <p className=" proxonFont textLine3 mt-[30px] mb-[40px]">THE BETTER YOU PLAY.THE MORE GG COINS YOU EARN-RECOGNIZING AND REWARDING YOUR DEDICATION</p>
         </div>
         <div>
         <button
