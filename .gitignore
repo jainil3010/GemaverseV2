@@ -11,6 +11,8 @@
 # next.js
 /.next/
 /out/
+#sw
+/public/sw.js.map
 
 # production
 /build
