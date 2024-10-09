@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from "react";
 import Image from "next/image";
-// import Controller from "../../assets/controller.png";
+import phoenix from "../../assets/Phoenix_artwork.png";
 import Valorant from "../../assets/Group 16126.png";
 import clashroyal from "../../assets/loading_screen_the_flood_4k 1.png";
 import coin from "../../assets/Asset 3 1.png";
@@ -45,13 +45,13 @@ const HomeIndex = () => {
   }, [controllerRef]);
 
   return (
-    <div className="homeIndexMainParent">
-    <div className="grid grid-cols-2 ">
-       <div> <p className=" proxonFont textline1 text-white mt-[110px] ml-[163px] ">
+    <div className="container mx-auto">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
+       <div> <p className=" proxonFont text-white tracking-wider text-[20px] md:text-[20px] mt-[110px] ml-[163px] ">
           THE HOME OF INDIAN GAMING COMMUNITIES
         </p>
         <br />
-        <div className="text-start textLine2 AmericanCaptain text-white ml-[101px] tracking-widest ">
+        <div className="text-start textLine2 AmericanCaptain text-white ml-[101px] tracking-widest text-center ">
           <p>UNLEASE YOUR GAMING POTENTIAL</p> 
         </div>
        
@@ -77,7 +77,7 @@ const HomeIndex = () => {
       
         <div>
         <div className="grid grid-cols-2 ">
-      <div className="flex container justify-end relative ml-[180px]">
+      <div className="hidden md:flex container justify-end relative ml-[180px]">
         <Image
           src={Valorant}
           alt="Valorant"
@@ -86,26 +86,25 @@ const HomeIndex = () => {
           width={298}
         />
         <div className="w-[70px] h-[70px] absolute right-[-30px] top-[-16px] z-[-1]" >
-
         <Image
           src={coin}
           alt="Valorant"
-          quality={100}
-
-          
+          quality={100}       
         />
         </div>
       </div>
       
-      <div className="flex container justify-end">
+      <div className="hidden md:flex container justify-end">
         <Image
           src={clashroyal}
           alt="{Valorant"
           quality={100}
-          height={522}
-          
+          height={522}     
         />
       </div>
+      <div className="flex md:hidden justify-center items-center h-full">
+              <Image src={phoenix} alt="phoenix" quality={100} width={300} height={400} />
+            </div>
       </div>
       </div>
       </div>

@@ -23,7 +23,7 @@ const HomepageNavbar = () => {
       <div className="max-w-6xl mx-auto px-4">
         <div className="flex justify-between items-center">
           <Link href="/">
-            <p className="md:text-5xl text-3xl proxonFont text-white cursor-pointer">
+            <p className="md:text-5xl text-3xl md:text-[32px] proxonFont text-white cursor-pointer">
               GEMAVERSE
             </p>
           </Link>
@@ -47,7 +47,7 @@ const HomepageNavbar = () => {
               </Link>
               <div
                 onClick={handleLogIn}
-                className="flex homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-evenly ml-20"
+                className="flex  homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-evenly ml-20"
               >
                 <p className="text-white uppercase proxonFont cursor-pointer hover:text-blue-500">
                   log in with
@@ -104,7 +104,7 @@ const HomepageNavbar = () => {
         </Link>
         <div
           onClick={handleLogIn}
-          className="flex homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-evenly"
+          className="flex gap-4 homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-evenly"
         >
           <p className="text-white uppercase cursor-pointer hover:text-blue-500">
             log in with

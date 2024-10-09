@@ -11,29 +11,28 @@ const HomePageMiddle1 = () => {
   }
 
   return (
-    <div className="">
+    <div className="container mx-auto">
       <div className="flex justify-end mt-[40px] mr-[166px]">
         <Image src={BgElement} alt="BgElement" quality={100} />
       </div>
 
-      <div className="grid grid-cols-2 gap-4 mt-[90px]">
+      <div className="grid grid-cols-1 md:grid-cols-2  gap-4 mt-[90px] items-center">
         {/* Left Column */}
         <div className="text-white">
-          <div className="relative flex justify-center mr-[68px] mt-[72px] mb-[93px] ml-[104px]">
-            {/* Image */}
-            <Image src={Rectangle} alt="Rectangle" quality={100} height={300} width={500}/>
+          <div className="flex justify-center ">
+           
 
             {/* Overlaying text on the image */}
-            <div className="absolute inset-0 flex flex-col justify-center items-center w ">
-              <p className="AmericanCaptain text-black textLine2 text-[96px] tracking-widest">Video</p>
+            <div className="inset-0 flex flex-col justify-center items-center md:item-start">
+              <p className="AmericanCaptain text-black textLine2 text-[96px]  tracking-widest p-[50px] bg-white ">Video</p>
             </div>
           </div>
         </div>
 
         {/* Right Column */}
-        <div className="text-white justify-start mr-[122px]">
+        <div className="text-white justify-start ">
           <div>
-            <p className="textLine2 AmericanCaptain tracking-widest ">
+            <p className="textLine2 AmericanCaptain tracking-widest  ">
               WE'VE UPGRADED YOUR PLAY
             </p>
           </div>

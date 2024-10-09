@@ -60,7 +60,7 @@ const HomePageMiddle5 = () => {
   return (
     <div className='mt-10 mb-10 md:mt-[109px] md:mb-[153px] px-4'>
       {/* Title */}
-      <div className="textLine2 AmericanCaptain tracking-widest text-white text-center mb-8 md:mb-[46px]">
+      <div className="text-[70px] md:text-[80px] AmericanCaptain tracking-widest text-white text-center mb-8 md:mb-[46px]">
         <p>GAMES WE PLAY</p>
       </div>
 

@@ -10,8 +10,8 @@ const HomePageMiddle3 = () => {
     window.location.href = `${API_BASE_URL}/auth/google`;
   }
   return (
-    <div className="mt-[170px] mb-[158px]">
-    <div className="grid grid-cols-2 gap-4">
+    <div className="container mx-auto mt-[170px] mb-[158px]">
+    <div className="grid grid-cols-1 md:grid-cols-2  gap-4">
        <div className=" text-white">
         <div className="flex justify-center mt-[98px] ml-[165px] mb-[84px] mr-[204px]">
           <Image
@@ -24,19 +24,19 @@ const HomePageMiddle3 = () => {
           />
         </div>
        </div>
-      <div className="text-white mr-[147px]">
+      <div className="text-white ">
         <div>
-        <p className=" proxonFont textLine1">GG COINS FOR EVERYONE</p>
+        <p className=" proxonFont textLine1 text-center">GG COINS FOR EVERYONE</p>
         </div>
         <div>
-        <p className="textLine2 AmericanCaptain tracking-widest">EARN GG COINS WHILE YOU GAME</p>
+        <p className="textLine2 AmericanCaptain tracking-widest text-center">EARN GG COINS WHILE YOU GAME</p>
         </div>
         <div>
-        <p className=" proxonFont textLine3 mt-[30px] mb-[40px]">THE BETTER YOU PLAY.THE MORE GG COINS YOU EARN-RECOGNIZING AND REWARDING YOUR DEDICATION</p>
+        <p className=" proxonFont textLine3 mt-[30px] mb-[40px] text-center">THE BETTER YOU PLAY.THE MORE GG COINS YOU EARN-RECOGNIZING AND REWARDING YOUR DEDICATION</p>
         </div>
         <div>
         <button
-            className="flex homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-evenly w-auto"
+            className="flex homepageNavbarLOginButton items-center text-center relative z-10 md:gap-4 justify-evenly w-auto"
           >
             <p className="text-white uppercase proxonFont cursor-pointer hover:text-blue-500 ">
             WHAT DO I DO WITH THEM?
