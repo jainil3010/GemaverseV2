@@ -1,6 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
-
+//test
 const LostPagge = () => {
     return (
         <div className='text-white'>
