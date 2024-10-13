@@ -16,7 +16,7 @@ const HomePageMiddle1 = () => {
         <Image src={BgElement} alt="BgElement" quality={100} />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2  gap-4 mt-[90px] items-center">
+      <div className="grid grid-cols-1 md:grid-cols-2  gap-4 lg:mt-[90px] md:mt-[60px] mt-[40pxs] items-center">
         {/* Left Column */}
         <div className="text-white">
           <div className="flex justify-center ">
@@ -30,9 +30,9 @@ const HomePageMiddle1 = () => {
         </div>
 
         {/* Right Column */}
-        <div className="text-white justify-start ">
+        <div className="text-white justify-start px-4 ">
           <div>
-            <p className="textLine2 AmericanCaptain tracking-widest  ">
+            <p className="lg:text-[80px] md:text-[50px] sm:text-[40px] text-[40px] AmericanCaptain lg:tracking-widest md:text-[50px] sm:text-[40px] text-[40px] ">
               WE'VE UPGRADED YOUR PLAY
             </p>
           </div>
@@ -44,7 +44,7 @@ const HomePageMiddle1 = () => {
           </div>
           <div>
             <button className="flex homepageNavbarLOginButton relative z-10 md:gap-4 justify-evenly w-auto">
-              <p className="text-white uppercase proxonFont cursor-pointer hover:text-blue-500 ">
+              <p className="text-white p-4 uppercase proxonFont cursor-pointer hover:text-blue-500 ">
                 SIGN UP NOW
               </p>
             </button>

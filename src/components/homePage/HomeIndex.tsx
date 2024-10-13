@@ -47,36 +47,37 @@ const HomeIndex = () => {
   return (
     <div className="container mx-auto">
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
-       <div> <p className=" proxonFont text-white tracking-wider text-[20px] md:text-[20px] mt-[110px] ml-[163px] ">
+       <div> <p className=" proxonFont text-white tracking-wider text-[20px] md:text-[20px]  lg:mt-[110px] md:mt-[110px] sm:mt-[mt-50px] mt-[30px] lg:ml-[163px] md:ml-[163px] sm:ml-[0px] ml-[16px]  ">
           THE HOME OF INDIAN GAMING COMMUNITIES
         </p>
         <br />
-        <div className="text-start textLine2 AmericanCaptain text-white ml-[101px] tracking-widest text-center ">
-          <p>UNLEASE YOUR GAMING POTENTIAL</p> 
+        <div className="text-start   AmericanCaptain text-white lg:ml-[101px] md:ml-[100px] sm:ml-[16px] ml-[16px] tracking-widest text-center ">
+          <p className="lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px]" >UNLEASE YOUR GAMING POTENTIAL</p> 
         </div>
        
-        <div>
+        <div className="flex items-center gap-4" >
         <button
-            className="flex homePageButton items-center  ml-[101px] mt-[40px]"
+            className="flex homePageButton items-center  lg:ml-[101px] md:[101px] sm:ml-[16px] ml-[16px] "
           >
-            <p className="uppercase proxonFont cursor-pointer text-lg "> 
+            <p className="uppercase proxonFont cursor-pointer lg:text-lg md:text-lg sm:text-[16px] text-[16px] "> 
             JOIN THE BATTLE
           </p>
-          </button>
-        </div>
-        <div className="flex justify-end w-full">
+        </button>
+
+        <div>
         <button
             className="flex homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-end w-auto mr-5"
           >
-            <p className="text-white uppercase proxonFont cursor-pointer hover:text-blue-500 ">
+            <p className="text-white uppercase proxonFont cursor-pointer hover:text-blue-500 p-4 ">
             JOIN ANDROID TESTING
           </p>
           </button>
         </div>
+        </div>
       </div>
       
         <div>
-        <div className="grid grid-cols-2 ">
+        <div className="grid lg:grid-cols-2 md:grid-cols-2 grid-cols-1 ">
       <div className="hidden md:flex container justify-end relative ml-[180px]">
         <Image
           src={Valorant}

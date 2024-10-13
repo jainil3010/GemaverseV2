@@ -60,8 +60,8 @@ const HomePageMiddle5 = () => {
   return (
     <div className='mt-10 mb-10 md:mt-[109px] md:mb-[153px] px-4'>
       {/* Title */}
-      <div className="text-[70px] md:text-[80px] AmericanCaptain tracking-widest text-white text-center mb-8 md:mb-[46px]">
-        <p>GAMES WE PLAY</p>
+      <div className=" AmericanCaptain  text-white text-center mb-8 md:mb-[46px]">
+        <p className='lg:tracking-widest md:text-widest sm:text-[40px] text-[40px]' >GAMES WE PLAY</p>
       </div>
 
       {/* Carousel */}

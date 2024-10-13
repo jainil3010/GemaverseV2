@@ -64,7 +64,7 @@ const HomePageMiddle4 = () => {
         {/* Left Section */}
         <div className="text-white">
           <div>
-            <p className="textLine2 AmericanCaptain tracking-widest text-center md:text-left">
+            <p className=" AmericanCaptain lg:tracking-widest md:text-widest sm:text-[40px] text-[40px] text-center md:text-left">
               REDEEM AT THE MARKETPLACE
             </p>
           </div>

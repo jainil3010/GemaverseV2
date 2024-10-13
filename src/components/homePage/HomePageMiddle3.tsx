@@ -10,29 +10,28 @@ const HomePageMiddle3 = () => {
     window.location.href = `${API_BASE_URL}/auth/google`;
   }
   return (
-    <div className="container mx-auto mt-[170px] mb-[158px]">
+    <div className="container mx-auto lg:mt-[170px] md:mt-[100px] sm:mt-[50px] mt-[50px] lg:mb-[158px] mb-[50px]">
     <div className="grid grid-cols-1 md:grid-cols-2  gap-4">
        <div className=" text-white">
-        <div className="flex justify-center mt-[98px] ml-[165px] mb-[84px] mr-[204px]">
+        <div className="flex justify-center lg:mt-[98px] mt-0 lg:ml-[165px] lg:mb-[84px] lg:mr-[204px] lg:h-[300px] md:w-[300px]">
           <Image
             src={Asset3}
             alt="button"
             quality={100}
             className=""
-            height={300}
-            width={300}
+           
           />
         </div>
        </div>
-      <div className="text-white ">
+      <div className="text-white lg:px-4 md:px-4 sm:px-4 px-4 ">
         <div>
         <p className=" proxonFont textLine1 text-center">GG COINS FOR EVERYONE</p>
         </div>
         <div>
-        <p className="textLine2 AmericanCaptain tracking-widest text-center">EARN GG COINS WHILE YOU GAME</p>
+        <p className=" AmericanCaptain lg:tracking-widest md:text-widest sm:text-[40px] text-[40px] text-center">EARN GG COINS WHILE YOU GAME</p>
         </div>
         <div>
-        <p className=" proxonFont textLine3 mt-[30px] mb-[40px] text-center">THE BETTER YOU PLAY.THE MORE GG COINS YOU EARN-RECOGNIZING AND REWARDING YOUR DEDICATION</p>
+        <p className=" proxonFont  mt-[30px] mb-[40px] text-center">THE BETTER YOU PLAY.THE MORE GG COINS YOU EARN-RECOGNIZING AND REWARDING YOUR DEDICATION</p>
         </div>
         <div>
         <button
