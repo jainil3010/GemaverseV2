@@ -64,22 +64,22 @@ const HomePageMiddle4 = () => {
         {/* Left Section */}
         <div className="text-white">
           <div>
-            <p className=" AmericanCaptain lg:tracking-widest md:text-widest sm:text-[40px] text-[40px] text-center md:text-left">
+            <p className=" AmericanCaptain lg:tracking-widest md:text-widest lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px] text-center md:text-left">
               REDEEM AT THE MARKETPLACE
             </p>
           </div>
           <div>
-            <p className="proxonFont textLine3 mt-4 md:mt-[33px] mb-4 md:mb-[40px] text-center md:text-left">
+            <p className="proxonFont  md:text-[24px] text-[16px] mt-4 md:mt-[33px] mb-4 md:mb-[40px] text-center md:text-left">
               FROM VALORANT POINTS TO AMAZON AND SWIGGY GIFT CARDS, GAMING GEAR,
               AND STEAM KEYS-REDEEM YOUR GG COINS WITH GEMAVERSE!
             </p>
           </div>
           <div className="flex justify-center md:justify-start">
-            <button className="flex homepageNavbarLOginButton items-center relative z-10 gap-4 justify-evenly w-auto">
-              <p className="text-white uppercase proxonFont cursor-pointer hover:text-blue-500">
-                AWESOME! WHAT CAN I PLAY?
+            <button className="flex homepageNavbarLOginButton relative z-10 md:gap-4 justify-evenly w-auto">
+              <p className="text-white p-4 uppercase proxonFont cursor-pointer hover:text-blue-500 ">
+              AWESOME! WHAT CAN I PLAY?
               </p>
-            </button>
+            </button>   
           </div>
         </div>
 

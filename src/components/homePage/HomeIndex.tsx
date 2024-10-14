@@ -47,11 +47,11 @@ const HomeIndex = () => {
   return (
     <div className="container mx-auto">
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
-       <div> <p className=" proxonFont text-white tracking-wider text-[20px] md:text-[20px]  lg:mt-[110px] md:mt-[110px] sm:mt-[mt-50px] mt-[30px] lg:ml-[163px] md:ml-[163px] sm:ml-[0px] ml-[16px]  ">
+       <div> <p className=" proxonFont text-white tracking-wider text-[14px] md:text-[20px] lg:mt-[110px] md:mt-[110px] sm:mt-[mt-50px] mt-[30px] lg:ml-[163px] md:ml-[163px] sm:ml-[0px] ml-[16px] text-center md:text-left ">
           THE HOME OF INDIAN GAMING COMMUNITIES
         </p>
         <br />
-        <div className="text-start   AmericanCaptain text-white lg:ml-[101px] md:ml-[100px] sm:ml-[16px] ml-[16px] tracking-widest text-center ">
+        <div className=" text-center md:text-left  AmericanCaptain text-white lg:ml-[101px] md:ml-[100px] sm:ml-[16px] ml-[16px] tracking-widest text-center ">
           <p className="lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px]" >UNLEASE YOUR GAMING POTENTIAL</p> 
         </div>
        
@@ -68,7 +68,7 @@ const HomeIndex = () => {
         <button
             className="flex homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-end w-auto mr-5"
           >
-            <p className="text-white uppercase proxonFont cursor-pointer hover:text-blue-500 p-4 ">
+          <p className="text-white uppercase proxonFont cursor-pointer hover:text-blue-500 p-4 ">
             JOIN ANDROID TESTING
           </p>
           </button>

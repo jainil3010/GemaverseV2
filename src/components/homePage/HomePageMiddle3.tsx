@@ -25,22 +25,20 @@ const HomePageMiddle3 = () => {
        </div>
       <div className="text-white lg:px-4 md:px-4 sm:px-4 px-4 ">
         <div>
-        <p className=" proxonFont textLine1 text-center">GG COINS FOR EVERYONE</p>
+        <p className=" proxonFont text-[14px] md:text-[20px] md:text-[20px] text-center md:text-left">GG COINS FOR EVERYONE</p>
         </div>
         <div>
-        <p className=" AmericanCaptain lg:tracking-widest md:text-widest sm:text-[40px] text-[40px] text-center">EARN GG COINS WHILE YOU GAME</p>
+        <p className="  AmericanCaptain lg:tracking-widest text-widest lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px] text-center md:text-left">EARN GG COINS WHILE YOU GAME</p>
         </div>
         <div>
-        <p className=" proxonFont  mt-[30px] mb-[40px] text-center">THE BETTER YOU PLAY.THE MORE GG COINS YOU EARN-RECOGNIZING AND REWARDING YOUR DEDICATION</p>
+        <p className=" proxonFont  md:text-[24px] text-[16px] mt-[33px] mb-[40px] text-center md:text-left">THE BETTER YOU PLAY.THE MORE GG COINS YOU EARN-RECOGNIZING AND REWARDING YOUR DEDICATION</p>
         </div>
-        <div>
-        <button
-            className="flex homepageNavbarLOginButton items-center text-center relative z-10 md:gap-4 justify-evenly w-auto"
-          >
-            <p className="text-white uppercase proxonFont cursor-pointer hover:text-blue-500 ">
-            WHAT DO I DO WITH THEM?
-          </p>
-          </button>
+        <div className="flex justify-center md:justify-start">
+          <button className="flex homepageNavbarLOginButton relative z-10 md:gap-4 justify-evenly w-auto">
+              <p className="text-white p-4 uppercase proxonFont cursor-pointer hover:text-blue-500 ">
+              WHAT DO I DO WITH THEM? 
+              </p>
+            </button>
         </div>
       </div>
     </div>
