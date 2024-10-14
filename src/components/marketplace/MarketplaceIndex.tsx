@@ -113,7 +113,7 @@ const MarketplaceIndex = () => {
               <div className="flex justify-center">
                 <div className="marketPlaceGlassMorphismContainer h-48">
                   <div className="flex flex-col gap-2 -mt-8 marketPlaceTextContaier">
-                    <span className=" tracking-widest blackBoxFont text-white Title">
+                    <span className=" tracking-widest americanCaptainFontText text-white Title">
                       SNATCH UP GAMING ITEMS AT A GREAT DEAL.
                     </span>
                     <div className="text-gray-400 lg:w-[38rem] md:w-[99%] w-full">
@@ -276,7 +276,7 @@ const MarketplaceIndex = () => {
             </div>
             <ModalBody>
               <div className="Title-logout mt-10">
-                <p className="blackBoxFont text-center offWhite text-6xl mt-2 font-normal">
+                <p className="americanCaptainFontText text-center offWhite text-6xl mt-2 font-normal">
                   Purchase!
                 </p>
               </div>

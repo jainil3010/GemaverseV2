@@ -40,6 +40,7 @@ const HomePageMiddle1 = () => {
             <p className="proxonFont textLine3 mt-[30px] mb-[44px]">
               DON'T JUST PLAY THE GAME-CHANGE THE GAME. EMBRACE THE FUTURE OF
               GAMING REWARDS WITH GEMAVERSE AND MAKE EVERY SESSION COUNT!
+
             </p>
           </div>
           <div>
