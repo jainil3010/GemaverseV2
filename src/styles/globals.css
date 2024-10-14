@@ -41,11 +41,11 @@ body {
 
 /*  HELPER STYLES */
 
-.americanCaptainFontText {
+.blackBoxFont {
   font-family: "Blackbox", sans-serif;
 }
 
-.americanCaptainFontTextOutline {
+.blackBoxFontOutline {
   font-family: "BlackboxOutline", sans-serif;
 }
 
@@ -68,7 +68,6 @@ body {
 .AmericanCaptain{
   font-family: "AmericanCaptain" ,sans-serif;
 }
-
 .offWhite {
   color: #dddddd;
 }
@@ -256,7 +255,7 @@ body {
     background-position: 31% 0%;
   }
 }
-.text-black {
+.text-black{
   color: #000000;
 }
 .dashBoardRedBtn::after {
@@ -306,11 +305,12 @@ body {
 }
 .textLine2{
   font-size: 80px;
-
 }
-.textLine3 {
+.textLine3{
   font-size: 24px;
 }
+
+
 
 /*  Homepage styles */
 /* NAVBAR STYLES */
@@ -331,7 +331,7 @@ body {
 .heroIntroduceFont {
   color: #5e6b7e;
 }
-
+textline
 .homepageNavbarLOginButton {
   background-color: #14181a;
   width: 12rem;
@@ -349,6 +349,7 @@ body {
     width: 11rem;
     height: 2.9rem;
   }
+ 
 }
 
 .homepageNavbarLOginButton {

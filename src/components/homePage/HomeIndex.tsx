@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from "react";
 import Image from "next/image";
-// import Controller from "../../assets/controller.png";
+import phoenix from "../../assets/Phoenix_artwork.png";
 import Valorant from "../../assets/Group 16126.png";
 import clashroyal from "../../assets/loading_screen_the_flood_4k 1.png";
 import coin from "../../assets/Asset 3 1.png";
@@ -45,60 +45,40 @@ const HomeIndex = () => {
   }, [controllerRef]);
 
   return (
-    <div className="homeIndexMainParent">
-    <div className="grid grid-cols-2 ">
-       <div> <p className=" proxonFont textline1 text-white mt-[110px] ml-[163px] ">
+    <div className="container mx-auto">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
+       <div> <p className=" proxonFont text-white tracking-wider text-[20px] md:text-[20px]  lg:mt-[110px] md:mt-[110px] sm:mt-[mt-50px] mt-[30px] lg:ml-[163px] md:ml-[163px] sm:ml-[0px] ml-[16px]  ">
           THE HOME OF INDIAN GAMING COMMUNITIES
         </p>
         <br />
-        <div className="text-start textLine2 AmericanCaptain text-white ml-[101px] tracking-widest ">
-          <p>UNLEASE YOUR GAMING POTENTIAL</p> 
+        <div className="text-start   AmericanCaptain text-white lg:ml-[101px] md:ml-[100px] sm:ml-[16px] ml-[16px] tracking-widest text-center ">
+          <p className="lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px]" >UNLEASE YOUR GAMING POTENTIAL</p> 
         </div>
-        {/* <div className="flex justify-start text-white">
-          <button
-            className="flex justify-center items-center w-36 h-10 homePageButton orbitronFont text-xl -mt-14 ml-7"
+       
+        <div className="flex items-center gap-4" >
+        <button
+            className="flex homePageButton items-center  lg:ml-[101px] md:[101px] sm:ml-[16px] ml-[16px] "
           >
+            <p className="uppercase proxonFont cursor-pointer lg:text-lg md:text-lg sm:text-[16px] text-[16px] "> 
             JOIN THE BATTLE
-          </button>
-        </div> */}
-        {/* <div className="flex justify-start text-white">
-          <button
-            className="flex justify-center items-center w-36 h-10 homePageButton orbitronFont text-xl -mt-14 ml-7"
-          >
-            JOIN THE BATTLE
-          </button>
-        </div> */}
+          </p>
+        </button>
 
         <div>
         <button
-            className="flex homePageButton items-center  ml-[101px] mt-[40px]"
-          >
-            <p className="uppercase proxonFont cursor-pointer text-lg "> 
-            JOIN THE BATTLE
-          </p>
-          </button>
-        </div>
-        <div className="flex justify-end w-full">
-        <button
             className="flex homepageNavbarLOginButton items-center relative z-10 md:gap-4 justify-end w-auto mr-5"
           >
-            <p className="text-white uppercase proxonFont cursor-pointer hover:text-blue-500 ">
+            <p className="text-white uppercase proxonFont cursor-pointer hover:text-blue-500 p-4 ">
             JOIN ANDROID TESTING
           </p>
           </button>
         </div>
-      
-
+        </div>
       </div>
       
-        {/* <p className="proxonFont text-center offWhite text-xl mt-2 font-normal">
-          Level up your gaming skill and health, and earn rewards for
-          <br />
-          your victories on our platform.
-        </p> */}
         <div>
-        <div className="grid grid-cols-2 ">
-      <div className="flex container justify-end relative ml-[180px]">
+        <div className="grid lg:grid-cols-2 md:grid-cols-2 grid-cols-1 ">
+      <div className="hidden md:flex container justify-end relative ml-[180px]">
         <Image
           src={Valorant}
           alt="Valorant"
@@ -107,48 +87,30 @@ const HomeIndex = () => {
           width={298}
         />
         <div className="w-[70px] h-[70px] absolute right-[-30px] top-[-16px] z-[-1]" >
-
         <Image
           src={coin}
           alt="Valorant"
-          quality={100}
-
-          
+          quality={100}       
         />
         </div>
       </div>
-      {/* <div className="flex container justify-end">
-        <Image
-          src={coin}
-          alt="coin"
-          quality={100}
-        />
-      </div> */}
-      <div className="flex container justify-end">
+      
+      <div className="hidden md:flex container justify-end">
         <Image
           src={clashroyal}
           alt="{Valorant"
           quality={100}
-          height={522}
-          
+          height={522}     
         />
       </div>
-      </div></div>
-
+      <div className="flex md:hidden justify-center items-center h-full">
+              <Image src={phoenix} alt="phoenix" quality={100} width={300} height={400} />
+            </div>
       </div>
-
-      {/* <div className="container">
-        <Image
-          src={Controller}
-          alt="Controller"
-          quality={100}
-          className="mx-auto controller"
-          ref={controllerRef}
-        />
-      </div> */}
+      </div>
+      </div>
 
       <div className="relative bottom-10">
-        {/* <Image src={mouse} alt="mouse" quality={100} className="mx-auto" /> */}
         <div className="mouse">
           <div className="roll"></div>
           <div className="rollshadow"></div>
