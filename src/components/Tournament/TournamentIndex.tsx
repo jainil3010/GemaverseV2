@@ -61,14 +61,14 @@ const TournamentIndex = () => {
           Form submitted successfully!
         </div>
       )}
-      {/* <div className="flex justify-end flex-wrap mx-auto w80percent mb-6 md:mb-2">
+      <div className="flex justify-end flex-wrap mx-auto w80percent mb-6 md:mb-2">
         <button
           className="text-white w-22 h-7 montestratFont text-xs md:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn mb-2"
           onClick={openAuthModel}
         >
           CREATE TOURNAMENT
         </button>
-      </div> */}
+      </div>
       <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2">
         <p className="text-lg font-semibold uppercase montestratFont soloChallengeHeader text-[#BFC6CC]">
           TOURNAMENTS
