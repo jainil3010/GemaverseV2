@@ -502,9 +502,9 @@ textline
   }
 }
 
-.container {
+/* .container {
   perspective: 1000px;
-}
+} */
 
 .lineMargin {
   background: linear-gradient(
