@@ -36,7 +36,7 @@ const HomepageNavbar = () => {
                 </p>
               </Link>
               <Link href="/aboutus">
-                <p className="py-4 px-6 text-white proxonFont font-bold tracking-wider hover:text-blue-400">
+                <p className="py-4 px-6 md-text[] text-white proxonFont font-bold tracking-wider hover:text-blue-400">
                   About Us
                 </p>
               </Link>

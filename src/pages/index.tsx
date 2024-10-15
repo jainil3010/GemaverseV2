@@ -85,7 +85,8 @@ export default function Home() {
               src={Line}
               alt="line"
               quality={100}
-              className=" mx-auto lg:block hidden"
+              className="mx-auto lg:block hidden"
+              
             />
           </div>
 
