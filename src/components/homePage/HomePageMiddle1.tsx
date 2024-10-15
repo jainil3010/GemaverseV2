@@ -12,7 +12,7 @@ const HomePageMiddle1 = () => {
 
   return (
     <div className="container mx-auto">
-      <div className="hidden md:flex justify-end mt-[40px] mr-[166px]">
+      <div className="hidden md:flex justify-end mt-[40px] lg:mr-[166px] md:mr-[80px]">
         <Image src={BgElement} alt="BgElement" quality={100} />
       </div>
 
@@ -37,7 +37,7 @@ const HomePageMiddle1 = () => {
             </p>
           </div>
           <div>
-            <p className="proxonFont  md:text-[24px] text-[16px] mt-[30px] mb-[44px] text-center md:text-left">
+            <p className="proxonFont md:text-[18px] lg:text-[24px] text-[16px] mt-[30px] mb-[44px] text-center md:text-left">
               DON'T JUST PLAY THE GAME-CHANGE THE GAME. EMBRACE THE FUTURE OF
               GAMING REWARDS WITH GEMAVERSE AND MAKE EVERY SESSION COUNT!
 
