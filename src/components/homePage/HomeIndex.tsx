@@ -47,12 +47,12 @@ const HomeIndex = () => {
   return (
     <div className="container mx-auto">
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
-       <div> <p className=" proxonFont text-white tracking-wider text-[14px] md:text-[16px] lg:text-[20px] lg:mt-[110px] md:mt-[110px] sm:mt-[mt-50px] mt-[30px] lg:ml-[163px] md:ml-[163px] sm:ml-[0px] ml-[16px] text-center md:text-left ">
+       <div> <p className=" proxonFont text-white tracking-wider text-[14px] md:text-[16px] lg:text-[20px] lg:mt-[110px] md:mt-[110px] sm:mt-[mt-50px] mt-[30px] lg:ml-[163px] md:ml-[163px] sm:ml-[0px] ml-[16px] text-center md:text-left  ">
           THE HOME OF INDIAN GAMING COMMUNITIES
         </p>
         <br />
         <div className=" text-center md:text-left  AmericanCaptain text-white lg:ml-[101px] md:ml-[100px] sm:ml-[16px] ml-[16px] tracking-widest text-center ">
-          <p className="lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px]" >UNLEASE YOUR GAMING POTENTIAL</p> 
+          <p className="lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px]">UNLEASE YOUR GAMING POTENTIAL</p> 
         </div>
        
         <div className="flex items-center gap-4" >
@@ -78,7 +78,7 @@ const HomeIndex = () => {
       
         <div>
         <div className="grid lg:grid-cols-2 md:grid-cols-2 grid-cols-1 ">
-      <div className="hidden md:flex container justify-end relative ml-[180px]">
+      <div className="hidden md:flex container justify-end relative ml-[180px] lg:mt-[50px]">
         <Image
           src={Valorant}
           alt="Valorant"
@@ -86,7 +86,7 @@ const HomeIndex = () => {
           height={522}
           width={298}
         />
-        <div className="w-[70px] h-[70px] absolute right-[-30px] top-[-16px] z-[-1]" >
+        <div className="w-[70px] h-[70px] absolute right-[-30px] top-[-16px] z-[-1] " >
         <Image
           src={coin}
           alt="Valorant"
@@ -95,7 +95,7 @@ const HomeIndex = () => {
         </div>
       </div>
       
-      <div className="hidden md:flex container justify-end">
+      <div className="hidden md:flex container justify-end md:hidden">
         <Image
           src={clashroyal}
           alt="{Valorant"

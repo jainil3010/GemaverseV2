@@ -113,12 +113,12 @@ const MarketplaceIndex = () => {
               <div className="flex justify-center">
                 <div className="marketPlaceGlassMorphismContainer h-48">
                   <div className="flex flex-col gap-2 -mt-8 marketPlaceTextContaier">
-                    <span className=" tracking-widest americanCaptainFontText text-white Title">
-                      SNATCH UP GAMING ITEMS AT A GREAT DEAL.
+                    <span className=" tracking-widest blackBoxFont text-white Title">
+                      GET GAMING ACCESSORIES IN HALF PRIZE
                     </span>
-                    <div className="text-gray-400 lg:w-[38rem] md:w-[99%] w-full">
-                      Don&apos;t compromise on your gaming needs because of
-                      price. Pick up our high-end gaming items on sale.
+                    <div className="text-gray-400 tracking-widest montestratFont lg:w-[38rem] md:w-[99%] w-full">
+                      Amet Minim Mollit Non Deserunt Ullamco Est Sit Aliqua Dolor Do Amet Sint.Velit Officia 
+                      Consequat Duis Enim Velit Mollit.
                     </div>
                     <button className="uppercase h-10 w-32 mt-3 dashBoardHeroBtn">
                       explore
@@ -179,8 +179,8 @@ const MarketplaceIndex = () => {
         <br />
 
         <div className="flex justify-center gap-16 flex-wrap w80percent marketPlaceOffersContainer">
-          {MarketPlaceData?.length > 0 ? (
-            MarketPlaceData.map((item: any) => {
+          {/* {MarketPlaceData?.length > 0 ? (
+            MarketPlaceData.map((item:any) => {
               return (
                 <div
                   key={item._id}
@@ -255,7 +255,7 @@ const MarketplaceIndex = () => {
             <div>
               <span>No Data Available</span>
             </div>
-          )}
+          )} */}
         </div>
 
         <br />
@@ -296,7 +296,7 @@ const MarketplaceIndex = () => {
                   className="text-white dashBoardHeroBtn uppercase h-9 w-28"
                   onClick={() => handlePurchase()}
                 >
-                  Yes
+                  Yes 
                 </button>
               </div>
             </ModalBody>
