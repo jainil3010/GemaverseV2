@@ -23,7 +23,7 @@ const MarketplaceIndex = () => {
     try {
       const response = await fetch(`${API_BASE_URL}/market/getmarketplace`);
       if (response.ok) {
-        const data = await response.json();
+        const data = await response.json();  
         setMarketPlaceData(data);
       } else {
         console.error("Error fetching users data:", response.status);
@@ -59,7 +59,7 @@ const MarketplaceIndex = () => {
             console.log(data);
             toast.error(data);
           }
-        })
+        }) 
         .catch((error) => console.error("Error:", error));
     } catch (error) {
       console.log(error, "ERROR");
@@ -179,12 +179,23 @@ const MarketplaceIndex = () => {
         <br />
 
         <div className="flex justify-center gap-16 flex-wrap w80percent marketPlaceOffersContainer">
-          {/* {MarketPlaceData?.length > 0 ? (
+        {/* {MarketPlaceData?.length>0 ?(
+            MarketPlaceData.map((item:any) =>{
+            return(
+              <></>
+            );
+            })
+        ):(
+          <div>
+              <span>No Data Available</span>
+          </div>
+        )}; */}
+           {MarketPlaceData?.length > 0 ? (
             MarketPlaceData.map((item:any) => {
               return (
                 <div
                   key={item._id}
-                  className="MarketplaceCard text-white montestratFont text-sm p-2 overflow-hidden"
+                  className=" max-w-sm rounded overflow-hidden shadow-lg bg-white m-4 text-black montestratFont text-sm p-2 overflow-hidden"
                 >
                   <div className="relative w-full h-48">
                     <Image
@@ -193,16 +204,17 @@ const MarketplaceIndex = () => {
                       layout="fill"
                     />
                   </div>
-                  <div className="flex justify-between items-end mt-1">
+                  <div className="flex justify-between items-end mt-1 ">
                     <div className="text-white-500">
                       <h3 className="text-lg">{item.Name}</h3>
                     </div>
                   </div>
-                  <div className="marketPlaceCardBtnsHold flex gap-4">
-                    <div className="marketPlaceCardBtn1">
+                  <div><p>About card deatils </p></div>
+                  <div className=" flex gap-4">
+                    <div className="">
                       <div className="flex flex-col items-center">
-                        <p className="uppercase text-yellow-400 text-xs">
-                          premium
+                        <p className="uppercase  text-xs">
+                          Price
                         </p>
                         <div className="flex items-center gap-1">
                           <svg
@@ -228,9 +240,9 @@ const MarketplaceIndex = () => {
                     >
                       <div className="flex flex-col items-center">
                         <span className="uppercase text-white text-xs mb-0">
-                          regular
+                          Pay
                         </span>
-                        <div className="flex items-center gap-1">
+                        {/* <div className="flex items-center gap-1">
                           <svg
                             width="11"
                             height=""
@@ -244,7 +256,7 @@ const MarketplaceIndex = () => {
                             />
                           </svg>
                           <span className="text-xs">{item.Coin}</span>
-                        </div>
+                        </div> */}
                       </div>
                     </div>
                   </div>
@@ -255,7 +267,7 @@ const MarketplaceIndex = () => {
             <div>
               <span>No Data Available</span>
             </div>
-          )} */}
+          )} 
         </div>
 
         <br />
