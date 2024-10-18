@@ -179,24 +179,16 @@ const MarketplaceIndex = () => {
         <br />
 
         <div className="flex justify-center gap-16 flex-wrap w80percent marketPlaceOffersContainer">
-        {/* {MarketPlaceData?.length>0 ?(
-            MarketPlaceData.map((item:any) =>{
-            return(
-              <></>
-            );
-            })
-        ):(
-          <div>
-              <span>No Data Available</span>
-          </div>
-        )}; */}
            {MarketPlaceData?.length > 0 ? (
             MarketPlaceData.map((item:any) => {
               return (
                 <div
                   key={item._id}
-                  className=" max-w-sm rounded overflow-hidden shadow-lg bg-white m-4 text-black montestratFont text-sm p-2 overflow-hidden"
+                  className=" w-full max-w-sm rounded overflow-hidden shadow-lg bg-white m-4 text-black montestratFont text-sm overflow-hidden"
                 >
+                  <div className="flex justify-center">
+                  <div className="bg-[#000] h-[13px] w-[22%] my-[20px] rounded-lg relative before:absolute before:w-[16px] before:h-[16px] before:bg-[#000] before:rounded-full before:top-[-9px] before:right-[39%] " ></div>
+                  </div>
                   <div className="relative w-full h-48">
                     <Image
                       src={item.Image}
@@ -204,16 +196,18 @@ const MarketplaceIndex = () => {
                       layout="fill"
                     />
                   </div>
+                  <div className="p-2">
+                    
                   <div className="flex justify-between items-end mt-1 ">
                     <div className="text-white-500">
-                      <h3 className="text-lg">{item.Name}</h3>
+                      <h3 className="text-lg font-bold">{item.Name}</h3>
                     </div>
                   </div>
                   <div><p>About card deatils </p></div>
                   <div className=" flex gap-4">
                     <div className="">
                       <div className="flex flex-col items-center">
-                        <p className="uppercase  text-xs">
+                        <p className="uppercase font-bold text-sm">
                           Price
                         </p>
                         <div className="flex items-center gap-1">
@@ -230,16 +224,17 @@ const MarketplaceIndex = () => {
                             />
                           </svg>
 
-                          <p className="text-xs">{item.Coin}</p>
+                          <p className="font-bold text-sm">{item.Coin}</p>
                         </div>
                       </div>
                     </div>
+                    <div className="flex justify-end w-full">
                     <div
                       className="marketPlaceCardBtn2 cursor-pointer"
                       onClick={() => handlePurchaseVerify(item._id)}
                     >
-                      <div className="flex flex-col items-center">
-                        <span className="uppercase text-white text-xs mb-0">
+                      <div className="flex flex-col items-end">
+                        <span className="uppercase font-bold text-white text-sm mb-0">
                           Pay
                         </span>
                         {/* <div className="flex items-center gap-1">
@@ -259,6 +254,8 @@ const MarketplaceIndex = () => {
                         </div> */}
                       </div>
                     </div>
+                    </div>
+                  </div>
                   </div>
                 </div>
               );

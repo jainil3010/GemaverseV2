@@ -2069,7 +2069,7 @@ textline
 /*  GRID CHANGES */
 .marketPlaceOffersContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(22.7rem, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   row-gap: 3rem;
   justify-items: center;
   justify-content: center;
@@ -2239,14 +2239,14 @@ textline
 /* btn 2 */
 
 .marketPlaceCardBtn2 {
-  width: 10rem;
-  height: 2.5rem;
+  width: 7rem;
+  height: 2.1rem;
 }
 
 .marketPlaceCardBtn2 {
-  --border-color: linear-gradient(11.52deg, #000000 2.72%, #ff4655 88.91%);
+  /* --border-color: linear-gradient(11.52deg, #000000 2.72%, #ff4655 88.91%);
 
-  --border-width: 0.07em;
+  --border-width: 0.07em; */
   --curve-size: 0.9em;
   --blur: 30px;
   --bg: #080312;

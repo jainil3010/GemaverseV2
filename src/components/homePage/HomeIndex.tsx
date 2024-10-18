@@ -95,7 +95,7 @@ const HomeIndex = () => {
         </div>
       </div>
       
-      <div className="hidden md:flex container justify-end md:hidden">
+      <div className=" md:flex container justify-end md:hidden">
         <Image
           src={clashroyal}
           alt="{Valorant"
