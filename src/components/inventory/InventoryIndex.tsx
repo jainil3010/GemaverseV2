@@ -52,45 +52,108 @@ const InventoryIndex = () => {
   return (
     <>
       <div className="text-white">
-        <div className="inventoryOffersHold mt-16 md:mt-2">
+        {/* <div className="inventoryOffersHold mt-16 md:mt-2"> */}
+        <div className="flex justify-center gap-16 flex-wrap w80percent marketPlaceOffersContainer">
           {InventoryData?.length > 0 ? (
             InventoryData.map((item: any) => {
               return (
-                <div key={item._id} className="rgba">
-                  <div className="imageContainer">
-                    <div className="relative w-full h-60 image-container">
-                      <Image
-                        src={item.productData.Image}
-                        alt={`Banner of Hello`}
-                        className="Shadow-img"
-                        layout="fill"
-                      />
-                      <div className="overlay"></div>
-                    </div>
-                    <div className="marketPLaceContentHold h-2 ">
-                      <div className="ml-4 mb-2">
-                        <div className="uppercase text-xl textShadow MarketPlaceCardTitle">
-                          {item.productData.Name}
-                        </div>
-                      </div>
-                      <div
-                        className="InventoryCardBtnsHold flex gap-4 cursor-pointer"
-                        onClick={() => openDetail(item)}
-                      >
-                        <div className="text-white text-2xl flex justify-center items-center w-full textShadow">
-                          check details
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex justify-end marketPlaceCardTri">
-                    {item.id % 2 === 0 ? (
-                      <Image src={greenTRI2} alt="" quality={100} />
-                    ) : (
-                      <Image src={purpleTRI2} alt="" quality={100} />
-                    )}
+                // <div key={item._id} className="rgba">
+                //   <div className="imageContainer">
+                //     <div className="relative w-full h-60 image-container">
+                //       <Image
+                //         src={item.productData.Image}
+                //         alt={`Banner of Hello`}
+                //         className="Shadow-img"
+                //         layout="fill"
+                //       />
+                //       <div className="overlay"></div>
+                //     </div>
+                //     <div className="marketPLaceContentHold h-2 ">
+                //       <div className="ml-4 mb-2">
+                //         <div className="uppercase text-xl textShadow MarketPlaceCardTitle">
+                //           {item.productData.Name}
+                //         </div>
+                //       </div>
+                //       <div
+                //         className="InventoryCardBtnsHold flex gap-4 cursor-pointer"
+                //         onClick={() => openDetail(item)}
+                //       >
+                //         <div className="text-white text-2xl flex justify-center items-center w-full textShadow">
+                //           check details
+                //         </div>
+                //       </div>
+                //     </div>
+                //   </div>
+                //   <div className="flex justify-end marketPlaceCardTri">
+                //     {item.id % 2 === 0 ? (
+                //       <Image src={greenTRI2} alt="" quality={100} />
+                //     ) : (
+                //       <Image src={purpleTRI2} alt="" quality={100} />
+                //     )}
+                //   </div>
+                // </div>
+                <div
+                key={item._id}
+                className=" w-full max-w-sm rounded overflow-hidden shadow-lg bg-white m-4 text-black montestratFont text-sm overflow-hidden"
+              >
+                <div className="flex justify-center">
+                <div className="bg-[#000] h-[13px] w-[22%] my-[20px] rounded-lg relative before:absolute before:w-[16px] before:h-[16px] before:bg-[#000] before:rounded-full before:top-[-9px] before:right-[39%] " ></div>
+                </div>
+                <div className="relative w-full h-48">
+                  <Image
+                    src={item.productData.Image}
+                    alt={`Banner of Hello`}
+                    layout="fill"
+                  />
+                </div>
+                <div className="p-2">
+                  
+                <div className="flex justify-between items-end mt-1 ">
+                  <div className="text-white-500">
+                    <h3 className="text-lg font-bold">{item.productData.Name}</h3>
                   </div>
                 </div>
+                <div><p>About card deatils </p></div>
+                <div className=" flex gap-4">
+                  <div className="">
+                    <div className="flex flex-col items-center">
+                      <p className="uppercase font-bold text-sm">
+                        Price
+                      </p>
+                      <div className="flex items-center gap-1">
+                        <svg
+                          width="11"
+                          height="11"
+                          viewBox="0 0 11 11"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M4 9.5C2.88333 9.5 1.9375 9.1125 1.1625 8.3375C0.3875 7.5625 0 6.61667 0 5.5C0 4.38333 0.3875 3.4375 1.1625 2.6625C1.9375 1.8875 2.88333 1.5 4 1.5C5.11667 1.5 6.0625 1.8875 6.8375 2.6625C7.6125 3.4375 8 4.38333 8 5.5C8 6.61667 7.6125 7.5625 6.8375 8.3375C6.0625 9.1125 5.11667 9.5 4 9.5ZM3.5 7.25H4.5V4.75H5.5V4H2.5V4.75H3.5V7.25ZM9 4L8.375 2.625L7 2L8.375 1.375L9 0L9.625 1.375L11 2L9.625 2.625L9 4ZM9 11L8.375 9.625L7 9L8.375 8.375L9 7L9.625 8.375L11 9L9.625 9.625L9 11Z"
+                            fill="#FFC700"
+                          />
+                        </svg>
+
+                        <p className="font-bold text-sm">{item.productData.Coin}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex justify-end w-full">
+                  <div
+                    className="marketPlaceCardBtn2 cursor-pointer"
+                    onClick={() => openDetail(item)}
+                  >
+                    <div className="flex flex-col items-end">
+                      <span className="uppercase font-bold text-white text-sm mb-0">
+                      details
+                      </span>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+                </div>
+
+              </div>
               );
             })
           ) : (
