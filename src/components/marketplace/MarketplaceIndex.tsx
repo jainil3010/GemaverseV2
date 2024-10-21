@@ -18,6 +18,7 @@ const MarketplaceIndex = () => {
   const [MarketPlaceData, setMarketPlaceData] = useState<any>();
   const [HandlePurchaseVerify, setHandlePurchaseVerify] = useState(false);
   const [PurchasingId, setPurchasingId] = useState<any>("");
+  const [selectedFilter, setSelectedFilter] = useState<string>("all");
 
   const fetchmarketplacedata = useCallback(async () => {
     try {
@@ -146,19 +147,22 @@ const MarketplaceIndex = () => {
             <div className="flex justify-end greenTri1">
               <Image src={greenTRI} alt="" quality={100} />
             </div>
-            <div className=" cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn">
+            <div className=" cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
+            onClick={() => setSelectedFilter("game")}>
               game
             </div>
             <div className="flex justify-end greenTri1">
               <Image src={purpleTRI} alt="" quality={100} />
             </div>
-            <div className=" cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn">
+            <div className=" cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
+            onClick={() => setSelectedFilter("coupon")}>
               coupons
             </div>
             <div className="flex justify-end greenTri1">
               <Image src={ornageTRI} alt="" quality={100} />
             </div>
-            <div className=" cursor-pointer marketPlaceFilterBtn text-base uppercase larheCouponBtn">
+            <div className=" cursor-pointer marketPlaceFilterBtn text-base uppercase larheCouponBtn"
+            onClick={() => setSelectedFilter("gaming accessories")}>
               gaming accessories
             </div>
             <div className="flex justify-end greenTri1">
@@ -178,9 +182,12 @@ const MarketplaceIndex = () => {
         <br />
         <br />
 
-        <div className=" ">
-           {MarketPlaceData?.length > 0 ? (
-            MarketPlaceData.map((item:any) => {
+        <div className="flex justify-center gap-16 flex-wrap w80percent marketPlaceOffersContainer ">
+        {MarketPlaceData?.length > 0 ? (
+    MarketPlaceData.filter((item: any) => 
+      selectedFilter === "all" || 
+      (item.type && item.type.toLowerCase() === selectedFilter.toLowerCase())
+    ).map((item: any) => {
               return (
                 <div
                   key={item._id}
@@ -200,14 +207,14 @@ const MarketplaceIndex = () => {
                     
                   <div className="flex justify-between items-end mt-1 ">
                     <div className="text-white-500">
-                      <h3 className="text-lg font-bold">{item.Name}</h3>
+                      <h3 className="text-sm BlackLives ">{item.Name}</h3>
                     </div>
                   </div>
-                  <div><p>About card deatils </p></div>
+                  <div ><p className="InterFont">About card deatils </p></div>
                   <div className=" flex gap-4">
                     <div className="">
                       <div className="flex flex-col items-center">
-                        <p className="uppercase font-bold text-sm">
+                        <p className="uppercase BlackLives text-sm">
                           Price
                         </p>
                         <div className="flex items-center gap-1">

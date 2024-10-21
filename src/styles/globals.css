@@ -35,8 +35,18 @@ Image {
   src:  url('../fonts/AmericanCaptain-MdEY.ttf') format('truetype');
 }
 
+@font-face {
+  font-family: 'BlackLives';
+  src:  url('../fonts/BlackLives.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'InterFont';
+  src:  url('../fonts/Inter-VariableFont_opsz\,wght.ttf') format('truetype');
+}
+
 body {
-  background: #151515 !important;
+  background: #151515 !important; 
 }
 
 /*  HELPER STYLES */
@@ -45,13 +55,21 @@ body {
   font-family: "Blackbox", sans-serif;
 }
 
+.InterFont {
+  font-family: "InterFont", sans-serif;
+}
+
+.BlackLives {
+  font-family: "BlackLives", sans-serif;
+}
+
 .blackBoxFontOutline {
   font-family: "BlackboxOutline", sans-serif;
 }
 
-.interFont {
+/* .interFont {
   font-family: "Inter", sans-serif;
-}
+} */
 
 .blueTheme {
   background: #01273c;
