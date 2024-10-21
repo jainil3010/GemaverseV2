@@ -178,7 +178,7 @@ const MarketplaceIndex = () => {
         <br />
         <br />
 
-        <div className="flex justify-center gap-16 flex-wrap w80percent marketPlaceOffersContainer">
+        <div className=" ">
            {MarketPlaceData?.length > 0 ? (
             MarketPlaceData.map((item:any) => {
               return (
