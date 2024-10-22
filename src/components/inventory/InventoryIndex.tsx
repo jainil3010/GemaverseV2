@@ -110,14 +110,14 @@ const InventoryIndex = () => {
                   
                 <div className="flex justify-between items-end mt-1 ">
                   <div className="text-white-500">
-                    <h3 className="text-lg font-bold">{item.productData.Name}</h3>
+                    <h3 className="text-sm BlackLives ">{item.productData.Name}</h3>
                   </div>
                 </div>
-                <div><p>About card deatils </p></div>
+                <div ><p className="InterFont">About card deatils </p></div>
                 <div className=" flex gap-4">
                   <div className="">
                     <div className="flex flex-col items-center">
-                      <p className="uppercase font-bold text-sm">
+                      <p className="uppercase BlackLives text-sm">
                         Price
                       </p>
                       <div className="flex items-center gap-1">

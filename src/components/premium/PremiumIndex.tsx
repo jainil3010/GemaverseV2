@@ -99,7 +99,7 @@ const PremiumIndex = () => {
 
   return (
     <div>
-      <div className="flex relative -left-1 md:-left-0  justify-evenly items-center gap-[7.5rem] lg:gap-0 mb-12 mt-16 lg:mt-0 lg:mb-0 flex-wrap-reverse">
+      <div className="ml-[20px] mr-[20px] flex relative -left-1 md:-left-0  justify-evenly items-center gap-[7.5rem] lg:gap-0 mb-12 lg:mt-16 lg:mt-0 lg:mb-0 flex-wrap-reverse">
         {/* box 1 */}
         <div className="relative bg-transparent w-[26rem] h-[39rem] mb-16 md:mb-8 lg:mb-0 ">
           <div className="w-[90%] h-[8%] bg-[#0B111F] premiumBox3 absolute top-2 right-[8%] "></div>
@@ -189,7 +189,7 @@ const PremiumIndex = () => {
             PREMIUM
           </p>
 
-          <div className="h-[100%] w-[100%] bg-[#FFC700] border-[#FFC700] sm:border-1 border-[1px] premiumBox secBox">
+          <div className=" h-[100%] w-[100%] bg-[#FFC700] border-[#FFC700] sm:border-1 border-[1px] premiumBox secBox">
             <div className="h-[100%] w-[100%] bg-[#000000] opacity-[99] premiumBox2 flex-col gap-7 md:pt-16 pt-24 pl-5 pr-5 flex justify-center items-center text-white">
               <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />

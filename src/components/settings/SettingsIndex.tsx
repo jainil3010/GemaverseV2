@@ -83,7 +83,7 @@ const SettingsIndex = () => {
           <br />
           <div className="flex flex-col gap-4">
             <div className="flex justify-between w-[60%]">
-              <p className=" uppercase text-lg tracking-[0.17em]">USERNAME</p>
+              <p className=" uppercase text-lg tracking-[0.17em]">DISPLAY NAME</p>
               <HiPencil
                 className="text-2xl text-white cursor-pointer"
                 onClick={handleEditUserNameClick}
