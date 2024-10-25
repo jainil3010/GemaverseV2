@@ -11,6 +11,8 @@ import { AppState } from "@/utils/store";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+const availableTypes = new Set<string>();
+
 const MarketplaceIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const userId = useSelector((state: AppState) => state.auth.userId);
@@ -38,6 +40,9 @@ const MarketplaceIndex = () => {
   useEffect(() => {
     fetchmarketplacedata();
   }, [API_BASE_URL, fetchmarketplacedata]);
+
+   // Populate available types based on marketplace data
+   MarketPlaceData.forEach(item => availableTypes.add(item.Type));
 
   // Filter handler
   const handleFilter = (type: string) => {
@@ -150,16 +155,14 @@ const MarketplaceIndex = () => {
 
         <div className="flex justify-between w-full marketPLaceFilterHold mt-6">
           <div className="flex items-center justify-start md:justify-center gap-2 flex-wrap marketPlaceBtnsContainer">
-            <div
-              className="cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
-              onClick={() => handleFilter("All")}
-            >
-              All
+           {/* <div className=" cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn">
+              Register
             </div>
             <div className="flex justify-end greenTri1">
-              <Image src={purpleTRI} alt="" quality={100} />
-            </div>
-            <div
+              <Image src={greenTRI} alt="" quality={100} />
+            </div>*/}
+            {/* <div
+            
               className="cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
               onClick={() => handleFilter("Game")}
             >
@@ -167,7 +170,25 @@ const MarketplaceIndex = () => {
             </div>
             <div className="flex justify-end greenTri1">
               <Image src={purpleTRI} alt="" quality={100} />
+            </div> */}
+            {/* Render "Game" filter button if there are any "Game" items */}
+            {availableTypes.has("Game") && (
+              <>
+              <div
+                className="cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
+                onClick={() => handleFilter("Game")}
+              >
+                Game
+              </div>
+              <div className="flex justify-end greenTri1">
+              <Image src={purpleTRI} alt="" quality={100} />
             </div>
+            </>
+            )}
+            
+            {/* Render "Coupons" filter button if there are any "Coupons" items */}
+            {availableTypes.has("Coupon") && (
+              <>
             <div
               className="cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
               onClick={() => handleFilter("Coupon")}
@@ -177,6 +198,24 @@ const MarketplaceIndex = () => {
             <div className="flex justify-end greenTri1">
               <Image src={ornageTRI} alt="" quality={100} />
             </div>
+            </>
+            )}
+            
+            {/* Render "Gaming Accessories" filter button if there are any "Gaming Accessories" items */}
+            {availableTypes.has("Gaming Accessories") && (
+              <>
+            <div
+              className="cursor-pointer marketPlaceFilterBtn text-base uppercase largeCouponBtn"
+              onClick={() => handleFilter("Gaming Accessories")}
+            >
+              Gaming Accessories
+            </div>
+            <div className="flex justify-end greenTri1">
+              <Image src={ornageTRI} alt="" quality={100} />
+            </div>
+            </>
+          )}
+
           </div>
 
           <div className="flex gap-2 items-center">

@@ -215,9 +215,9 @@ const ProfileIndex = () => {
 
   return (
     <div>
-      <div className="flex mt-24 md:mt-0 justify-evenly items-start gap-28 md:gap-24 lg:gap-0 flex-wrap">
+      <div className=" mt-24 md:mt-0 justify-evenly items-start gap-28 md:gap-24 lg:gap-0 flex-wrap">
         {/* PARENT ONE SHAPE ONE */}
-        <div className="w-96 h-[38rem] relative lg:-top-9 md:-left-0">
+        <div className="w-[80%] m-auto h-[38rem] relative lg:-top-9 md:-left-0">
           <p className="text-[#A3C7D7] text-2xl relative top-5 -left-4 text-center">
             MY STATS
           </p>
