@@ -45,7 +45,7 @@ const MarketplaceIndex = () => {
     if (type === "All") {
       setFilteredData(MarketPlaceData);
     } else {
-      setFilteredData(MarketPlaceData.filter(item => item.Type === type));
+      setFilteredData(MarketPlaceData.filter((item) => item.Type === type));
     }
   };
 
@@ -70,7 +70,7 @@ const MarketplaceIndex = () => {
           } else {
             toast.error(data);
           }
-        }) 
+        })
         .catch((error) => console.error("Error:", error));
     } catch (error) {
       console.log(error, "ERROR");
@@ -150,11 +150,14 @@ const MarketplaceIndex = () => {
 
         <div className="flex justify-between w-full marketPLaceFilterHold mt-6">
           <div className="flex items-center justify-start md:justify-center gap-2 flex-wrap marketPlaceBtnsContainer">
-            <div className=" cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn">
-              Register
+            <div
+              className="cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
+              onClick={() => handleFilter("All")}
+            >
+              All
             </div>
             <div className="flex justify-end greenTri1">
-              <Image src={greenTRI} alt="" quality={100} />
+              <Image src={purpleTRI} alt="" quality={100} />
             </div>
             <div
               className="cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
@@ -170,15 +173,6 @@ const MarketplaceIndex = () => {
               onClick={() => handleFilter("Coupon")}
             >
               Coupons
-            </div>
-            <div className="flex justify-end greenTri1">
-              <Image src={ornageTRI} alt="" quality={100} />
-            </div>
-            <div
-              className="cursor-pointer marketPlaceFilterBtn text-base uppercase largeCouponBtn"
-              onClick={() => handleFilter("Gaming Accessories")}
-            >
-              Gaming Accessories
             </div>
             <div className="flex justify-end greenTri1">
               <Image src={ornageTRI} alt="" quality={100} />
@@ -200,66 +194,65 @@ const MarketplaceIndex = () => {
           {filteredData.length > 0 ? (
             filteredData.map((item: any) => (
               <div
-              key={item._id}
-              className=" w-full max-w-sm rounded overflow-hidden shadow-lg bg-white m-4 text-black montestratFont text-sm overflow-hidden"
-            >
-              <div className="flex justify-center">
-              <div className="bg-[#000] h-[13px] w-[22%] my-[20px] rounded-lg relative before:absolute before:w-[16px] before:h-[16px] before:bg-[#000] before:rounded-full before:top-[-9px] before:right-[39%] " ></div>
-              </div>
-              <div className="relative w-full h-48">
-                <Image
-                  src={item.Image}
-                  alt={`Banner of Hello`}
-                  layout="fill"
-                />
-              </div>
-              <div className="p-2">
-                
-              <div className="flex justify-between items-end mt-1 ">
-                <div className="text-white-500">
-                  <h3 className="text-sm BlackLives ">{item.Name}</h3>
+                key={item._id}
+                className=" w-full max-w-sm rounded overflow-hidden shadow-lg bg-white m-4 text-black montestratFont text-sm overflow-hidden"
+              >
+                <div className="flex justify-center">
+                  <div className="bg-[#000] h-[13px] w-[22%] my-[20px] rounded-lg relative before:absolute before:w-[16px] before:h-[16px] before:bg-[#000] before:rounded-full before:top-[-9px] before:right-[39%] "></div>
                 </div>
-              </div>
-              <div ><p className="InterFont">About card deatils </p></div>
-              <div className=" flex gap-4">
-                <div className="">
-                  <div className="flex flex-col items-center">
-                    <p className="uppercase BlackLives text-sm">
-                      Price
-                    </p>
-                    <div className="flex items-center gap-1">
-                      <svg
-                        width="11"
-                        height="11"
-                        viewBox="0 0 11 11"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M4 9.5C2.88333 9.5 1.9375 9.1125 1.1625 8.3375C0.3875 7.5625 0 6.61667 0 5.5C0 4.38333 0.3875 3.4375 1.1625 2.6625C1.9375 1.8875 2.88333 1.5 4 1.5C5.11667 1.5 6.0625 1.8875 6.8375 2.6625C7.6125 3.4375 8 4.38333 8 5.5C8 6.61667 7.6125 7.5625 6.8375 8.3375C6.0625 9.1125 5.11667 9.5 4 9.5ZM3.5 7.25H4.5V4.75H5.5V4H2.5V4.75H3.5V7.25ZM9 4L8.375 2.625L7 2L8.375 1.375L9 0L9.625 1.375L11 2L9.625 2.625L9 4ZM9 11L8.375 9.625L7 9L8.375 8.375L9 7L9.625 8.375L11 9L9.625 9.625L9 11Z"
-                          fill="#FFC700"
-                        />
-                      </svg>
+                <div className="relative w-full h-48">
+                  <Image
+                    src={item.Image}
+                    alt={`Banner of Hello`}
+                    layout="fill"
+                  />
+                </div>
+                <div className="p-2">
+                  <div className="flex justify-between items-end mt-1 ">
+                    <div className="text-white-500">
+                      <h3 className="text-sm BlackLives ">{item.Name}</h3>
+                    </div>
+                  </div>
+                  <div>
+                    <p className="InterFont">About card deatils </p>
+                  </div>
+                  <div className=" flex gap-4">
+                    <div className="">
+                      <div className="flex flex-col items-center">
+                        <p className="uppercase BlackLives text-sm">Price</p>
+                        <div className="flex items-center gap-1">
+                          <svg
+                            width="11"
+                            height="11"
+                            viewBox="0 0 11 11"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M4 9.5C2.88333 9.5 1.9375 9.1125 1.1625 8.3375C0.3875 7.5625 0 6.61667 0 5.5C0 4.38333 0.3875 3.4375 1.1625 2.6625C1.9375 1.8875 2.88333 1.5 4 1.5C5.11667 1.5 6.0625 1.8875 6.8375 2.6625C7.6125 3.4375 8 4.38333 8 5.5C8 6.61667 7.6125 7.5625 6.8375 8.3375C6.0625 9.1125 5.11667 9.5 4 9.5ZM3.5 7.25H4.5V4.75H5.5V4H2.5V4.75H3.5V7.25ZM9 4L8.375 2.625L7 2L8.375 1.375L9 0L9.625 1.375L11 2L9.625 2.625L9 4ZM9 11L8.375 9.625L7 9L8.375 8.375L9 7L9.625 8.375L11 9L9.625 9.625L9 11Z"
+                              fill="#FFC700"
+                            />
+                          </svg>
 
-                      <p className="font-bold text-sm">{item.Coin}</p>
+                          <p className="font-bold text-sm">{item.Coin}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex justify-end w-full">
+                      <div
+                        className="marketPlaceCardBtn2 cursor-pointer"
+                        onClick={() => handlePurchaseVerify(item._id)}
+                      >
+                        <div className="flex flex-col items-end">
+                          <span className="uppercase font-bold text-white text-sm mb-0">
+                            Pay
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-                <div className="flex justify-end w-full">
-                <div
-                  className="marketPlaceCardBtn2 cursor-pointer"
-                  onClick={() => handlePurchaseVerify(item._id)}
-                >
-                  <div className="flex flex-col items-end">
-                    <span className="uppercase font-bold text-white text-sm mb-0">
-                      Pay
-                    </span>
-                  </div>
-                </div>
-                </div>
               </div>
-              </div>
-            </div>
             ))
           ) : (
             <p>No items found.</p>
@@ -317,5 +310,3 @@ const MarketplaceIndex = () => {
 };
 
 export default MarketplaceIndex;
-
- 
