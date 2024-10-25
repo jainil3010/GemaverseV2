@@ -112,7 +112,7 @@ const PremiumIndex = () => {
               <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
                 <p className="text-white capitalize text-left flex-1">
-                  +5 Monthly Token
+                  +0 Monthly Token
                 </p>
               </div>
 
@@ -133,7 +133,7 @@ const PremiumIndex = () => {
               <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
                 <p className="text-white capitalize text-left flex-1">
-                  0% Discount on Marketplace
+                  No Discount on Marketplace
                 </p>
               </div>
 
@@ -224,7 +224,7 @@ const PremiumIndex = () => {
               <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
                 <p className="text-white capitalize text-left flex-1">
-                  Up to 50% Discount on Marketplace
+                  Discount on Marketplace
                 </p>
               </div>
 
