@@ -45,11 +45,28 @@ Image {
   src:  url('../fonts/Inter-VariableFont_opsz\,wght.ttf') format('truetype');
 }
 
+@font-face {
+  font-family: 'RobotoFont';
+  src:  url('../fonts/Roboto-Light.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'RighteousFont';
+  src:  url('../fonts/Righteous-Regular.ttf') format('truetype');
+}
+
 body {
   background: #151515 !important; 
 }
 
 /*  HELPER STYLES */
+.RobotoFont {
+  font-family: "RobotoFont", sans-serif;
+}
+
+.RighteousFont {
+  font-family: "RighteousFont", sans-serif;
+}
 
 .blackBoxFont {
   font-family: "Blackbox", sans-serif;
@@ -3371,38 +3388,14 @@ textline
 /*  PROFILE START  */
 
 .profileBox1a {
-  clip-path: polygon(
-    0% 2.78%,
-    2.47% 0.12%,
-    19.62% 0.01%,
-    23.64% 4.78%,
-    68.26% 4.78%,
-    71.69% 0.01%,
-    100.99% 0.12%,
-    99.75% 8.86%,
-    99.75% 96%,
-    95.76% 99.74%,
-    0% 99.74%
-  );
+ clip-path: polygon(2.75% -0.25%, 11% -0.25%, 13.26% 9.26%, 32.2% 9.26%, 34.61% -0.25%, 100% -0.25%, 100% 92.91%, 97.75% 99.75%, 0% 100%, 0% 8.77%);
   background: #43e5f1;
   border: 1px solid;
   border-image: linear-gradient(135.8deg, #2c98eb 2.53%, #1a3648 98.18%) 1;
 }
 
 .profileBox1b {
-  clip-path: polygon(
-    0% 2.78%,
-    2.47% 0.12%,
-    17.62% 0.01%,
-    21.64% 4.78%,
-    70.26% 4.78%,
-    73.69% 0.01%,
-    99.99% 0.12%,
-    99.75% 7.86%,
-    99.75% 96%,
-    95.76% 99.74%,
-    0% 99.74%
-  );
+  clip-path: polygon(2.75% -0.25%, 11% -0.25%, 13.26% 9.26%, 32.2% 9.26%, 34.61% -0.25%, 100% -0.25%, 100% 92.91%, 97.75% 99.75%, 0% 100%, 0% 8.77%);
 }
 
 .profileDivider {
@@ -3557,9 +3550,11 @@ textline
   background: #43e5f1;
   border: 1px solid;
   border-image: linear-gradient(135.8deg, #2c98eb 2.53%, #1a3648 98.18%) 1;
+  width:100%;
 }
 
 .custom-shape2 {
+  width:100%;
   /*clip-path: polygon(2.75% -0.25%,
       11% -0.25%,
       13.26% 9.26%,
