@@ -170,7 +170,7 @@ const HomepageNavbar = () => {
                 onClick={handleLogIn}
                 className="flex homepageNavbarLOginButton items-center relative z-10 gap-4 justify-evenly ml-20"
               >
-                <p className="text-white uppercase proxonFont cursor-pointer hover:text-blue-500">
+                <p className="text-white uppercase proxonFont cursor-pointer pl-5">
                   log in with
                 </p>
                 <div className="bg-white rounded cursor-pointer w-9 h-9 flex justify-center items-center">

@@ -31,22 +31,22 @@ Image {
 }
 
 @font-face {
-  font-family: 'AmericanCaptain';
-  src:  url('../fonts/AmericanCaptain-MdEY.ttf') format('truetype');
+  font-family: "AmericanCaptain";
+  src: url("../fonts/AmericanCaptain-MdEY.ttf") format("truetype");
 }
 
 @font-face {
-  font-family: 'BlackLives';
-  src:  url('../fonts/BlackLives.ttf') format('truetype');
+  font-family: "BlackLives";
+  src: url("../fonts/BlackLives.ttf") format("truetype");
 }
 
 @font-face {
-  font-family: 'InterFont';
-  src:  url('../fonts/Inter-VariableFont_opsz\,wght.ttf') format('truetype');
+  font-family: "InterFont";
+  src: url("../fonts/Inter-VariableFont_opsz\,wght.ttf") format("truetype");
 }
 
 body {
-  background: #151515 !important; 
+  background: #151515 !important;
 }
 
 /*  HELPER STYLES */
@@ -83,8 +83,8 @@ body {
   font-family: "Proxon", sans-serif;
 }
 
-.AmericanCaptain{
-  font-family: "AmericanCaptain" ,sans-serif;
+.AmericanCaptain {
+  font-family: "AmericanCaptain", sans-serif;
 }
 .offWhite {
   color: #dddddd;
@@ -273,7 +273,7 @@ body {
     background-position: 31% 0%;
   }
 }
-.text-black{
+.text-black {
   color: #000000;
 }
 .dashBoardRedBtn::after {
@@ -318,17 +318,15 @@ body {
 /*  HELPER STYLES END */
 
 /*HomePage Text*/
-.textLine1{
+.textLine1 {
   font-size: 20px;
 }
-.textLine2{
+.textLine2 {
   font-size: 80px;
 }
-.textLine3{
+.textLine3 {
   font-size: 24px;
 }
-
-
 
 /*  Homepage styles */
 /* NAVBAR STYLES */
@@ -349,8 +347,7 @@ body {
 .heroIntroduceFont {
   color: #5e6b7e;
 }
-textline
-.homepageNavbarLOginButton {
+textline .homepageNavbarLOginButton {
   background-color: #14181a;
   width: 12rem;
   height: 3.2rem;
@@ -367,7 +364,6 @@ textline
     width: 11rem;
     height: 2.9rem;
   }
- 
 }
 
 .homepageNavbarLOginButton {
@@ -476,13 +472,10 @@ textline
 }
 
 .heroNavbarHold {
-  /* background: url("../assets/homepageHexagonBG.png"); */
   background-repeat: no-repeat;
   background-position: top;
   height: 100vh;
   position: relative;
-  top: -1rem;
-  /*padding-top: 1rem;*/
   padding-top: 4rem;
 }
 
@@ -6455,4 +6448,17 @@ svg {
   width: 100%;
   height: 100%;
   background: linear-gradient(to top, #1a1a1a, transparent);
+}
+
+.fade-image {
+  opacity: 1;
+  transition: opacity 1s ease-in-out;
+}
+
+.fade-in {
+  opacity: 1;
+}
+
+.fade-out {
+  opacity: 0;
 }

@@ -11,7 +11,7 @@ const HomePageMiddle1 = () => {
   }
 
   return (
-    <div className="container mx-auto">
+    <div className="container md:px-[16rem]">
       <div className="hidden md:flex justify-end mt-[40px] lg:mr-[166px] md:mr-[80px]">
         <Image src={BgElement} alt="BgElement" quality={100} />
       </div>
@@ -33,12 +33,12 @@ const HomePageMiddle1 = () => {
         <div className="text-white justify-start px-4 ">
           <div>
             <p className="lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px] AmericanCaptain lg:tracking-widest md:text-[50px] sm:text-[40px] text-[40px] text-center md:text-left">
-              WE'VE UPGRADED YOUR PLAY
+              WE&apos;VE UPGRADED YOUR PLAY
             </p>
           </div>
           <div>
             <p className="proxonFont md:text-[18px] lg:text-[24px] text-[16px] mt-[30px] mb-[44px] text-center md:text-left">
-              DON'T JUST PLAY THE GAME-CHANGE THE GAME. EMBRACE THE FUTURE OF
+              DON&apos;T JUST PLAY THE GAME-CHANGE THE GAME. EMBRACE THE FUTURE OF
               GAMING REWARDS WITH GEMAVERSE AND MAKE EVERY SESSION COUNT!
 
             </p>

@@ -10,7 +10,7 @@ const HomePageMiddle3 = () => {
     window.location.href = `${API_BASE_URL}/auth/google`;
   }
   return (
-    <div className="container mx-auto lg:mt-[170px] md:mt-[100px] sm:mt-[50px] mt-[50px] lg:mb-[158px] mb-[50px]">
+    <div className="container md:px-[16rem] lg:mt-[170px] md:mt-[100px] sm:mt-[50px] mt-[50px] lg:mb-[158px] mb-[50px]">
     <div className="grid grid-cols-1 md:grid-cols-2  gap-4">
        <div className=" text-white ">
        <div className="flex justify-center lg:mt-[98px] mt-0 lg:ml-[165px] lg:mb-[84px] lg:mr-[204px] lg:h-[300px] md:w-[300px]">

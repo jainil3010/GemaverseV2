@@ -79,17 +79,7 @@ export default function Home() {
         </Head>
         <HomepageNavbar />
 
-        <div className="flex justify-center heroNavbarHold">
-          <div className="relative ">
-            <Image
-              src={Line}
-              alt="line"
-              quality={100}
-              className="mx-auto lg:block hidden"
-              
-            />
-          </div>
-
+        <div className="flex justify-center">
           <div className="flex flex-col">
             <HomeIndex />
 
@@ -99,12 +89,12 @@ export default function Home() {
 
             <HomePageMiddle3 />
 
-            <HomePageMiddle4/>
- 
-            <HomePageMiddle5/>
+            <HomePageMiddle4 />
+
+            <HomePageMiddle5 />
 
             <HomeFooter />
-          </div> 
+          </div>
         </div>
       </div>
     );

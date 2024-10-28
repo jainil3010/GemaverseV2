@@ -41,8 +41,8 @@ const MarketplaceIndex = () => {
     fetchmarketplacedata();
   }, [API_BASE_URL, fetchmarketplacedata]);
 
-   // Populate available types based on marketplace data
-   MarketPlaceData.forEach(item => availableTypes.add(item.Type));
+  // Populate available types based on marketplace data
+  MarketPlaceData.forEach((item) => availableTypes.add(item.Type));
 
   // Filter handler
   const handleFilter = (type: string) => {
@@ -155,67 +155,56 @@ const MarketplaceIndex = () => {
 
         <div className="flex justify-between w-full marketPLaceFilterHold mt-6">
           <div className="flex items-center justify-start md:justify-center gap-2 flex-wrap marketPlaceBtnsContainer">
-           {/* <div className=" cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn">
-              Register
+            <div
+              className=" cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
+              onClick={() => handleFilter("All")}
+            >
+              All
             </div>
             <div className="flex justify-end greenTri1">
               <Image src={greenTRI} alt="" quality={100} />
-            </div>*/}
-            {/* <div
-            
-              className="cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
-              onClick={() => handleFilter("Game")}
-            >
-              Game
             </div>
-            <div className="flex justify-end greenTri1">
-              <Image src={purpleTRI} alt="" quality={100} />
-            </div> */}
-            {/* Render "Game" filter button if there are any "Game" items */}
             {availableTypes.has("Game") && (
               <>
-              <div
-                className="cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
-                onClick={() => handleFilter("Game")}
-              >
-                Game
-              </div>
-              <div className="flex justify-end greenTri1">
-              <Image src={purpleTRI} alt="" quality={100} />
-            </div>
-            </>
+                <div
+                  className="cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
+                  onClick={() => handleFilter("Game")}
+                >
+                  Game
+                </div>
+                <div className="flex justify-end greenTri1">
+                  <Image src={purpleTRI} alt="" quality={100} />
+                </div>
+              </>
             )}
-            
-            {/* Render "Coupons" filter button if there are any "Coupons" items */}
+
             {availableTypes.has("Coupon") && (
               <>
-            <div
-              className="cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
-              onClick={() => handleFilter("Coupon")}
-            >
-              Coupons
-            </div>
-            <div className="flex justify-end greenTri1">
-              <Image src={ornageTRI} alt="" quality={100} />
-            </div>
-            </>
+                <div
+                  className="cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
+                  onClick={() => handleFilter("Coupon")}
+                >
+                  Coupons
+                </div>
+                <div className="flex justify-end greenTri1">
+                  <Image src={ornageTRI} alt="" quality={100} />
+                </div>
+              </>
             )}
-            
-            {/* Render "Gaming Accessories" filter button if there are any "Gaming Accessories" items */}
+
             {availableTypes.has("Gaming Accessories") && (
               <>
-            <div
-              className="cursor-pointer marketPlaceFilterBtn text-base uppercase largeCouponBtn"
-              onClick={() => handleFilter("Gaming Accessories")}
-            >
-              Gaming Accessories
-            </div>
-            <div className="flex justify-end greenTri1">
-              <Image src={ornageTRI} alt="" quality={100} />
-            </div>
-            </>
-          )}
-
+                <div
+                  className="cursor-pointer marketPlaceFilterBtn text-base uppercase largeCouponBtn"
+                  onClick={() => handleFilter("Gaming Accessories")}
+                >
+                  Gaming Accessories
+                </div>
+                <div className="flex justify-end greenTri1">
+                  <Image src={ornageTRI} alt="" quality={100} />
+                </div>
+              </>
+            )}
           </div>
 
           <div className="flex gap-2 items-center">
@@ -234,7 +223,7 @@ const MarketplaceIndex = () => {
             filteredData.map((item: any) => (
               <div
                 key={item._id}
-                className=" w-full max-w-sm rounded overflow-hidden shadow-lg bg-white m-4 text-black montestratFont text-sm overflow-hidden"
+                className=" w-full max-w-sm rounded overflow-hidden shadow-lg bg-white m-4 text-black montestratFont text-sm"
               >
                 <div className="flex justify-center">
                   <div className="bg-[#000] h-[13px] w-[22%] my-[20px] rounded-lg relative before:absolute before:w-[16px] before:h-[16px] before:bg-[#000] before:rounded-full before:top-[-9px] before:right-[39%] "></div>
@@ -249,11 +238,13 @@ const MarketplaceIndex = () => {
                 <div className="p-2">
                   <div className="flex justify-between items-end mt-1 ">
                     <div className="text-white-500">
-                      <h3 className="text-sm BlackLives ">{item.Name}</h3>
+                      <h3 className="text-base BlackLives tracking-widest">
+                        {item.Name}
+                      </h3>
                     </div>
                   </div>
                   <div>
-                    <p className="InterFont">About card deatils </p>
+                    <p className="InterFont">{item.About}</p>
                   </div>
                   <div className=" flex gap-4">
                     <div className="">
