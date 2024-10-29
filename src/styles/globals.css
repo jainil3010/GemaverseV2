@@ -16,6 +16,11 @@ Image {
 }
 
 @font-face {
+  font-family: "MontserratFont";
+  src: url("../fonts/Montserrat-Regular.ttf") format("truetype");
+}
+
+@font-face {
   font-family: "Blackbox";
   src: url("../fonts/BLACKBOX.ttf") format("truetype");
 }
@@ -60,6 +65,10 @@ body {
 }
 
 /*  HELPER STYLES */
+.MontserratFont {
+  font-family: "MontserratFont", sans-serif;
+}
+
 .RobotoFont {
   font-family: "RobotoFont", sans-serif;
 }
@@ -3427,7 +3436,7 @@ textline
     /* bottom-right 1 */ calc(100% - var(--curve-size)) 100%,
     /* bottom-right 2 */ 0 100%
   );
-  width: 10rem;
+  width: 15rem;
   display: flex;
   flex-direction: column;
   height: 3rem;

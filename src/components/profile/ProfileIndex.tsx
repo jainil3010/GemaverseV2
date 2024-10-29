@@ -224,11 +224,12 @@ const ProfileIndex = () => {
                 </h1> */}
       <div className=" mt-24 md:mt-0 justify-evenly items-start gap-28 md:gap-24 lg:gap-0 flex-wrap">
        
-        <div className="w-[80%] m-auto  relative lg:-top-9 md:-left-0">
-          <p className="text-[#A3C7D7] text-2xl relative top-5 -left-4 text-start">
+        <div className="w-[80%] m-auto  relative lg:-top-9 md:-left-0"> 
+           <p className="text-[#A3C7D7] text-2xl relative md:-top-[5%] -top-[4%] left-[31.7%] sm:left-[17.5%]  text-start">
          
             MY STATS
           </p>
+           
           <div className="profileBox1a w-full h-full bg-[#43E5F1] border-[#43E5F1]  sm:border-1 border-[1px] ">
             <div className="profileBox1b h-[100%] w-[100%] bg-[#000000] opacity-[99]">
               <div className="p-[30px]">
@@ -281,7 +282,7 @@ const ProfileIndex = () => {
                     <p className="RobotoFont text-xs text-[#FFF] font-light">Tournament Played</p>
                   </div>
 
-                  <div className="w-50 profileStatsButton flex flex-col items-center justify-center">
+                  <div className="profileStatsButton flex flex-col items-center justify-center">
                     <p className="text-3xl -mt-2 americanCaptainFontText">
                       {UserStats?.kills}
                     </p>
@@ -292,7 +293,7 @@ const ProfileIndex = () => {
                       <p className="text-3xl -mt-2 americanCaptainFontText">
                       {UserStats?.acs}
                     </p>
-                    <p className="text-xs text-[#FFF] font-light">Reputation(Coming Soon)</p>
+                    <p className="RobotoFont text-xs text-[#FFF] font-light">Reputation(Coming Soon)</p>
                   </div>
 
                 </div>
@@ -333,7 +334,7 @@ const ProfileIndex = () => {
           {/*  parent two shape two */}
           <div className="w-[80%] m-auto">
             <div className=" flex items-center justify-center relative">
-              <div className="z-30 text-white md:-top-[5%] -top-[4%] left-[31.7%] sm:left-[14.5%]  absolute">
+              <div className="z-30 text-white md:-top-[5%] -top-[4%] left-[31.7%] sm:left-[17.5%]  absolute">
                 <h1 className="lg:text-lg sm:text-lg text-base font-normal text-[#A3C7D7]">
                   TOTAL TOKENS
                 </h1>
@@ -344,31 +345,31 @@ const ProfileIndex = () => {
                     <div className="flex items-center  gap-[16px] flex-wrap justify-around">
                       
                       <div className="flex items-center gap-6 flex-col p-[30px]">
-                      <p className="americanCaptainFontText md:text-[56px] text-4xl">
+                      <p className="americanCaptainFontText text-[56px] font-bold">
                           {userData?.tokens}
                         </p>
-                        <p>Total Tokens</p>
+                        <p className="MontserratFont text-[18px]">Total Tokens</p>
                       </div>
                    
                       <div className="flex items-center gap-6 flex-col">
-                        <p className="americanCaptainFontText md:text-[56px] text-4xl">
+                        <p className="americanCaptainFontText text-[56px] font-bold">
                           {userData?.tokens}
                         </p>
-                        <p>Earn</p>
+                        <p className="MontserratFont text-[18px]">Earn</p>
                       </div>
 
                       <div className="flex items-center gap-6 flex-col">
-                        <p className="americanCaptainFontText md:text-[56px] text-4xl">
+                        <p className="americanCaptainFontText text-[56px] font-bold">
                           {TokenTotal}
                         </p>
-                        <p>Usage</p>
+                        <p className="MontserratFont">Usage</p>
                       </div>
 
                       <div className="flex items-center gap-6 flex-col">             
-                        <p className="americanCaptainFontText md:text-[56px] text-4xl">
+                        <p className="americanCaptainFontText text-[56px] font-bold">
                           {TokenTotal}
                         </p>
-                        <p>Redeem</p>
+                        <p className="MontserratFont">Redeem</p>
                       </div>
 
                     </div>
@@ -383,9 +384,9 @@ const ProfileIndex = () => {
         <div className="mt-[30px]" >
 
         <div className="flex justify-center flex-wrap gap-16 items-center relative ">
-          <div className="w-[35.5rem] h-[22rem]">
+          <div className="w-[34rem] h-[22rem]">
             <div className="max-h-[500px] max-w-[1220px] flex items-center justify-center relative">
-              <div className="z-30 text-white md:-top-[3%] -top-[3.5%] left-[29.4%] sm:left-[14.8%]  absolute">
+              <div className="z-30 text-white md:-top-[3%] -top-[3.5%] left-[29.4%] sm:left-[13.8%]  absolute">
                 <h1 className="lg:text-lg sm:text-lg text-sm font-normal text-[#A3C7D7]">
                   CHALLENGE HISTORY
                 </h1>
@@ -435,9 +436,9 @@ const ProfileIndex = () => {
 
           {/* match history box 2 */}
 
-          <div className="w-[35.5rem] h-[22rem]">
+          <div className="w-[34rem] h-[22rem]">
             <div className="max-h-[500px] max-w-[1220px] flex items-center justify-center relative">
-              <div className="z-30 text-white md:-top-[3%] -top-[3.5%] left-[34.4%] sm:left-[16.8%]  absolute">
+              <div className="z-30 text-white md:-top-[3%] -top-[3.5%] left-[34.4%] sm:left-[16.5%]  absolute">
                 <h1 className="lg:text-xl sm:text-lg text-sm font-normal text-[#A3C7D7]">
                   MATCH HISTORY
                 </h1>
