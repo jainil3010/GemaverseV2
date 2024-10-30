@@ -36,6 +36,7 @@ const ProfileIndex = () => {
           setUserData(data);
           setTokenTotal(data.totalTokens - data.tokens);
           setIsPremium(data.premium);
+          //console.log(userData);
         } else {
           console.error("Error fetching users data:", response.status);
         }
@@ -260,7 +261,12 @@ const ProfileIndex = () => {
                   />
                   <div className="flex flex-col gap-2">
                   <div className="flex items-center space-x-2">
-                      <p className="uppercase text-[20px] RighteousFont">{userData?.name}</p>
+                  <p
+                   className={`uppercase text-[20px] RighteousFont
+                   ${userData?.premium ? 'text-[#FFF32D]' : 'text-[FFF]'}`}
+                  >
+                    {userData?.name}
+                   </p>
                       <Image src={Valorantlogo}/>
                       <p className="RobotoFont text-[20px]">Playing as Boogeyman#game</p>
                   </div>
@@ -353,7 +359,7 @@ const ProfileIndex = () => {
                    
                       <div className="flex items-center gap-6 flex-col">
                         <p className="americanCaptainFontText text-[56px] font-bold">
-                          {userData?.tokens}
+                          {userData?.earn}
                         </p>
                         <p className="MontserratFont text-[18px]">Earn</p>
                       </div>
@@ -363,13 +369,6 @@ const ProfileIndex = () => {
                           {TokenTotal}
                         </p>
                         <p className="MontserratFont">Usage</p>
-                      </div>
-
-                      <div className="flex items-center gap-6 flex-col">             
-                        <p className="americanCaptainFontText text-[56px] font-bold">
-                          {TokenTotal}
-                        </p>
-                        <p className="MontserratFont">Redeem</p>
                       </div>
 
                     </div>
