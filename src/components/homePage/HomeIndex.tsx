@@ -4,27 +4,27 @@ import phoenix from "../../assets/Phoenix_artwork.png";
 import FadeImageSwap from "../utils/FadeImageSwap";
 const HomeIndex = () => {
   return (
-    <div className="container md:pl-[16rem] heroNavbarHold">
+    <div className="container md:pl-[14rem] heroNavbarHold">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
         <div>
           <p className="proxonFont text-white tracking-wider text-[14px] md:text-[16px] lg:text-[20px] lg:mt-[110px] md:mt-[110px] sm:mt-[mt-50px] mt-[30px] text-center md:text-left">
             THE HOME OF INDIAN GAMING COMMUNITIES
           </p>
           <br />
-          <div className=" text-center md:text-left  AmericanCaptain text-white tracking-widest text-center ">
-            <p className="lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px]">
+          <div className=" text-center md:text-left  AmericanCaptain text-white tracking-widest ">
+            <p className="lg:text-[80px] md:text-[60px] sm:text-[50px] text-[60px]">
               UNLEASE YOUR GAMING POTENTIAL
             </p>
           </div>
           <div className="flex flex-col md:flex-row items-center gap-4">
             <button className="homePageButton flex items-center w-full md:w-auto">
-              <p className="uppercase proxonFont cursor-pointer text-[16px] sm:text-[16px] md:text-lg lg:text-lg">
+              <p className="uppercase proxonFont cursor-pointer px-4 text-[16px] sm:text-[16px] md:text-lg lg:text-lg">
                 JOIN THE BATTLE
               </p>
             </button>
 
             <button className="homePageButton flex items-center w-full md:w-auto md:gap-4 mr-0 md:mr-5 relative z-10 justify-center md:justify-end">
-              <p className="uppercase proxonFont cursor-pointer text-[16px] sm:text-[16px] md:text-lg lg:text-lg">
+              <p className="uppercase proxonFont cursor-pointer px-4 text-[16px] sm:text-[16px] md:text-lg lg:text-lg">
                 JOIN ANDROID TESTING
               </p>
             </button>
@@ -40,7 +40,7 @@ const HomeIndex = () => {
                 src={phoenix}
                 alt="phoenix"
                 quality={100}
-                width={300}
+                width={1000}
                 height={400}
               />
             </div>

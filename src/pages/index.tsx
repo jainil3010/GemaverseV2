@@ -1,7 +1,5 @@
-import Image from "next/image";
 import HomeIndex from "../components/homePage/HomeIndex";
 import HomepageNavbar from "@/components/homePage/HomepageNavbar";
-import Line from "../assets/homePageLine.svg";
 import HomePageMiddle1 from "@/components/homePage/HomePageMiddle1";
 import HomePageMiddle2 from "@/components/homePage/HomePageMiddle2";
 import HomePageMiddle3 from "@/components/homePage/HomePageMiddle3";

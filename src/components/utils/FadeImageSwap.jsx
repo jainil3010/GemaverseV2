@@ -18,14 +18,14 @@ const FadeImageSwap = () => {
   useEffect(() => {
     const fadeTimeout = setInterval(() => {
       setFadeProp({ fade: "fade-out" });
-    }, 4000);
+    }, 1000);
 
     const imageTimeout = setInterval(() => {
       setCurrentIndex((prevIndex) =>
         prevIndex === images.length - 1 ? 0 : prevIndex + 1
       );
       setFadeProp({ fade: "fade-in" });
-    }, 5000);
+    }, 4000);
 
     return () => {
       clearInterval(fadeTimeout);

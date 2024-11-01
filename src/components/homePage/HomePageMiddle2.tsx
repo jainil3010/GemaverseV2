@@ -1,7 +1,4 @@
 import React from "react";
-import Image from "next/image";
-import cup from "../../assets/cup.png";
-import Asset3 from "../../assets/Asset 3 1.png";
 
 const HomePageMiddle2 = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -10,7 +7,7 @@ const HomePageMiddle2 = () => {
     window.location.href = `${API_BASE_URL}/auth/google`;
   }
   return (
-    <div className="container md:px-[16rem] lg:mt-[179px] md:mt-[60px] sm:mt-[40px] mt-[40px]">
+    <div className="container md:px-[14rem] lg:mt-[179px] md:mt-[60px] sm:mt-[40px] mt-[40px]">
       <div className="grid grid-cols-1 md:grid-cols-2  gap-4 lg:ml-[104px] md:ml-[60px] ml-[16px]">
         <div className="text-white">
           <div>
@@ -19,7 +16,7 @@ const HomePageMiddle2 = () => {
             </p>
           </div>
           <div>
-            <p className="lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px] AmericanCaptain lg:tracking-widest  mt-[21px] text-center md:text-left">
+            <p className="lg:text-[70px] md:text-[60px] sm:text-[50px] text-[40px] AmericanCaptain lg:tracking-widest  mt-[21px] text-center md:text-left">
               JOIN COMMUNITY CHALLENGES
             </p>
           </div>

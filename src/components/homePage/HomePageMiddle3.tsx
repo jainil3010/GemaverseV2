@@ -10,7 +10,7 @@ const HomePageMiddle3 = () => {
     window.location.href = `${API_BASE_URL}/auth/google`;
   }
   return (
-    <div className="container md:px-[16rem] lg:mt-[170px] md:mt-[100px] sm:mt-[50px] mt-[50px] lg:mb-[158px] mb-[50px]">
+    <div className="container md:px-[14rem] lg:mt-[170px] md:mt-[100px] sm:mt-[50px] mt-[50px] lg:mb-[158px] mb-[50px]">
     <div className="grid grid-cols-1 md:grid-cols-2  gap-4">
        <div className=" text-white ">
        <div className="flex justify-center lg:mt-[98px] mt-0 lg:ml-[165px] lg:mb-[84px] lg:mr-[204px] lg:h-[300px] md:w-[300px]">
@@ -28,7 +28,7 @@ const HomePageMiddle3 = () => {
         <p className=" proxonFont text-[14px] md:text-[16px] lg:text-[20px] text-center md:text-left">GG COINS FOR EVERYONE</p>
         </div>
         <div>
-        <p className="  AmericanCaptain lg:tracking-widest text-widest lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px] text-center md:text-left">EARN GG COINS WHILE YOU GAME</p>
+        <p className="  AmericanCaptain lg:tracking-widest text-widest lg:text-[70px] md:text-[60px] sm:text-[50px] text-[40px] text-center md:text-left">EARN GG COINS WHILE YOU GAME</p>
         </div>
         <div>
         <p className=" proxonFont md:text-[18px] lg:text-[24px] text-[16px] mt-[33px] mb-[40px] text-center md:text-left">THE BETTER YOU PLAY.THE MORE GG COINS YOU EARN-RECOGNIZING AND REWARDING YOUR DEDICATION</p>

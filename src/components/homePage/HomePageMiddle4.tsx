@@ -10,12 +10,12 @@ const HomePageMiddle4 = () => {
   }
 
   return (
-    <div className="container md:px-[16rem] lg:mt-[170px] md:mt-[100px] sm:mt-[50px] mt-[50px] lg:mb-[158px] mb-[50px]">
+    <div className="container md:px-[14rem] lg:mt-[170px] md:mt-[100px] sm:mt-[50px] mt-[50px] lg:mb-[158px] mb-[50px]">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:ml-[104px] md:ml-[60px] ml-[16px]">
         {/* Left Section */}
         <div className="text-white">
           <div>
-            <p className=" AmericanCaptain lg:tracking-widest md:text-widest lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px] text-center md:text-left">
+            <p className=" AmericanCaptain lg:tracking-widest md:text-widest lg:text-[70px] md:text-[60px] sm:text-[50px] text-[40px] text-center md:text-left">
               REDEEM AT THE MARKETPLACE
             </p>
           </div>

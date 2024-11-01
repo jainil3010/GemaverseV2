@@ -10,7 +10,7 @@ const HomePageMiddle5 = () => {
   const imageGroups = [[img1, img2, img3]];
 
   return (
-    <div className='mt-10 mb-10 md:mt-[109px] md:mb-[153px] md:px-[16rem]'>
+    <div className='mt-10 mb-10 md:mt-[109px] md:mb-[153px] md:px-[14rem]'>
       {/* Title */}
       <div className=" AmericanCaptain  text-white text-center mb-8 md:mb-[46px]">
         <p className='lg:tracking-widest md:text-widest lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px]' >GAMES WE PLAY</p>

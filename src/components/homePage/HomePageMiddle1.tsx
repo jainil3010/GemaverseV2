@@ -1,6 +1,5 @@
 import React from "react";
 import Image from "next/image";
-import Rectangle from "../../assets/Rectangle 98.png";
 import BgElement from "../../assets/bg element.png";
 
 const HomePageMiddle1 = () => {
@@ -11,7 +10,7 @@ const HomePageMiddle1 = () => {
   }
 
   return (
-    <div className="container md:px-[16rem]">
+    <div className="container md:px-[14rem]">
       <div className="hidden md:flex justify-end mt-[40px] lg:mr-[166px] md:mr-[80px]">
         <Image src={BgElement} alt="BgElement" quality={100} />
       </div>
@@ -32,7 +31,7 @@ const HomePageMiddle1 = () => {
         {/* Right Column */}
         <div className="text-white justify-start px-4 ">
           <div>
-            <p className="lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px] AmericanCaptain lg:tracking-widest md:text-[50px] sm:text-[40px] text-[40px] text-center md:text-left">
+            <p className="lg:text-[70px] AmericanCaptain lg:tracking-widest md:text-[50px] sm:text-[40px] text-[40px] text-center md:text-left">
               WE&apos;VE UPGRADED YOUR PLAY
             </p>
           </div>
