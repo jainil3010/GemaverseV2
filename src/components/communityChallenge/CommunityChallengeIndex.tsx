@@ -160,8 +160,13 @@ const CommunityChallengeIndex = () => {
                   )}
                 </div>
               )}
-              <p className="uppercase text-white text-lg">{UserData?.name}</p>
-              {/* <p className='text-gray-500 text-sm'>silver rank</p> */}
+              {/* <p className="uppercase text-white text-lg ">{UserData?.name}</p> */}
+                <p
+                   className={`uppercase text-lg
+                   ${UserData?.premium ? 'text-[#FFF32D]' : 'text-[FFF]'}`}
+                  >
+                    {UserData?.name}
+                   </p>
             </div>
 
             <div className="bg-gray-500 h-32 megaPrizeDivider"></div>

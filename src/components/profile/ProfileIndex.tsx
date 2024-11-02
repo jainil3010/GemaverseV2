@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import diamond from "../../assets/profileDiamond.svg";
 import chartLineBg from "../../assets/profileLine.svg";
+import Valorantlogo from "../../assets/[CITYPNG 1.png";
 import Chart from "chart.js/auto";
 import { NextRouter, useRouter } from "next/router";
 import { useSelector } from "react-redux";
@@ -35,6 +36,7 @@ const ProfileIndex = () => {
           setUserData(data);
           setTokenTotal(data.totalTokens - data.tokens);
           setIsPremium(data.premium);
+          //console.log(userData);
         } else {
           console.error("Error fetching users data:", response.status);
         }
@@ -214,16 +216,24 @@ const ProfileIndex = () => {
   };
 
   return (
-    <div>
+    <div >
+      {/* <div className="w-[80%] m-auto">
+            <div className=" flex items-center justify-center relative">
+              <div className="z-30 text-white md:-top-[5%] -top-[4%] left-[31.7%] sm:left-[14.5%]  absolute">
+                <h1 className="lg:text-lg sm:text-lg text-base font-normal text-[#A3C7D7]">
+                  TOTAL TOKENS
+                </h1> */}
       <div className=" mt-24 md:mt-0 justify-evenly items-start gap-28 md:gap-24 lg:gap-0 flex-wrap">
-        {/* PARENT ONE SHAPE ONE */}
-        <div className="w-[80%] m-auto h-[38rem] relative lg:-top-9 md:-left-0">
-          <p className="text-[#A3C7D7] text-2xl relative top-5 -left-4 text-center">
+       
+        <div className="w-[80%] m-auto  relative lg:-top-9 md:-left-0"> 
+           <p className="text-[#A3C7D7] text-2xl relative md:-top-[5%] -top-[4%] left-[31.7%] sm:left-[17.5%]  text-start">
+         
             MY STATS
           </p>
+           
           <div className="profileBox1a w-full h-full bg-[#43E5F1] border-[#43E5F1]  sm:border-1 border-[1px] ">
             <div className="profileBox1b h-[100%] w-[100%] bg-[#000000] opacity-[99]">
-              <div className="pt-12">
+              <div className="p-[30px]">
                 <div className="flex justify-end">
                   {isPremium && (
                     <div className="flex rounded-full w-24 h-8 justify-center mr-4 border-yellow-500 border-2 bg-black items-center gap-2">
@@ -240,63 +250,67 @@ const ProfileIndex = () => {
                 </div>
 
                 {/* user details */}
-                <div className="flex justify-center gap-4 mt-6 items-center mr-3">
+                <div className="flex gap-4 mt-6 mr-3">
                   <Image
                     src={userData?.image}
                     alt=""
-                    width={100}
-                    height={100}
+                    width={93}
+                    height={93}
                     quality={100}
-                    className="w-24 h-24 border-white border-solid border-1 rounded-full"
+                    className="RobotoFont w-24 h-24 border-white border-solid border-2 rounded-full"
                   />
-                  <div className="flex flex-col gap-2 items-center">
-                    <p className="uppercase text-xl">{userData?.name}</p>
+                  <div className="flex flex-col gap-2">
+                  <div className="flex items-center space-x-2">
+                  <p
+                   className={`uppercase text-[20px] RighteousFont
+                   ${userData?.premium ? 'text-[#FFF32D]' : 'text-[FFF]'}`}
+                  >
+                    {userData?.name}
+                   </p>
+                      <Image src={Valorantlogo}/>
+                      <p className="RobotoFont text-[20px]">Playing as Boogeyman#game</p>
+                  </div>
+
                     <div className="flex items-end gap-1">
                       <p className="text-gray-400 font-light relative -top-3 tracking-widest">
-                        TOKENS
+                        TOKEN
                       </p>
-                      <p className=" americanCaptainFontText text-7xl ">
+                      <p className=" americanCaptainFontText text-[56px] font-bold ">
                         {userData?.tokens}
                       </p>
                     </div>
+                    
+                <div className="flex justify-center mt-4 items-center flex-wrap gap-5">
+                  <div className="profileStatsButton flex flex-col items-center justify-center">
+                    <p className="text-3xl -mt-2 americanCaptainFontText">
+                      {UserStats?.win}
+                    </p>
+                    <p className="RobotoFont text-xs text-[#FFF] font-light">Tournament Played</p>
+                  </div>
+
+                  <div className="profileStatsButton flex flex-col items-center justify-center">
+                    <p className="text-3xl -mt-2 americanCaptainFontText">
+                      {UserStats?.kills}
+                    </p>
+                    <p className="RobotoFont text-xs text-[#FFF] font-light">Win RAte</p>
+                  </div>
+
+                  <div className="profileStatsButton flex flex-col items-center justify-center">
+                      <p className="text-3xl -mt-2 americanCaptainFontText">
+                      {UserStats?.acs}
+                    </p>
+                    <p className="RobotoFont text-xs text-[#FFF] font-light">Reputation(Coming Soon)</p>
+                  </div>
+
+                </div>
                   </div>
                 </div>
 
                 <br />
                 {/* overall stats */}
 
-                <p className="text-xl tracking-wider ml-5">OVERALL STATS</p>
-                <div className="profileDivider w-[90%] h-[1px] ml-5 mt-2"></div>
+             
 
-                <div className="flex justify-center mt-4 items-center flex-wrap gap-5">
-                  <div className="profileStatsButton flex flex-col items-center justify-center">
-                    <p className="text-xs text-[#8F8F8F] font-light">WIN</p>
-                    <p className="text-3xl -mt-2 americanCaptainFontText">
-                      {UserStats?.win}
-                    </p>
-                  </div>
-
-                  <div className="profileStatsButton flex flex-col items-center justify-center">
-                    <p className="text-xs text-[#8F8F8F] font-light">KILLS</p>
-                    <p className="text-3xl -mt-2 americanCaptainFontText">
-                      {UserStats?.kills}
-                    </p>
-                  </div>
-
-                  <div className="profileStatsButton flex flex-col items-center justify-center">
-                    <p className="text-xs text-[#8F8F8F] font-light">ACS</p>
-                    <p className="text-3xl -mt-2 americanCaptainFontText">
-                      {UserStats?.acs}
-                    </p>
-                  </div>
-
-                  <div className="profileStatsButton flex flex-col items-center justify-center">
-                    <p className="text-xs text-[#8F8F8F] font-light">DEATHS</p>
-                    <p className="text-3xl -mt-2 americanCaptainFontText">
-                      {UserStats?.deaths}
-                    </p>
-                  </div>
-                </div>
 
                 {/*  match stats */}
                 {/* <div className="flex flex-wrap items-center mt-8 justify-center gap-10">
@@ -321,117 +335,42 @@ const ProfileIndex = () => {
 
         {/* PARENT two SHAPE one and column container */}
         <div className="flex flex-col items-center gap-6 md:mt-16 lg:mt-24 xl:mt-0">
-          <div className="w-[47rem] h-[24rem]">
-            <div className="max-h-[500px] max-w-[1220px] flex items-center justify-center relative">
-              <div className="z-30 text-white md:-top-[3%] -top-[4%] left-[37%] sm:left-[17%]  absolute">
-                <h1 className="lg:text-xl sm:text-xl text-base font-normal text-[#A3C7D7]">
-                  ACTIVITY
-                </h1>
-              </div>
-              <div className=" w-[100%] h-[20rem] bg-[#43E5F1] border-[#43E5F1] border-[1px] flex justify-center items-center custom-shapeMobile custom-shape">
-                <div className="w-[100%] h-[100%] custom-shapeMobile2 custom-shape2 text-white bg-[#060709] opacity-[99]">
-                  <div className="pt-12 w-full">
-                    <div className="flex justify-between w-[90%] mx-auto">
-                      <div className="flex gap-7 items-center">
-                        <div className="flex gap-2 items-center">
-                          <div className="bg-[#FF0F00] rounded-full w-3 h-3"></div>
-                          <p className="text-xs">KILLS</p>
-                        </div>
-
-                        <div className="flex gap-2 items-center">
-                          <div className="bg-[#0038FF] rounded-full w-3 h-3"></div>
-                          <p className="text-xs">MATCH</p>
-                        </div>
-                      </div>
-                      {/* <div className='flex items-center gap-4'>
-                                                <div className="flex rounded-full border border-[#D9D9D9] w-20 h-6 pl-2 justify-start items-center">
-                                                    <p className='text-xs'>KILLS</p>
-                                                </div>
-
-                                                <div className="flex rounded-full border border-[#D9D9D9] w-20 h-6 pl-2 justify-start items-center">
-                                                    <p className='text-xs'>AGENT</p>
-                                                </div>
-                                            </div> */}
-                    </div>
-
-                    <div className="md:w-[45.4rem] w-[20rem] -left-3 top-8 md:-top-1 lg:-top-3 md:left-4 h-[18rem] relative z-10">
-                      <canvas ref={canvasRef} className="profileChart" />
-                    </div>
-
-                    <div className="relative -top-[18.5rem]">
-                      <div className="flex gap-3 justify-center items-center mt-4">
-                        <p className="text-red-500 font-semibold text-xs">12</p>
-                        <Image src={chartLineBg} alt="" quality={100} />
-                      </div>
-
-                      <div className="flex gap-3 justify-center items-center mt-4">
-                        <p className="text-red-500 font-semibold text-xs">10</p>
-                        <Image src={chartLineBg} alt="" quality={100} />
-                      </div>
-
-                      <div className="flex gap-3 justify-center items-center mt-4">
-                        <p className="text-red-500 font-semibold text-xs">8</p>
-                        <Image src={chartLineBg} alt="" quality={100} />
-                      </div>
-
-                      <div className="flex gap-3 justify-center items-center mt-4">
-                        <p className="text-red-500 font-semibold text-xs">6</p>
-                        <Image src={chartLineBg} alt="" quality={100} />
-                      </div>
-
-                      <div className="flex gap-3 justify-center items-center mt-4">
-                        <p className="text-red-500 font-semibold text-xs">4</p>
-                        <Image src={chartLineBg} alt="" quality={100} />
-                      </div>
-
-                      <div className="flex gap-3 justify-center items-center mt-4">
-                        <p className="text-red-500 font-semibold text-xs">2</p>
-                        <Image src={chartLineBg} alt="" quality={100} />
-                      </div>
-
-                      <div className="flex gap-3 justify-center items-center mt-4">
-                        <p className="text-red-500 font-semibold text-xs">0</p>
-                        <Image src={chartLineBg} alt="" quality={100} />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          
 
           {/*  parent two shape two */}
-          <div className="w-[47rem] h-[24rem]">
-            <div className="max-h-[500px] max-w-[1220px] flex items-center justify-center relative">
-              <div className="z-30 text-white md:-top-[5%] -top-[4%] left-[31.7%] sm:left-[14.5%]  absolute">
+          <div className="w-[80%] m-auto">
+            <div className=" flex items-center justify-center relative">
+              <div className="z-30 text-white md:-top-[5%] -top-[4%] left-[31.7%] sm:left-[17.5%]  absolute">
                 <h1 className="lg:text-lg sm:text-lg text-base font-normal text-[#A3C7D7]">
                   TOTAL TOKENS
                 </h1>
               </div>
-              <div className=" w-[100%] h-[21rem] md:h-[15rem] bg-[#43E5F1] border-[#43E5F1] border-[1px] flex justify-center items-center custom-shapeMobile custom-shape">
-                <div className="w-[100%] h-[100%] custom-shapeMobile2 custom-shape2 text-white bg-[#060709] opacity-[99]">
+              <div className="  bg-[#43E5F1] border-[#43E5F1] border-[1px] flex justify-center items-center custom-shapeMobile custom-shape">
+                <div className=" custom-shapeMobile2 custom-shape2 text-white bg-[#060709] opacity-[99]">
                   <div className=" flex justify-center flex-wrap items-center w-full h-full">
-                    <div className="flex items-center md:gap-28 gap-8 flex-wrap justify-around">
-                      <div className="flex items-center gap-6 flex-col">
-                        <p>Current</p>
-                        <p className="americanCaptainFontText md:text-7xl text-4xl">
+                    <div className="flex items-center  gap-[16px] flex-wrap justify-around">
+                      
+                      <div className="flex items-center gap-6 flex-col p-[30px]">
+                      <p className="americanCaptainFontText text-[56px] font-bold">
                           {userData?.tokens}
                         </p>
+                        <p className="MontserratFont text-[18px]">Total Tokens</p>
                       </div>
-
+                   
                       <div className="flex items-center gap-6 flex-col">
-                        <p>Total</p>
-                        <p className="americanCaptainFontText md:text-7xl text-4xl">
-                          {userData?.totalTokens}
+                        <p className="americanCaptainFontText text-[56px] font-bold">
+                          {userData?.earn}
                         </p>
+                        <p className="MontserratFont text-[18px]">Earn</p>
                       </div>
 
                       <div className="flex items-center gap-6 flex-col">
-                        <p>Usage</p>
-                        <p className="americanCaptainFontText md:text-7xl text-4xl">
+                        <p className="americanCaptainFontText text-[56px] font-bold">
                           {TokenTotal}
                         </p>
+                        <p className="MontserratFont">Usage</p>
                       </div>
+
                     </div>
                   </div>
                 </div>
@@ -441,11 +380,12 @@ const ProfileIndex = () => {
         </div>
 
         {/* bottom 2 challenge history and match history container  */}
+        <div className="mt-[30px]" >
 
-        <div className="flex justify-center flex-wrap gap-16 items-center relative md:-top-16">
-          <div className="w-[35.5rem] h-[22rem]">
+        <div className="flex justify-center flex-wrap gap-16 items-center relative ">
+          <div className="w-[34rem] h-[22rem]">
             <div className="max-h-[500px] max-w-[1220px] flex items-center justify-center relative">
-              <div className="z-30 text-white md:-top-[3%] -top-[3.5%] left-[29.4%] sm:left-[14.8%]  absolute">
+              <div className="z-30 text-white md:-top-[3%] -top-[3.5%] left-[29.4%] sm:left-[13.8%]  absolute">
                 <h1 className="lg:text-lg sm:text-lg text-sm font-normal text-[#A3C7D7]">
                   CHALLENGE HISTORY
                 </h1>
@@ -495,9 +435,9 @@ const ProfileIndex = () => {
 
           {/* match history box 2 */}
 
-          <div className="w-[35.5rem] h-[22rem]">
+          <div className="w-[34rem] h-[22rem]">
             <div className="max-h-[500px] max-w-[1220px] flex items-center justify-center relative">
-              <div className="z-30 text-white md:-top-[3%] -top-[3.5%] left-[34.4%] sm:left-[16.8%]  absolute">
+              <div className="z-30 text-white md:-top-[3%] -top-[3.5%] left-[34.4%] sm:left-[16.5%]  absolute">
                 <h1 className="lg:text-xl sm:text-lg text-sm font-normal text-[#A3C7D7]">
                   MATCH HISTORY
                 </h1>
@@ -552,6 +492,7 @@ const ProfileIndex = () => {
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>
