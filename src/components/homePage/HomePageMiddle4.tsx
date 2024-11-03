@@ -3,14 +3,20 @@ import Image from "next/image";
 import redeem from "../../assets/Group 16131.png";
 
 const HomePageMiddle4 = () => {
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-
   function handleLogIn() {
-    window.location.href = `${API_BASE_URL}/auth/google`;
+    const nextSection = document.getElementById("games-section");
+    if (nextSection) {
+      nextSection.scrollIntoView({ behavior: "smooth" });
+    } else {
+      console.error("Element not found");
+    }
   }
 
   return (
-    <div className="container md:px-[14rem] lg:mt-[170px] md:mt-[100px] sm:mt-[50px] mt-[50px] lg:mb-[158px] mb-[50px]">
+    <div
+      className="container md:px-[14rem] lg:mt-[170px] md:mt-[100px] sm:mt-[50px] mt-[50px] lg:mb-[158px] mb-[50px]"
+      id="marketplace-section"
+    >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:ml-[104px] md:ml-[60px] ml-[16px]">
         {/* Left Section */}
         <div className="text-white">
@@ -26,39 +32,30 @@ const HomePageMiddle4 = () => {
             </p>
           </div>
           <div className="flex justify-center md:justify-start">
-            <button className="flex homepageNavbarLOginButton relative z-10 md:gap-4 justify-evenly w-auto">
+            <button
+              className="flex homepageNavbarLOginButton relative z-10 md:gap-4 justify-evenly w-auto"
+              onClick={handleLogIn}
+            >
               <p className="text-white p-4 uppercase proxonFont cursor-pointer hover:text-blue-500 ">
-              AWESOME! WHAT CAN I PLAY?
+                AWESOME! WHAT CAN I PLAY?
               </p>
-            </button>   
+            </button>
           </div>
         </div>
 
         {/* Right Section */}
         <div className="text-white">
-          {/* <div className="flex justify-center md:justify-start md:ml-[166px]">
+          <div className="flex justify-center md:justify-center md:ml-[166px]">
             <Image
               src={redeem}
               alt="redeem"
               quality={100}
-              className=""
-              height={400}
-              width={400}
-              style={{ maxWidth: "100%", height: "auto" }}
+              className="w-[200px] sm:w-[300px] md:w-[350px] lg:w-[400px] h-auto"
             />
-          </div> */}
-          <div className="flex justify-center md:justify-center md:ml-[166px]">
-          <Image
-            src={redeem}
-            alt="redeem"
-            quality={100}
-            className="w-[200px] sm:w-[300px] md:w-[350px] lg:w-[400px] h-auto"
-          />
-        </div>
- 
+          </div>
         </div>
       </div>
-    </div>  
+    </div>
   );
 };
 

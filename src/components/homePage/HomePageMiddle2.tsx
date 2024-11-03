@@ -1,10 +1,16 @@
+import Image from "next/image";
 import React from "react";
+import Asset3 from "../../assets/cup.png";
 
 const HomePageMiddle2 = () => {
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
   function handleLogIn() {
-    window.location.href = `${API_BASE_URL}/auth/google`;
+    const nextSection = document.getElementById("coin-section");
+    if (nextSection) {
+      nextSection.scrollIntoView({ behavior: "smooth" });
+    } else {
+      console.error("Element not found");
+    }
   }
   return (
     <div className="container md:px-[14rem] lg:mt-[179px] md:mt-[60px] sm:mt-[40px] mt-[40px]">
@@ -27,13 +33,25 @@ const HomePageMiddle2 = () => {
             </p>
           </div>
           <div className="flex justify-center md:justify-start">
-            <button className="flex homepageNavbarLOginButton relative z-10 md:gap-4 justify-evenly w-auto">
+            <button
+              className="flex homepageNavbarLOginButton relative z-10 md:gap-4 justify-evenly w-auto"
+              onClick={handleLogIn}
+            >
               <p className="text-white p-4 uppercase proxonFont cursor-pointer hover:text-blue-500 ">
                 FOR WHAT?
               </p>
             </button>
           </div>
-          <div className=" text-white"></div>
+        </div>
+        <div className=" text-white">
+          <div className="flex justify-center lg:mt-[98px] mt-0 lg:ml-[150px] lg:mb-[84px] lg:mr-[204px] lg:h-[300px] md:w-[300px]">
+            <Image
+              src={Asset3}
+              alt="Asset3"
+              quality={100}
+              className="w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] md:w-[250px] md:h-[250px] lg:w-[200px] lg:h-[200px]"
+            />
+          </div>
         </div>
       </div>
     </div>

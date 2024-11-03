@@ -19,11 +19,11 @@ const HomePageMiddle1 = () => {
         {/* Left Column */}
         <div className="text-white">
           <div className="flex justify-center ">
-           
-
             {/* Overlaying text on the image */}
             <div className="inset-0 flex flex-col justify-center items-center md:item-start">
-              <p className="AmericanCaptain text-black  lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px]  tracking-widest p-[50px] bg-white rounded-xl">Video</p>
+              <p className="AmericanCaptain text-black  lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px]  tracking-widest p-[50px] bg-white rounded-xl">
+                Video
+              </p>
             </div>
           </div>
         </div>
@@ -37,13 +37,15 @@ const HomePageMiddle1 = () => {
           </div>
           <div>
             <p className="proxonFont md:text-[18px] lg:text-[24px] text-[16px] mt-[30px] mb-[44px] text-center md:text-left">
-              DON&apos;T JUST PLAY THE GAME-CHANGE THE GAME. EMBRACE THE FUTURE OF
-              GAMING REWARDS WITH GEMAVERSE AND MAKE EVERY SESSION COUNT!
-
+              DON&apos;T JUST PLAY THE GAME-CHANGE THE GAME. EMBRACE THE FUTURE
+              OF GAMING REWARDS WITH GEMAVERSE AND MAKE EVERY SESSION COUNT!
             </p>
           </div>
           <div className="flex justify-center md:justify-start">
-            <button className="flex homepageNavbarLOginButton relative z-10 md:gap-4 justify-evenly w-auto ">
+            <button
+              className="flex homepageNavbarLOginButton relative z-10 md:gap-4 justify-evenly w-auto "
+              onClick={handleLogIn}
+            >
               <p className="text-white p-4 uppercase proxonFont cursor-pointer hover:text-blue-500 ">
                 SIGN UP NOW
               </p>
