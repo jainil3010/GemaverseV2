@@ -181,7 +181,7 @@ const MegaPrizeIndex = () => {
 
                                         <div className='flex flex-col items-center'>
                                             <p className='uppercase text-xl text-gray-500'>RANK</p>
-                                            <p className='md:text-8xl text-7xl text-white blackBoxFont'>222</p>
+                                            <p className='md:text-8xl text-7xl text-white americanCaptainFontText'>222</p>
                                         </div>
                                     </div>
 

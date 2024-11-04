@@ -982,7 +982,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
             <ModalBody>
               <div className="flex justify-center relative -top-6">
                 <div>
-                  <p className="text-[#EBEBEB] text-center uppercase text-5xl md:text-6xl whitespace-nowrap blackBoxFont tracking-[0.065em]">
+                  <p className="text-[#EBEBEB] text-center uppercase text-5xl md:text-6xl whitespace-nowrap americanCaptainFontText tracking-[0.065em]">
                     HEALTH <br /> CHALLENGE{" "}
                   </p>
                   <div className="w-[90%] mx-auto">

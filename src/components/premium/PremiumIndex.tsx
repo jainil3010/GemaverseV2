@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
 import tick from "../../assets//premiumTick.svg";
-import wrong from "../../assets/premiumWrong.svg";
-import closeBtn from "../../assets/tipsModalCross.svg";
 import Image from "next/image";
 import { analytics } from "@/utils/firebase";
 import { logEvent } from "firebase/analytics";
@@ -12,7 +10,7 @@ const PremiumIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const userId = useSelector((state: AppState) => state.auth.userId);
   const [userData, setUserData] = useState<any>();
-
+  const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
     const loadRazorpay = () => {
       const script = document.createElement("script");
@@ -41,6 +39,7 @@ const PremiumIndex = () => {
   }, []);
 
   const handlePayment = async () => {
+    setIsLoading(true);
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
       logEvent(analytics, "select_item", { page_title: "Premium click" });
     }
@@ -62,7 +61,7 @@ const PremiumIndex = () => {
           name: "Gemaverse",
           description:
             "Unlock the full potential of Gamaverse with our exclusive subscription plan. Designed to help gamers cultivate healthier habits, this plan provides access to premium challenges.",
-          // image: "https://your-logo-url.com",
+          image: "https://gemaverse-assets.s3.ap-south-1.amazonaws.com/LOGO+Gemaverse+Without+BG.png",
           handler: async function (response: any) {
             const verifyResponse = await fetch(
               `${API_BASE_URL}/payment/verify-payment?uid=${userId}`,
@@ -78,7 +77,6 @@ const PremiumIndex = () => {
             const verification = await verifyResponse.json();
 
             if (verification.status === "success") {
-              console.log(verification);
               alert("Payment verified successfully");
             } else {
               alert("Payment verification failed");
@@ -89,17 +87,25 @@ const PremiumIndex = () => {
         const rzp = new window.Razorpay(options);
 
         rzp.open();
+        setIsLoading(false);
       } else {
         console.log("Error");
       }
     } catch (error) {
       console.log(error, "Error in payment");
+    } finally {
+      setIsLoading(false);
     }
   };
 
   return (
     <div>
-      <div className="flex relative -left-1 md:-left-0  justify-evenly items-center gap-[7.5rem] lg:gap-0 mb-12 mt-16 lg:mt-0 lg:mb-0 flex-wrap-reverse">
+      {isLoading && (
+        <div className="loading-overlay fixed inset-0 z-50 flex justify-center items-center bg-black bg-opacity-50">
+          <div className="loading-spinner animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-blue-500"></div>
+        </div>
+      )}
+      <div className="ml-[20px] mr-[20px] flex relative -left-1 md:-left-0  justify-evenly items-center gap-[7.5rem] lg:gap-0 mb-12 lg:mt-16 lg:mt-0 lg:mb-0 flex-wrap-reverse">
         {/* box 1 */}
         <div className="relative bg-transparent w-[26rem] h-[39rem] mb-16 md:mb-8 lg:mb-0 ">
           <div className="w-[90%] h-[8%] bg-[#0B111F] premiumBox3 absolute top-2 right-[8%] "></div>
@@ -112,7 +118,7 @@ const PremiumIndex = () => {
               <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
                 <p className="text-white capitalize text-left flex-1">
-                  +5 Monthly Token
+                  +0 Monthly Token
                 </p>
               </div>
 
@@ -133,7 +139,7 @@ const PremiumIndex = () => {
               <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
                 <p className="text-white capitalize text-left flex-1">
-                  0% Discount on Marketplace
+                  No Discount on Marketplace
                 </p>
               </div>
 
@@ -189,21 +195,19 @@ const PremiumIndex = () => {
             PREMIUM
           </p>
 
-          <div className="h-[100%] w-[100%] bg-[#FFC700] border-[#FFC700] sm:border-1 border-[1px] premiumBox secBox">
+          <div className=" h-[100%] w-[100%] bg-[#FFC700] border-[#FFC700] sm:border-1 border-[1px] premiumBox secBox">
             <div className="h-[100%] w-[100%] bg-[#000000] opacity-[99] premiumBox2 flex-col gap-7 md:pt-16 pt-24 pl-5 pr-5 flex justify-center items-center text-white">
               <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
                 <p className="text-white capitalize text-left flex-1">
-                  Stand out from the crowd with an exclusive badge and profile
-                  frame.
+                  Exclusive Badge and Profile Frame
                 </p>
               </div>
 
               <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
                 <p className="text-white capitalize text-left flex-1">
-                  Enjoy priority live support from our admins and community
-                  managers.
+                  Priority Support from admins and community managers
                 </p>
               </div>
 
@@ -224,7 +228,7 @@ const PremiumIndex = () => {
               <div className="flex gap-7 items-center w-full px-5">
                 <Image src={tick} alt="" quality={100} />
                 <p className="text-white capitalize text-left flex-1">
-                  Up to 50% Discount on Marketplace
+                  Discount on Marketplace
                 </p>
               </div>
 
@@ -235,12 +239,20 @@ const PremiumIndex = () => {
                 </p>
               </div>
 
+              <div className="flex gap-7 items-center w-full px-5">
+                <Image src={tick} alt="" quality={100} />
+                <p className="text-white capitalize text-left flex-1">
+                  Create Tournament
+                </p>
+              </div>
+
               <br />
               <div>
                 {!userData?.premium ? (
                   <button
                     className="text-white dashBoardHeroBtn h-11 whitespace-nowrap w-48"
                     onClick={() => handlePayment()}
+                    disabled={isLoading}
                   >
                     Pay 199 INR/Month
                   </button>
@@ -261,63 +273,3 @@ const PremiumIndex = () => {
 };
 
 export default PremiumIndex;
-/* 
-
-    <div className="flex justify-end w-full">
-                <div className="premiumYellowGradient bg-[#FFC700] opacity-70 blur-[20px] w-32 h-14">
-
-                </div>
-              </div>
-*/
-
-/* box 2 
-<div className="flex flex-col lg:-ml-8 justify-center premiumBox2 gap-7 items-center">
-
-  <div className="flex gap-7 justify-evenly items-center">
-    <Image src={tick} alt='' quality={100} />
-    <p className='text-white capitalize'>GET abcd 10 amount with dash rupee</p>
-  </div>
-
-  <div className="flex gap-7 justify-evenly items-center">
-    <Image src={tick} alt='' quality={100} />
-    <p className='text-white capitalize'>GET abcd 10 amount with dash rupee</p>
-  </div>
-
-  <div className="flex gap-7 justify-evenly items-center">
-    <Image src={tick} alt='' quality={100} />
-    <p className='text-white capitalize'>GET abcd 10 amount with dash rupee</p>
-  </div>
-
-  <div className="flex gap-7 justify-evenly items-center">
-    <Image src={tick} alt='' quality={100} />
-    <p className='text-white capitalize'>GET abcd 10 amount with dash rupee</p>
-  </div>
-
-  { /* CROSS  
-
-  <div className="flex gap-7 justify-evenly items-center">
-    <Image src={tick} alt='' quality={100} />
-    <p className='text-white capitalize'>GET abcd 10 amount with dash rupee</p>
-  </div>
-
-  <div className="flex gap-7 justify-evenly items-center">
-    <Image src={tick} alt='' quality={100} />
-    <p className='text-white capitalize'>GET abcd 10 amount with dash rupee</p>
-  </div>
-
-  <div className="flex gap-7 justify-evenly items-center">
-    <Image src={tick} alt='' quality={100} />
-    <p className='text-white capitalize'>GET abcd 10 amount with dash rupee</p>
-  </div>
-
-  <div className="flex gap-7 justify-evenly items-center mb-9">
-    <Image src={tick} alt='' quality={100} />
-    <p className='text-white capitalize'>GET abcd 10 amount with dash rupee</p>
-  </div>
-
-
-  <div>
-    <button className='text-white dashBoardHeroBtn uppercase h-11 whitespace-nowrap w-48'>purchase now</button>
-  </div>
-
-</div>*/

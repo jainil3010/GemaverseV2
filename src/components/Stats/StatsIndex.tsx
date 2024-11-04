@@ -165,7 +165,7 @@ const StatsIndex = () => {
     //             <div className=' statsShape  Newshapemobile'>
 
     //                 <div className="flex w-full flex-wrap justify-around">
-    //                     <p className='blackBoxFontOutline text-[#4F4F4F] md:mt-5 mt-8 md:text-[7rem] whitespace-nowrap relative text-7xl xl:text-[9.5rem] md:ml-4 lg:mt-6 -ml-24'>killjoy</p>
+    //                     <p className='americanCaptainFontTextOutline text-[#4F4F4F] md:mt-5 mt-8 md:text-[7rem] whitespace-nowrap relative text-7xl xl:text-[9.5rem] md:ml-4 lg:mt-6 -ml-24'>killjoy</p>
 
     //                     <div className='flex items-center md:gap-12 gap-4 lg:gap-24 flex-wrap'>
     //                         <Image src={killjoy} alt='' priority quality={100} className='relative lg:top-3 top-6 -left-20 lg:-left-10 md:left-16 w-[15rem] md:w-72 lg:w-96' />
@@ -221,22 +221,22 @@ const StatsIndex = () => {
 
     //                 <div className="flex capitalize flex-col gap-2 items-center xl:items-start">
     //                     <p className='xl:text-2xl md:text-xl text-sm '>Matches</p>
-    //                     <p className='md:text-4xl text-2xl blackBoxFont'>492</p>
+    //                     <p className='md:text-4xl text-2xl americanCaptainFontText'>492</p>
     //                 </div>
 
     //                 <div className="flex capitalize flex-col gap-2 items-center xl:items-start">
     //                     <p className='xl:text-2xl md:text-xl text-sm '>Wins</p>
-    //                     <p className='md:text-4xl text-2xl blackBoxFont'>540</p>
+    //                     <p className='md:text-4xl text-2xl americanCaptainFontText'>540</p>
     //                 </div>
 
     //                 <div className="flex capitalize flex-col gap-2 items-center xl:items-start">
     //                     <p className='xl:text-2xl md:text-xl text-sm '>Kills</p>
-    //                     <p className='md:text-4xl text-2xl blackBoxFont'>572</p>
+    //                     <p className='md:text-4xl text-2xl americanCaptainFontText'>572</p>
     //                 </div>
 
     //                 <div className="flex capitalize flex-col gap-2 items-center xl:items-start">
     //                     <p className='xl:text-2xl md:text-xl text-sm '>Assists</p>
-    //                     <p className='md:text-4xl text-2xl blackBoxFont'>612</p>
+    //                     <p className='md:text-4xl text-2xl americanCaptainFontText'>612</p>
     //                 </div>
 
     //                 <div onClick={() => setHitAccuracyTab(!hitAccuracyTab)}>
@@ -267,7 +267,7 @@ const StatsIndex = () => {
     //                                 return (
     //                                     <div className="flex flex-col gap-0 justify-center md: md:w-28  h-16 w-[4.3rem]  items-center rounded-md bg-[#081e2b] text-white" key={item.stat}>
     //                                         <p className='md:text-sm text-[11px] whitespace-nowrap font-light uppercase '> {item.title} </p>
-    //                                         <p className='md:text-3xl text-xl blackBoxFont'>{item.stat} </p>
+    //                                         <p className='md:text-3xl text-xl americanCaptainFontText'>{item.stat} </p>
     //                                     </div>
     //                                 )
     //                             })}
@@ -280,7 +280,7 @@ const StatsIndex = () => {
     //                                 return (
     //                                     <div className="flex flex-col gap-0 justify-center md: md:w-28  h-16 w-[4.3rem]  items-center rounded-md bg-[#081e2b] text-white" key={item.stat}>
     //                                         <p className='md:text-sm text-[11px] whitespace-nowrap font-light uppercase '> {item.title} </p>
-    //                                         <p className='md:text-3xl text-xl blackBoxFont'>{item.stat} </p>
+    //                                         <p className='md:text-3xl text-xl americanCaptainFontText'>{item.stat} </p>
     //                                     </div>
     //                                 )
     //                             })}
@@ -292,7 +292,7 @@ const StatsIndex = () => {
     //                                 return (
     //                                     <div className="flex flex-col gap-0 justify-center md: md:w-28  h-16 w-[4.3rem]  items-center rounded-md bg-[#081e2b] text-white" key={item.stat}>
     //                                         <p className='md:text-sm text-[11px] whitespace-nowrap font-light uppercase '> {item.title} </p>
-    //                                         <p className='md:text-3xl text-xl blackBoxFont'>{item.stat} </p>
+    //                                         <p className='md:text-3xl text-xl americanCaptainFontText'>{item.stat} </p>
     //                                     </div>
     //                                 )
     //                             })}
@@ -626,7 +626,7 @@ export default StatsIndex;
 /*
   
           <div className="flex items-start xl:mr-4 ml-4 justify-evenly">
-                            <p className='blackBoxFontOutline text-[#4F4F4F] md:text-[7rem] relative left-36 md:left-16 xl:left-4 text-7xl xl:text-[9.5rem]'>killjoy</p>
+                            <p className='americanCaptainFontTextOutline text-[#4F4F4F] md:text-[7rem] relative left-36 md:left-16 xl:left-4 text-7xl xl:text-[9.5rem]'>killjoy</p>
 
                             <Image src={StatsHeroImage} alt='' priority quality={100} className='relative xl:-left-32 md:-top-0 md:-left-20 -left-2 -top-8' />
 

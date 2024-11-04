@@ -1,9 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import Image, { StaticImageData } from "next/image";
-import { BiFilter } from "react-icons/bi";
-import marketPlace1 from "../../assets/steam.png";
-import greenTRI2 from "../../assets/greenTRI2.svg";
-import purpleTRI2 from "../../assets/purpleTRI2.svg";
+import Image from "next/image";
 
 import {
   Modal,
@@ -36,7 +32,7 @@ const InventoryIndex = () => {
     } catch (error) {
       console.error("Error fetching users data:", error);
     }
-  }, [API_BASE_URL]);
+  }, [API_BASE_URL, userId]);
 
   useEffect(() => {
     fetchInventoryData();
@@ -52,43 +48,49 @@ const InventoryIndex = () => {
   return (
     <>
       <div className="text-white">
-        <div className="inventoryOffersHold mt-16 md:mt-2">
+        <div className="flex justify-center gap-16 flex-wrap w80percent marketPlaceOffersContainer">
           {InventoryData?.length > 0 ? (
             InventoryData.map((item: any) => {
               return (
-                <div key={item._id} className="rgba">
-                  <div className="imageContainer">
-                    <div className="relative w-full h-60 image-container">
-                      <Image
-                        src={item.productData.Image}
-                        alt={`Banner of Hello`}
-                        className="Shadow-img"
-                        layout="fill"
-                      />
-                      <div className="overlay"></div>
-                    </div>
-                    <div className="marketPLaceContentHold h-2 ">
-                      <div className="ml-4 mb-2">
-                        <div className="uppercase text-xl textShadow MarketPlaceCardTitle">
-                          {item.productData.Name}
-                        </div>
-                      </div>
-                      <div
-                        className="InventoryCardBtnsHold flex gap-4 cursor-pointer"
-                        onClick={() => openDetail(item)}
-                      >
-                        <div className="text-white text-2xl flex justify-center items-center w-full textShadow">
-                          check details
-                        </div>
-                      </div>
-                    </div>
+                <div
+                  key={item._id}
+                  className=" w-full max-w-sm rounded overflow-hidden shadow-lg bg-white m-4 text-black montestratFont text-sm"
+                >
+                  <div className="flex justify-center">
+                    <div className="bg-[#000] h-[13px] w-[22%] my-[20px] rounded-lg relative before:absolute before:w-[16px] before:h-[16px] before:bg-[#000] before:rounded-full before:top-[-9px] before:right-[39%] "></div>
                   </div>
-                  <div className="flex justify-end marketPlaceCardTri">
-                    {item.id % 2 === 0 ? (
-                      <Image src={greenTRI2} alt="" quality={100} />
-                    ) : (
-                      <Image src={purpleTRI2} alt="" quality={100} />
-                    )}
+                  <div className="relative w-full h-48">
+                    <Image
+                      src={item.productData.Image}
+                      alt={`Banner of Hello`}
+                      layout="fill"
+                    />
+                  </div>
+                  <div className="p-2">
+                    <div className="flex justify-between items-end mt-1 ">
+                      <div className="text-white-500">
+                        <h3 className="text-sm BlackLives ">
+                          {item.productData.Name}
+                        </h3>
+                      </div>
+                    </div>
+                    <div>
+                      <p className="InterFont">{item.productData.About} </p>
+                    </div>
+                    <div className=" flex gap-4">                      
+                      <div className="flex justify-end w-full">
+                        <div
+                          className="marketPlaceCardBtn2 cursor-pointer"
+                          onClick={() => openDetail(item)}
+                        >
+                          <div className="flex flex-col items-end">
+                            <span className="uppercase font-bold text-white text-sm mb-0">
+                              details
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               );
