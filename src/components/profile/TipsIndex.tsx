@@ -517,7 +517,7 @@ const TipsIndex = () => {
                         <p className='text-4xl text-center relative font-semibold md:left-10 md:tracking-[0.2em] hidden lg:block'>AGENT</p>
 
                         <div className="flex items-center gap-0">
-                            <div className='text-9xl blackBoxFontOutline text-gray-600 left-20 relative hidden lg:block'>
+                            <div className='text-9xl americanCaptainFontTextOutline text-gray-600 left-20 relative hidden lg:block'>
                                 <span className='flex'>O</span>
                                 <span className='flex'>M</span>
                                 <span className='flex'>E</span>

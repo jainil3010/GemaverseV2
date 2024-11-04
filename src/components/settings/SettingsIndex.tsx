@@ -1,80 +1,166 @@
 import React, { useState, useEffect, useRef } from "react";
 import { HiPencil } from "react-icons/hi";
-import flag from "../../assets/flagSettings.png";
 import Image from "next/image";
-import discord from "../../assets/discorLoginDashboard.svg";
-import riotId from "../../assets/riotDashboardLogin.svg";
 import Link from "next/link";
 import { useSelector } from "react-redux";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+// Assets
+import flag from "../../assets/flagSettings.png";
+import discord from "../../assets/discorLoginDashboard.svg";
+import riotId from "../../assets/riotDashboardLogin.svg";
+
+// Types
 import { AppState } from "@/utils/store";
 
-const SettingsIndex = () => {
+interface UserData {
+  name: string;
+  email: string;
+  phone: string;
+  valorant_name?: string;
+  clash_of_royal_name?: string;
+  brawl_stars_name?: string;
+  premium: boolean;
+}
+
+interface SubscriptionData {
+  status: string;
+}
+
+const SettingsIndex: React.FC = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const userId = useSelector((state: AppState) => state.auth.userId);
-  const [userData, setUserData] = useState<any>();
+
+  // State
+  const [userData, setUserData] = useState<UserData | null>(null);
   const [userName, setUserName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [isEditingUserName, setIsEditingUserName] = useState(false);
+  const [isEditingPhoneNumber, setIsEditingPhoneNumber] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [subscriptionData, setSubscriptionData] = useState<SubscriptionData | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Refs
   const userNameInputRef = useRef<HTMLInputElement>(null);
   const phoneNumberInputRef = useRef<HTMLInputElement>(null);
-  const [isEditingPhoneNumber, setIsEditingPhoneNumber] = useState(false);
 
-  useEffect(() => {
-    const fetchUserData = async () => {
-      try {
-        const response = await fetch(
-          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setUserData(data);
-          setUserName(data.name);
-          setPhoneNumber(data.phone);
-        } else {
-          console.error("Error fetching users data:", response.status);
-        }
-      } catch (error) {
-        console.error("Error fetching users data:", error);
-      }
-    };
-    fetchUserData();
-  }, [API_BASE_URL, userId]);
+  // API Calls
+  const fetchUserData = async () => {
+    try {
+      setIsLoading(true);
+      const response = await fetch(`${API_BASE_URL}/user/getuserdata?uid=${userId}`);
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      const data = await response.json();
+      setUserData(data);
+      setUserName(data.name);
+      setPhoneNumber(data.phone);
+    } catch (error) {
+      toast.error("Failed to load user data");
+      console.error("Error fetching user data:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const handleSave = async () => {
     try {
+      setIsLoading(true);
       const response = await fetch(
         `${API_BASE_URL}/user/updateuser?uid=${userId}&name=${encodeURIComponent(
           userName
         )}&phone=${encodeURIComponent(phoneNumber)}`,
         { method: "PUT" }
       );
-      if (response.ok) {
-        const data = await response.json();
-      } else {
-        console.error("Error fetching users data:", response.status);
-      }
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      toast.success("Profile updated successfully");
+      setIsEditingUserName(false);
+      setIsEditingPhoneNumber(false);
     } catch (error) {
-      console.error("Error fetching users data:", error);
+      toast.error("Failed to update profile");
+      console.error("Error updating user data:", error);
+    } finally {
+      setIsLoading(false);
     }
   };
 
+  const handleManageSubscription = async () => {
+    if (!userData?.premium) {
+      toast.error("This feature is only available for premium users");
+      return;
+    }
+
+    try {
+      setIsLoading(true);
+      const response = await fetch(
+        `${API_BASE_URL}/payment/cancel-subscription?uid=${userId}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      toast.success("Your subscription has been successfully canceled");
+    } catch (error) {
+      toast.error("Failed to cancel subscription");
+      console.error("Error canceling subscription:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Effects
+  useEffect(() => {
+    fetchUserData();
+  }, [API_BASE_URL, userId]);
+
+  // Event Handlers
   const handleEditUserNameClick = () => {
     setIsEditingUserName(true);
-    setTimeout(() => {
-      userNameInputRef.current?.focus();
-    }, 0);
+    setTimeout(() => userNameInputRef.current?.focus(), 0);
   };
 
   const handleEditPhoneNumberClick = () => {
     setIsEditingPhoneNumber(true);
-    setTimeout(() => {
-      phoneNumberInputRef.current?.focus();
-    }, 0);
+    setTimeout(() => phoneNumberInputRef.current?.focus(), 0);
   };
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-white"></div>
+      </div>
+    );
+  }
 
   return (
     <div className="text-white relative left-2">
+      <ToastContainer position="top-right" autoClose={5000} />
+
+      {/* Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white p-8 rounded-lg w-1/2">
+            <h2 className="text-lg font-bold">Manage Subscription</h2>
+            {subscriptionData ? (
+              <p>Subscription Status: {subscriptionData.status}</p>
+            ) : (
+              <p>Loading subscription details...</p>
+            )}
+            <button
+              onClick={() => setIsModalOpen(false)}
+              className="mt-4 px-4 py-2 bg-blue-500 text-white rounded"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Main Content */}
       <div className="flex items-start md:ml-4 lg:ml-0 relative top-24 gap-20 md:gap-0 md:top-0 flex-wrap justify-evenly">
+        {/* Left Column - User Details */}
         <div className="flex flex-col lg:w-[45%] w-full">
           <p className=" uppercase text-xl mb-1 text-gray-400 tracking-[0.17em] font-bold">
             my details
@@ -83,7 +169,7 @@ const SettingsIndex = () => {
           <br />
           <div className="flex flex-col gap-4">
             <div className="flex justify-between w-[60%]">
-              <p className=" uppercase text-lg tracking-[0.17em]">USERNAME</p>
+              <p className=" uppercase text-lg tracking-[0.17em]">DISPLAY NAME</p>
               <HiPencil
                 className="text-2xl text-white cursor-pointer"
                 onClick={handleEditUserNameClick}
@@ -152,20 +238,20 @@ const SettingsIndex = () => {
               Save
             </button>
           </div>
-          {/* <p className='text-xl text-gray-400 mb-3 tracking-[0.17em] uppercase font-bold'>Subscription</p>
-                    <div className='settingsHorizontalDivider mb-8'></div>
-                    <div className="settingsSubscriptionBoxHold relative -left-[0.2rem] md:-left-0">
-                        <div className="flex md:justify-even justify-start md:gap-20 gap-14 mb-4 relative -top-3 md:-top-0 md:pt-0 w-full items-center">
-                            <p className='md:text-2xl tracking-[0.17em]'>DATE</p>
-                            <p className='md:text-2xl tracking-[0.17em]'>STATUS</p>
-                        </div>
-                        <div className="flex justify-center  md:gap-16 gap-4 w-full items-center">
-                            <p className='md:text-xl font-light tracking-[0.17em]'>22/12/23</p>
-                            <p className='md:text-xl uppercase text-green-500 tracking-[0.17em]'>active</p>
-                            <button className='blueButton w-36'>View </button>
-                        </div>
-                    </div> */}
+          <br />
+          <div className=". md:gap-16 gap-4 w-full ">
+            <button 
+              className={`blueButton w-50 ${!userData?.premium ? 'opacity-50 cursor-not-allowed' : ''}`}
+              onClick={handleManageSubscription}
+              disabled={!userData?.premium}
+              title={!userData?.premium ? "Available only for premium users" : "Cancel Subscription"}
+            >
+              Cancel Subscription
+            </button>
+          </div>
         </div>
+
+        {/* Right Column - Social Links */}
         <div className="flex flex-col lg:w-[45%] w-full">
           <p className=" uppercase text-xl mb-2 text-gray-400 tracking-[0.17em] font-bold">
             my social links

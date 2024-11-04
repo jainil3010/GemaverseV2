@@ -24,11 +24,11 @@ const HomeFoooter = () => {
     window.location.href = `https://gemaverse.in`;
   }
   return (
-    <div className="HomeFoooterMainParent">
+    <div className="HomeFoooterMainParent md:px-[16rem]">
       <div className="flex flex-wrap mt-10 sm:mt-20 gap-10 sm:gap-[50%] pl-6 ">
         <div className="flex flex-col gap-8 w-72 ">
           <p
-            className="text-3xl blackBoxFont mb-5 pt-3 text-white"
+            className="text-3xl americanCaptainFontText mb-5 pt-3 text-white"
             onClick={handleHome}
           >
             Gemaverse
@@ -124,5 +124,3 @@ const HomeFoooter = () => {
 };
 
 export default HomeFoooter;
-// https://www.linkedin.com/company/gemaverse/
-// <Image src={youtube} quality={100} alt='social meaid' className='cursor-pointer socialMediaIcon' />

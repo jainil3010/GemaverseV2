@@ -32,7 +32,6 @@ const DashboardNavbar = () => {
           const data = await response.json();
           setUser(data);
           setUserName(data?.name ? truncateName(data?.name, 12) : "");
-          console.log(data.valorant_connect);
         } else {
           console.error("Error fetching users data:", response.status);
         }

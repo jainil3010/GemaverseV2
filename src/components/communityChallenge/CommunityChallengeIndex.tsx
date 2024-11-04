@@ -108,12 +108,16 @@ const CommunityChallengeIndex = () => {
     <div className="flex flex-wrap justify-evenly gap-0">
       <div className="flex flex-col gap-5 items-center">
         <div className="maegaPrizeBox1 md:pl-7 pl-4 pt-3">
-          <div className="flex justify-end">
-            <div className="gap-3 items-center rounded-full w-28 flex justify-center h-10 border-yellow-500 border bg-black">
-              <Image src={diamondPremium} alt="" quality={100} />
-              <p className="uppercase text-xs text-white">premium</p>
-            </div>
-          </div>
+          {UserData?.premium && (
+            <>
+              <div className="flex justify-end">
+                <div className="gap-3 items-center rounded-full w-28 flex justify-center h-10 border-yellow-500 border bg-black">
+                  <Image src={diamondPremium} alt="" quality={100} />
+                  <p className="uppercase text-xs text-white">premium</p>
+                </div>
+              </div>
+            </>
+          )}
           <div className="flex justify-around md:gap-12 mt-6 w-full items-center">
             <div className="flex flex-col">
               {UserData?.premium ? (
@@ -160,15 +164,19 @@ const CommunityChallengeIndex = () => {
                   )}
                 </div>
               )}
-              <p className="uppercase text-white text-lg">{UserData?.name}</p>
-              {/* <p className='text-gray-500 text-sm'>silver rank</p> */}
+              <p
+                className={`uppercase text-lg
+                   ${UserData?.premium ? 'text-[#FFF32D]' : 'text-white'}`}
+              >
+                {UserData?.name}
+              </p>
             </div>
 
             <div className="bg-gray-500 h-32 megaPrizeDivider"></div>
 
             <div className="flex flex-col items-center">
               <p className="uppercase text-xl text-gray-500">RANK</p>
-              <p className="text-8xl text-white blackBoxFont">{userRank}</p>
+              <p className="text-8xl text-white americanCaptainFontText">{userRank}</p>
             </div>
           </div>
         </div>
@@ -223,7 +231,7 @@ const CommunityChallengeIndex = () => {
                         <p className="font-light text-gray-200 text-sm">
                           TOKENS
                         </p>
-                        <p className="blackBoxFont text-4xl  text-white">
+                        <p className="americanCaptainFontText text-4xl  text-white">
                           {item?.points}
                         </p>
                       </div>
@@ -271,8 +279,9 @@ const CommunityChallengeIndex = () => {
                     <p className={rankClass}>
                       {index < 3 && <span>#</span>} {index + 1}
                     </p>
-                    <p className="text-white font-light uppercase text-xl">
-                      {item?.userName}
+                    <p className={`font-light uppercase text-xl 
+                   ${item?.user?.premium ? 'text-[#FFF32D]' : 'text-white'}`}>
+                      {item?.user?.name}
                     </p>
                     <p className="text-white"> {item?.points} </p>
                   </div>
@@ -290,7 +299,7 @@ const CommunityChallengeIndex = () => {
               >
                 <p className={"text-white"}> {userRank} </p>
                 <p className="text-white font-light uppercase text-xl">
-                  {userDataPoint?.userName}{" "}
+                  {userDataPoint?.user?.name}
                 </p>
                 <p className="text-white"> {userDataPoint?.points} </p>
               </div>
@@ -300,7 +309,7 @@ const CommunityChallengeIndex = () => {
       </div>
       <br />
       <br />
-    </div>
+    </div >
   );
 };
 

@@ -378,7 +378,7 @@ const TeamIndex = () => {
         draggable
         pauseOnHover
       />
-      <div className="flex  mx-auto w80percent justify-end">
+      <div className="flex  mx-auto w-[80%] justify-end">
         {isUserInTeam ? (
           <button
             className="text-white montestratFont text-xs md:text-base lg:w-[11rem] lg:h-8 dashBoardHeroBtn mb-2"
@@ -396,16 +396,15 @@ const TeamIndex = () => {
         )}
       </div>
 
-      <main className="flex-1 ">
+      <main className="flex-1 h-[100vh] relative -left-[3.5rem]">
         {/* Tab navigation */}
         <nav className="">
           <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2 ">
             <div className="w-full md:w-auto">
               <ul className="flex flex-wrap montestratFont font-semibold text-lg uppercase soloChallengeHeader mt-4 md:flex-row space-x-2">
                 <li
-                  className={`${
-                    activeTab === "Teams" ? "text-[#BFC6CC]" : "text-gray-500"
-                  }`}
+                  className={`${activeTab === "Teams" ? "text-[#BFC6CC]" : "text-gray-500"
+                    }`}
                 >
                   <div className="flex flex-wrap justify-between mx-auto mb-6 md:mb-2">
                     <button
@@ -418,9 +417,8 @@ const TeamIndex = () => {
                 </li>
                 <li className="text-gray-500">|</li>
                 <li
-                  className={` ${
-                    activeTab === "players" ? "text-[#BFC6CC]" : "text-gray-500"
-                  }`}
+                  className={` ${activeTab === "players" ? "text-[#BFC6CC]" : "text-gray-500"
+                    }`}
                 >
                   <button
                     onClick={() => setActiveTab("players")}
@@ -431,9 +429,8 @@ const TeamIndex = () => {
                 </li>
                 <li className="text-gray-500">|</li>
                 <li
-                  className={`mr-2 ${
-                    activeTab === "Request" ? "text-[#BFC6CC]" : "text-gray-500"
-                  }`}
+                  className={`mr-2 ${activeTab === "Request" ? "text-[#BFC6CC]" : "text-gray-500"
+                    }`}
                 >
                   <button onClick={() => setActiveTab("Request")}>
                     REQUEST
@@ -502,7 +499,6 @@ const TeamIndex = () => {
                           >
                             {team?.teamName}
                           </p>
-                          <span>{team.country}</span>
                         </div>
                         {!isUserInTeam && (
                           <button
@@ -563,20 +559,20 @@ const TeamIndex = () => {
                         </div>
                         <p
                           className="text-white font-semibold flex-grow"
-                          // onClick={() => handleteamnameClick()}
+                        // onClick={() => handleteamnameClick()}
                         >
                           {player?.name}
                         </p>
                         <p
                           className="text-white font-semibold flex-grow"
-                          // onClick={() => handleteamnameClick()}
+                        // onClick={() => handleteamnameClick()}
                         >
-                          {player?.valorant_name}
+                          Playing as {player?.valorant_name}
                         </p>
                       </div>
                       {isAdmin && !pendingReceiverIds.includes(player?._id) && (
                         <button
-                          className="text-white font-medium text-xs md:text-sm lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto"
+                          className="text-white uppercase font-medium text-xs md:text-sm lg:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn overflow-auto"
                           onClick={() =>
                             handlesendReq(
                               player?._id,
@@ -586,7 +582,7 @@ const TeamIndex = () => {
                             )
                           }
                         >
-                          REQUEST TO JOIN
+                          Send Request to Join
                         </button>
                       )}
                     </div>
