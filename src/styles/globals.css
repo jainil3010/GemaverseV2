@@ -36,18 +36,18 @@ Image {
 }
 
 @font-face {
-  font-family: 'AmericanCaptain';
-  src:  url('../fonts/AmericanCaptain-MdEY.ttf') format('truetype');
+  font-family: "AmericanCaptain";
+  src: url("../fonts/AmericanCaptain-MdEY.ttf") format("truetype");
 }
 
 @font-face {
-  font-family: 'BlackLives';
-  src:  url('../fonts/BlackLives.ttf') format('truetype');
+  font-family: "BlackLives";
+  src: url("../fonts/BlackLives.ttf") format("truetype");
 }
 
 @font-face {
-  font-family: 'InterFont';
-  src:  url('../fonts/Inter-VariableFont_opsz\,wght.ttf') format('truetype');
+  font-family: "InterFont";
+  src: url("../fonts/Inter-VariableFont_opsz\,wght.ttf") format("truetype");
 }
 
 @font-face {
@@ -61,7 +61,7 @@ Image {
 }
 
 body {
-  background: #151515 !important; 
+  background: #151515 !important;
 }
 
 /*  HELPER STYLES */
@@ -109,8 +109,8 @@ body {
   font-family: "Proxon", sans-serif;
 }
 
-.AmericanCaptain{
-  font-family: "AmericanCaptain" ,sans-serif;
+.AmericanCaptain {
+  font-family: "AmericanCaptain", sans-serif;
 }
 .offWhite {
   color: #dddddd;
@@ -299,7 +299,7 @@ body {
     background-position: 31% 0%;
   }
 }
-.text-black{
+.text-black {
   color: #000000;
 }
 .dashBoardRedBtn::after {
@@ -344,17 +344,15 @@ body {
 /*  HELPER STYLES END */
 
 /*HomePage Text*/
-.textLine1{
+.textLine1 {
   font-size: 20px;
 }
-.textLine2{
+.textLine2 {
   font-size: 80px;
 }
-.textLine3{
+.textLine3 {
   font-size: 24px;
 }
-
-
 
 /*  Homepage styles */
 /* NAVBAR STYLES */
@@ -375,8 +373,7 @@ body {
 .heroIntroduceFont {
   color: #5e6b7e;
 }
-textline
-.homepageNavbarLOginButton {
+textline .homepageNavbarLOginButton {
   background-color: #14181a;
   width: 12rem;
   height: 3.2rem;
@@ -393,7 +390,6 @@ textline
     width: 11rem;
     height: 2.9rem;
   }
- 
 }
 
 .homepageNavbarLOginButton {
@@ -502,13 +498,10 @@ textline
 }
 
 .heroNavbarHold {
-  /* background: url("../assets/homepageHexagonBG.png"); */
   background-repeat: no-repeat;
   background-position: top;
   height: 100vh;
   position: relative;
-  top: -1rem;
-  /*padding-top: 1rem;*/
   padding-top: 4rem;
 }
 
@@ -519,6 +512,7 @@ textline
 
   .divider {
     margin-top: 3rem !important;
+    width: 100% !important;
   }
 
   .fadedHeading {
@@ -587,7 +581,7 @@ textline
 }
 
 .divider {
-  width: 80%;
+  width: 70%;
   height: 0.1rem;
   background: rgba(217, 217, 217, 0.2);
   margin-top: -2rem;
@@ -1973,7 +1967,7 @@ textline
 }
 
 .marketPlaceTextContaier .Title {
-  font-size: 3.25rem;
+  font-size: 2.25rem;
 }
 
 .marketPLaceFilterHold {
@@ -3397,7 +3391,7 @@ textline
 /*  PROFILE START  */
 
 .profileBox1a {
- clip-path: polygon(2.75% -0.25%, 11% -0.25%, 13.26% 9.26%, 32.2% 9.26%, 34.61% -0.25%, 100% -0.25%, 100% 92.91%, 97.75% 99.75%, 0% 100%, 0% 8.77%);
+  clip-path: polygon(2.75% -0.25%, 12% -0.25%, 14.26% 9.26%, 31.2% 9.26%, 33.61% -0.25%, 100% -0.25%, 100% 92.91%, 97.75% 99.75%, 0% 100%, 0% 8.77%);
   background: #43e5f1;
   border: 1px solid;
   border-image: linear-gradient(135.8deg, #2c98eb 2.53%, #1a3648 98.18%) 1;
@@ -3532,17 +3526,6 @@ textline
 }
 
 .custom-shape {
-  /*clip-path: polygon(2.75% -0.25%,
-      12.26% -0.25%,
-      14.51% 9.26%,
-      31.2% 9.26%,
-      33.61% -0.25%,
-      100% -0.25%,
-      100% 85.71%,
-      96.75% 99.75%,
-      0% 100%,
-      0% 8.77%);*/
-
   clip-path: polygon(
     2.75% -0.25%,
     12.26% -0.25%,
@@ -3555,26 +3538,13 @@ textline
     0% 100%,
     0% 8.77%
   );
-
   background: #43e5f1;
   border: 1px solid;
   border-image: linear-gradient(135.8deg, #2c98eb 2.53%, #1a3648 98.18%) 1;
-  width:100%;
+  width: 100%;
 }
 
 .custom-shape2 {
-  width:100%;
-  /*clip-path: polygon(2.75% -0.25%,
-      11% -0.25%,
-      13.26% 9.26%,
-      32.2% 9.26%,
-      34.61% -0.25%,
-      100% -0.25%,
-      100% 85.71%,
-      96.75% 99.75%,
-      0% 100%,
-      0% 8.77%);*/
-
   clip-path: polygon(
     2.75% -0.25%,
     11% -0.25%,
@@ -3587,10 +3557,26 @@ textline
     0% 100%,
     0% 8.77%
   );
+  width: 100%;
 }
 
 /* clip path for mobile screen */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .profileBox1a, .profileBox1b {
+    clip-path: polygon(
+      4.77% 0%,
+      24% 0%,
+      28.07% 5.45%,
+      66.78% 5.45%,
+      70.51% 0%,
+      100% 0%,
+      100% 94.73%,
+      95% 100%,
+      0% 100%,
+      0% 4.25%
+    );
+  }
+
   .custom-shapeMobile {
     clip-path: polygon(
       4.77% 0%,
@@ -3604,14 +3590,11 @@ textline
       0% 100%,
       0% 4.25%
     );
-
     background: #43e5f1;
     border: 1px solid;
     border-image: linear-gradient(135.8deg, #2c98eb 2.53%, #1a3648 98.18%) 1;
   }
-}
 
-@media (max-width: 640px) {
   .custom-shapeMobile2 {
     clip-path: polygon(
       4.77% 0%,
@@ -3624,6 +3607,24 @@ textline
       95% 100%,
       0% 100%,
       0% 4.25%
+    );
+  }
+}
+
+/* Small Mobile Screens */
+@media (max-width: 480px) {
+  .profileBox1a, .profileBox1b, .custom-shapeMobile, .custom-shapeMobile2 {
+    clip-path: polygon(
+      5% 0%,
+      25% 0%,
+      29% 4%,
+      71% 4%,
+      75% 0%,
+      100% 0%,
+      100% 96%,
+      95% 100%,
+      0% 100%,
+      0% 4%
     );
   }
 }
@@ -6459,4 +6460,17 @@ svg {
   width: 100%;
   height: 100%;
   background: linear-gradient(to top, #1a1a1a, transparent);
+}
+
+.fade-image {
+  opacity: 1;
+  transition: opacity 1s ease-in-out;
+}
+
+.fade-in {
+  opacity: 1;
+}
+
+.fade-out {
+  opacity: 0;
 }

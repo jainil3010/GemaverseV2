@@ -19,7 +19,7 @@ const Team = () => {
         </div>
       </div>
 
-      <div className="w-full relative bgOverlay -left-[3.5rem] md:top-0 md:-left-0 ">
+      <div className="w-full relative bgOverlay">
         <DashboardNavbar />
         <br />
         <TeamIndex />
