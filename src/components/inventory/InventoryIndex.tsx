@@ -48,7 +48,7 @@ const InventoryIndex = () => {
   return (
     <>
       <div className="text-white">
-        <div className="flex justify-center gap-16 flex-wrap w80percent marketPlaceOffersContainer">
+        <div className="w-4/5 mx-auto grid gap-12 mt-12 grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {InventoryData?.length > 0 ? (
             InventoryData.map((item: any) => {
               return (
@@ -64,16 +64,17 @@ const InventoryIndex = () => {
                       src={item.productData.Image}
                       alt={`Banner of Hello`}
                       layout="fill"
+                      objectFit="cover"
                     />
                   </div>
                   <div className="p-2">
-                    <div className="flex justify-between items-end mt-1 ">
-                      <div className="text-white-500">
-                        <h3 className="text-sm BlackLives ">
-                          {item.productData.Name}
-                        </h3>
-                      </div>
+                  <div className="flex justify-between items-end mt-1">
+                    <div>
+                      <h3 className="text-base tracking-widest BlackLives">
+                        {item.productData.Name}
+                      </h3>
                     </div>
+                  </div>
                     <div>
                       <p className="InterFont">{item.productData.About} </p>
                     </div>

@@ -254,7 +254,7 @@ const PremiumIndex = () => {
                     onClick={() => handlePayment()}
                     disabled={isLoading}
                   >
-                    Pay 199 INR/Month
+                    Pay 99 INR/Month
                   </button>
                 ) : (
                   <button className="text-white dashBoardHeroBtn h-11 whitespace-nowrap w-48">
