@@ -4,17 +4,8 @@ import { IoChevronBackOutline } from "react-icons/io5";
 import Link from "next/link";
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import TipsIndex from "@/components/profile/TipsIndex";
-import {
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalFooter,
-  ModalBody,
-  ModalCloseButton,
-} from "@chakra-ui/react";
 
-const Tips = () => {
+const Tips = ({ user }: { user: any }) => {
   return (
     <div className="flex bgImage">
       <div className="w-24 relative min-h-full">
@@ -35,7 +26,7 @@ const Tips = () => {
             </div>
           </Link>
 
-          <DashboardNavbar />
+          <DashboardNavbar user={user} />
         </div>
 
         <div className="lg:-mt-8">

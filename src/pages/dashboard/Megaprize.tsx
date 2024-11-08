@@ -1,12 +1,10 @@
 import React from "react";
 import DashboardSidebar from "../../components/dashboard/DashboardSidebar";
-import { IoChevronBackOutline } from "react-icons/io5";
-import Link from "next/link";
 import MegaPrizeIndex from "@/components/megaPrize/MegaPrizeIndex";
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import useAuth from "../../hooks/useAuth";
 
-const Megaprize = () => {
+const Megaprize = ({user}:{user:any}) => {
   const isAuthenticated = useAuth();
 
   if (!isAuthenticated) {
@@ -22,7 +20,7 @@ const Megaprize = () => {
 
       <div className="w-full relative top-4 bgOverlay -left-[2.5rem] md:top-0 md:-left-0 ">
         <div className="mb-8 md:mb-1">
-          <DashboardNavbar />
+          <DashboardNavbar user={user} />
         </div>
 
         <br />
