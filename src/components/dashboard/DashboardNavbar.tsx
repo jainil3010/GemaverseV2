@@ -8,6 +8,10 @@ import UserProfile from "../../assets/megaPrizeUserIon.png";
 import { AppState } from "@/utils/store";
 import { useSelector } from "react-redux";
 
+interface DashboardNavbarProps {
+  user: any | null;
+}
+
 const truncateName = (name: string, maxLength: number) => {
   if (name.length <= maxLength) {
     return name;
@@ -16,12 +20,10 @@ const truncateName = (name: string, maxLength: number) => {
   }
 };
 
-const DashboardNavbar = () => {
-  const [user, setUser] = useState<any>(null);
-  const [username, setUserName] = useState("BOB");
+const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
+  const [userdata, setUserdata] = useState<any>(null);
   const userId = useSelector((state: AppState) => state.auth.userId);
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-
   useEffect(() => {
     const fetchUserData = async () => {
       try {
@@ -30,8 +32,7 @@ const DashboardNavbar = () => {
         );
         if (response.ok) {
           const data = await response.json();
-          setUser(data);
-          setUserName(data?.name ? truncateName(data?.name, 12) : "");
+          setUserdata(data);
         } else {
           console.error("Error fetching users data:", response.status);
         }
@@ -48,9 +49,7 @@ const DashboardNavbar = () => {
 
   return (
     <div>
-      {user?.valorant_connect ? (
-        <></>
-      ) : (
+      {!(user?.valorant_connect || userdata?.valorant_connect) ? (
         <div className="relative isolate flex items-center gap-x-6 overflow-hidden bg-black px-6 py-2.5 sm:px-3.5 sm:before:flex-1">
           <div
             className="absolute left-[max(-7rem,calc(50%-52rem))] top-1/2 -z-10 -translate-y-1/2 transform-gpu blur-2xl"
@@ -96,6 +95,8 @@ const DashboardNavbar = () => {
             </button>
           </div>
         </div>
+      ) : (
+        <></>
       )}
 
       <div className="w-full">
@@ -108,27 +109,27 @@ const DashboardNavbar = () => {
             <Link href={"/dashboard/Profile"}>
               <div className="flex items-center gap-4">
                 <div className="flex flex-col">
-                  {user && (
+                  {(user || userdata) && (
                     <>
                       <p className="uppercase font-semibold text-white text-sm">
-                        {username}
+                        {(user?.name || userdata?.name)}
                       </p>
                       <div className="flex items-center justify-end space-x-2">
                         <Image src={coins} alt="" className="w-4 h-4" />
                         <p className="text-xs text-white uppercase">
-                          {user.tokens}
+                          {(user?.tokens || userdata?.tokens)}
                         </p>
                       </div>
                     </>
                   )}
                 </div>
-                {user?.premium ? (
+                {(user?.premium || userdata?.premium) ? (
                   <div className="wrapper-animation">
                     <div className="border-animation"></div>
                     <div className="main-element-animation">
-                      {user?.image ? (
+                      {(user?.image || userdata?.image) ? (
                         <Image
-                          src={user.image}
+                          src={(user?.image || userdata?.image)}
                           height={33}
                           width={33}
                           className="profile-image"
@@ -147,9 +148,9 @@ const DashboardNavbar = () => {
                   </div>
                 ) : (
                   <div>
-                    {user?.image ? (
+                    {(user?.image || userdata?.image) ? (
                       <Image
-                        src={user.image}
+                        src={(user?.image || userdata?.image)}
                         height={100}
                         width={100}
                         className="w-10 h-10 rounded-full object-cover"
