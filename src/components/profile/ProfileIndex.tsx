@@ -289,7 +289,7 @@ const ProfileIndex = () => {
                             </p>
                             <div className="flex flex-col items-center">
                               <p className="text-yellow-400 text-xs md:text-base">
-                                {item.tokensAwarded}
+                                {item.tokenAwarded}
                               </p>
                               <p className=" text-[10px] text-[#555454]">
                                 TOKENS EARNED
