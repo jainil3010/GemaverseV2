@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
-import DashboardSidebar from "../../components/dashboard/DashboardSidebar";
-import { IoChevronBackOutline } from "react-icons/io5";
-import Link from "next/link";
+import DashboardSidebar from "../../components/dashboard/DashboardSidebar"
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import SettingsIndex from "@/components/settings/SettingsIndex";
 import useAuth from "../../hooks/useAuth";

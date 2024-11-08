@@ -1,12 +1,10 @@
 import DashboardSidebar from "../../components/dashboard/DashboardSidebar";
-import { IoChevronBackOutline } from "react-icons/io5";
-import Link from "next/link";
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import React from "react";
 import StatsIndex from "@/components/Stats/StatsIndex";
 import useAuth from "../../hooks/useAuth";
 
-const Stats = () => {
+const Stats = ({user}:{user:any}) => {
   const isAuthenticated = useAuth();
 
   if (!isAuthenticated) {
@@ -21,7 +19,7 @@ const Stats = () => {
       </div>
 
       <div className="w-full relative bgOverlay -left-[3.5rem] md:top-0 md:-left-0 ">
-        <DashboardNavbar />
+        <DashboardNavbar user={user} />
         <br />
         <StatsIndex />
       </div>
