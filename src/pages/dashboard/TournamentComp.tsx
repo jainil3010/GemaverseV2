@@ -1,12 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import Tournamentindexcomp from "@/components/Tournament/Tournamentindexcomp";
 import { logEvent } from "firebase/analytics";
 import { analytics } from "@/utils/firebase";
 
-function TournamentComp() {
-  const [activeTab, setActiveTab] = useState("overview");
+const TournamentComp = ({ user }: { user: any }) => {
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
       logEvent(analytics, "page_view", {
@@ -23,7 +22,7 @@ function TournamentComp() {
       </div>
 
       <div className="w-full relative bgOverlay -left-[3.5rem] md:top-0 md:-left-0 ">
-        <DashboardNavbar />
+        <DashboardNavbar user={user} />
         <br />
         <Tournamentindexcomp />
       </div>

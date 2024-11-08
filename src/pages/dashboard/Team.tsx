@@ -5,7 +5,7 @@ import TeamIndex from "@/components/Team/TeamIndex";
 import { logEvent } from "firebase/analytics";
 import { analytics } from "@/utils/firebase";
 
-const Team = () => {
+const Team = ({user}:{user:any}) => {
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
       logEvent(analytics, "page_view", { page_title: "Team search Page" });
@@ -20,7 +20,7 @@ const Team = () => {
       </div>
 
       <div className="w-full relative bgOverlay">
-        <DashboardNavbar />
+        <DashboardNavbar user={user} />
         <br />
         <TeamIndex />
       </div>
