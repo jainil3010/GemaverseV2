@@ -15,6 +15,7 @@ import riotId from "../../assets/riotDashboardLogin.svg";
 import { AppState } from "@/utils/store";
 
 interface UserData {
+  userId: string;
   name: string;
   email: string;
   phone: string;
@@ -28,12 +29,16 @@ interface SubscriptionData {
   status: string;
 }
 
-const SettingsIndex: React.FC = () => {
+interface SettingsIndexProps {
+  user: UserData | null;
+  setUser: React.Dispatch<React.SetStateAction<UserData | null>>;
+}
+
+const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const userId = useSelector((state: AppState) => state.auth.userId);
 
   // State
-  const [userData, setUserData] = useState<UserData | null>(null);
   const [userName, setUserName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [isEditingUserName, setIsEditingUserName] = useState(false);
@@ -53,7 +58,7 @@ const SettingsIndex: React.FC = () => {
       const response = await fetch(`${API_BASE_URL}/user/getuserdata?uid=${userId}`);
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
       const data = await response.json();
-      setUserData(data);
+      setUser(data);
       setUserName(data.name);
       setPhoneNumber(data.phone);
     } catch (error) {
@@ -73,10 +78,15 @@ const SettingsIndex: React.FC = () => {
         )}&phone=${encodeURIComponent(phoneNumber)}`,
         { method: "PUT" }
       );
+      const updatedUser: UserData = await response.json();
+
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      setUser(updatedUser);
+
       toast.success("Profile updated successfully");
       setIsEditingUserName(false);
       setIsEditingPhoneNumber(false);
+
     } catch (error) {
       toast.error("Failed to update profile");
       console.error("Error updating user data:", error);
@@ -86,7 +96,7 @@ const SettingsIndex: React.FC = () => {
   };
 
   const handleManageSubscription = async () => {
-    if (!userData?.premium) {
+    if (!user?.premium) {
       toast.error("This feature is only available for premium users");
       return;
     }
@@ -192,7 +202,7 @@ const SettingsIndex: React.FC = () => {
             <div className="flex justify-between w-[60%]">
               <p className=" uppercase text-lg tracking-[0.17em]">Email</p>
             </div>
-            <p className=" text-lg tracking-[0.17em]">{userData?.email}</p>
+            <p className=" text-lg tracking-[0.17em]">{user?.email}</p>
           </div>
           <br />
           <p className="uppercase text-lg mb-2 mt-2 tracking-[0.17em]">
@@ -240,11 +250,11 @@ const SettingsIndex: React.FC = () => {
           </div>
           <br />
           <div className=". md:gap-16 gap-4 w-full ">
-            <button 
-              className={`blueButton w-50 ${!userData?.premium ? 'opacity-50 cursor-not-allowed' : ''}`}
+            <button
+              className={`blueButton w-50 ${!user?.premium ? 'opacity-50 cursor-not-allowed' : ''}`}
               onClick={handleManageSubscription}
-              disabled={!userData?.premium}
-              title={!userData?.premium ? "Available only for premium users" : "Cancel Subscription"}
+              disabled={!user?.premium}
+              title={!user?.premium ? "Available only for premium users" : "Cancel Subscription"}
             >
               Cancel Subscription
             </button>
@@ -275,10 +285,10 @@ const SettingsIndex: React.FC = () => {
             Riot
           </p>
           <div className="flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0">
-            {userData?.valorant_name === undefined ? (
+            {user?.valorant_name === undefined ? (
               <p>Connect with Riot</p>
             ) : (
-              <p>Connected with {userData?.valorant_name} </p>
+              <p>Connected with {user?.valorant_name} </p>
             )}
             <Image src={riotId} alt="" quality={100} />
           </div>
@@ -289,10 +299,10 @@ const SettingsIndex: React.FC = () => {
             Clash of Royal
           </p>
           <div className="flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0">
-            {userData?.clash_of_royal_name === undefined ? (
+            {user?.clash_of_royal_name === undefined ? (
               <p>Connect with Clash of Royal</p>
             ) : (
-              <p>Connected with {userData?.clash_of_royal_name} </p>
+              <p>Connected with {user?.clash_of_royal_name} </p>
             )}
 
             {/* <Image src={riotId} alt="" quality={100} /> */}
@@ -303,10 +313,10 @@ const SettingsIndex: React.FC = () => {
             Brawl Star
           </p>
           <div className="flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0">
-            {userData?.brawl_stars_name === undefined ? (
+            {user?.brawl_stars_name === undefined ? (
               <p>Connect with Brawl Star</p>
             ) : (
-              <p>Connected with {userData?.brawl_stars_name} </p>
+              <p>Connected with {user?.brawl_stars_name} </p>
             )}
             {/* <Image src={riotId} alt="" quality={100} /> */}
           </div>
