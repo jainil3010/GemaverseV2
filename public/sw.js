@@ -1,1 +1,101 @@
-if(!self.define){let e,a={};const s=(s,i)=>(s=new URL(s+".js",i).href,a[s]||new Promise((a=>{if("document"in self){const e=document.createElement("script");e.src=s,e.onload=a,document.head.appendChild(e)}else e=s,importScripts(s),a()})).then((()=>{let e=a[s];if(!e)throw new Error(`Module ${s} didn’t register its module`);return e})));self.define=(i,t)=>{const c=e||("document"in self?document.currentScript.src:"")||location.href;if(a[c])return;let n={};const d=e=>s(e,c),r={module:{uri:c},exports:n,require:d};a[c]=Promise.all(i.map((e=>r[e]||d(e)))).then((e=>(t(...e),n)))}}define(["./workbox-07a7b4f2"],(function(e){"use strict";importScripts(),self.skipWaiting(),e.clientsClaim(),e.precacheAndRoute([{url:"/_next/static/Vs9QOYy8Qn_5e0u3HQ5Vv/_buildManifest.js",revision:"15fcfaa53ff12cbdf0703f2fb3d93dd8"},{url:"/_next/static/Vs9QOYy8Qn_5e0u3HQ5Vv/_ssgManifest.js",revision:"b6652df95db52feb4daf4eca35380933"},{url:"/_next/static/chunks/0c428ae2-747d29402b643360.js",revision:"747d29402b643360"},{url:"/_next/static/chunks/1a48c3c1-d0b811efdb47be79.js",revision:"d0b811efdb47be79"},{url:"/_next/static/chunks/1bfc9850-b4e9ea4bbd2293c1.js",revision:"b4e9ea4bbd2293c1"},{url:"/_next/static/chunks/252f366e-03a1fef647e48e8d.js",revision:"03a1fef647e48e8d"},{url:"/_next/static/chunks/29107295-661baa9a9eae34db.js",revision:"661baa9a9eae34db"},{url:"/_next/static/chunks/294-339e8aa787edd7ce.js",revision:"339e8aa787edd7ce"},{url:"/_next/static/chunks/664-8af8765c6fed5950.js",revision:"8af8765c6fed5950"},{url:"/_next/static/chunks/72-9b5841cb768f4af6.js",revision:"9b5841cb768f4af6"},{url:"/_next/static/chunks/7779ef99-b00e3ea1740b4bf8.js",revision:"b00e3ea1740b4bf8"},{url:"/_next/static/chunks/790-2eb62880f327d74d.js",revision:"2eb62880f327d74d"},{url:"/_next/static/chunks/799-13d274975da3fdb5.js",revision:"13d274975da3fdb5"},{url:"/_next/static/chunks/814c6784-1d98b752e8daea7b.js",revision:"1d98b752e8daea7b"},{url:"/_next/static/chunks/892-12a30de872106cc7.js",revision:"12a30de872106cc7"},{url:"/_next/static/chunks/893-880ce6170fc1a28e.js",revision:"880ce6170fc1a28e"},{url:"/_next/static/chunks/ae51ba48-60ce4f6a9e279f26.js",revision:"60ce4f6a9e279f26"},{url:"/_next/static/chunks/b98bc7c3-3b2716b59bdfc294.js",revision:"3b2716b59bdfc294"},{url:"/_next/static/chunks/d0c16330-4183dc1bfce0f8af.js",revision:"4183dc1bfce0f8af"},{url:"/_next/static/chunks/d64684d8-7de108e23a82e3ba.js",revision:"7de108e23a82e3ba"},{url:"/_next/static/chunks/d7eeaac4-8fb544ffd74a7c02.js",revision:"8fb544ffd74a7c02"},{url:"/_next/static/chunks/de71a805-48bd5e1416b69242.js",revision:"48bd5e1416b69242"},{url:"/_next/static/chunks/framework-10ae643bd7ba2303.js",revision:"10ae643bd7ba2303"},{url:"/_next/static/chunks/main-dfe444a054863bf4.js",revision:"dfe444a054863bf4"},{url:"/_next/static/chunks/pages/404-79770c7406ff491c.js",revision:"79770c7406ff491c"},{url:"/_next/static/chunks/pages/Cancellation-Refund-c362b89741bd355c.js",revision:"c362b89741bd355c"},{url:"/_next/static/chunks/pages/ContactUs-844b7728ed7e7483.js",revision:"844b7728ed7e7483"},{url:"/_next/static/chunks/pages/Shipping-Policy-ffe22ed611a2aa99.js",revision:"ffe22ed611a2aa99"},{url:"/_next/static/chunks/pages/Tips-dddbc3aff42a2238.js",revision:"dddbc3aff42a2238"},{url:"/_next/static/chunks/pages/Try-c1d92fd72f8effcf.js",revision:"c1d92fd72f8effcf"},{url:"/_next/static/chunks/pages/_app-6e609eb0f02e1e0e.js",revision:"6e609eb0f02e1e0e"},{url:"/_next/static/chunks/pages/_error-54de1933a164a1ff.js",revision:"54de1933a164a1ff"},{url:"/_next/static/chunks/pages/aboutus-7c0817a3bfe7c7b5.js",revision:"7c0817a3bfe7c7b5"},{url:"/_next/static/chunks/pages/dashboard-90458551ae31a7cc.js",revision:"90458551ae31a7cc"},{url:"/_next/static/chunks/pages/dashboard/Communitychallenge-56b01df374aa6e62.js",revision:"56b01df374aa6e62"},{url:"/_next/static/chunks/pages/dashboard/Inventory-7872712f32b10c88.js",revision:"7872712f32b10c88"},{url:"/_next/static/chunks/pages/dashboard/Marketplace-81beb81e1bac01f3.js",revision:"81beb81e1bac01f3"},{url:"/_next/static/chunks/pages/dashboard/Megaprize-68c40c681a181445.js",revision:"68c40c681a181445"},{url:"/_next/static/chunks/pages/dashboard/Premium-4a30e8719762ae52.js",revision:"4a30e8719762ae52"},{url:"/_next/static/chunks/pages/dashboard/Profile-6779b0297a4b5929.js",revision:"6779b0297a4b5929"},{url:"/_next/static/chunks/pages/dashboard/Settings-9974c9aa2588f0ef.js",revision:"9974c9aa2588f0ef"},{url:"/_next/static/chunks/pages/dashboard/Stats-068850859138799a.js",revision:"068850859138799a"},{url:"/_next/static/chunks/pages/dashboard/Team-4d41dc304b6899d0.js",revision:"4d41dc304b6899d0"},{url:"/_next/static/chunks/pages/dashboard/TeamComp-a0f9796d2033e277.js",revision:"a0f9796d2033e277"},{url:"/_next/static/chunks/pages/dashboard/Tournament-87f0bdbdaae81bc5.js",revision:"87f0bdbdaae81bc5"},{url:"/_next/static/chunks/pages/dashboard/TournamentComp-0702c998e541578a.js",revision:"0702c998e541578a"},{url:"/_next/static/chunks/pages/index-7aa655f0ffbe6e23.js",revision:"7aa655f0ffbe6e23"},{url:"/_next/static/chunks/pages/premium-2769fa1076eb5ea8.js",revision:"2769fa1076eb5ea8"},{url:"/_next/static/chunks/pages/privacy-policy-a0c4c4c20c577272.js",revision:"a0c4c4c20c577272"},{url:"/_next/static/chunks/pages/terms-conditions-a05892516182d215.js",revision:"a05892516182d215"},{url:"/_next/static/chunks/polyfills-c67a75d1b6f99dc8.js",revision:"837c0df77fd5009c9e46d446188ecfd0"},{url:"/_next/static/chunks/webpack-62c02dad1a6a4cb4.js",revision:"62c02dad1a6a4cb4"},{url:"/_next/static/css/ae4ed9c503fd1e33.css",revision:"ae4ed9c503fd1e33"},{url:"/_next/static/css/dfd9d8485ae87d88.css",revision:"dfd9d8485ae87d88"},{url:"/_next/static/css/fb9a9af3f6f81ba5.css",revision:"fb9a9af3f6f81ba5"},{url:"/_next/static/media/AmericanCaptain-MdEY.712da766.ttf",revision:"712da766"},{url:"/_next/static/media/Asset 3 1.14378dd1.png",revision:"8d222976e7fae0d8cd36b1f5d3fddaab"},{url:"/_next/static/media/BLACKBOX-Outline.2e3163ba.ttf",revision:"2e3163ba"},{url:"/_next/static/media/BLACKBOX.7dcbb01f.ttf",revision:"7dcbb01f"},{url:"/_next/static/media/BlackLives.b87fd199.ttf",revision:"b87fd199"},{url:"/_next/static/media/CHchallengeVallorant.f5bd8a30.png",revision:"8396099f71a286489427302d7cd95a7d"},{url:"/_next/static/media/CITYPNG 1.4a865124.png",revision:"b1d37e00589a037788f3c0960abb49b9"},{url:"/_next/static/media/Group 16126.f6e2dd21.png",revision:"07c006d43debcf77d6296d2a166a2fc7"},{url:"/_next/static/media/Group 16131.296e8257.png",revision:"019ed9d62170f224ee5af661f65b7388"},{url:"/_next/static/media/Inter-VariableFont_opsz,wght.cc27cf3f.ttf",revision:"cc27cf3f"},{url:"/_next/static/media/Montserrat-Regular.54c76208.ttf",revision:"54c76208"},{url:"/_next/static/media/PROXON.65d6c36e.ttf",revision:"65d6c36e"},{url:"/_next/static/media/Phoenix_artwork.dcd61854.png",revision:"6573ec109233c18527e600bb1a39ef85"},{url:"/_next/static/media/Rectangle 99 (1).a0abba06.png",revision:"65b2c5f8cb4c07ab47808ffb2e389819"},{url:"/_next/static/media/Rectangle 99 (2).ec367464.png",revision:"2f02b96071700f9207631389897ed88b"},{url:"/_next/static/media/Rectangle 99.e0bf5a53.png",revision:"fb2726cbf00e92edafc64ed7233cdfb3"},{url:"/_next/static/media/Righteous-Regular.931ead4c.ttf",revision:"931ead4c"},{url:"/_next/static/media/Roboto-Light.cf1d77a2.ttf",revision:"cf1d77a2"},{url:"/_next/static/media/TournamentCover.f32cc971.webp",revision:"fd64984e56727f5afbb85ce284f81ee1"},{url:"/_next/static/media/Vector17.cd159292.svg",revision:"57b8ad2603c76b0d2e27b3a9f5d3b2bb"},{url:"/_next/static/media/bg element.e90fe2c0.png",revision:"7cbd163342d295d38417a57515e9b1f4"},{url:"/_next/static/media/communityLeftArr.a1a7fbd2.svg",revision:"5cb38c77688cb2f4f1d4226d3edb0ffa"},{url:"/_next/static/media/communityRightArr.fee3caea.svg",revision:"2936a36b8ad85772663e82fa27022105"},{url:"/_next/static/media/cup.3aaf50fc.png",revision:"81d33498d387149095d98e40f1698b55"},{url:"/_next/static/media/dashboardExpandBtn.7b00b5e5.png",revision:"02be66518a98ce40ea829de33bcb338e"},{url:"/_next/static/media/dashboardHero.859f0bad.png",revision:"859f0bad"},{url:"/_next/static/media/dashboardSidebarDiamon2.53481bd8.png",revision:"c5ed9b0dacb40f9c775823a248be99e0"},{url:"/_next/static/media/discorLoginDashboard.92c963de.svg",revision:"2244f11a99ac3e1da26e69f5aa9ecdcc"},{url:"/_next/static/media/discord 1.5b744ba2.png",revision:"33d209f0ba31e0430a4b8f59a162c7b0"},{url:"/_next/static/media/drawerCloseBtn.6bc792b6.png",revision:"32e984bcc6f0af2952200b77e90a3ae9"},{url:"/_next/static/media/facebook 1.2263946c.png",revision:"b71689185783991dd64f807dc730db42"},{url:"/_next/static/media/flagSettings.d0ac6ac0.png",revision:"f0a1ba2c90c3614d811484fd80b492d3"},{url:"/_next/static/media/framee.a1cee04c.svg",revision:"a1cee04c"},{url:"/_next/static/media/greenTRI.9c6fe149.svg",revision:"e8bb2b6803f1d28a3dc73a0f893a28ba"},{url:"/_next/static/media/homeBrownTri.aca3f025.svg",revision:"9e7f2abcd12a1323d1f5944c5974ec64"},{url:"/_next/static/media/homePinkTri.4432b0b3.svg",revision:"1b09e470e59a7ea5ee8e617d5741098a"},{url:"/_next/static/media/insta 1.c16b23f9.png",revision:"d0906a5bb9cf561865854897ee885526"},{url:"/_next/static/media/loading_screen_the_flood_4k 1.dbb2acbb.png",revision:"fecff97f0485b5a53b9e03e47c0cb354"},{url:"/_next/static/media/megaPrizePremium.eae57b58.svg",revision:"0750aa04cf24e50a43fa3b18e11b479a"},{url:"/_next/static/media/megaPrizeUserIon.51d04285.png",revision:"5e71a61e3dd853268fb9d33a66ce25df"},{url:"/_next/static/media/modalTop.4cba0a84.svg",revision:"4f68687cc896fe4195998b3e412552c0"},{url:"/_next/static/media/orangeTRI.d270fb5d.svg",revision:"9c3237c83b34eac2a0d9a27e54adeac9"},{url:"/_next/static/media/premiumTick.ca640452.svg",revision:"37b5c63cc901b1d01fdb300e7c1a5de7"},{url:"/_next/static/media/profileDiamond.eae57b58.svg",revision:"0750aa04cf24e50a43fa3b18e11b479a"},{url:"/_next/static/media/profileGreenSkull.b36ffc01.svg",revision:"670a3eac21c0910b36613ec79932f6f4"},{url:"/_next/static/media/profileRedSkull.5175e8b5.svg",revision:"a5ef00efe64723d7417ab57cae55c279"},{url:"/_next/static/media/profileStatsImage.77cd5b99.svg",revision:"eb9a929df9c85091a2725f8fd27d77f5"},{url:"/_next/static/media/profileYellowSkull.119841a6.svg",revision:"7c233e1dec56436cd082ca89f40f6cbe"},{url:"/_next/static/media/purpleTRI.ea1e75e0.svg",revision:"689e53ab0b3b08ebfffba80b485c7412"},{url:"/_next/static/media/riotDashboardLogin.86fa43c8.svg",revision:"02bd905dd1e1181cef750917b43135a4"},{url:"/_next/static/media/sidebarIconHold.0e276fb8.png",revision:"f7a6596fa1dfe61572201f2cb4a97c53"},{url:"/_next/static/media/sidebarLogout.0e1f03ba.svg",revision:"06bba4de59dfb254a7086f0f3bd97eb8"},{url:"/_next/static/media/soloChallengeAvatar2.4cc88ffd.png",revision:"f788a07e5b9b6a3cbf4b728a908cfda5"},{url:"/_next/static/media/solochallengeCoin.cc57f3d8.svg",revision:"4b7292c8f332acf1bc8ec3a50820a848"},{url:"/_next/static/media/statsTopAgents1.94e52812.png",revision:"a6d0ec2ae05849884ccff35f3b097e67"},{url:"/_next/static/media/statsTopAgents2.49ff041e.png",revision:"dc16ed3a841349bdd03941995a39c74e"},{url:"/_next/static/media/statsTopAgents3.62488f37.png",revision:"2173fbf4fb5d720496c49cf71079709c"},{url:"/_next/static/media/steam.b0eeafd7.png",revision:"95def1d73e2c2a77ce5bae3c8f47f0ee"},{url:"/_next/static/media/tipsAgent.5cc4852f.png",revision:"7aab3b81af41b5d50d93bed487772337"},{url:"/_next/static/media/tipsModalCross.d73813a9.svg",revision:"f3179a44cac47d031db5b2884783e8e0"},{url:"/_next/static/media/tipsOpponentAgent1.12719ceb.png",revision:"9e06894dcce88d33d08d0e3b251ef473"},{url:"/_next/static/media/tipsOpponentAgent2.9d7736a3.png",revision:"76ad3c23aa5dc22c0c5566a13a387219"},{url:"/_next/static/media/tipsOpponentAgent3.26a8cfcf.png",revision:"6bb25cd0d350e6fdcd3e5d1b5c8c4917"},{url:"/_next/static/media/tipsWeapon1.761d0acc.png",revision:"e9d32e12eed20c631c22a807dda2a4cf"},{url:"/_next/static/media/twitter 1.0baa3e46.png",revision:"190ef302b5e6832221fb08c630c64ac5"},{url:"/ads.txt",revision:"50360ac6b8332479c3ff49c2374b0fb1"},{url:"/favicon.ico",revision:"3b74ec351bda51a2d778ee56d85054fb"},{url:"/favicon_old.ico",revision:"c30c7d42707a47a3f4591831641e50dc"},{url:"/icon-192x192.png",revision:"3b74ec351bda51a2d778ee56d85054fb"},{url:"/icon-256x256.png",revision:"e5bcb512f76083c1e52407cb1c7ab357"},{url:"/icon-384x384.png",revision:"1dfc7dba117d337e1d7faa6a4ae36516"},{url:"/icon-512x512.png",revision:"e75b7242893152a4b9297fc12fc78350"},{url:"/manifest.json",revision:"0192a9139b5d6f78c67b4ccc1467b900"},{url:"/manifest.webmanifest",revision:"0192a9139b5d6f78c67b4ccc1467b900"},{url:"/next.svg",revision:"8e061864f388b47f33a1c3780831193e"},{url:"/razorpay.js",revision:"4a3a7e033be6b352d8c145c1ad21152e"},{url:"/riot.txt",revision:"1e3a187f0dcc9ac0b654187488c47351"},{url:"/vercel.svg",revision:"61c6b19abff40ea7acd577be818f3976"}],{ignoreURLParametersMatching:[]}),e.cleanupOutdatedCaches(),e.registerRoute("/",new e.NetworkFirst({cacheName:"start-url",plugins:[{cacheWillUpdate:async({request:e,response:a,event:s,state:i})=>a&&"opaqueredirect"===a.type?new Response(a.body,{status:200,statusText:"OK",headers:a.headers}):a}]}),"GET"),e.registerRoute(/^https:\/\/fonts\.(?:gstatic)\.com\/.*/i,new e.CacheFirst({cacheName:"google-fonts-webfonts",plugins:[new e.ExpirationPlugin({maxEntries:4,maxAgeSeconds:31536e3})]}),"GET"),e.registerRoute(/^https:\/\/fonts\.(?:googleapis)\.com\/.*/i,new e.StaleWhileRevalidate({cacheName:"google-fonts-stylesheets",plugins:[new e.ExpirationPlugin({maxEntries:4,maxAgeSeconds:604800})]}),"GET"),e.registerRoute(/\.(?:eot|otf|ttc|ttf|woff|woff2|font.css)$/i,new e.StaleWhileRevalidate({cacheName:"static-font-assets",plugins:[new e.ExpirationPlugin({maxEntries:4,maxAgeSeconds:604800})]}),"GET"),e.registerRoute(/\.(?:jpg|jpeg|gif|png|svg|ico|webp)$/i,new e.StaleWhileRevalidate({cacheName:"static-image-assets",plugins:[new e.ExpirationPlugin({maxEntries:64,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(/\/_next\/image\?url=.+$/i,new e.StaleWhileRevalidate({cacheName:"next-image",plugins:[new e.ExpirationPlugin({maxEntries:64,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(/\.(?:mp3|wav|ogg)$/i,new e.CacheFirst({cacheName:"static-audio-assets",plugins:[new e.RangeRequestsPlugin,new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(/\.(?:mp4)$/i,new e.CacheFirst({cacheName:"static-video-assets",plugins:[new e.RangeRequestsPlugin,new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(/\.(?:js)$/i,new e.StaleWhileRevalidate({cacheName:"static-js-assets",plugins:[new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(/\.(?:css|less)$/i,new e.StaleWhileRevalidate({cacheName:"static-style-assets",plugins:[new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(/\/_next\/data\/.+\/.+\.json$/i,new e.StaleWhileRevalidate({cacheName:"next-data",plugins:[new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(/\.(?:json|xml|csv)$/i,new e.NetworkFirst({cacheName:"static-data-assets",plugins:[new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:86400})]}),"GET"),e.registerRoute((({url:e})=>{if(!(self.origin===e.origin))return!1;const a=e.pathname;return!a.startsWith("/api/auth/")&&!!a.startsWith("/api/")}),new e.NetworkFirst({cacheName:"apis",networkTimeoutSeconds:10,plugins:[new e.ExpirationPlugin({maxEntries:16,maxAgeSeconds:86400})]}),"GET"),e.registerRoute((({url:e})=>{if(!(self.origin===e.origin))return!1;return!e.pathname.startsWith("/api/")}),new e.NetworkFirst({cacheName:"others",networkTimeoutSeconds:10,plugins:[new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:86400})]}),"GET"),e.registerRoute((({url:e})=>!(self.origin===e.origin)),new e.NetworkFirst({cacheName:"cross-origin",networkTimeoutSeconds:10,plugins:[new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:3600})]}),"GET")}));
+/**
+ * Copyright 2018 Google Inc. All Rights Reserved.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// If the loader is already loaded, just stop.
+if (!self.define) {
+  let registry = {};
+
+  // Used for `eval` and `importScripts` where we can't get script URL by other means.
+  // In both cases, it's safe to use a global var because those functions are synchronous.
+  let nextDefineUri;
+
+  const singleRequire = (uri, parentUri) => {
+    uri = new URL(uri + ".js", parentUri).href;
+    return registry[uri] || (
+      
+        new Promise(resolve => {
+          if ("document" in self) {
+            const script = document.createElement("script");
+            script.src = uri;
+            script.onload = resolve;
+            document.head.appendChild(script);
+          } else {
+            nextDefineUri = uri;
+            importScripts(uri);
+            resolve();
+          }
+        })
+      
+      .then(() => {
+        let promise = registry[uri];
+        if (!promise) {
+          throw new Error(`Module ${uri} didn’t register its module`);
+        }
+        return promise;
+      })
+    );
+  };
+
+  self.define = (depsNames, factory) => {
+    const uri = nextDefineUri || ("document" in self ? document.currentScript.src : "") || location.href;
+    if (registry[uri]) {
+      // Module is already loading or loaded.
+      return;
+    }
+    let exports = {};
+    const require = depUri => singleRequire(depUri, uri);
+    const specialDeps = {
+      module: { uri },
+      exports,
+      require
+    };
+    registry[uri] = Promise.all(depsNames.map(
+      depName => specialDeps[depName] || require(depName)
+    )).then(deps => {
+      factory(...deps);
+      return exports;
+    });
+  };
+}
+define(['./workbox-e43f5367'], (function (workbox) { 'use strict';
+
+  importScripts();
+  self.skipWaiting();
+  workbox.clientsClaim();
+  workbox.registerRoute("/", new workbox.NetworkFirst({
+    "cacheName": "start-url",
+    plugins: [{
+      cacheWillUpdate: async ({
+        request,
+        response,
+        event,
+        state
+      }) => {
+        if (response && response.type === 'opaqueredirect') {
+          return new Response(response.body, {
+            status: 200,
+            statusText: 'OK',
+            headers: response.headers
+          });
+        }
+        return response;
+      }
+    }]
+  }), 'GET');
+  workbox.registerRoute(/.*/i, new workbox.NetworkOnly({
+    "cacheName": "dev",
+    plugins: []
+  }), 'GET');
+
+}));
+//# sourceMappingURL=sw.js.map
