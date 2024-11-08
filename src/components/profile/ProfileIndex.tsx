@@ -272,12 +272,12 @@ const ProfileIndex = () => {
                         return (
                           <div
                             className="flex  h-12 justify-evenly items-center megaChallengeIndivitualRow text-white"
-                            onClick={() => {
-                              router.push({
-                                pathname: "/dashboard/Communitychallenge",
-                                query: { Id: item._id },
-                              });
-                            }}
+                            // onClick={() => {
+                            //   router.push({
+                            //     pathname: "/dashboard/Communitychallenge",
+                            //     query: { Id: item._id },
+                            //   });
+                            // }}
                             key={item._id}
                           >
                             <p className="text-sm md:text-base"> {++index} </p>
