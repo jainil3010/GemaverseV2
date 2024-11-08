@@ -71,6 +71,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
           .then((response) => response.json())
           .then((data) => {
             setuserData(data);
+            toast.success("Challenge activated successfully");
             setIsLoading(false);
           })
           .catch((error) => {
@@ -78,7 +79,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
             setIsLoading(false);
           });
       } else {
-        console.log("complete your Running challenge");
+        toast.info("Please complete your ongoing challenge");
         setIsLoading(false);
       }
     } catch (error) {
@@ -102,7 +103,9 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
     setAuthModel(false);
   };
 
-  const handleOngoingClick = (id: String) => {};
+  const handleOngoingClick = (id: String) => {
+    toast.info("Please complete your ongoing challenge");
+  };
 
   function handleLogIn() {
     window.location.href = `${API_BASE_URL}/auth/riot`;
@@ -110,8 +113,17 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
 
   return (
     <div className="">
-      <ToastContainer />
-      <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2">
+<ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />      <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2">
         <p className="text-lg font-semibold uppercase montestratFont soloChallengeHeader text-[#BFC6CC]">
           daily solo challenge
         </p>
@@ -142,11 +154,10 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                 <div className="soloChallengeIndivitualCard overflow-hidden">
                   <div>
                     <div
-                      className={`${
-                        item?.difficulty === "medium"
-                          ? "mediumBg rounded-full w-24 h-6 border-white border text-white uppercase blueTheme flex justify-center items-center text-xs font-semibold mt-4 "
-                          : " mt-4 easyBg rounded-full w-24 h-6 border-white border text-white uppercase blueTheme flex justify-center items-center text-xs font-semibold"
-                      }`}
+                      className={`${item?.difficulty === "medium"
+                        ? "mediumBg rounded-full w-24 h-6 border-white border text-white uppercase blueTheme flex justify-center items-center text-xs font-semibold mt-4 "
+                        : " mt-4 easyBg rounded-full w-24 h-6 border-white border text-white uppercase blueTheme flex justify-center items-center text-xs font-semibold"
+                        }`}
                     >
                       {item?.difficulty}
                     </div>
@@ -182,8 +193,8 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                                 {isLoading ? "Loading..." : "Activate"}
                               </button>
                             ) : userdata?.ChallengeCompleted?.includes(
-                                item?._id
-                              ) ? ( // Check if the challenge is completed
+                              item?._id
+                            ) ? ( // Check if the challenge is completed
                               <button className="text-white dashBoardHeroBtn uppercase h-9 w-28">
                                 Completed
                               </button>

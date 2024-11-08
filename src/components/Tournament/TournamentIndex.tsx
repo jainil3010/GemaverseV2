@@ -86,8 +86,17 @@ const TournamentIndex = () => {
   }
   return (
     <>
-      <ToastContainer />
-      <div className="">
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />      <div className="">
         {showToast && (
           <div className="fixed top-13 right-4 bg-green-500 text-white p-4 rounded-lg shadow-lg z-50 flex">
             <GoCheckCircleFill className="mr-2 text-2xl" />

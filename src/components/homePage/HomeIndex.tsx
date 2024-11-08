@@ -3,6 +3,11 @@ import Image from "next/image";
 import phoenix from "../../assets/Phoenix_artwork.png";
 import FadeImageSwap from "../utils/FadeImageSwap";
 const HomeIndex = () => {
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+
+  function handleLogin() {
+    window.location.href = `${API_BASE_URL}/auth/google`;
+  }
   return (
     <div className="container md:pl-[14rem] heroNavbarHold">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
@@ -17,7 +22,10 @@ const HomeIndex = () => {
             </p>
           </div>
           <div className="flex flex-col md:flex-row items-center gap-4">
-            <button className="homePageButton flex items-center w-full md:w-auto">
+            <button
+              className="homePageButton flex items-center w-full md:w-auto"
+              onClick={handleLogin}
+            >
               <p className="uppercase proxonFont cursor-pointer px-4 text-[16px] sm:text-[16px] md:text-lg lg:text-lg">
                 JOIN THE BATTLE
               </p>
