@@ -19,7 +19,6 @@ const TournamentIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const userId = useSelector((state: AppState) => state.auth.userId);
   const [userData, setUserData] = useState<UserData | null>(null);
-  const [showToast, setShowToast] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -37,8 +36,7 @@ const TournamentIndex = () => {
   const handleSubmit = (e: any) => {
     e.preventDefault();
     settournamentModel(false);
-    setShowToast(true);
-    setTimeout(() => setShowToast(false), 3000);
+    toast.success("Succefully Submit We will Contact you Soon!");
   };
 
   const tournaments = [
@@ -96,14 +94,9 @@ const TournamentIndex = () => {
         pauseOnFocusLoss
         draggable
         pauseOnHover
-      />      <div className="">
-        {showToast && (
-          <div className="fixed top-13 right-4 bg-green-500 text-white p-4 rounded-lg shadow-lg z-50 flex">
-            <GoCheckCircleFill className="mr-2 text-2xl" />
-            Form submitted successfully!
-          </div>
-        )}
-        <div className="flex justify-end flex-wrap mx-auto w80percent mb-6 md:mb-2">
+      />
+      <div className="h-full">
+        <div className="flex justify-end flex-wrap mx-auto w80percent  ">
 
           <button
             className="text-white w-22 h-7 montestratFont text-xs md:text-base lg:w-[15rem] lg:h-8 dashBoardHeroBtn mb-2"
@@ -112,67 +105,68 @@ const TournamentIndex = () => {
             CREATE TOURNAMENT
           </button>
         </div>
-        <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2">
-          <p className="text-lg font-semibold uppercase montestratFont soloChallengeHeader text-[#BFC6CC]">
-            TOURNAMENTS
-          </p>
-          <div>
-            <select
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              className="border p-1 rounded bg-black text-white"
-            >
-              <option value="">All Categories</option>
-              <option value="UpComing">UpComing</option>
-              <option value="OnGoing">OnGoing</option>
-            </select>
-          </div>
-        </div>
-        <div className="dashboardDividerLine w80percent mt-3 mb-7 hidden md:block"></div>
-
-        {/* Card section */}
-        <div
-          className="w-5/5 w80percent mx-auto md:mb-2"
-        // onClick={handleCardClick}
-        >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {filteredTournaments.map((tournament) => (
-              <div
-                key={tournament.id}
-                className="soloTournamentIndivitualCard text-white montestratFont text-sm p-2 overflow-hidden"
+        <div className="-left-[1.5rem] relative top-4">
+          <div className="flex flex-wrap justify-between mx-auto w80percent ">
+            <p className="text-lg font-semibold uppercase montestratFont soloChallengeHeader text-[#BFC6CC]">
+              TOURNAMENTS
+            </p>
+            <div>
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="border p-1 rounded bg-black text-white"
               >
-                <div className="flex justify-end items-center">
-                  <p className="rounded-full h-6 text-black uppercase bg-sky-500 px-2 py-1 flex items-center text-xs mt-1 mb-1">
-                    {tournament.status}
-                  </p>
-                </div>
-                <div className="relative w-full h-40">
-                  <Image
-                    src={marketPlace1}
-                    alt={`Banner of ${tournament.name}`}
-                    layout="fill"
-                    objectFit="cover"
-                  />
-                </div>
-                <div className="flex justify-between items-end mt-2">
-                  <div className="text-gray-500">
-                    <h3 className="text-lg">{tournament.name}</h3>
-                    <h5 className="text-sm">
-                      {tournament.teamsParticipated} teams participated
-                    </h5>
-                    <p className="py-1">Start in: {tournament.startTime}</p>
-                  </div>
+                <option value="">All Categories</option>
+                <option value="UpComing">UpComing</option>
+                <option value="OnGoing">OnGoing</option>
+              </select>
+            </div>
+          </div >
+          <div className="dashboardDividerLine w80percent mt-3 hidden md:block"></div>
+
+          {/* Card section */}
+          <div
+            className="w-[100%] md:w-[80%] mx-auto md:mb-2 mt-4"
+          // onClick={handleCardClick}
+          >
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {filteredTournaments.map((tournament) => (
+                <div
+                  key={tournament.id}
+                  className="soloTournamentIndivitualCard text-white montestratFont text-sm p-2 overflow-hidden"
+                >
                   <div className="flex justify-end items-center">
-                    <button className="dashBoardHeroBtn text-white h-10" onClick={handleNotify}>
-                      Notify Me
-                    </button>
+                    <p className="rounded-full h-6 text-black uppercase bg-sky-500 px-2 py-1 flex items-center text-xs mt-1 mb-1">
+                      {tournament.status}
+                    </p>
+                  </div>
+                  <div className="relative w-full h-40">
+                    <Image
+                      src={marketPlace1}
+                      alt={`Banner of ${tournament.name}`}
+                      layout="fill"
+                      objectFit="cover"
+                    />
+                  </div>
+                  <div className="flex justify-between items-end mt-2">
+                    <div className="text-gray-500">
+                      <h3 className="text-lg">{tournament.name}</h3>
+                      <h5 className="text-sm">
+                        {tournament.teamsParticipated} teams participated
+                      </h5>
+                      <p className="py-1">Start in: {tournament.startTime}</p>
+                    </div>
+                    <div className="flex justify-end items-center">
+                      <button className="dashBoardHeroBtn text-white h-10" onClick={handleNotify}>
+                        Notify Me
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
-
         {/* modal */}
         <div className="relative top-16 ">
           <Modal isOpen={TournamentModel} onClose={closeAuthModel}>
@@ -260,7 +254,7 @@ const TournamentIndex = () => {
             </ModalContent>
           </Modal>
         </div>
-      </div>
+      </div >
     </>
   );
 };

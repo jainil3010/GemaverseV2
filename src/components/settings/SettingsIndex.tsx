@@ -145,7 +145,7 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
   }
 
   return (
-    <div className="text-white relative left-2">
+    <div className="text-white relative -left-[1rem]">
       <ToastContainer position="top-right" autoClose={5000} />
 
       {/* Modal */}
