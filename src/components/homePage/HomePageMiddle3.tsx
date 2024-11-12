@@ -14,7 +14,7 @@ const HomePageMiddle3 = () => {
   }
   return (
     <div
-      className="container md:px-[14rem] lg:mt-[170px] md:mt-[100px] sm:mt-[50px] mt-[50px] lg:mb-[158px] mb-[50px]"
+      className="container md:px-[10rem] lg:mt-[170px] md:mt-[100px] sm:mt-[50px] mt-[50px] lg:mb-[158px] mb-[50px]"
       id="coin-section"
     >
       <div className="grid grid-cols-1 md:grid-cols-2  gap-4">

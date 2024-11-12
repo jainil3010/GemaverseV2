@@ -35,7 +35,7 @@ const HomeFoooter = () => {
           </p>
 
           <div>
-            <div className="flex mb-4 flex-wrap justify-between text-white interFont text-lg">
+            <div className="flex flex-col mb-4 text-white interFont text-lg space-y-4 underline">
               <p
                 className="cursor-pointer hover:underline"
                 onClick={handleContact}
@@ -44,17 +44,15 @@ const HomeFoooter = () => {
               </p>
               <p
                 className="cursor-pointer hover:underline"
-                onClick={handlePrivacy}
-              >
-                Privacy Policy
-              </p>
-            </div>
-            <div className="flex flex-wrap mb-8 justify-between text-white interFont text-lg">
-              <p
-                className="cursor-pointer hover:underline"
                 onClick={handleTerms}
               >
                 Terms and Conditions
+              </p>
+              <p
+                className="cursor-pointer hover:underline"
+                onClick={handlePrivacy}
+              >
+                Privacy Policy
               </p>
               <p
                 className="cursor-pointer hover:underline"
@@ -63,6 +61,7 @@ const HomeFoooter = () => {
                 Cancellation & Refund Policy
               </p>
             </div>
+
           </div>
         </div>
 
@@ -71,20 +70,17 @@ const HomeFoooter = () => {
             <Image
               src={discord}
               quality={100}
-              alt="social meaid"
-              className="cursor-pointer socialMediaIcon"
+              alt="social media"
+              className="cursor-pointer socialMediaIcon w-10 h-10 sm:w-8 sm:h-8"
             />
           </Link>
 
-          <Link
-            href={"https://www.instagram.com/gemaverse.in/"}
-            target={"_blank"}
-          >
+          <Link href={"https://www.instagram.com/gemaverse.in/"} target={"_blank"}>
             <Image
               src={instagram}
               quality={100}
-              alt="social meaid"
-              className="cursor-pointer socialMediaIcon"
+              alt="social media"
+              className="cursor-pointer socialMediaIcon w-10 h-10 sm:w-8 sm:h-8"
             />
           </Link>
 
@@ -92,8 +88,8 @@ const HomeFoooter = () => {
             <Image
               src={twitter}
               quality={100}
-              alt="social meaid"
-              className="cursor-pointer socialMediaIcon"
+              alt="social media"
+              className="cursor-pointer socialMediaIcon w-10 h-10 sm:w-8 sm:h-8"
             />
           </Link>
 
@@ -101,11 +97,12 @@ const HomeFoooter = () => {
             <Image
               src={facebook}
               quality={100}
-              alt="social meaid"
-              className="cursor-pointer socialMediaIcon"
+              alt="social media"
+              className="cursor-pointer socialMediaIcon w-10 h-10 sm:w-8 sm:h-8"
             />
           </Link>
         </div>
+
       </div>
 
       <p className=" text-center interFont madeWLove mt-8">
