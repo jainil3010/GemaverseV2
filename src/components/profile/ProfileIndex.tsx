@@ -130,7 +130,7 @@ const ProfileIndex = () => {
                 <div className="p-4 md:p-[30px]">
                   <div className="flex justify-end">
                     {isPremium && (
-                      <div className="flex rounded-full w-24 h-8 justify-center mr-4 border-yellow-500 border-2 bg-black items-center gap-2">
+                      <div className="flex rounded-full w-24 h-8 justify-center mr-4 border-yellow-500 border-2 mt-4 bg-black items-center gap-2">
                         <Image
                           src={diamond}
                           alt=""

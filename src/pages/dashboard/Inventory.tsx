@@ -24,7 +24,7 @@ const Inventory = ({user}:{user:any}) => {
         </div>
       </div>
 
-      <div className="w-full relative bgOverlay -left-[2.5rem] md:top-0 md:-left-0 ">
+      <div className="w-full relative bgOverlay">
         <div className="mb-8 md:mb-1">
           <DashboardNavbar user={user} />
         </div>

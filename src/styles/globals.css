@@ -3206,7 +3206,7 @@ textline .homepageNavbarLOginButton {
 
 .settingsHorizontalDivider {
   background: linear-gradient(116.2deg, #2c98eb 2.35%, #0d0e0f 66.33%);
-  width: 40rem;
+  width: 100%;
   height: 0.1rem;
 }
 
@@ -6125,7 +6125,6 @@ svg {
   height: 18rem;
   --curve-size: 1em;
   position: relative;
-  isolation: isolate;
   border: 0;
   box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.6);
   -webkit-clip-path: polygon(
@@ -6464,13 +6463,18 @@ svg {
 
 .fade-image {
   opacity: 1;
+  -webkit-transition: opacity 1s ease-in-out;
   transition: opacity 1s ease-in-out;
 }
 
 .fade-in {
   opacity: 1;
+  -webkit-transition: opacity 1s ease-in-out;
+  transition: opacity 1s ease-in-out;
 }
 
 .fade-out {
   opacity: 0;
+  -webkit-transition: opacity 1s ease-in-out;
+  transition: opacity 1s ease-in-out;
 }

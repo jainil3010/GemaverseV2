@@ -10,7 +10,7 @@ const HomePageMiddle1 = () => {
   }
 
   return (
-    <div className="container md:px-[14rem]">
+    <div className="container md:px-[14rem] z-10">
       <div className="hidden md:flex justify-end mt-[40px] lg:mr-[166px] md:mr-[80px]">
         <Image src={BgElement} alt="BgElement" quality={100} />
       </div>
@@ -18,9 +18,9 @@ const HomePageMiddle1 = () => {
       <div className="grid grid-cols-1 md:grid-cols-2  gap-4 lg:mt-[90px] md:mt-[60px] mt-[40pxs] items-center">
         {/* Left Column */}
         <div className="text-white">
-          <div className="flex justify-center ">
+          <div className="flex justify-center">
             {/* Overlaying text on the image */}
-            <div className="inset-0 flex flex-col justify-center items-center md:item-start">
+            <div className="inset-0 flex flex-col justify-center items-center md:item-start  ">
               <p className="AmericanCaptain text-black  lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px]  tracking-widest p-[50px] bg-white rounded-xl">
                 Video
               </p>

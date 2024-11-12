@@ -6,7 +6,7 @@ import useAuth from "../../hooks/useAuth";
 import { logEvent } from "firebase/analytics";
 import { analytics } from "@/utils/firebase";
 
-const Communitychallenge = ({user}:{user:any}) => {
+const Communitychallenge = ({ user }: { user: any }) => {
   const isAuthenticated = useAuth();
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
@@ -27,7 +27,7 @@ const Communitychallenge = ({user}:{user:any}) => {
         </div>
       </div>
 
-      <div className="w-full relative top-4 bgOverlay -left-[2.5rem] md:top-0 md:-left-0 ">
+      <div className="w-screen relative top-4 bgOverlay -left-[3.5rem] md:top-0 md:-left-0 ">
         <div className="mb-8 md:mb-1">
           <DashboardNavbar user={user} />
         </div>
