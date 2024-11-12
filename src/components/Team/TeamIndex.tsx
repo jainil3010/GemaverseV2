@@ -567,7 +567,6 @@ const TeamIndex = () => {
                           >
                             {player?.name}
                           </p>
-                          <br />
                           <p
                             className="text-white font-semibold"
                           >
