@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 import phoenix from "../../assets/Phoenix_artwork.png";
 import FadeImageSwap from "../utils/FadeImageSwap";
@@ -13,7 +13,7 @@ const HomeIndex = () => {
   }
 
   function handleAndroid() {
-    toast.info("Currently full Beta Testing!")
+    toast.info("Beta Testing is at Capacity! Sign up with your email, and we'll notify you once a spot becomes available.")
   }
   return (
     <>
