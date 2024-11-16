@@ -51,13 +51,13 @@ Image {
 }
 
 @font-face {
-  font-family: 'RobotoFont';
-  src:  url('../fonts/Roboto-Light.ttf') format('truetype');
+  font-family: "RobotoFont";
+  src: url("../fonts/Roboto-Light.ttf") format("truetype");
 }
 
 @font-face {
-  font-family: 'RighteousFont';
-  src:  url('../fonts/Righteous-Regular.ttf') format('truetype');
+  font-family: "RighteousFont";
+  src: url("../fonts/Righteous-Regular.ttf") format("truetype");
 }
 
 body {
@@ -1272,7 +1272,6 @@ textline .homepageNavbarLOginButton {
   position: relative;
   isolation: isolate;
   border: 0;
-  text-transform: uppercase;
   box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.6);
   -webkit-clip-path: polygon(
     /* Top-left */ 0% var(--curve-size),
@@ -3391,14 +3390,36 @@ textline .homepageNavbarLOginButton {
 /*  PROFILE START  */
 
 .profileBox1a {
-  clip-path: polygon(2.75% -0.25%, 12% -0.25%, 14.26% 9.26%, 31.2% 9.26%, 33.61% -0.25%, 100% -0.25%, 100% 92.91%, 97.75% 99.75%, 0% 100%, 0% 8.77%);
+  clip-path: polygon(
+    2.75% -0.25%,
+    12% -0.25%,
+    14.26% 9.26%,
+    31.2% 9.26%,
+    33.61% -0.25%,
+    100% -0.25%,
+    100% 92.91%,
+    97.75% 99.75%,
+    0% 100%,
+    0% 8.77%
+  );
   background: #43e5f1;
   border: 1px solid;
   border-image: linear-gradient(135.8deg, #2c98eb 2.53%, #1a3648 98.18%) 1;
 }
 
 .profileBox1b {
-  clip-path: polygon(2.75% -0.25%, 11% -0.25%, 13.26% 9.26%, 32.2% 9.26%, 34.61% -0.25%, 100% -0.25%, 100% 92.91%, 97.75% 99.75%, 0% 100%, 0% 8.77%);
+  clip-path: polygon(
+    2.75% -0.25%,
+    11% -0.25%,
+    13.26% 9.26%,
+    32.2% 9.26%,
+    34.61% -0.25%,
+    100% -0.25%,
+    100% 92.91%,
+    97.75% 99.75%,
+    0% 100%,
+    0% 8.77%
+  );
 }
 
 .profileDivider {
@@ -3562,7 +3583,8 @@ textline .homepageNavbarLOginButton {
 
 /* clip path for mobile screen */
 @media (max-width: 768px) {
-  .profileBox1a, .profileBox1b {
+  .profileBox1a,
+  .profileBox1b {
     clip-path: polygon(
       4.77% 0%,
       24% 0%,
@@ -3613,7 +3635,10 @@ textline .homepageNavbarLOginButton {
 
 /* Small Mobile Screens */
 @media (max-width: 480px) {
-  .profileBox1a, .profileBox1b, .custom-shapeMobile, .custom-shapeMobile2 {
+  .profileBox1a,
+  .profileBox1b,
+  .custom-shapeMobile,
+  .custom-shapeMobile2 {
     clip-path: polygon(
       5% 0%,
       25% 0%,
