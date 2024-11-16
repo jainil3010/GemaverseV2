@@ -9,16 +9,7 @@ import { useRouter, NextRouter } from "next/router";
 import { useSelector } from "react-redux";
 import { AppState } from "../../utils/store";
 import { toast } from "react-toastify";
-
-interface ValorantUserData {
-  name: string;
-  account_level: number;
-  region: string;
-  tag: string;
-  // Other properties...
-}
-
-
+import axios from "axios";
 
 const DashboardHome: React.FC = () => {
   const router: NextRouter = useRouter();
@@ -34,7 +25,7 @@ const DashboardHome: React.FC = () => {
       return false;
     }
 
-    const lastShownDate = localStorage.getItem('welcomeModalLastShown');
+    const lastShownDate = localStorage.getItem("welcomeModalLastShown");
 
     if (!lastShownDate) {
       return true;
@@ -48,9 +39,14 @@ const DashboardHome: React.FC = () => {
     prevSunday.setDate(currentDate.getDate() - currentDate.getDay());
     prevSunday.setHours(0, 0, 0, 0);
 
-    // If lastShown is before the start of this week, we should show modal
     return lastShown < prevSunday;
   };
+
+  function getCookie(name: any) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(";").shift();
+  }
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -62,7 +58,6 @@ const DashboardHome: React.FC = () => {
           const data = await response.json();
           setUserData(data);
 
-          // Check if we should show welcome modal
           if (shouldShowWelcomeModal(data)) {
             setShowWelcomeModal(true);
           }
@@ -73,7 +68,26 @@ const DashboardHome: React.FC = () => {
         console.error("Error fetching users data:", error);
       }
     };
+
+    const handleAfterLogin = async () => {
+      const referralCode = getCookie("referralCode");
+
+      if (referralCode) {
+        try {
+          await axios.post(`${API_BASE_URL}/user/update-referral`, {
+            referralCode: referralCode,
+            userId: userId,
+          });
+
+          document.cookie =
+            "referralCode=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+        } catch (error) {
+          console.error("Error updating referral information:", error);
+        }
+      }
+    };
     fetchUserData();
+    handleAfterLogin();
   }, [API_BASE_URL, userId]);
 
   const openNextPage = async () => {
@@ -84,7 +98,7 @@ const DashboardHome: React.FC = () => {
   };
 
   const closeWelcomeModal = () => {
-    localStorage.setItem('welcomeModalLastShown', new Date().toISOString());
+    localStorage.setItem("welcomeModalLastShown", new Date().toISOString());
     setShowWelcomeModal(false);
   };
 
@@ -95,7 +109,7 @@ const DashboardHome: React.FC = () => {
     );
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
     toast.success("We will notify you when the challenge starts");
-  }
+  };
 
   function handleLogIn() {
     window.location.href = `${API_BASE_URL}/auth/riot`;
@@ -152,9 +166,7 @@ const DashboardHome: React.FC = () => {
                       </div> */}
 
                       <div className="flex gap-0 flex-col items-start">
-                        <p className="  text-gray-400 text-xs">
-                          Start in
-                        </p>
+                        <p className="  text-gray-400 text-xs">Start in</p>
                         <p className="text-white montestratFont">Few Days</p>
                         {/* <div className="interFont items-center  flex">
                           <div className="text-white">
@@ -233,7 +245,8 @@ const DashboardHome: React.FC = () => {
                 <br />
                 <div className="text-white w-[82%] mx-auto">
                   <p className="text-center text-lg">
-                    Get started with premium features and unlock exclusive benefits.
+                    Get started with premium features and unlock exclusive
+                    benefits.
                   </p>
                 </div>
                 <br />
