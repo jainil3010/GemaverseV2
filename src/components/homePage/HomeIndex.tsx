@@ -8,12 +8,27 @@ import "react-toastify/dist/ReactToastify.css";
 const HomeIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
-  function handleLogin() {
-    window.location.href = `${API_BASE_URL}/auth/google`;
+  function setCookie(name: string, value: any, days: number) {
+    const expires = new Date(Date.now() + days * 864e5).toUTCString();
+    document.cookie = name + "=" + value + "; expires=" + expires + "; path=/";
+  }
+
+  async function handleLogin() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const ref = urlParams.get("ref");
+    if (ref) {
+      setCookie("referralCode", ref, 1);
+
+      window.location.href = `${API_BASE_URL}/auth/google`;
+    } else {
+      window.location.href = `${API_BASE_URL}/auth/google`;
+    }
   }
 
   function handleAndroid() {
-    toast.info("Beta Testing is at Capacity! Sign up with your email, and we'll notify you once a spot becomes available.")
+    toast.info(
+      "Beta Testing is at Capacity! Sign up with your email, and we'll notify you once a spot becomes available."
+    );
   }
   return (
     <>
@@ -50,7 +65,10 @@ const HomeIndex = () => {
                 </p>
               </button>
 
-              <button className="homePageButton flex items-center w-full md:w-auto md:gap-4 mr-0 md:mr-5 relative z-10 justify-center md:justify-end" onClick={handleAndroid}>
+              <button
+                className="homePageButton flex items-center w-full md:w-auto md:gap-4 mr-0 md:mr-5 relative z-10 justify-center md:justify-end"
+                onClick={handleAndroid}
+              >
                 <p className="uppercase proxonFont cursor-pointer px-4 text-[16px] sm:text-[16px] md:text-lg lg:text-lg">
                   JOIN ANDROID TESTING
                 </p>
