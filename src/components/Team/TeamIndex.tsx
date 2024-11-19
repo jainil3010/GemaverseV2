@@ -18,7 +18,6 @@ const TeamIndex = () => {
   const [teamName, setTeamName] = useState("");
   const [country, setCountry] = useState("India");
   const [shortName, setShortName] = useState("");
-  const [admin, setAdmin] = useState("");
   const [userData, setUserData] = useState<any>();
   const [adminRole, setAdminRole] = useState("");
   const [description, setDescription] = useState("");
@@ -190,7 +189,6 @@ const TeamIndex = () => {
       getInitialPlayers("");
       getInitialRequest("");
     } catch (error) {
-      console.error("Error creating Team", error);
       toast.error(`Error creating team`);
     }
   };
@@ -289,6 +287,11 @@ const TeamIndex = () => {
     teamId: any
   ) => {
     try {
+      if (!userData?.valorant_connect) {
+        toast.error("First you have to connect Riot Account!")
+        return;
+      }
+
       const raw = JSON.stringify({
         senderId: senID,
         receiverId: recID,
@@ -396,12 +399,12 @@ const TeamIndex = () => {
         )}
       </div>
 
-      <main className="flex-1 h-[100vh] relative -left-[3.5rem]">
+      <main className="flex-1 h-[100vh] relative -left-[2.5rem] sm:left-0">
         {/* Tab navigation */}
         <nav className="">
-          <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2 ">
-            <div className="w-full md:w-auto">
-              <ul className="flex flex-wrap montestratFont font-semibold text-lg uppercase soloChallengeHeader mt-4 md:flex-row space-x-2">
+          <div className="flex flex-wrap justify-between mx-auto w-[100%] sm:w-[80%] mb-6 md:mb-2 ">
+            <div className="">
+              <ul className="flex flex-wrap montestratFont font-semibold text-md uppercase soloChallengeHeader mt-4 md:flex-row space-x-1">
                 <li
                   className={`${activeTab === "Teams" ? "text-[#BFC6CC]" : "text-gray-500"
                     }`}
@@ -444,13 +447,13 @@ const TeamIndex = () => {
         <div className="dashboardDividerLine mt-3 mb-7 hidden md:block"></div>
 
         {/* Content area based on active tab */}
-        <div className="w80percent items-center mx-auto">
+        <div className="items-center mx-auto">
           {activeTab === "Teams" && (
-            <div>
+            <div className="w-[100%] sm:w-[80%] mx-auto">
               <div className="flex flex-col items-start">
-                <div className=" flex  h-10 justify-between items-center teamIndivitualRow text-white p-4">
+                <div className=" flex h-10 justify-between items-center teamIndivitualRow text-white p-4">
                   <input
-                    className="w-full bg-transparent focus:outline-none text-white"
+                    className="bg-transparent focus:outline-none text-white"
                     type="text"
                     placeholder="SEARCH..."
                     value={teamSearch}
@@ -512,7 +515,8 @@ const TeamIndex = () => {
                               )
                             }
                           >
-                            REQUEST TO JOIN
+                            <span className="block md:hidden">JOIN NOW</span>
+                            <span className="hidden md:block">REQUEST TO JOIN</span>
                           </button>
                         )}
                       </div>
@@ -526,7 +530,7 @@ const TeamIndex = () => {
             </div>
           )}
           {activeTab === "players" && (
-            <div>
+            <div className="w-[100%] sm:w-[80%] mx-auto">
               <div className="flex flex-col items-start">
                 <div className=" flex  h-10 justify-between items-center teamIndivitualRow text-white p-4">
                   <input
@@ -547,7 +551,7 @@ const TeamIndex = () => {
                     key={player?._id}
                     className="flex flex-col items-start pt-4"
                   >
-                    <div className="flex h-14 justify-between items-center teamIndivitualRow text-white p-2">
+                    <div className="flex sm:h-14 justify-between items-center teamIndivitualRow text-white p-2">
                       <div className="flex items-center space-x-2">
                         <div className={"profilePicContainer"}>
                           <Image
@@ -557,18 +561,18 @@ const TeamIndex = () => {
                             objectFit="cover"
                           />
                         </div>
-                        <p
-                          className="text-white font-semibold flex-grow"
-                        // onClick={() => handleteamnameClick()}
-                        >
-                          {player?.name}
-                        </p>
-                        <p
-                          className="text-white font-semibold flex-grow"
-                        // onClick={() => handleteamnameClick()}
-                        >
-                          Playing as {player?.valorant_name}
-                        </p>
+                        <div>
+                          <p
+                            className="text-white font-semibold"
+                          >
+                            {player?.name}
+                          </p>
+                          <p
+                            className="text-white font-semibold"
+                          >
+                            Playing as {player?.valorant_name}
+                          </p>
+                        </div>
                       </div>
                       {isAdmin && !pendingReceiverIds.includes(player?._id) && (
                         <button
@@ -582,7 +586,7 @@ const TeamIndex = () => {
                             )
                           }
                         >
-                          Send Request to Join
+                          Invite
                         </button>
                       )}
                     </div>
@@ -678,7 +682,7 @@ const TeamIndex = () => {
             </div>
           )}
         </div>
-      </main>
+      </main >
 
       <div className="relative top-16">
         <Modal isOpen={TeamModel} onClose={closeAuthModel}>

@@ -1,14 +1,12 @@
 import React, { useEffect } from "react";
 import DashboardSidebar from "../../components/dashboard/DashboardSidebar";
-import { IoChevronBackOutline } from "react-icons/io5";
-import Link from "next/link";
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import PremiumIndex from "@/components/premium/PremiumIndex";
 import useAuth from "../../hooks/useAuth";
 import { logEvent } from "firebase/analytics";
 import { analytics } from "@/utils/firebase";
 
-const Premium = () => {
+const Premium = ({user}:{user:any}) => {
   const isAuthenticated = useAuth();
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
@@ -28,7 +26,7 @@ const Premium = () => {
 
       <div className="w-full relative -left-[3.2rem] bgOverlay md:top-0 md:-left-0 ">
         <div className="mb-8 md:mb-1">
-          <DashboardNavbar />
+          <DashboardNavbar user={user} />
         </div>
         <br />
         <PremiumIndex />
