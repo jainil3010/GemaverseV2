@@ -5,6 +5,7 @@ import { analytics } from "@/utils/firebase";
 import { logEvent } from "firebase/analytics";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
+import { ClassNames } from "@emotion/react";
 
 const PremiumIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -250,14 +251,15 @@ const PremiumIndex = () => {
               <div>
                 {!userData?.premium ? (
                   <button
-                    className="text-white dashBoardHeroBtn h-11 whitespace-nowrap w-48"
+                    className="text-white dashBoardHeroBtn h-16 w-fit"
                     onClick={() => handlePayment()}
                     disabled={isLoading}
                   >
-                    Pay 99 INR/Month
+
+                    <p>Pay <span className="line-through">199</span> 99 INR/Month</p>
                   </button>
                 ) : (
-                  <button className="text-white dashBoardHeroBtn h-11 whitespace-nowrap w-48">
+                  <button className="text-white dashBoardHeroBtn h-11 whitespace-nowrap">
                     Current Plan
                   </button>
                 )}

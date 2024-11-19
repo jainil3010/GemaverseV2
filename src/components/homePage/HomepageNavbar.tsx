@@ -87,7 +87,7 @@ const HomepageNavbar = () => {
             About Us
           </p>
         </Link>
-        <Link href="/ContactUs">
+        <Link href="/Contactus">
           <p className="block text-sm px-2 py-4 text-white font-bold tracking-wider transition duration-300">
             Contact Us
           </p>

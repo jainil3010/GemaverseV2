@@ -446,7 +446,7 @@ const CommunityChallengeIndex = () => {
           )}
           
           <div className="flex justify-around md:gap-12 mt-6 w-full items-center">
-            <div className="flex flex-col">
+            <div className="flex flex-col justify-around items-center">
               {UserData?.premium ? (
                 <div className="wrapper-animation-community">
                   <div className="border-animation"></div>
@@ -616,10 +616,13 @@ const CommunityChallengeIndex = () => {
                     <p className={rankClass}>
                       {index < 3 && <span>#</span>} {index + 1}
                     </p>
-                    <p className={`font-light uppercase text-xl 
-                   ${item?.user?.premium ? 'text-[#FFF32D]' : 'text-white'}`}>
-                      {item?.user?.name}
-                    </p>
+                    <div className="flex flex-col items-center justify-center">
+                      <p className={`font-light uppercase text-xl ${item?.user?.premium ? 'text-[#FFF32D]' : 'text-white'}`}>
+                        {item?.user?.name}
+                      </p>
+                      <p className="text-white">Playing as {item?.user?.valorant_name}</p>
+                    </div>
+
                     <p className="text-white"> {item?.points} </p>
                   </div>
                 );

@@ -133,10 +133,10 @@ const MarketplaceIndex = () => {
         pauseOnHover
       />
 
-      <div className="text-white relative">
+      <div className="text-white relative  -left-[2.2rem] md:top-0 md:-left-0 ">
         {/* HERO SECTION */}
 
-        <p className="lg:text-xl md:text-sm left-3 md:left-0 text-[#A3C7D7] text-center w-[93%]  top-[4.7rem] md:top-1 lg:top-3 tracking-wide relative ">
+        <p className="lg:text-xl md:text-sm text-[#A3C7D7] text-center w-[93%]  top-[4.7rem] md:top-1 lg:top-3 tracking-wide relative ">
           MARKET PLACE
         </p>
 

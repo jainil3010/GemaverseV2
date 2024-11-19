@@ -1,13 +1,11 @@
 import DashboardSidebar from "../../components/dashboard/DashboardSidebar";
-import { IoChevronBackOutline } from "react-icons/io5";
-import Link from "next/link";
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import React, { useEffect } from "react";
 import TournamentIndex from "@/components/Tournament/TournamentIndex";
 import { logEvent } from "firebase/analytics";
 import { analytics } from "@/utils/firebase";
 
-const Tournament = () => {
+const Tournament = ({ user }: { user: any }) => {
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
       logEvent(analytics, "page_view", {
@@ -17,16 +15,18 @@ const Tournament = () => {
   }, []);
   return (
     <div className="flex bgImage">
-      <div className="w-24 relative min-h-full">
+      <div className="relative h-[100vh]">
         <div className="md:sticky top-0">
           <DashboardSidebar />
         </div>
       </div>
 
-      <div className="w-full relative bgOverlay -left-[3.5rem] md:top-0 md:-left-0 ">
-        <DashboardNavbar />
-        <br />
-        <TournamentIndex />
+      <div className="w-full relative bgOverlay">
+        <div className="mb-8 md:mb-1">
+          <DashboardNavbar user={user} />
+          <br />
+          <TournamentIndex />
+        </div>
       </div>
     </div>
   );

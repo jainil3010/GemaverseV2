@@ -130,7 +130,7 @@ const ProfileIndex = () => {
                 <div className="p-4 md:p-[30px]">
                   <div className="flex justify-end">
                     {isPremium && (
-                      <div className="flex rounded-full w-24 h-8 justify-center mr-4 border-yellow-500 border-2 bg-black items-center gap-2">
+                      <div className="flex rounded-full w-24 h-8 justify-center mr-4 border-yellow-500 border-2 mt-4 bg-black items-center gap-2">
                         <Image
                           src={diamond}
                           alt=""
@@ -272,12 +272,12 @@ const ProfileIndex = () => {
                         return (
                           <div
                             className="flex  h-12 justify-evenly items-center megaChallengeIndivitualRow text-white"
-                            onClick={() => {
-                              router.push({
-                                pathname: "/dashboard/Communitychallenge",
-                                query: { Id: item._id },
-                              });
-                            }}
+                            // onClick={() => {
+                            //   router.push({
+                            //     pathname: "/dashboard/Communitychallenge",
+                            //     query: { Id: item._id },
+                            //   });
+                            // }}
                             key={item._id}
                           >
                             <p className="text-sm md:text-base"> {++index} </p>
@@ -289,7 +289,7 @@ const ProfileIndex = () => {
                             </p>
                             <div className="flex flex-col items-center">
                               <p className="text-yellow-400 text-xs md:text-base">
-                                {item.tokensAwarded}
+                                {item.tokenAwarded}
                               </p>
                               <p className=" text-[10px] text-[#555454]">
                                 TOKENS EARNED
