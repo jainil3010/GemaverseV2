@@ -444,6 +444,7 @@ const CommunityChallengeIndex = () => {
               </div>
             </>
           )}
+          /* */
           <div className="flex justify-around md:gap-12 mt-6 w-full items-center">
             <div className="flex flex-col">
               {UserData?.premium ? (
