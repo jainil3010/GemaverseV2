@@ -7,6 +7,7 @@ import Link from "next/link";
 import UserProfile from "../../assets/megaPrizeUserIon.png";
 import { AppState } from "@/utils/store";
 import { useSelector } from "react-redux";
+import { useRouter } from "next/router";
 
 interface DashboardNavbarProps {
   user: any | null;
@@ -24,6 +25,8 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
   const [userdata, setUserdata] = useState<any>(null);
   const userId = useSelector((state: AppState) => state.auth.userId);
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+  const router = useRouter();
+
   useEffect(() => {
     const fetchUserData = async () => {
       try {
@@ -43,9 +46,38 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
     fetchUserData();
   }, [API_BASE_URL, userId]);
 
-  function handleLogIn() {
-    window.location.href = `${API_BASE_URL}/auth/riot`;
+  // function handleLogIn() {
+  //   window.location.href = `${API_BASE_URL}/auth/riot`;
+  // }
+  function setCookie(name: string, value: any, days: number) {
+    const expires = new Date(Date.now() + days * 864e5).toUTCString();
+    document.cookie = name + "=" + value + "; expires=" + expires + "; path=/";
   }
+
+  async function handleLogIn() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const ref = urlParams.get("ref");
+    if (ref) {
+      setCookie("referralCode", ref, 1);
+
+      window.location.href = `${API_BASE_URL}/auth/google`;
+    } else {
+      window.location.href = `${API_BASE_URL}/auth/google`;
+    }
+  }
+ 
+  // Referral logic for signup or dashboard
+  useEffect(() => {
+    const { referralCode } = router.query;
+
+    if (userId) {
+      // If the user is logged in, redirect to the dashboard
+      router.push("/dashboard");
+    } else if (referralCode) {
+      // If there's a referral code and the user is not logged in, store it temporarily
+      localStorage.setItem("referralCode", referralCode as string);
+    }
+  }, [router, userId]);
 
   return (
     <div>
