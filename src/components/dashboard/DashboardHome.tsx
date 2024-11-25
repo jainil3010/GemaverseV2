@@ -83,7 +83,7 @@ const DashboardHome: React.FC = () => {
           await axios.post(`${API_BASE_URL}/user/update-referral`, {
             referralCode: referralCode,
             userId: userId,
-          });
+          });   
 
           document.cookie =
             "referralCode=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
