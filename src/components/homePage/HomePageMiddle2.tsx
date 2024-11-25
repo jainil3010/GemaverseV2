@@ -14,7 +14,7 @@ const HomePageMiddle2 = () => {
   }
   return (
     <div className="container md:px-[10rem] lg:mt-[179px] md:mt-[60px] sm:mt-[40px] mt-[40px]">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:ml-[104px] md:ml-[60px] ml-[16px]">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:ml-[104px] md:ml-[60px]">
         {/* Image Div - appears first on mobile, second on desktop */}
         <div className="text-white order-1 md:order-2">
           <div className="flex justify-center lg:mt-[98px] mt-0 lg:ml-[150px] lg:mb-[84px] lg:mr-[204px] lg:h-[300px] md:w-[300px]">

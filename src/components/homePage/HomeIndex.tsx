@@ -51,9 +51,9 @@ const HomeIndex = () => {
             </p>
             <br />
             <div className=" text-center md:text-left  AmericanCaptain text-white tracking-widest ">
-              <p className="lg:text-[80px] md:text-[60px] sm:text-[50px] text-[60px]">
+              <h1 className="lg:text-[80px] md:text-[60px] sm:text-[50px] text-[60px]">
                 UNLEASE YOUR GAMING POTENTIAL
-              </p>
+              </h1>
             </div>
             <div className="flex flex-col md:flex-row items-center gap-4">
               <button
