@@ -66,18 +66,18 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
     }
   }
  
-  // Referral logic for signup or dashboard
-  useEffect(() => {
-    const { referralCode } = router.query;
+  // // Referral logic for signup or dashboard
+  // useEffect(() => {
+  //   const { referralCode } = router.query;
 
-    if (userId) {
-      // If the user is logged in, redirect to the dashboard
-      router.push("/dashboard");
-    } else if (referralCode) {
-      // If there's a referral code and the user is not logged in, store it temporarily
-      localStorage.setItem("referralCode", referralCode as string);
-    }
-  }, [router, userId]);
+  //   if (userId) {
+  //     // If the user is logged in, redirect to the dashboard
+  //     router.push("/dashboard");
+  //   } else if (referralCode) {
+  //     // If there's a referral code and the user is not logged in, store it temporarily
+  //     localStorage.setItem("referralCode", referralCode as string);
+  //   }
+  // }, [router, userId]);
 
   return (
     <div>

@@ -727,18 +727,6 @@ const DashboardHome: React.FC = () => {
     setReferralLink(generateReferralLink());
   }, [userData]);
 
-  // Handle redirect for new users clicking the referral link
-  useEffect(() => {
-    const { referralCode } = router.query;
-
-    // If there's a referral code in the URL and the user is not logged in
-    if (referralCode && !userId) {
-      router.push("/signup?referralCode=" + referralCode); // Redirect to signup page
-    } else if (userId) {
-      router.push("/dashboard"); // Redirect to dashboard if already logged in
-    }
-  }, [router, userId]);
-
   return (
     <div>
       <div>
