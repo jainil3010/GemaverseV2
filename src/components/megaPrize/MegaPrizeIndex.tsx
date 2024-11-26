@@ -6,6 +6,7 @@ import { AiFillStar } from "react-icons/ai";
 import { useRouter } from "next/router";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
+import { toast } from "react-toastify";
 
 type challendDataType = {
   id: number;
@@ -18,8 +19,8 @@ const MegaPrizeIndex = () => {
   const userId = useSelector((state: AppState) => state.auth.userId);
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const [userData, setUserData] = useState<any>();
-
   const router = useRouter();
+  
 
   useEffect(() => {}, [router.query]);
   useEffect(() => {
@@ -42,6 +43,19 @@ const MegaPrizeIndex = () => {
     fetchUserData();
   }, [API_BASE_URL, userId]);
 
+  const handleInviteClick = () => {
+    if (userData?.referCode) {
+      const referralLink = `${window.location.origin}/?ref=${userData.referCode}`;
+      navigator.clipboard
+        .writeText(referralLink)
+        .then(() => toast.success("Referral link copied to clipboard!"))
+        .catch(() => toast.error("Failed to copy referral link."));
+    } else {
+      toast.error("Referral code not available!");
+    }
+  };
+  
+
   const megaChallengeData: challendDataType = [
     {
       id: 1,
@@ -62,6 +76,11 @@ const MegaPrizeIndex = () => {
     },
     {
       id: 4,
+      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
+      points: 100,
+    },
+    {
+      id: 5,
       title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
       points: 100,
     },
@@ -170,6 +189,7 @@ const MegaPrizeIndex = () => {
                     <p>http://localhost:3000/?ref={userData?.referCode}</p>
                   </p>
                 </p>
+                
 
                 <div className="flex items-center justify-between mt-7">
                   <div className="flex items-center gap-1">
@@ -190,6 +210,7 @@ const MegaPrizeIndex = () => {
                   >
                     join
                   </button>
+                 
                 </div>
               </>
             ) : (
@@ -206,18 +227,38 @@ const MegaPrizeIndex = () => {
 
                 <div className="flex justify-between md:justify-around md:gap-12 mt-6 w-full items-center">
                   <div className="flex flex-col">
-                    <Image
+                    {/* <Image
                       src={UserProfile}
                       alt=""
                       quality={100}
                       className="w-24 border-white border border-solid rounded-full"
+                    /> */}
+                    <div>
+                  {userData?.image ? (
+                    <Image
+                      src={userData.image}
+                      height={100}
+                      width={100}
+                      className="w-24 border-white border border-solid rounded-full profile-image"
+                      alt=""
                     />
+                  ) : (
+                    <Image
+                      src={UserProfile}
+                      height={100}
+                      width={100}
+                      className="w-24 border-white border border-solid rounded-full profile-image"
+                      alt=""
+                    />
+                  )}
+                </div>
                     <div className="flex justify-end">
                       <AiFillStar className="text-yellow-500 relative -top-4 -left-3" />
                     </div>
                     <div className="flex flex-col items-center">
-                      <p className="uppercase text-white text-sm md:text-lg">
-                        Jenil patel
+                      <p className={`uppercase text-lg
+                         ${userData?.premium ? 'text-[#FFF32D]' : 'text-white'}`}>
+                      {userData?.name}
                       </p>
                       <p className="text-gray-500 text-sm">silver rank</p>
                     </div>
@@ -226,10 +267,15 @@ const MegaPrizeIndex = () => {
                   <div className="bg-gray-500 h-32 megaPrizeDivider"></div>
 
                   <div className="flex flex-col items-center">
-                    <p className="uppercase text-xl text-gray-500">RANK</p>
-                    <p className="md:text-8xl text-7xl text-white americanCaptainFontText">
-                      222
+                    <p className="montestratFont uppercase text-xl text-gray-500">RANK</p>
+                    <p className="blackBoxFont md:text-8xl text-7xl text-white americanCaptainFontText ">
+                    222
                     </p>
+                    <button 
+                    onClick={handleInviteClick}
+                    className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn">
+                        Invite Your Friend
+                    </button>
                   </div>
                 </div>
               </>
@@ -246,6 +292,7 @@ const MegaPrizeIndex = () => {
             <div className="w-[38rem] h-[21.1rem] maegaPrizeBox2 border-[#43E5F1] border-[1px] bg-[#43E5F1] megaprizeOuterBox1   my-10 ">
               <div className="w-[38rem] h-[21rem] maegaPrizeBox2 border-[#43E5F1]  bg-[#000000] MeagPrizeBoxInnder">
                 <div className="flex flex-col items-center gap-4 pt-12 ">
+                {/* <div className="flex flex-col items-center gap-4 pt-12 overflow-y max-h-[21rem]"> */}
                   {megaChallengeData.map((item) => {
                     return (
                       <div
