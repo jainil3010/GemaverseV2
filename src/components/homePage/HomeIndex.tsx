@@ -1,17 +1,12 @@
-import React ,{ useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 import phoenix from "../../assets/Phoenix_artwork.png";
 import FadeImageSwap from "../utils/FadeImageSwap";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { AppState } from "@/utils/store";
-import { useSelector } from "react-redux";
-import { useRouter } from "next/router";
 
 const HomeIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-  const userId = useSelector((state: AppState) => state.auth.userId);
-  const router = useRouter();
 
   function setCookie(name: string, value: any, days: number) {
     const expires = new Date(Date.now() + days * 864e5).toUTCString();
@@ -29,20 +24,6 @@ const HomeIndex = () => {
       window.location.href = `${API_BASE_URL}/auth/google`;
     }
   }
-
-  // Referral logic for signup or dashboard
-  useEffect(() => {
-    const { referralCode } = router.query;
-
-    if (userId) {
-      // If the user is logged in, redirect to the dashboard
-      router.push("/dashboard");
-    } else if (referralCode) {
-      // If there's a referral code and the user is not logged in, store it temporarily
-      localStorage.setItem("referralCode", referralCode as string);
-    }
-  }, [router, userId]);
-
 
   function handleAndroid() {
     toast.info(

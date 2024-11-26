@@ -7,7 +7,6 @@ import Link from "next/link";
 import UserProfile from "../../assets/megaPrizeUserIon.png";
 import { AppState } from "@/utils/store";
 import { useSelector } from "react-redux";
-import { useRouter } from "next/router";
 
 interface DashboardNavbarProps {
   user: any | null;
@@ -25,7 +24,6 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
   const [userdata, setUserdata] = useState<any>(null);
   const userId = useSelector((state: AppState) => state.auth.userId);
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-  const router = useRouter();
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -46,38 +44,9 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
     fetchUserData();
   }, [API_BASE_URL, userId]);
 
-  // function handleLogIn() {
-  //   window.location.href = `${API_BASE_URL}/auth/riot`;
-  // }
-  function setCookie(name: string, value: any, days: number) {
-    const expires = new Date(Date.now() + days * 864e5).toUTCString();
-    document.cookie = name + "=" + value + "; expires=" + expires + "; path=/";
+  function handleLogIn() {
+    window.location.href = `${API_BASE_URL}/auth/riot`;
   }
-
-  async function handleLogIn() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const ref = urlParams.get("ref");
-    if (ref) {
-      setCookie("referralCode", ref, 1);
-
-      window.location.href = `${API_BASE_URL}/auth/google`;
-    } else {
-      window.location.href = `${API_BASE_URL}/auth/google`;
-    }
-  }
- 
-  // // Referral logic for signup or dashboard
-  // useEffect(() => {
-  //   const { referralCode } = router.query;
-
-  //   if (userId) {
-  //     // If the user is logged in, redirect to the dashboard
-  //     router.push("/dashboard");
-  //   } else if (referralCode) {
-  //     // If there's a referral code and the user is not logged in, store it temporarily
-  //     localStorage.setItem("referralCode", referralCode as string);
-  //   }
-  // }, [router, userId]);
 
   return (
     <div>
@@ -144,24 +113,24 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
                   {(user || userdata) && (
                     <>
                       <p className="uppercase font-semibold text-white text-sm">
-                        {(user?.name || userdata?.name)}
+                        {user?.name || userdata?.name}
                       </p>
                       <div className="flex items-center justify-end space-x-2">
                         <Image src={coins} alt="" className="w-4 h-4" />
                         <p className="text-xs text-white uppercase">
-                          {(user?.tokens || userdata?.tokens)}
+                          {user?.tokens || userdata?.tokens}
                         </p>
                       </div>
                     </>
                   )}
                 </div>
-                {(user?.premium || userdata?.premium) ? (
+                {user?.premium || userdata?.premium ? (
                   <div className="wrapper-animation">
                     <div className="border-animation"></div>
                     <div className="main-element-animation">
-                      {(user?.image || userdata?.image) ? (
+                      {user?.image || userdata?.image ? (
                         <Image
-                          src={(user?.image || userdata?.image)}
+                          src={user?.image || userdata?.image}
                           height={33}
                           width={33}
                           className="profile-image"
@@ -180,9 +149,9 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
                   </div>
                 ) : (
                   <div>
-                    {(user?.image || userdata?.image) ? (
+                    {user?.image || userdata?.image ? (
                       <Image
-                        src={(user?.image || userdata?.image)}
+                        src={user?.image || userdata?.image}
                         height={100}
                         width={100}
                         className="w-10 h-10 rounded-full object-cover"
