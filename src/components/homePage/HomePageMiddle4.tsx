@@ -17,7 +17,7 @@ const HomePageMiddle4 = () => {
       className="container md:px-[10rem] lg:mt-[170px] md:mt-[100px] sm:mt-[50px] mt-[50px] lg:mb-[158px] mb-[50px]"
       id="marketplace-section"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:ml-[104px] md:ml-[60px] ml-[16px]">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:ml-[104px] md:ml-[60px] ">
         {/* Right Section (Image) - appears first on mobile */}
         <div className="text-white order-1 md:order-2">
           <div className="flex justify-center md:justify-center md:ml-[166px]">

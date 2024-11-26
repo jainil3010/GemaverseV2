@@ -12,7 +12,7 @@ const HomePageMiddle1 = () => {
   return (
     <div className="container md:px-[14rem] z-10">
       <div className="hidden md:flex justify-end mt-[40px] lg:mr-[166px] md:mr-[80px]">
-        <Image src={BgElement} alt="BgElement" quality={100} />
+        <Image src={BgElement} alt="Gemaverse Protocol" quality={100} />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2  gap-4 lg:mt-[90px] md:mt-[60px] mt-[40pxs] items-center">
@@ -21,8 +21,15 @@ const HomePageMiddle1 = () => {
           <div className="flex justify-center">
             {/* Overlaying text on the image */}
             <div className="inset-0 flex flex-col justify-center items-center md:item-start  ">
-              <p className="AmericanCaptain text-black  lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px]  tracking-widest p-[50px] bg-white rounded-xl">
-                Video
+              <p className="AmericanCaptain text-black  lg:text-[80px] md:text-[60px] sm:text-[50px] text-[40px]  tracking-widest p-[1px] bg-white rounded-xl">
+                <iframe
+                  className="rounded-xl"
+                  width="560"
+                  height="315"
+                  src="https://www.youtube.com/embed/K2xnrFQ6hFA?si=iB7jC8kWFVUeKLn7"
+                  title="YouTube video player"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                ></iframe>
               </p>
             </div>
           </div>
