@@ -167,9 +167,7 @@ const DashboardHome: React.FC = () => {
                         </p>
                         <p className="montestratFont">23k</p>
                       </div> */}
-                      <button className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn">
-                        Invite Your Friend
-                      </button>
+                      
 
                       <div className="flex gap-0 flex-col items-start">
                         <p className="  text-gray-400 text-xs">Start in</p>
