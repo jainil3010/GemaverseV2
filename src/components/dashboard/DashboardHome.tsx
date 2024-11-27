@@ -148,7 +148,7 @@ const DashboardHome: React.FC = () => {
                     <div className="flex gap-9 items-center ">
                       {userData?.valorant_connect ? (
                         <button
-                          onClick={handleNotify}
+                          onClick={openNextPage}
                           className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
                         >
                           Intrested? Click to Notify
@@ -167,7 +167,6 @@ const DashboardHome: React.FC = () => {
                         </p>
                         <p className="montestratFont">23k</p>
                       </div> */}
-                      
 
                       <div className="flex gap-0 flex-col items-start">
                         <p className="  text-gray-400 text-xs">Start in</p>
