@@ -108,7 +108,7 @@ const PremiumIndex = () => {
       )}
       <div className="ml-[20px] mr-[20px] flex relative -left-1 md:-left-0  justify-evenly items-center gap-[7.5rem] lg:gap-0 mb-12 lg:mt-16 lg:mt-0 lg:mb-0 flex-wrap-reverse">
         {/* box 1 */}
-        <div className="relative bg-transparent w-[26rem] h-[39rem] mb-16 md:mb-8 lg:mb-0 ">
+        <div className="relative bg-transparent w-[26rem] h-[37rem] mb-16 md:mb-8 lg:mb-0 ">
           <div className="w-[90%] h-[8%] bg-[#0B111F] premiumBox3 absolute top-2 right-[8%] "></div>
           <p className="  text-xl text-[#A3C7D7] text-center w-[93%] top-5 tracking-widest relative ">
             FREE
@@ -190,7 +190,7 @@ const PremiumIndex = () => {
 
         {/* box 2  */}
 
-        <div className="relative  bg-transparent w-[26rem] h-[39rem] ">
+        <div className="relative  bg-transparent w-[26rem] h-[37rem] ">
           <div className="w-[90%] h-[8%] bg-[#FFC700] premiumBox3 absolute top-2 right-[8%] "></div>
           <p className=" text-xl text-[#ffffff] font-bold text-center w-[93%] top-5 tracking-widest relative ">
             PREMIUM

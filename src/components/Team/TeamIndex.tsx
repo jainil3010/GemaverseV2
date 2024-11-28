@@ -28,7 +28,7 @@ const TeamIndex = () => {
     teamsData: [],
   });
   const [players, setPlayers] = useState({
-    totalPlayers: 0,
+    totalPlayers: 0, 
     playersData: [],
   });
   const [request, setRequest] = useState({

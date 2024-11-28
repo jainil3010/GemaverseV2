@@ -2573,7 +2573,7 @@ textline .homepageNavbarLOginButton {
 }
 
 .premiumBox3 {
-  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%); 
 }
 
 /*  PREMIUM END  */
@@ -6095,6 +6095,12 @@ svg {
   );
   transition: all ease-in 250ms;
   cursor: pointer;
+  /* New CSS for fixed height and vertical scroll */
+  height: 500px; /* Adjust as needed */
+  overflow-y: scroll;
+  overflow-x: hidden; /* To prevent horizontal scrolling */
+  scrollbar-width: thin; /* For Firefox */
+  scrollbar-color: #8e54e9 #080312; /* Scrollbar styling */
 }
 
 @media (max-width: 650px) {

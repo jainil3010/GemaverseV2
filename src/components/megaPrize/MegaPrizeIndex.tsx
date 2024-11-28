@@ -187,39 +187,69 @@ const MegaPrizeIndex = () => {
       />
       <div className="flex flex-wrap justify-evenly gap-0">
         <div className="flex flex-col gap-5 items-center md:mb-28 lg:mb-24 xl:mb-0">
-          <div className="maegaPrizeBox1 md:pl-7 pl-4 pt-3">
+          {/* <div className="maegaPrizeBox1 md:pl-7 pl-4 pt-3">
             {loggedIn === false ? (
               <>
-                <p className="megaPirzeHeading text-xl">
-                  MEGA CHALLENGE DESCRIPTION
-                </p>
-                <div className="megaChallengeDivider mt-2 mb-2"></div>
-                <p className="box1Description montestratFont w-[83%]">
-                  <p className="text-white">
-                    Share link:
-                    <p>http://localhost:3000/?ref={userData?.referCode}</p>
-                  </p>
-                </p>
+                <div className="flex justify-end">
+                  <div className="gap-3 items-center rounded-full w-28 flex justify-center h-10 border-yellow-500 border bg-black">
+                    <Image src={diamondPremium} alt="" quality={100} />
+                    <p className="uppercase text-xs text-white">premium</p>
+                  </div>
+                </div>
 
-                <div className="flex items-center justify-between mt-7">
-                  <div className="flex items-center gap-1">
-                    <p className=" font-bold text-red-500 text-sm md:text-base">
-                      Remaining Time :{" "}
-                    </p>
-                    <div className=" font-bold text-red-600 text-sm md:text-xl">
-                      {" "}
-                      12:00:01{" "}
-                      <span className="text-red-600 text-sm md:text-base -ml-1">
-                        s
-                      </span>
+                <div className="flex justify-between md:justify-around md:gap-12 mt-6 w-full items-center">
+                  <div className="flex flex-col">
+                    <div>
+                      {userData?.image ? (
+                        <Image
+                          src={userData.image}
+                          height={100}
+                          width={100}
+                          className="w-24 border-white border border-solid rounded-full profile-image"
+                          alt=""
+                        />
+                      ) : (
+                        <Image
+                          src={UserProfile}
+                          height={100}
+                          width={100}
+                          className="w-24 border-white border border-solid rounded-full profile-image"
+                          alt=""
+                        />
+                      )}
+                    </div>
+                    <div className="flex justify-end">
+                      <AiFillStar className="text-yellow-500 relative -top-4 -left-3" />
+                    </div>
+                    <div className="flex flex-col items-center">
+                      <p
+                        className={`uppercase text-lg
+                         ${
+                           userData?.premium ? "text-[#FFF32D]" : "text-white"
+                         }`}
+                      >
+                        {userData?.name}
+                      </p>
+                      <p className="text-gray-500 text-sm">silver rank</p>
                     </div>
                   </div>
-                  <button
-                    className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                    onClick={() => setLoggedIn(!loggedIn)}
-                  >
-                    join
-                  </button>
+
+                  <div className="bg-gray-500 h-32 megaPrizeDivider"></div>
+
+                  <div className="flex flex-col items-center">
+                    <p className="montestratFont uppercase text-xl text-gray-500">
+                      RANK
+                    </p>
+                    <p className="blackBoxFont md:text-8xl text-7xl text-white americanCaptainFontText ">
+                      222
+                    </p>
+                    <button
+                      onClick={handleInviteClick}
+                      className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
+                    >
+                      Invite Your Friend
+                    </button>
+                  </div>
                 </div>
               </>
             ) : (
@@ -233,12 +263,6 @@ const MegaPrizeIndex = () => {
 
                 <div className="flex justify-between md:justify-around md:gap-12 mt-6 w-full items-center">
                   <div className="flex flex-col">
-                    {/* <Image
-                      src={UserProfile}
-                      alt=""
-                      quality={100}
-                      className="w-24 border-white border border-solid rounded-full"
-                    /> */}
                     <div>
                       {userData?.image ? (
                         <Image
@@ -293,7 +317,69 @@ const MegaPrizeIndex = () => {
                 </div>
               </>
             )}
+          </div> */}
+          <div className="maegaPrizeBox1 md:pl-7 pl-4 pt-3">
+      <div className="flex justify-end">
+        <div className="gap-3 items-center rounded-full w-28 flex justify-center h-10 border-yellow-500 border bg-black">
+          <Image src={diamondPremium} alt="" quality={100} />
+          <p className="uppercase text-xs text-white">premium</p>
+        </div>
+      </div>
+
+      <div className="flex justify-between md:justify-around md:gap-12 mt-6 w-full items-center">
+        <div className="flex flex-col">
+          <div>
+            {userData?.image ? (
+              <Image
+                src={userData.image}
+                height={100}
+                width={100}
+                className="w-24 border-white border border-solid rounded-full profile-image"
+                alt=""
+              />
+            ) : (
+              <Image
+                src={UserProfile}
+                height={100}
+                width={100}
+                className="w-24 border-white border border-solid rounded-full profile-image"
+                alt=""
+              />
+            )}
           </div>
+          <div className="flex justify-end">
+            <AiFillStar className="text-yellow-500 relative -top-4 -left-3" />
+          </div>
+          <div className="flex flex-col items-center">
+            <p
+              className={`uppercase text-lg ${
+                userData?.premium ? "text-[#FFF32D]" : "text-white"
+              }`}
+            >
+              {userData?.name}
+            </p>
+            <p className="text-gray-500 text-sm">silver rank</p>
+          </div>
+        </div>
+
+        <div className="bg-gray-500 h-32 megaPrizeDivider"></div>
+
+        <div className="flex flex-col items-center">
+          <p className="montestratFont uppercase text-xl text-gray-500">
+            RANK
+          </p>
+          <p className="blackBoxFont md:text-8xl text-7xl text-white americanCaptainFontText">
+            222
+          </p>
+          <button
+            onClick={handleInviteClick}
+            className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
+          >
+            Invite Your Friend
+          </button>
+        </div>
+      </div>
+    </div>
 
           <div className=" relative xl:-top-12 w-full">
             <div className="flex w-[93%] justify-center">
