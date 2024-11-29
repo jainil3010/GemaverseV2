@@ -347,18 +347,18 @@ const MegaPrizeIndex = () => {
               />
             )}
           </div>
-          <div className="flex justify-end">
+          {/* <div className="flex justify-end">
             <AiFillStar className="text-yellow-500 relative -top-4 -left-3" />
-          </div>
+          </div> */}
           <div className="flex flex-col items-center">
             <p
-              className={`uppercase text-lg ${
+              className={`RobotoFont text-[16px] uppercase text-lg ${
                 userData?.premium ? "text-[#FFF32D]" : "text-white"
               }`}
             >
               {userData?.name}
             </p>
-            <p className="text-gray-500 text-sm">silver rank</p>
+            {/* <p className="text-gray-500 text-sm">silver rank</p> */}
           </div>
         </div>
 
@@ -371,25 +371,37 @@ const MegaPrizeIndex = () => {
           <p className="blackBoxFont md:text-8xl text-7xl text-white americanCaptainFontText">
             222
           </p>
-          <button
+          {/* <button
+            onClick={handleInviteClick}
+            className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
+          >
+            Invite Your Friend
+          </button> */}
+        </div>
+        
+      </div>
+      <div>
+          <p>Get ready for the ultimate gaming event of the year! Compete against top gamers from around the world and showcase your in-game skills to score points and climb the leaderboard. all players have a chance to win the coveted Mega Prize. Don't miss out on this unforgettable gaming experience!</p>
+        </div>
+        <div>
+        <button
             onClick={handleInviteClick}
             className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
           >
             Invite Your Friend
           </button>
         </div>
-      </div>
     </div>
 
           <div className=" relative xl:-top-12 w-full">
             <div className="flex w-[93%] justify-center">
-              <div className="lg:h-[3rem] md:h-[2.99rem] bg-[#0B111F] premiumBox3 relative top-[4.4rem] md:top-[4.7rem] w-[72%] left-[0.5rem] md:left-0 h-12 md:w-[45%] lg:w-[48%] "></div>
+              <div className="lg:h-[3rem] md:h-[2.99rem] bg-[#0B111F] premiumBox3 relative top-[4.4rem] md:top-[5rem] w-[72%] left-[0.5rem] md:left-[1rem] h-12 md:w-[45%] lg:w-[48%] "></div>
             </div>
             <p className="text-[#A3C7D7] text-xs -left-2 md:left-0 md:text-base relative top-10 text-center">
               MEGA CHALLENGE
             </p>
             <div className="w-[38rem] h-[21.1rem] maegaPrizeBox2 border-[#43E5F1] border-[1px] bg-[#43E5F1] megaprizeOuterBox1   my-10 ">
-              <div className="w-[38rem] h-[21rem] maegaPrizeBox2 border-[#43E5F1]  bg-[#000000] MeagPrizeBoxInnder">
+              <div className="w-[38rem] h-[21rem] maegaPrizeBox2 border-[#43E5F1]  bg-[#000000] MeagPrizeBoxInnder MeagPrizeBoxScrollbar ">
                 <div className="flex flex-col items-center gap-4 pt-12 ">
                   {/* <div className="flex flex-col items-center gap-4 pt-12 overflow-y max-h-[21rem]"> */}
                   {megaChallengeData.map((item) => {
@@ -413,7 +425,7 @@ const MegaPrizeIndex = () => {
           {/* other boxex  */}
           <div className=" relative xl:-top-20">
             <div className="flex w-[93%] justify-center">
-              <div className="lg:h-[3rem] md:h-[2.99rem] bg-[#0B111F] premiumBox3 relative top-[3.2rem] md:top-[2.7rem] w-[81%] left-[0.5rem] md:left-4 h-16 md:w-[45%] lg:w-[48%] "></div>
+              <div className="lg:h-[3rem] md:h-[2.99rem] bg-[#0B111F] premiumBox3 relative top-[3.2rem] md:top-[2.7rem] w-[81%] left-[0.5rem] md:left-[1.2rem] h-16 md:w-[45%] lg:w-[48%] "></div>
             </div>
 
             <p className="text-[#A3C7D7] -left-3 md:left-0 text-lg relative top-1 text-center">
