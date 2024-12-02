@@ -380,9 +380,9 @@ const MegaPrizeIndex = () => {
         </div>
         
       </div>
-      <div>
+      {/* <div>
           <p>Get ready for the ultimate gaming event of the year! Compete against top gamers from around the world and showcase your in-game skills to score points and climb the leaderboard. all players have a chance to win the coveted Mega Prize. Don't miss out on this unforgettable gaming experience!</p>
-        </div>
+        </div> */}
         <div>
         <button
             onClick={handleInviteClick}
