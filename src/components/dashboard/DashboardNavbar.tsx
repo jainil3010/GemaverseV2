@@ -24,6 +24,7 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
   const [userdata, setUserdata] = useState<any>(null);
   const userId = useSelector((state: AppState) => state.auth.userId);
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+
   useEffect(() => {
     const fetchUserData = async () => {
       try {
@@ -112,24 +113,24 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
                   {(user || userdata) && (
                     <>
                       <p className="uppercase font-semibold text-white text-sm">
-                        {(user?.name || userdata?.name)}
+                        {user?.name || userdata?.name}
                       </p>
                       <div className="flex items-center justify-end space-x-2">
                         <Image src={coins} alt="" className="w-4 h-4" />
                         <p className="text-xs text-white uppercase">
-                          {(user?.tokens || userdata?.tokens)}
+                          {user?.tokens || userdata?.tokens}
                         </p>
                       </div>
                     </>
                   )}
                 </div>
-                {(user?.premium || userdata?.premium) ? (
+                {user?.premium || userdata?.premium ? (
                   <div className="wrapper-animation">
                     <div className="border-animation"></div>
                     <div className="main-element-animation">
-                      {(user?.image || userdata?.image) ? (
+                      {user?.image || userdata?.image ? (
                         <Image
-                          src={(user?.image || userdata?.image)}
+                          src={user?.image || userdata?.image}
                           height={33}
                           width={33}
                           className="profile-image"
@@ -148,9 +149,9 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
                   </div>
                 ) : (
                   <div>
-                    {(user?.image || userdata?.image) ? (
+                    {user?.image || userdata?.image ? (
                       <Image
-                        src={(user?.image || userdata?.image)}
+                        src={user?.image || userdata?.image}
                         height={100}
                         width={100}
                         className="w-10 h-10 rounded-full object-cover"

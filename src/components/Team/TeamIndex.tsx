@@ -28,7 +28,7 @@ const TeamIndex = () => {
     teamsData: [],
   });
   const [players, setPlayers] = useState({
-    totalPlayers: 0,
+    totalPlayers: 0, 
     playersData: [],
   });
   const [request, setRequest] = useState({
@@ -447,9 +447,9 @@ const TeamIndex = () => {
         <div className="dashboardDividerLine mt-3 mb-7 hidden md:block"></div>
 
         {/* Content area based on active tab */}
-        <div className="items-center mx-auto">
+        <div className="items-center mx-auto ">
           {activeTab === "Teams" && (
-            <div className="w-[100%] sm:w-[80%] mx-auto">
+            <div className="teamscrollbar w-[100%] sm:w-[80%] mx-auto">
               <div className="flex flex-col items-start">
                 <div className=" flex h-10 justify-between items-center teamIndivitualRow text-white p-4">
                   <input
@@ -530,7 +530,7 @@ const TeamIndex = () => {
             </div>
           )}
           {activeTab === "players" && (
-            <div className="w-[100%] sm:w-[80%] mx-auto">
+            <div className="teamscrollbar w-[100%] sm:w-[80%] mx-auto">
               <div className="flex flex-col items-start">
                 <div className=" flex  h-10 justify-between items-center teamIndivitualRow text-white p-4">
                   <input
@@ -599,7 +599,7 @@ const TeamIndex = () => {
             </div>
           )}
           {activeTab === "Request" && (
-            <div>
+            <div className="teamscrollbar w-[100%] sm:w-[80%] mx-auto">
               <div className="flex flex-col items-start">
                 <div className=" flex  h-10 justify-between items-center teamIndivitualRow text-white p-4">
                   <input

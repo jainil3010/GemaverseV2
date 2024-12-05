@@ -18,18 +18,6 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 function handleLogIn() {
   window.location.href = `${API_BASE_URL}/auth/riot`;
 }
-
-type challengeDataType = {
-  id: number;
-  title: string;
-  subTitle: string;
-  coins: number;
-  challengeImage: HTMLImageElement | StaticImageData;
-  timeLeft?: string;
-  completionStatus: string;
-  color: string;
-}[];
-
 interface UserData {
   _id: string;
   email: string;
@@ -57,13 +45,6 @@ interface ValorantUserData {
   // Other properties...
 }
 
-interface CRUserData {
-  tag: string;
-  name: string;
-  trophies: number;
-  expLevel: number;
-}
-
 interface MobileGameUserData {
   tag: string;
   name: string;
@@ -82,11 +63,9 @@ interface ParticipateItemType {
 
 const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
   userdata,
-  setuserData,
 }) => {
   const router: NextRouter = useRouter();
   const [firstModalIsOpen, setFirstModalIsOpen] = useState(false);
-  const [secondModalIsOpen, setSecondModalIsOpen] = useState(false);
   const [challenges, setchallenges] = useState([
     {
       _id: "6484ce13af99923801c9db1e",
@@ -143,7 +122,30 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       );
       if (response.ok) {
         const data = await response.json();
-        setchallenges(data);
+        
+        // Fetch all participant numbers in one request
+        const participantsResponse = await fetch(
+          `${API_BASE_URL}/challenge/getparticipantnumber`
+        );
+        
+        if (participantsResponse.ok) {
+          const participantData = await participantsResponse.json();
+          
+          // Map challenges with their participant numbers
+          const challengesWithParticipants = data.map((challenge: any) => {
+            const participantInfo = participantData.find(
+              (p: any) => p.challengeId === challenge._id
+            );
+            return {
+              ...challenge,
+              participants: participantInfo?.participantNumber || 0
+            };
+          });
+          
+          setchallenges(challengesWithParticipants);
+        } else {
+          setchallenges(data);
+        }
       } else {
         console.error("Error fetching challenges:", response.status);
       }
@@ -360,7 +362,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
   };
 
   const openSecondModal = () => {
-    setSecondModalIsOpen(true);
+    setFirstModalIsOpen(true);
   };
 
   const closeUnauthVerifyModel = () => {
@@ -456,11 +458,10 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
         {challenges.map((item: any) => {
           return (
             <div
-              className={`${
-                item.completionStatus === "ongoing"
-                  ? "communityChallengeIndivitual overflow-hidden"
-                  : " overflow-hidden communityGreenBorder"
-              }`}
+              className={`${item.completionStatus === "ongoing"
+                ? "communityChallengeIndivitual overflow-hidden"
+                : " overflow-hidden communityGreenBorder"
+                }`}
               key={item._id}
             >
               <div className="flex gap-4 items-center mt-4 justify-around pr-2">
@@ -508,7 +509,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
                 <div className="flex flex-col gap-3">
                   <p className=" uppercase text-white text-lg">{item.Title}</p>
                   <p className="text-white uppercase text-xs">
-                    community challenge
+                    Participants: {item.participants || 0}
                   </p>
                 </div>
 
@@ -653,11 +654,10 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
 
               <div className="flex justify-end">
                 <p
-                  className={`${
-                    item.completionStatus === "ongoing"
-                      ? "redGradient rounded-full w-12 h-12 relative left-4"
-                      : "greenGradient rounded-full w-12 h-12 relative left-4"
-                  }`}
+                  className={`${item.completionStatus === "ongoing"
+                    ? "redGradient rounded-full w-12 h-12 relative left-4"
+                    : "greenGradient rounded-full w-12 h-12 relative left-4"
+                    }`}
                 ></p>
               </div>
               {/* <div className='flex justify-end'>
