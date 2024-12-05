@@ -217,7 +217,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                               <div className="flex flex-col w-28 mt-2">
                                 <div className="w-full h-2.5 rounded-full bg-gray-700 relative overflow-hidden">
                                   <div
-                                    className="absolute top-0 left-0 h-full w-full rounded-full bg-gradient-to-r from-[#FF4654] via-[#ffae00] via-[#7e03aa] to-[#0ff]"
+                                    className="absolute top-0 left-0 h-full w-full rounded-full bg-gradient-to-r from-[#5C46BF] to-[#A63876]"
                                     style={{
                                       clipPath: `inset(0 ${100 - Math.min(((userdata?.Valorant_progress || 0) / (item?.Amount || 1)) * 100, 100)}% 0 0)`
                                     }}
