@@ -5,6 +5,8 @@ import diamondPremium from "../../assets/megaPrizePremium.svg";
 import { useRouter, NextRouter } from "next/router";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 type challengeDataType = {
   id: number;
@@ -104,20 +106,42 @@ const CommunityChallengeIndex = () => {
     },
   ];
 
+  const handleInviteClick = () => {
+    if (UserData?.referCode) {
+      const referralLink = `${window.location.origin}/?ref=${UserData.referCode}`;
+      navigator.clipboard
+        .writeText(referralLink)
+        .then(() => toast.success("Referral link copied to clipboard!"))
+        .catch(() => toast.error("Failed to copy referral link."));
+    } else {
+      toast.error("Referral code not available!");
+    }
+  };
+
   return (
     <div className="flex flex-wrap justify-evenly gap-0">
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
       <div className="flex flex-col gap-5 items-center">
         <div className="maegaPrizeBox1 md:pl-7 pl-4 pt-3">
           {UserData?.premium && (
-            <>
-              <div className="flex justify-end">
-                <div className="gap-3 items-center rounded-full w-28 flex justify-center h-10 border-yellow-500 border bg-black">
-                  <Image src={diamondPremium} alt="" quality={100} />
-                  <p className="uppercase text-xs text-white">premium</p>
-                </div>
+            <div className="flex justify-end">
+              <div className="gap-3 items-center rounded-full w-28 flex justify-center h-10 border-yellow-500 border bg-black">
+                <Image src={diamondPremium} alt="" quality={100} />
+                <p className="uppercase text-xs text-white">premium</p>
               </div>
-            </>
+            </div>
           )}
+
           <div className="flex justify-around md:gap-12 mt-6 w-full items-center">
             <div className="flex flex-col justify-around items-center">
               {UserData?.premium ? (
@@ -166,17 +190,26 @@ const CommunityChallengeIndex = () => {
               )}
               <p
                 className={`uppercase text-lg
-                   ${UserData?.premium ? 'text-[#FFF32D]' : 'text-white'}`}
+                   ${UserData?.premium ? "text-[#FFF32D]" : "text-white"}`}
               >
                 {UserData?.name}
               </p>
+              <p>{UserData?.referralCode}</p>
             </div>
 
             <div className="bg-gray-500 h-32 megaPrizeDivider"></div>
 
             <div className="flex flex-col items-center">
               <p className="uppercase text-xl text-gray-500">RANK</p>
-              <p className="text-8xl text-white americanCaptainFontText">{userRank}</p>
+              <p className="text-8xl text-white americanCaptainFontText">
+                {userRank}
+              </p>
+              <button
+                onClick={handleInviteClick}
+                className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
+              >
+                Challenge Your Friend
+              </button>
             </div>
           </div>
         </div>
@@ -280,10 +313,16 @@ const CommunityChallengeIndex = () => {
                       {index < 3 && <span>#</span>} {index + 1}
                     </p>
                     <div className="flex flex-col items-center justify-center">
-                      <p className={`font-light uppercase text-xl ${item?.user?.premium ? 'text-[#FFF32D]' : 'text-white'}`}>
+                      <p
+                        className={`font-light uppercase text-xl ${
+                          item?.user?.premium ? "text-[#FFF32D]" : "text-white"
+                        }`}
+                      >
                         {item?.user?.name}
                       </p>
-                      <p className="text-white">Playing as {item?.user?.valorant_name}</p>
+                      <p className="text-white">
+                        Playing as {item?.user?.valorant_name}
+                      </p>
                     </div>
 
                     <p className="text-white"> {item?.points} </p>
@@ -312,7 +351,7 @@ const CommunityChallengeIndex = () => {
       </div>
       <br />
       <br />
-    </div >
+    </div>
   );
 };
 

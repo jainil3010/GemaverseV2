@@ -64,16 +64,17 @@ const InventoryIndex = () => {
                       src={item.productData.Image}
                       alt={`Banner of Hello`}
                       layout="fill"
+                      objectFit="cover"
                     />
                   </div>
                   <div className="p-2">
-                    <div className="flex justify-between items-end mt-1 ">
-                      <div className="text-white-500">
-                        <h3 className="text-sm BlackLives ">
-                          {item.productData.Name}
-                        </h3>
-                      </div>
+                  <div className="flex justify-between items-end mt-1">
+                    <div>
+                      <h3 className="text-base tracking-widest BlackLives">
+                        {item.productData.Name}
+                      </h3>
                     </div>
+                  </div>
                     <div>
                       <p className="InterFont">{item.productData.About} </p>
                     </div>

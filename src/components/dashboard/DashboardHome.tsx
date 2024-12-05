@@ -18,9 +18,7 @@ const DashboardHome: React.FC = () => {
   const [userData, setUserData] = useState<any>();
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
 
-  // Function to check if we should show welcome modal
   const shouldShowWelcomeModal = (userData: any): boolean => {
-    // Don't show modal if user is premium
     if (userData?.premium) {
       return false;
     }
@@ -34,7 +32,6 @@ const DashboardHome: React.FC = () => {
     const lastShown = new Date(lastShownDate);
     const currentDate = new Date();
 
-    // Get the previous Sunday (start of the week)
     const prevSunday = new Date(currentDate);
     prevSunday.setDate(currentDate.getDate() - currentDate.getDay());
     prevSunday.setHours(0, 0, 0, 0);
@@ -154,7 +151,7 @@ const DashboardHome: React.FC = () => {
                           onClick={handleNotify}
                           className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
                         >
-                          Intrested? Click to Notify
+                          Intrested?
                         </button>
                       ) : (
                         <button
@@ -170,6 +167,7 @@ const DashboardHome: React.FC = () => {
                         </p>
                         <p className="montestratFont">23k</p>
                       </div> */}
+                       
 
                       <div className="flex gap-0 flex-col items-start">
                         <p className="  text-gray-400 text-xs">Start in</p>
@@ -283,8 +281,3 @@ const DashboardHome: React.FC = () => {
 };
 
 export default DashboardHome;
-
-/*
-
-
-*/

@@ -11,17 +11,28 @@ import Countdown from "react-countdown";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import riotId from "../../assets/riotDashboardLogin.svg";
+import { StaticImageData } from "next/image";
 
 interface DashboardDailyChallengeProps {
   userdata: any;
   setuserData: React.Dispatch<React.SetStateAction<any>>;
 }
 
+interface Challenge {
+  _id: string;
+  Title: string;
+  difficulty: string;
+  Token: string;
+  isActive: boolean;
+  Image: StaticImageData;
+  Amount: number;
+}
+
 const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
   userdata,
   setuserData,
 }) => {
-  const [challenges, setchallenges] = useState([
+  const [challenges, setchallenges] = useState<Challenge[]>([
     {
       _id: "1",
       Title: "Title",
@@ -29,6 +40,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
       Token: "token",
       isActive: false,
       Image: avatar,
+      Amount: 0,
     },
   ]);
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -103,17 +115,13 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
     setAuthModel(false);
   };
 
-  const handleOngoingClick = (id: String) => {
-    toast.info("Please complete your ongoing challenge");
-  };
-
   function handleLogIn() {
     window.location.href = `${API_BASE_URL}/auth/riot`;
   }
 
   return (
     <div className="">
-<ToastContainer
+      <ToastContainer
         position="top-right"
         autoClose={5000}
         hideProgressBar={false}
@@ -206,12 +214,19 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                                 {isLoading ? "Loading..." : "Activate"}
                               </button>
                             ) : (
-                              <button
-                                className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                                onClick={() => handleOngoingClick(item._id)}
-                              >
-                                {isLoading ? "Loading..." : "Ongoing"}
-                              </button>
+                              <div className="flex flex-col w-28 mt-2">
+                                <div className="w-full h-2.5 rounded-full bg-gray-700 relative overflow-hidden">
+                                  <div
+                                    className="absolute top-0 left-0 h-full w-full rounded-full bg-gradient-to-r from-[#5C46BF] to-[#A63876]"
+                                    style={{
+                                      clipPath: `inset(0 ${100 - Math.min(((userdata?.Valorant_progress || 0) / (item?.Amount || 1)) * 100, 100)}% 0 0)`
+                                    }}
+                                  ></div>
+                                </div>
+                                <span className="text-white text-xs text-center mt-1">
+                                  {userdata?.Valorant_progress || 0}/{item?.Amount} ({Math.round(((userdata?.Valorant_progress || 0) / (item?.Amount || 1)) * 100)}%)
+                                </span>
+                              </div>
                             )
                           ) : (
                             <button
@@ -234,7 +249,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                     </div>
 
                     <div className="flex justify-end items-end blurTriangleHold">
-                      {/* <div className="gradient bg-red-500 w-4 h-4 relative top-3 rounded-full blur-md"></div>*/}
+                      {/* <div className="gradient bg-red-500 w-4 h-4 relative top-3 rounded-full blur-md flex justify-end items-end"></div> */}
                       {item.difficulty === "Easy" ? (
                         <Image
                           src={pinktri}

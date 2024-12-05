@@ -1298,7 +1298,15 @@ textline .homepageNavbarLOginButton {
 
 .maegaPrizeBox1 {
   width: 38rem;
-  height: 16rem;
+  height: 19rem;
+}
+
+.ellipsed-text {
+  --line-clamp: 2;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--line-clamp, 1);
 }
 
 @media (max-width: 650px) {
@@ -1574,6 +1582,23 @@ textline .homepageNavbarLOginButton {
   min-height: 21.1rem;
 }
 
+.MeagPrizeBoxScrollbar{
+  height: 200px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    scrollbar-width: thin; 
+  scrollbar-color: #8e54e9 #080312;
+}
+
+.megaprizeTextInvite{
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;   
+    display: -webkit-box;
+}
+
+
 .FirstShapecss {
   clip-path: polygon(
     2% 0%,
@@ -1788,6 +1813,7 @@ textline .homepageNavbarLOginButton {
 
 .megaPrizeDivider {
   width: 0.1rem;
+  height: 90px;
 }
 
 /*  MEGAPRIZE END  */
@@ -2573,7 +2599,7 @@ textline .homepageNavbarLOginButton {
 }
 
 .premiumBox3 {
-  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%); 
 }
 
 /*  PREMIUM END  */
@@ -6095,6 +6121,19 @@ svg {
   );
   transition: all ease-in 250ms;
   cursor: pointer;
+  /* New CSS for fixed height and vertical scroll */
+  /* height: 500px; 
+  overflow-y: scroll;
+  overflow-x: hidden; 
+  scrollbar-width: thin; 
+  scrollbar-color: #8e54e9 #080312;  */
+}
+.teamscrollbar{
+  height: 500px; 
+  overflow-y: scroll;
+  overflow-x: hidden; 
+  /* scrollbar-width: thin; 
+  scrollbar-color: #8e54e9 #080312;    */
 }
 
 @media (max-width: 650px) {
@@ -6503,3 +6542,4 @@ svg {
   -webkit-transition: opacity 1s ease-in-out;
   transition: opacity 1s ease-in-out;
 }
+

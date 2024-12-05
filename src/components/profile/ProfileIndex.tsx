@@ -119,7 +119,7 @@ const ProfileIndex = () => {
       <div className="flex flex-col gap-8">
         {/* First Box - MY STATE */}
         <div className="w-full mx-auto relative">
-          <div className="z-30 text-white left-[31.7%] sm:left-[24.5%] absolute">
+          <div className="z-30 text-white left-[31.7%] sm:left-[25.5%] absolute">
             <h1 className="lg:text-lg sm:text-lg text-base font-normal text-[#A3C7D7]">
               MY STATE
             </h1>
@@ -213,7 +213,7 @@ const ProfileIndex = () => {
         <div className="w-full mx-auto">
           <div className="w-full lg:w-[80%] mx-auto">
             <div className="flex items-center justify-center relative">
-              <div className="z-30 text-white md:-top-[5%] -top-[4%] left-[15.5%] sm:left-[17.5%] absolute">
+              <div className="z-30 text-white md:-top-[5%] -top-[4%] left-[15.5%] sm:left-[20%] absolute">
                 <h1 className="lg:text-lg sm:text-lg text-base font-normal text-[#A3C7D7]">
                   TOKENS
                 </h1>
@@ -221,20 +221,20 @@ const ProfileIndex = () => {
               <div className=" w-[100%] h-[100%] bg-[#43E5F1] border-[#43E5F1] border-[1px] flex justify-center items-center custom-shape">
                 <div className="w-[100%] h-[100%] custom-shape2 text-white bg-[#060709] opacity-[99]">
                   <div className="flex justify-center flex-wrap items-center w-full h-full p-4">
-                    <div className="flex items-center gap-4 md:gap-[16px] flex-wrap justify-around w-full">
+                   <div className="flex items-center gap-4 md:gap-[16px] flex-wrap justify-around w-full">
+                    
+                    <div className="flex items-center gap-3 md:gap-6 flex-col">
+                        <p className="americanCaptainFontText text-[40px] md:text-[56px] font-bold">
+                          {TotalTokens}
+                        </p>
+                        <p className="MontserratFont text-sm md:text-[18px]">Earn</p>
+                      </div>
 
                       <div className="flex items-center gap-3 md:gap-6 flex-col p-2 md:p-[30px]">
                         <p className="americanCaptainFontText text-[40px] md:text-[56px] font-bold">
                           {userData?.tokens}
                         </p>
                         <p className="MontserratFont text-sm md:text-[18px]">Current</p>
-                      </div>
-
-                      <div className="flex items-center gap-3 md:gap-6 flex-col">
-                        <p className="americanCaptainFontText text-[40px] md:text-[56px] font-bold">
-                          {TotalTokens}
-                        </p>
-                        <p className="MontserratFont text-sm md:text-[18px]">Earn</p>
                       </div>
 
                       <div className="flex items-center gap-3 md:gap-6 flex-col">

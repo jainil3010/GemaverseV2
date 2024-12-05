@@ -6,6 +6,9 @@ import { AiFillStar } from "react-icons/ai";
 import { useRouter } from "next/router";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 
 type challendDataType = {
   id: number;
@@ -18,7 +21,6 @@ const MegaPrizeIndex = () => {
   const userId = useSelector((state: AppState) => state.auth.userId);
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const [userData, setUserData] = useState<any>();
-
   const router = useRouter();
 
   useEffect(() => {}, [router.query]);
@@ -42,30 +44,57 @@ const MegaPrizeIndex = () => {
     fetchUserData();
   }, [API_BASE_URL, userId]);
 
-  const megaChallengeData: challendDataType = [
-    {
-      id: 1,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 100,
-    },
+  const handleInviteClick = () => {
+    if (userData?.referCode) {
+      const referralLink = `${window.location.origin}/?ref=${userData.referCode}`;
+      navigator.clipboard
+        .writeText(referralLink)
+        .then(() => toast.success("Referral link copied to clipboard!"))
+        .catch(() => toast.error("Failed to copy referral link."));
+    } else {
+      toast.error("Referral code not available!");
+    }
+  };
 
-    {
-      id: 2,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 100,
-    },
+  // const megaChallengeData: challendDataType = [
+  //   {
+  //     id: 1,
+  //     title: "Invite Your Friend", 
+  //     points: 100,
+  //   },
 
-    {
-      id: 3,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 100,
-    },
-    {
-      id: 4,
-      title: "get 5 kills with vandal using jett", //  vandal (uppercase) rest all capitalize
-      points: 100,
-    },
-  ];
+  //   {
+  //     id: 2,
+  //     title: "Give Feedback", 
+  //     points: 100,
+  //   },
+
+  //   {
+  //     id: 3,
+  //     title: "Connect Your Valorant Account", 
+  //     points: 100,
+  //   },
+  //   {
+  //     id: 4,
+  //     title: "Create Your Team/Join Any Team",
+  //     points: 100,
+  //   },
+  //   {
+  //     id: 5,
+  //     title: "Premium User",
+  //     points: 100,
+  //   },
+  //   {
+  //     id: 6,
+  //     title: "Every Competitive Match", 
+  //     points: 100,
+  //   },
+  //   {
+  //     id: 7,
+  //     title: "Every Unrated Match", 
+  //     points: 100,
+  //   },
+  // ];
 
   const leaderboardDataAllPlayers: challendDataType = [
     {
@@ -155,109 +184,154 @@ const MegaPrizeIndex = () => {
 
   return (
     <div>
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
       <div className="flex flex-wrap justify-evenly gap-0">
         <div className="flex flex-col gap-5 items-center md:mb-28 lg:mb-24 xl:mb-0">
           <div className="maegaPrizeBox1 md:pl-7 pl-4 pt-3">
-            {loggedIn === false ? (
-              <>
-                <p className="megaPirzeHeading text-xl">
-                  MEGA CHALLENGE DESCRIPTION
-                </p>
-                <div className="megaChallengeDivider mt-2 mb-2"></div>
-                <p className="box1Description montestratFont w-[83%]">
-                  <p className="text-white">
-                    Share link:
-                    <p>http://localhost:3000/?ref={userData?.referCode}</p>
-                  </p>
-                </p>
+      <div className="flex justify-end">
+        <div className="gap-3 items-center rounded-full w-28 flex justify-center h-10 border-yellow-500 border bg-black">
+          <Image src={diamondPremium} alt="" quality={100} />
+          <p className="uppercase text-xs text-white">premium</p>
+        </div>
+      </div>
 
-                <div className="flex items-center justify-between mt-7">
-                  <div className="flex items-center gap-1">
-                    <p className=" font-bold text-red-500 text-sm md:text-base">
-                      Remaining Time :{" "}
-                    </p>
-                    <div className=" font-bold text-red-600 text-sm md:text-xl">
-                      {" "}
-                      12:00:01{" "}
-                      <span className="text-red-600 text-sm md:text-base -ml-1">
-                        s
-                      </span>
-                    </div>
-                  </div>
-                  <button
-                    className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                    onClick={() => setLoggedIn(!loggedIn)}
-                  >
-                    join
-                  </button>
-                </div>
-              </>
+      <div className="flex justify-between md:justify-around md:gap-12 mt-4 w-full items-center">
+        <div className="flex flex-col">
+          <div>
+            {userData?.image ? (
+              <Image
+                src={userData.image}
+                height={100}
+                width={100}
+                className="w-24 border-white border border-solid rounded-full profile-image"
+                alt=""
+              />
             ) : (
-              <>
-                <div className="flex justify-end">
-                  <div
-                    className="gap-3 items-center rounded-full w-28 flex justify-center h-10 border-yellow-500 border bg-black"
-                    onClick={() => setLoggedIn(!loggedIn)}
-                  >
-                    <Image src={diamondPremium} alt="" quality={100} />
-                    <p className="uppercase text-xs text-white">premium</p>
-                  </div>
-                </div>
-
-                <div className="flex justify-between md:justify-around md:gap-12 mt-6 w-full items-center">
-                  <div className="flex flex-col">
-                    <Image
-                      src={UserProfile}
-                      alt=""
-                      quality={100}
-                      className="w-24 border-white border border-solid rounded-full"
-                    />
-                    <div className="flex justify-end">
-                      <AiFillStar className="text-yellow-500 relative -top-4 -left-3" />
-                    </div>
-                    <div className="flex flex-col items-center">
-                      <p className="uppercase text-white text-sm md:text-lg">
-                        Jenil patel
-                      </p>
-                      <p className="text-gray-500 text-sm">silver rank</p>
-                    </div>
-                  </div>
-
-                  <div className="bg-gray-500 h-32 megaPrizeDivider"></div>
-
-                  <div className="flex flex-col items-center">
-                    <p className="uppercase text-xl text-gray-500">RANK</p>
-                    <p className="md:text-8xl text-7xl text-white americanCaptainFontText">
-                      222
-                    </p>
-                  </div>
-                </div>
-              </>
+              <Image
+                src={UserProfile}
+                height={100}
+                width={100}
+                className="w-24 border-white border border-solid rounded-full profile-image"
+                alt=""
+              />
             )}
           </div>
+          <div className="flex flex-col items-center">
+            <p
+              className={`RobotoFont text-[16px] uppercase text-lg ${
+                userData?.premium ? "text-[#FFF32D]" : "text-white"
+              }`}
+            >
+              {userData?.name}
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-gray-500 h-32 megaPrizeDivider"></div>
+
+        <div className="flex flex-col items-center">
+          <p className="montestratFont uppercase text-xl text-gray-500">
+            RANK
+          </p>
+          <p className="blackBoxFont md:text-8xl text-7xl text-white americanCaptainFontText">
+            222
+          </p>
+          {/* <button
+            onClick={handleInviteClick}
+            className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
+          >
+            Invite Your Friend
+          </button> */}
+        </div>
+        
+      </div>
+      <div>
+          <p className="ellipsed-text MontserratFont text-[15  px]">Get ready for the ultimate gaming event of the year! Compete against top gamers from around the world and showcase your in-game skills to score points and climb the leaderboard. all players have a chance to win the coveted Mega Prize. Don't miss out on this unforgettable gaming experience!</p>
+        </div>
+        
+        <div className="mt-2">
+        <button
+            onClick={handleInviteClick}
+            className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
+          >
+            Invite Your Friend
+          </button>
+        </div>
+    </div>
 
           <div className=" relative xl:-top-12 w-full">
             <div className="flex w-[93%] justify-center">
-              <div className="lg:h-[3rem] md:h-[2.99rem] bg-[#0B111F] premiumBox3 relative top-[4.4rem] md:top-[4.7rem] w-[72%] left-[0.5rem] md:left-0 h-12 md:w-[45%] lg:w-[48%] "></div>
+              <div className="lg:h-[3rem] md:h-[2.99rem] bg-[#0B111F] premiumBox3 relative top-[4.4rem] md:top-[5rem] w-[72%] left-[0.5rem] md:left-[1rem] h-12 md:w-[45%] lg:w-[48%] "></div>
             </div>
             <p className="text-[#A3C7D7] text-xs -left-2 md:left-0 md:text-base relative top-10 text-center">
               MEGA CHALLENGE
             </p>
             <div className="w-[38rem] h-[21.1rem] maegaPrizeBox2 border-[#43E5F1] border-[1px] bg-[#43E5F1] megaprizeOuterBox1   my-10 ">
-              <div className="w-[38rem] h-[21rem] maegaPrizeBox2 border-[#43E5F1]  bg-[#000000] MeagPrizeBoxInnder">
+              <div className="w-[38rem] h-[21rem] maegaPrizeBox2 border-[#43E5F1]  bg-[#000000] MeagPrizeBoxInnder MeagPrizeBoxScrollbar ">
                 <div className="flex flex-col items-center gap-4 pt-12 ">
-                  {megaChallengeData.map((item) => {
-                    return (
-                      <div
-                        className="flex  h-14 justify-evenly items-center megaChallengeIndivitualRow text-white"
-                        key={item.id}
+                    <div className="flex  h-14 justify-evenly items-start megaChallengeIndivitualRow text-white">                       
+                      <p>1</p>
+                      <p>Invite Your Friend</p>
+                      <p>+5 Point<br/>
+                      On Every Friend Join The Platform</p>
+                    </div>
+
+                    <div className="flex  h-14 justify-evenly items-center megaChallengeIndivitualRow text-white">
+                      <p>2</p>
+                      <p>Give Feedback</p>
+                      <button
+                        className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
                       >
-                        <p> 0{item.id} </p>
-                        <p className="capitalize">{item.title}</p>
-                        <p> {item.points} </p>
-                      </div>
-                    );
-                  })}
+                        Feedback Form
+                      </button>
+                      <p>+15 Point</p>
+                    </div>
+
+                    <div className="flex  h-14 justify-evenly items-center megaChallengeIndivitualRow text-white">
+                      <p>3</p>
+                      <p>Connect Your Valorant Account</p>
+                      <button
+                        className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
+                      >
+                        Auth With Riot
+                      </button>
+                      <p>+20 Point</p>
+                    </div>
+
+                    <div className="flex  h-14 justify-evenly items-start megaChallengeIndivitualRow text-white">
+                      <p>4</p>
+                      <p>Create Your Team/Join Any Team</p>
+                      <p>+15 Point</p>
+                    </div>
+
+                    <div className="flex  h-14 justify-evenly items-start megaChallengeIndivitualRow text-white">
+                      <p>5</p>
+                      <p>Premium User</p>
+                      <p>+50 Point</p>
+                    </div>
+
+                    <div className="flex  h-14 justify-evenly items-center megaChallengeIndivitualRow text-white">
+                      <p>6</p>
+                      <p>Every Competitive Match<br/>
+                      kill +3|Death -1|Assist +2|Win +8|Loss -4</p>
+                    </div>
+
+                    <div className="flex  h-14 justify-evenly items-center megaChallengeIndivitualRow text-white">
+                      <p>7</p>
+                      <p>Every Unrated Match<br/>
+                      kill +2|Death -0.5|Assist +1|Win +4|Loss -2</p>
+                      
+                    </div>
                 </div>
                 <br />
               </div>
@@ -267,7 +341,7 @@ const MegaPrizeIndex = () => {
           {/* other boxex  */}
           <div className=" relative xl:-top-20">
             <div className="flex w-[93%] justify-center">
-              <div className="lg:h-[3rem] md:h-[2.99rem] bg-[#0B111F] premiumBox3 relative top-[3.2rem] md:top-[2.7rem] w-[81%] left-[0.5rem] md:left-4 h-16 md:w-[45%] lg:w-[48%] "></div>
+              <div className="lg:h-[3rem] md:h-[2.99rem] bg-[#0B111F] premiumBox3 relative top-[3.2rem] md:top-[2.7rem] w-[81%] left-[0.5rem] md:left-[1.2rem] h-16 md:w-[45%] lg:w-[48%] "></div>
             </div>
 
             <p className="text-[#A3C7D7] -left-3 md:left-0 text-lg relative top-1 text-center">

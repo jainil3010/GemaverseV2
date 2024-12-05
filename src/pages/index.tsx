@@ -55,24 +55,44 @@ export default function Home() {
     return (
       <div>
         <Head>
-          <title>Gemaverse</title>
+          <title>Gemaverse - Enhance Your Gaming Skills & Earn Rewards</title>
           <meta
             name="viewport"
             content="width=device-width, initial-scale=1"
           ></meta>
           <meta
             name="description"
-            content="Gemaverse - Level up your gaming skills and health. Take on our Gamer’s Health challenge revolution and earn rewards for your victories on our platform "
+            content="Gemaverse - Take on Gamer's Health Challenges, level up your gaming skills, and earn rewards for your victories on our innovative platform."
           />
           <meta
             name="keywords"
-            content="gaming community, valorant, gaming rewards, gaming challenges jainil patel gemaverse gemaverse founder gemaverse ceo"
+            content="gaming community, valorant, health challenges, gaming rewards, Gemaverse"
           />
           <meta
             name="author"
             content="jainil patel gemaverse gemaverse founder gemaverse ceo"
           />
           <meta name="robots" content="index, follow" />
+          <meta
+            property="og:title"
+            content="Gemaverse - Enhance Your Gaming Skills & Earn Rewards"
+          />
+          <meta
+            property="og:description"
+            content="Take on Gamer's Health Challenges, level up your gaming skills, and earn rewards for your victories on our platform."
+          />
+          <meta property="og:url" content="https://www.gemaverse.in/" />
+          <meta property="og:type" content="website" />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta
+            name="twitter:title"
+            content="Gemaverse - Enhance Your Gaming Skills & Earn Rewards"
+          />
+          <meta
+            name="twitter:description"
+            content="Take on Gamer's Health Challenges, level up your gaming skills, and earn rewards for your victories on our platform."
+          />
+
           <link rel="canonical" href="https://www.gemaverse.in/" />
         </Head>
         <HomepageNavbar />
