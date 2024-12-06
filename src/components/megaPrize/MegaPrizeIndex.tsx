@@ -23,7 +23,7 @@ const MegaPrizeIndex = () => {
   const [userData, setUserData] = useState<any>();
   const router = useRouter();
 
-  useEffect(() => {}, [router.query]);
+  useEffect(() => { }, [router.query]);
   useEffect(() => {
     const fetchUserData = async () => {
       try {
@@ -47,10 +47,13 @@ const MegaPrizeIndex = () => {
   const handleInviteClick = () => {
     if (userData?.referCode) {
       const referralLink = `${window.location.origin}/?ref=${userData.referCode}`;
-      navigator.clipboard
-        .writeText(referralLink)
-        .then(() => toast.success("Referral link copied to clipboard!"))
-        .catch(() => toast.error("Failed to copy referral link."));
+      if (navigator.share) {
+        navigator.share({
+          title: 'Join me on Gemaverse!',
+          text: 'Use my referral link to sign up:',
+          url: referralLink
+        }).catch((error) => console.log('Error sharing:', error));
+      }
     } else {
       toast.error("Referral code not available!");
     }
@@ -198,76 +201,75 @@ const MegaPrizeIndex = () => {
       <div className="flex flex-wrap justify-evenly gap-0">
         <div className="flex flex-col gap-5 items-center md:mb-28 lg:mb-24 xl:mb-0">
           <div className="maegaPrizeBox1 md:pl-7 pl-4 pt-3">
-      <div className="flex justify-end">
-        <div className="gap-3 items-center rounded-full w-28 flex justify-center h-10 border-yellow-500 border bg-black">
-          <Image src={diamondPremium} alt="" quality={100} />
-          <p className="uppercase text-xs text-white">premium</p>
-        </div>
-      </div>
+            <div className="flex justify-end">
+              <div className="gap-3 items-center rounded-full w-28 flex justify-center h-10 border-yellow-500 border bg-black">
+                <Image src={diamondPremium} alt="" quality={100} />
+                <p className="uppercase text-xs text-white">premium</p>
+              </div>
+            </div>
 
-      <div className="flex justify-between md:justify-around md:gap-12 mt-4 w-full items-center">
-        <div className="flex flex-col">
-          <div>
-            {userData?.image ? (
-              <Image
-                src={userData.image}
-                height={100}
-                width={100}
-                className="w-24 border-white border border-solid rounded-full profile-image"
-                alt=""
-              />
-            ) : (
-              <Image
-                src={UserProfile}
-                height={100}
-                width={100}
-                className="w-24 border-white border border-solid rounded-full profile-image"
-                alt=""
-              />
-            )}
-          </div>
-          <div className="flex flex-col items-center">
-            <p
-              className={`RobotoFont text-[16px] uppercase text-lg ${
-                userData?.premium ? "text-[#FFF32D]" : "text-white"
-              }`}
-            >
-              {userData?.name}
-            </p>
-          </div>
-        </div>
+            <div className="flex justify-between md:justify-around md:gap-12 mt-4 w-full items-center">
+              <div className="flex flex-col">
+                <div>
+                  {userData?.image ? (
+                    <Image
+                      src={userData.image}
+                      height={100}
+                      width={100}
+                      className="w-24 border-white border border-solid rounded-full profile-image"
+                      alt=""
+                    />
+                  ) : (
+                    <Image
+                      src={UserProfile}
+                      height={100}
+                      width={100}
+                      className="w-24 border-white border border-solid rounded-full profile-image"
+                      alt=""
+                    />
+                  )}
+                </div>
+                <div className="flex flex-col items-center">
+                  <p
+                    className={`RobotoFont text-[16px] uppercase text-lg ${userData?.premium ? "text-[#FFF32D]" : "text-white"
+                      }`}
+                  >
+                    {userData?.name}
+                  </p>
+                </div>
+              </div>
 
-        <div className="bg-gray-500 h-32 megaPrizeDivider"></div>
+              <div className="bg-gray-500 h-32 megaPrizeDivider"></div>
 
-        <div className="flex flex-col items-center">
-          <p className="montestratFont uppercase text-xl text-gray-500">
-            RANK
-          </p>
-          <p className="blackBoxFont md:text-8xl text-7xl text-white americanCaptainFontText">
-            222
-          </p>
-          {/* <button
+              <div className="flex flex-col items-center">
+                <p className="montestratFont uppercase text-xl text-gray-500">
+                  RANK
+                </p>
+                <p className="blackBoxFont md:text-8xl text-7xl text-white americanCaptainFontText">
+                  222
+                </p>
+                {/* <button
             onClick={handleInviteClick}
             className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
           >
             Invite Your Friend
           </button> */}
-        </div>
-        
-      </div>
-      <div>
-          <p className="ellipsed-text MontserratFont text-[15  px]">Get ready for the ultimate gaming event of the year! Compete against top gamers from around the world and showcase your in-game skills to score points and climb the leaderboard. all players have a chance to win the coveted Mega Prize. Don&apos;t miss out on this unforgettable gaming experience!</p>
-        </div>
-        
-        <div className="mt-2">
-        <button
-            onClick={handleInviteClick}
-            className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
-          >
-            Invite Your Friend
-          </button>
-        </div>
-    </div>
+              </div>
+
+            </div>
+            <div>
+              <p className="ellipsed-text MontserratFont text-[15  px]">Get ready for the ultimate gaming event of the year! Compete against top gamers from around the world and showcase your in-game skills to score points and climb the leaderboard. all players have a chance to win the coveted Mega Prize. Don&apos;t miss out on this unforgettable gaming experience!</p>
+            </div>
+
+            <div className="mt-2">
+              <button
+                onClick={handleInviteClick}
+                className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
+              >
+                Invite Your Friend
+              </button>
+            </div>
+          </div>
 
           <div className=" relative xl:-top-12 w-full">
             <div className="flex w-[93%] justify-center">
@@ -279,59 +281,59 @@ const MegaPrizeIndex = () => {
             <div className="w-[38rem] h-[21.1rem] maegaPrizeBox2 border-[#43E5F1] border-[1px] bg-[#43E5F1] megaprizeOuterBox1   my-10 ">
               <div className="w-[38rem] h-[21rem] maegaPrizeBox2 border-[#43E5F1]  bg-[#000000] MeagPrizeBoxInnder MeagPrizeBoxScrollbar ">
                 <div className="flex flex-col items-center gap-4 pt-12 ">
-                    <div className="flex  h-14 justify-evenly items-start megaChallengeIndivitualRow text-white">                       
-                      <p>1</p>
-                      <p>Invite Your Friend</p>
-                      <p>+5 Point<br/>
+                  <div className="flex  h-14 justify-evenly items-start megaChallengeIndivitualRow text-white">
+                    <p>1</p>
+                    <p>Invite Your Friend</p>
+                    <p>+5 Point<br />
                       On Every Friend Join The Platform</p>
-                    </div>
+                  </div>
 
-                    <div className="flex  h-14 justify-evenly items-center megaChallengeIndivitualRow text-white">
-                      <p>2</p>
-                      <p>Give Feedback</p>
-                      <button
-                        className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
-                      >
-                        Feedback Form
-                      </button>
-                      <p>+15 Point</p>
-                    </div>
+                  <div className="flex  h-14 justify-evenly items-center megaChallengeIndivitualRow text-white">
+                    <p>2</p>
+                    <p>Give Feedback</p>
+                    <button
+                      className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
+                    >
+                      Feedback Form
+                    </button>
+                    <p>+15 Point</p>
+                  </div>
 
-                    <div className="flex  h-14 justify-evenly items-center megaChallengeIndivitualRow text-white">
-                      <p>3</p>
-                      <p>Connect Your Valorant Account</p>
-                      <button
-                        className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
-                      >
-                        Auth With Riot
-                      </button>
-                      <p>+20 Point</p>
-                    </div>
+                  <div className="flex  h-14 justify-evenly items-center megaChallengeIndivitualRow text-white">
+                    <p>3</p>
+                    <p>Connect Your Valorant Account</p>
+                    <button
+                      className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
+                    >
+                      Auth With Riot
+                    </button>
+                    <p>+20 Point</p>
+                  </div>
 
-                    <div className="flex  h-14 justify-evenly items-start megaChallengeIndivitualRow text-white">
-                      <p>4</p>
-                      <p>Create Your Team/Join Any Team</p>
-                      <p>+15 Point</p>
-                    </div>
+                  <div className="flex  h-14 justify-evenly items-start megaChallengeIndivitualRow text-white">
+                    <p>4</p>
+                    <p>Create Your Team/Join Any Team</p>
+                    <p>+15 Point</p>
+                  </div>
 
-                    <div className="flex  h-14 justify-evenly items-start megaChallengeIndivitualRow text-white">
-                      <p>5</p>
-                      <p>Premium User</p>
-                      <p>+50 Point</p>
-                    </div>
+                  <div className="flex  h-14 justify-evenly items-start megaChallengeIndivitualRow text-white">
+                    <p>5</p>
+                    <p>Premium User</p>
+                    <p>+50 Point</p>
+                  </div>
 
-                    <div className="flex  h-14 justify-evenly items-center megaChallengeIndivitualRow text-white">
-                      <p>6</p>
-                      <p>Every Competitive Match<br/>
+                  <div className="flex  h-14 justify-evenly items-center megaChallengeIndivitualRow text-white">
+                    <p>6</p>
+                    <p>Every Competitive Match<br />
                       kill +3|Death -1|Assist +2|Win +8|Loss -4</p>
-                    </div>
+                  </div>
 
-                    <div className="flex  h-14 justify-evenly items-center megaChallengeIndivitualRow text-white">
-                      <p>7</p>
-                      <p>Every Unrated Match<br/>
+                  <div className="flex  h-14 justify-evenly items-center megaChallengeIndivitualRow text-white">
+                    <p>7</p>
+                    <p>Every Unrated Match<br />
                       kill +2|Death -0.5|Assist +1|Win +4|Loss -2</p>
-                      
-                    </div>
+
+                  </div>
                 </div>
                 <br />
               </div>
