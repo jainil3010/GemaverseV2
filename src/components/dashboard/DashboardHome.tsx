@@ -108,58 +108,82 @@ const DashboardHome: React.FC = () => {
     setShowWelcomeModal(false);
   };
 
-  const requestNotificationPermission = async () => {
+  const verifyAndRequestNotifications = async () => {
     try {
-      // Check if the browser supports service workers and push notifications
-      if ('serviceWorker' in navigator && 'PushManager' in window) {
-        const registration = await navigator.serviceWorker.ready;
-        
-        // Request notification permission
-        const permission = await Notification.requestPermission();
-        
-        if (permission === 'granted') {
-          // Get push subscription
-          const subscription = await registration.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY // You'll need to set this in your .env
-          });
-
-          // Send subscription to your backend
-          await axios.post(`${API_BASE_URL}/notification/subscribe`, {
-            userId,
-            subscription: JSON.stringify(subscription)
-          });
-
-          setIsSubscribed(true);
-          setSubscription(subscription);
-          toast.success("Push notifications enabled successfully!");
-        }
-      } else {
-        toast.warning("Push notifications are not supported on this device");
+      // 1. Check if service worker is supported
+      if (!('serviceWorker' in navigator)) {
+        toast.error("Service Workers are not supported");
+        return false;
       }
+
+      // 2. Check if Push messaging is supported
+      if (!('PushManager' in window)) {
+        toast.error("Push notifications are not supported");
+        return false;
+      }
+
+      // 3. Check notification permission
+      if (Notification.permission === 'denied') {
+        toast.error("Notifications are blocked. Please enable them in your browser settings.");
+        return false;
+      }
+
+      // 4. Register/Get Service Worker
+      const registration = await navigator.serviceWorker.ready;
+      console.log('Service Worker registered:', registration);
+
+      // 5. Check existing subscription
+      let subscription = await registration.pushManager.getSubscription();
+      console.log('Existing subscription:', subscription);
+
+      if (!subscription) {
+        // 6. Get new subscription
+        try {
+          subscription = await registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY
+          });
+          console.log('New subscription created:', subscription);
+        } catch (error) {
+          console.error('Subscription error:', error);
+          toast.error("Failed to subscribe to push notifications");
+          return false;
+        }
+      }
+
+      // 7. Send subscription to server
+      await axios.post(`${API_BASE_URL}/notification/subscribe`, {
+        userId,
+        subscription: JSON.stringify(subscription)
+      });
+
+      // 8. Test notification
+      // const testResponse = await axios.post(`${API_BASE_URL}/notification/send-notification`, {
+      //   userId,
+      //   title: 'Test Notification',
+      //   body: 'This is a test notification ' + new Date().toLocaleTimeString(),
+      //   url: window.location.origin
+      // });
+
+      // console.log('Test notification response:', testResponse.data);
+      return true;
     } catch (error) {
-      console.error('Error setting up push notifications:', error);
-      toast.error("Failed to enable push notifications");
+      console.error('Verification error:', error);
+      toast.error("Failed to set up notifications");
+      return false;
     }
   };
 
   const handleNotify = async () => {
-    try {
-      // First, enable push notifications if not already subscribed
-      if (!isSubscribed) {
-        await requestNotificationPermission();
-      }
+    const notificationSetup = await verifyAndRequestNotifications();
 
-      // Then proceed with your existing notification logic
+    if (notificationSetup) {
       const response = await fetch(
         `${API_BASE_URL}/user/notifyme?uid=${userId}`,
         { method: "PUT" }
       );
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-      toast.success("We will notify you when the challenge starts");
-    } catch (error) {
-      console.error('Error in handleNotify:', error);
-      toast.error("Failed to set up notifications");
+      toast.success("Notification setup complete!");
     }
   };
 
