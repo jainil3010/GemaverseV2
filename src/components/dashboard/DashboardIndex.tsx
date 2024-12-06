@@ -1,10 +1,15 @@
-import React from 'react'
+import React, { useState } from 'react'
 import DashboardSidebar from './DashboardSidebar'
 import DashboardHome from './DashboardHome'
 import DashboardNavbar from './DashboardNavbar'
 
 const DashboardIndex = ({ user }: { user: any }) => {
-    const [showBanner, setShowBanner] = React.useState(true);
+    const [showBanner, setShowBanner] = useState(() => {
+        // Check if user is on Android app
+        const isAndroidApp = window.navigator.userAgent.includes('wv') || // WebView
+                            window.navigator.userAgent.includes('Android') && document.referrer.includes('android-app://');
+        return !isAndroidApp; // Only show banner if not on Android app
+    });
 
     return (
         <div>
