@@ -8,7 +8,8 @@ import modalTop from "../../assets/modalTop.svg";
 import { useRouter, NextRouter } from "next/router";
 import { useSelector } from "react-redux";
 import { AppState } from "../../utils/store";
-import { toast } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 
 const DashboardHome: React.FC = () => {
@@ -17,6 +18,8 @@ const DashboardHome: React.FC = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const [userData, setUserData] = useState<any>();
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
+  const [isSubscribed, setIsSubscribed] = useState(false);
+  const [subscription, setSubscription] = useState<PushSubscription | null>(null);
 
   const shouldShowWelcomeModal = (userData: any): boolean => {
     if (userData?.premium) {
@@ -105,13 +108,59 @@ const DashboardHome: React.FC = () => {
     setShowWelcomeModal(false);
   };
 
+  const requestNotificationPermission = async () => {
+    try {
+      // Check if the browser supports service workers and push notifications
+      if ('serviceWorker' in navigator && 'PushManager' in window) {
+        const registration = await navigator.serviceWorker.ready;
+        
+        // Request notification permission
+        const permission = await Notification.requestPermission();
+        
+        if (permission === 'granted') {
+          // Get push subscription
+          const subscription = await registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY // You'll need to set this in your .env
+          });
+
+          // Send subscription to your backend
+          await axios.post(`${API_BASE_URL}/notification/subscribe`, {
+            userId,
+            subscription: JSON.stringify(subscription)
+          });
+
+          setIsSubscribed(true);
+          setSubscription(subscription);
+          toast.success("Push notifications enabled successfully!");
+        }
+      } else {
+        toast.warning("Push notifications are not supported on this device");
+      }
+    } catch (error) {
+      console.error('Error setting up push notifications:', error);
+      toast.error("Failed to enable push notifications");
+    }
+  };
+
   const handleNotify = async () => {
-    const response = await fetch(
-      `${API_BASE_URL}/user/notifyme?uid=${userId}`,
-      { method: "PUT" }
-    );
-    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-    toast.success("We will notify you when the challenge starts");
+    try {
+      // First, enable push notifications if not already subscribed
+      if (!isSubscribed) {
+        await requestNotificationPermission();
+      }
+
+      // Then proceed with your existing notification logic
+      const response = await fetch(
+        `${API_BASE_URL}/user/notifyme?uid=${userId}`,
+        { method: "PUT" }
+      );
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      toast.success("We will notify you when the challenge starts");
+    } catch (error) {
+      console.error('Error in handleNotify:', error);
+      toast.error("Failed to set up notifications");
+    }
   };
 
   function handleLogIn() {
@@ -120,6 +169,17 @@ const DashboardHome: React.FC = () => {
 
   return (
     <div>
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
       <div>
         <div className="w-full flex justify-center">
           <div className="md:w-[18rem] w-[14rem] left-[-0.1rem] h-14 md:h-[2.8rem] md:-left-12 bg-[#0B111F] premiumBox3 relative top-[2.5rem] md:top-[3rem]">
@@ -142,7 +202,7 @@ const DashboardHome: React.FC = () => {
                     <p className="text-gray-400 mt-[-0.2rem] md:-mt-5 montestratFont lg:w-1/2 md:w-[79%]">
                       Join the ultimate gaming event, compete for the Mega
                       Prize! Score points based on your in-game performance,
-                      climb the leaderboard, and win Valorant Points.
+                      climb the leaderboard, and <span className="text-[#43E5F1] text-lg md:text-xl font-semibold">win 50$ Valorant Points</span>.
                     </p>
 
                     <div className="flex gap-9 items-center ">
@@ -151,7 +211,7 @@ const DashboardHome: React.FC = () => {
                           onClick={handleNotify}
                           className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
                         >
-                          Intrested?
+                          Warm up Starting Soon
                         </button>
                       ) : (
                         <button
@@ -167,7 +227,7 @@ const DashboardHome: React.FC = () => {
                         </p>
                         <p className="montestratFont">23k</p>
                       </div> */}
-                       
+
 
                       <div className="flex gap-0 flex-col items-start">
                         <p className="  text-gray-400 text-xs">Start in</p>

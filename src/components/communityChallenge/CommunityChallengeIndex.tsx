@@ -109,10 +109,13 @@ const CommunityChallengeIndex = () => {
   const handleInviteClick = () => {
     if (UserData?.referCode) {
       const referralLink = `${window.location.origin}/?ref=${UserData.referCode}`;
-      navigator.clipboard
-        .writeText(referralLink)
-        .then(() => toast.success("Referral link copied to clipboard!"))
-        .catch(() => toast.error("Failed to copy referral link."));
+      if (navigator.share) {
+        navigator.share({
+          title: 'Join me on Gemaverse!',
+          text: 'Use my referral link to sign up:',
+          url: referralLink
+        }).catch((error) => console.log('Error sharing:', error));
+      }
     } else {
       toast.error("Referral code not available!");
     }
@@ -142,7 +145,7 @@ const CommunityChallengeIndex = () => {
             </div>
           )}
 
-          <div className="flex justify-around md:gap-12 mt-6 w-full items-center">
+          <div className="flex justify-around md:gap-12 mt-2 w-full items-center">
             <div className="flex flex-col justify-around items-center">
               {UserData?.premium ? (
                 <div className="wrapper-animation-community">
@@ -194,13 +197,12 @@ const CommunityChallengeIndex = () => {
               >
                 {UserData?.name}
               </p>
-              <p>{UserData?.referralCode}</p>
             </div>
 
             <div className="bg-gray-500 h-32 megaPrizeDivider"></div>
 
             <div className="flex flex-col items-center">
-              <p className="uppercase text-xl text-gray-500">RANK</p>
+              <p className="uppercase text-xl text-gray-500">YOUR RANK</p>
               <p className="text-8xl text-white americanCaptainFontText">
                 {userRank}
               </p>
@@ -208,21 +210,28 @@ const CommunityChallengeIndex = () => {
                 onClick={handleInviteClick}
                 className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
               >
-                Challenge Your Friend
+                Invite Your Friend
               </button>
             </div>
           </div>
+          <div className="bg-gray-500 w-full h-[1px] my-2"></div>
+          <div className="flex flex-col gap-2 text-gray-400">
+            <p className=" mx-auto pl-5 pr-5">{ChallengeData?.Title}</p>
+            <p className="mx-auto pl-5 pr-5 text-justify">
+              {ChallengeData?.Description}
+            </p>
+          </div>
         </div>
 
-        <div>
+        {/* <div>
           <div className="flex w-[93%] justify-center">
             <div className="lg:h-[3rem] md:h-[2.99rem] bg-[#0B111F] premiumBox3 relative top-[4rem] md:top-[3.7rem] w-[72%] left-[0.5rem] md:left-4 h-12 md:w-[56%] lg:w-[48%] "></div>
           </div>
           <p className="text-[#A3C7D7] text-[10px] top-4 md:-left-1 md:text-base relative md:top-5 text-center">
             COMMUNITY CHALLENGE
-          </p>
+          </p> */}
           {/* second shape */}
-          <div className="w-[38rem] h-[15.1rem] border-[#43E5F1] border-[1px] bg-[#43E5F1] SecondShapecss2 my-5 ">
+          {/* <div className="w-[38rem] h-[15.1rem] border-[#43E5F1] border-[1px] bg-[#43E5F1] SecondShapecss2 my-5 ">
             <div className="w-[38rem] h-[15rem] border-[#43E5F1]  bg-[#000000] SecondShapecss">
               <div className="flex marker:pl-3 md:pl-0 pt-8 md:pt-14 items-center text-gray-400 w-full h-full">
                 <div>
@@ -235,7 +244,7 @@ const CommunityChallengeIndex = () => {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
 
         {/* other boxex  */}
         <div>
@@ -314,9 +323,8 @@ const CommunityChallengeIndex = () => {
                     </p>
                     <div className="flex flex-col items-center justify-center">
                       <p
-                        className={`font-light uppercase text-xl ${
-                          item?.user?.premium ? "text-[#FFF32D]" : "text-white"
-                        }`}
+                        className={`font-light uppercase text-xl ${item?.user?.premium ? "text-[#FFF32D]" : "text-white"
+                          }`}
                       >
                         {item?.user?.name}
                       </p>
