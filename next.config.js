@@ -4,7 +4,7 @@ const withPWA = require("next-pwa")({
   skipWaiting: true,
   disable: process.env.NEXT_PUBLIC_IS_PRODUCTION !== 'true',
   swSrc: 'public/service-worker.js',
-  swDest: 'public/sw.js',
+  sw: '/sw.js'
 });
 
 const nextConfig = {
