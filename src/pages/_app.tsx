@@ -6,9 +6,29 @@ import { store, persistor } from "../utils/store";
 import { Provider } from "react-redux";
 import { ChakraProvider } from "@chakra-ui/react";
 import Head from "next/head";
+import { useEffect } from "react";
 
+interface WindowWithWorkbox extends Window {
+  workbox?: {
+    register(): Promise<void>;
+  }
+}
 
 function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
+
+  useEffect(() => {
+    const windowWithWorkbox = window as WindowWithWorkbox;
+    if ('serviceWorker' in navigator && windowWithWorkbox.workbox !== undefined) {
+      windowWithWorkbox.workbox.register().then(() => {
+        console.log('[PWA] Service Worker registered successfully.');
+      }).catch((error: Error) => {
+        console.error('[PWA] Service Worker registration failed:', error);
+      });
+    } else {
+      console.log('[PWA] Workbox is not available.');
+    }
+  }, []);
+
   return (
     <>
       <Head>
