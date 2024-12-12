@@ -31,9 +31,9 @@ const HomepageNavbar = () => {
                   Pricing
                 </p>
               </Link>
-              <Link href="/aboutus">
+              <Link href="/analyze-url">
                 <p className="py-4 px-6 text-white proxonFont font-bold tracking-wider hover:text-blue-400">
-                  About Us
+                  Fake Website Checker
                 </p>
               </Link>
               <Link href="/Contactus">
@@ -82,9 +82,9 @@ const HomepageNavbar = () => {
             Pricing
           </p>
         </Link>
-        <Link href="/aboutus">
+        <Link href="/analyze-url">
           <p className="block text-sm px-2 py-4 text-white font-bold tracking-wider transition duration-300">
-            About Us
+            Fake Website Checker
           </p>
         </Link>
         <Link href="/Contactus">
@@ -104,7 +104,7 @@ const HomepageNavbar = () => {
           </div>
         </div>
       </div>
-  
+
     </nav>
   );
 };
