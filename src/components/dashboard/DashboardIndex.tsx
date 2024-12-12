@@ -5,10 +5,9 @@ import DashboardNavbar from './DashboardNavbar'
 
 const DashboardIndex = ({ user }: { user: any }) => {
     const [showBanner, setShowBanner] = useState(() => {
-        // Check if user is on Android app
-        const isAndroidApp = window.navigator.userAgent.includes('wv') || // WebView
-                            window.navigator.userAgent.includes('Android') && document.referrer.includes('android-app://');
-        return !isAndroidApp; // Only show banner if not on Android app
+        const isAndroidApp = window.navigator.userAgent.includes('wv') ||
+            window.navigator.userAgent.includes('Android') && document.referrer.includes('android-app://');
+        return !isAndroidApp;
     });
 
     return (
@@ -25,9 +24,9 @@ const DashboardIndex = ({ user }: { user: any }) => {
                                 onClick={() => window.open('https://play.google.com/store/apps/details?id=in.gemaverse.twa', '_blank')}
                                 className="flex items-center bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 transition-colors"
                             >
-                                <svg 
-                                    xmlns="http://www.w3.org/2000/svg" 
-                                    xmlSpace="preserve" 
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    xmlSpace="preserve"
                                     className='w-8 h-8 mr-2'
                                     viewBox="0 0 96 96"
                                 >
