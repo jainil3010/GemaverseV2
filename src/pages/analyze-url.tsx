@@ -145,7 +145,7 @@ const AnalyzeURL = () => {
                                 <div className="bg-gray-800/50 p-4 rounded">
                                     <h3 className="font-medium text-gray-300">Account Recovery Tool</h3>
                                     <p className="text-gray-400 mb-2">
-                                        The Account Recovery Tool is the fastest way to get your account back. If it doesn't work, you can submit a ticket for support.
+                                        The Account Recovery Tool is the fastest way to get your account back. If it doesn&apos;t work, you can submit a ticket for support.
                                     </p>
                                     <a
                                         href="https://support-valorant.riotgames.com/hc/en-us/articles/360046229573-Recover-Your-Account"
