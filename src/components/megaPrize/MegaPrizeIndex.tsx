@@ -22,6 +22,7 @@ const MegaPrizeIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const [userData, setUserData] = useState<any>();
   const router = useRouter();
+  const [hasClaimedAuthPoints, setHasClaimedAuthPoints] = useState(false);
 
   useEffect(() => { }, [router.query]);
   useEffect(() => {
@@ -33,7 +34,6 @@ const MegaPrizeIndex = () => {
         if (response.ok) {
           const data = await response.json();
           setUserData(data);
-          console.log(data);
         } else {
           console.error("Error fetching users data:", response.status);
         }
@@ -58,6 +58,34 @@ const MegaPrizeIndex = () => {
       toast.error("Referral code not available!");
     }
   };
+
+  const handleAuthPoints = async () => {
+    if (userData?.isValorantConnected && !hasClaimedAuthPoints) {
+      try {
+        const response = await fetch(`${API_BASE_URL}/user/claimAuthPoints`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ userId }),
+        });
+        
+        if (response.ok) {
+          setHasClaimedAuthPoints(true);
+          toast.success('+50 points awarded for Valorant connection!');
+        }
+      } catch (error) {
+        console.error('Error claiming auth points:', error);
+        toast.error('Failed to claim points');
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (userData?.isValorantConnected) {
+      handleAuthPoints();
+    }
+  }, [userData?.isValorantConnected]);
 
   // const megaChallengeData: challendDataType = [
   //   {
@@ -302,12 +330,21 @@ const MegaPrizeIndex = () => {
                   <div className="flex  h-14 justify-evenly items-center megaChallengeIndivitualRow text-white">
                     <p>3</p>
                     <p>Connect Your Valorant Account</p>
-                    <button
-                      className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
-                    >
-                      Auth With Riot
-                    </button>
-                    <p>+20 Point</p>
+                    {userData?.isValorantConnected ? (
+                      <button
+                        className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
+                        disabled
+                      >
+                        Connected
+                      </button>
+                    ) : (
+                      <button
+                        className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
+                      >
+                        Auth With Riot
+                      </button>
+                    )}
+                    <p>+50 Point</p>
                   </div>
 
                   <div className="flex  h-14 justify-evenly items-start megaChallengeIndivitualRow text-white">
