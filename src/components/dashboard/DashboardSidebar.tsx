@@ -35,6 +35,8 @@ import { useRouter } from "next/router";
 import sidebarLogout from "../../assets/sidebarLogout.svg";
 import { useDispatch } from "react-redux";
 import { clearUserId } from "../../utils/authSlice";
+import { AiOutlineBarChart } from 'react-icons/ai';
+
 
 const DashboardSidebar = () => {
   const dispatch = useDispatch();
@@ -129,7 +131,7 @@ const DashboardSidebar = () => {
                   </div>
                 </Link>
 
-                {/* <Link href={"/dashboard/Stats"}>
+                <Link href={"/dashboard/Stats"}>
                   <div
                     className={`${
                       dashboarScreendName === "Stats"
@@ -139,7 +141,7 @@ const DashboardSidebar = () => {
                   >
                     <AiOutlineBarChart className="text-xl cursor-pointer" />
                   </div>
-                </Link> */}
+                </Link>
 
                 <Link href={"/dashboard/Tournament"}>
                   <div
@@ -312,7 +314,7 @@ const DashboardSidebar = () => {
                         </div>
                       </Link>
 
-                      {/* <Link href={"/dashboard/Stats"}>
+                      <Link href={"/dashboard/Stats"}>
                         <div className="flex gap-6 items-center">
                           <div
                             className={`${
@@ -333,7 +335,7 @@ const DashboardSidebar = () => {
                             </p>
                           </div>
                         </div>
-                      </Link> */}
+                      </Link>
 
                       <Link href={"/dashboard/Tournament"}>
                         <div className="flex gap-6 items-center">
@@ -568,7 +570,7 @@ const DashboardSidebar = () => {
                         </Link>
                       </div>
 
-                      {/* <div className="flex gap-6 items-center">
+                      <div className="flex gap-6 items-center">
                         <Link href={"/dashboard/Stats"}>
                           <div
                             className={`${
@@ -592,7 +594,7 @@ const DashboardSidebar = () => {
                             Stats
                           </p>
                         </Link>
-                      </div> */}
+                      </div>
 
                       <div className="flex gap-6 items-center">
                         <Link href={"/dashboard/Tournament"}>

@@ -43,6 +43,7 @@ const MegaPrizeIndex = () => {
     };
     fetchUserData();
   }, [API_BASE_URL, userId]);
+  
 
   const handleInviteClick = () => {
     if (userData?.referCode) {

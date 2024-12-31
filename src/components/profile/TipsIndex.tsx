@@ -1,6 +1,5 @@
 import React from 'react'
-import tipsAgent from "../../assets/tipsAgent.png"
-// 
+import tipsAgent from "../../assets/tipsAgent.png" 
 import Image from 'next/image'
 import statsImage from "../../assets/profileStatsImage.svg"
 import greenSkull from "../../assets/profileGreenSkull.svg"
