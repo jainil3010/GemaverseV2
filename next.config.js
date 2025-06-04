@@ -19,7 +19,8 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "https://8nmq9kzovujdtwqq.public.blob.vercel-storage.com",
+        hostname: "8nmq9kzovujdtwqq.public.blob.vercel-storage.com",
+        pathname: "/**",
       },
     ],
   },
