@@ -19,7 +19,7 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "gemaverse-assets.s3.ap-south-1.amazonaws.com",
+        hostname: "https://8nmq9kzovujdtwqq.public.blob.vercel-storage.com",
       },
     ],
   },
