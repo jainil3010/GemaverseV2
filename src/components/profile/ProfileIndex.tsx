@@ -5,6 +5,7 @@ import Valorantlogo from "../../assets/CITYPNG 1.png";
 import { NextRouter, useRouter } from "next/router";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
+import AIDeepAnalysis from "./AIDeepAnalysis";
 
 const ProfileIndex = () => {
   const router: NextRouter = useRouter();
@@ -117,11 +118,11 @@ const ProfileIndex = () => {
   return (
     <div >
       <div className="flex flex-col gap-8">
-        {/* First Box - MY STATE */}
+        {/* First Box - MY STATS */}
         <div className="w-full mx-auto relative">
           <div className="z-30 text-white left-[31.7%] sm:left-[25.5%] absolute">
             <h1 className="lg:text-lg sm:text-lg text-base font-normal text-[#A3C7D7]">
-              MY STATE
+              MY STATS
             </h1>
           </div>
           <div className="w-full lg:w-[80%] mx-auto">
@@ -343,6 +344,7 @@ const ProfileIndex = () => {
           </div>
         </div>
       </div>
+      <AIDeepAnalysis data={UserLastFiveData} />
     </div>
   );
 };
