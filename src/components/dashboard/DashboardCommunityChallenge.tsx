@@ -71,7 +71,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
       _id: "6484ce13af99923801c9db1e",
       Title: "Daily Trophy Grind",
       Duration: "Daily",
-      Image: "https://gemaverse-assets.s3.ap-south-1.amazonaws.com/br.png",
+      Image: "https://8nmq9kzovujdtwqq.public.blob.vercel-storage.com/assets/br.png",
       Description: "Get The Most Trophy by Playing BR",
       Type: "Game",
       Game: "Brawl Stars",
