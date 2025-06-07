@@ -15,6 +15,7 @@ import { FaUsers } from "react-icons/fa";
 import { BiUserCircle } from "react-icons/bi";
 import { MdDashboard } from "react-icons/md";
 import { TbTournament } from "react-icons/tb";
+import { AiOutlineBarChart } from "react-icons/ai";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import {
   Drawer,
@@ -129,17 +130,17 @@ const DashboardSidebar = () => {
                   </div>
                 </Link>
 
-                {/* <Link href={"/dashboard/Stats"}>
+                <Link href={"/dashboard/aistats"}>
                   <div
                     className={`${
-                      dashboarScreendName === "Stats"
+                      dashboarScreendName === "aistats"
                         ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                         : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                     }`}
                   >
                     <AiOutlineBarChart className="text-xl cursor-pointer" />
                   </div>
-                </Link> */}
+                </Link>
 
                 <Link href={"/dashboard/Tournament"}>
                   <div
@@ -312,11 +313,11 @@ const DashboardSidebar = () => {
                         </div>
                       </Link>
 
-                      {/* <Link href={"/dashboard/Stats"}>
+                      <Link href={"/dashboard/aistats"}>
                         <div className="flex gap-6 items-center">
                           <div
                             className={`${
-                              dashboarScreendName === "Stats"
+                              dashboarScreendName === "aistats"
                                 ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                                 : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                             }`}
@@ -324,16 +325,16 @@ const DashboardSidebar = () => {
                             <AiOutlineBarChart className="text-xl cursor-pointer" />
                             <p
                               className={`${
-                                dashboarScreendName === "Stats"
+                                dashboarScreendName === "aistats"
                                   ? "text-white interFont md:text-lg lg:text-xl drawerText text-sm"
                                   : "sidebarText drawerText md:text-lg lg:text-xl text-sm interFont"
                               }`}
                             >
-                              Stats
+                              AI Stats
                             </p>
                           </div>
                         </div>
-                      </Link> */}
+                      </Link>
 
                       <Link href={"/dashboard/Tournament"}>
                         <div className="flex gap-6 items-center">
@@ -568,11 +569,11 @@ const DashboardSidebar = () => {
                         </Link>
                       </div>
 
-                      {/* <div className="flex gap-6 items-center">
-                        <Link href={"/dashboard/Stats"}>
+                      <div className="flex gap-6 items-center">
+                        <Link href={"/dashboard/aistats"}>
                           <div
                             className={`${
-                              dashboarScreendName === "Stats"
+                              dashboarScreendName === "aistats"
                                 ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                                 : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                             }`}
@@ -581,18 +582,18 @@ const DashboardSidebar = () => {
                           </div>
                         </Link>
 
-                        <Link href={"/dashboard/Stats"}>
+                        <Link href={"/dashboard/aistats"}>
                           <p
                             className={`${
-                              dashboarScreendName === "Stats"
+                              dashboarScreendName === "aistats"
                                 ? "text-white interFont md:text-lg lg:text-xl drawerText text-sm"
                                 : "sidebarText drawerText md:text-lg lg:text-xl text-sm interFont"
                             }`}
                           >
-                            Stats
+                            AI Stats
                           </p>
                         </Link>
-                      </div> */}
+                      </div>
 
                       <div className="flex gap-6 items-center">
                         <Link href={"/dashboard/Tournament"}>
