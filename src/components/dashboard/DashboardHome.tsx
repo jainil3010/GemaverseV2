@@ -304,6 +304,22 @@ const DashboardHome: React.FC = () => {
       <br />
       <br />
 
+      {/* AI Coach Insights Card */}
+      <div className="flex justify-center mb-8">
+        <div className="soloChallengeIndivitualCard p-4 flex flex-col justify-between">
+          <div>
+            <p className="text-white uppercase text-md mb-2">AI Coach Insights</p>
+            <p className="text-gray-300 text-sm">28 kills | 17 deaths | Agent: Raze</p>
+          </div>
+          <button
+            onClick={() => router.push('/dashboard/aistats')}
+            className="dashBoardHeroBtn text-white h-9 w-28 mt-4"
+          >
+            View Stats
+          </button>
+        </div>
+      </div>
+
       <Modal isOpen={showWelcomeModal} onClose={closeWelcomeModal}>
         <ModalOverlay />
         <ModalContent>
