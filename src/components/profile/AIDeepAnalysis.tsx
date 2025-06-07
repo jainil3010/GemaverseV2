@@ -64,17 +64,20 @@ function getYearWeek(date: Date) {
 }
 
 const AIDeepAnalysis: React.FC<Props> = ({ data }) => {
+
   const displayData = data && data.length ? data : sampleData;
   const weeklyReport = useMemo(() => {
     if (!displayData) return [] as { week: string; matches: number }[];
     const weekMap: Record<string, number> = {};
     displayData.forEach((item) => {
+
       const d = new Date(item.matchData.matchInfo.gameStartMillis);
       const w = getYearWeek(d);
       weekMap[w] = (weekMap[w] || 0) + 1;
     });
     return Object.entries(weekMap).map(([week, matches]) => ({ week, matches }));
   }, [displayData]);
+
 
   const chartData = {
     labels: weeklyReport.map((w) => w.week),
@@ -101,6 +104,7 @@ const AIDeepAnalysis: React.FC<Props> = ({ data }) => {
               <div className="overflow-y-auto max-h-48 mb-6">
                 {displayData && displayData.length ? (
                   displayData.map((item, idx) => (
+
                     <div
                       key={idx}
                       className="flex justify-between text-xs sm:text-sm py-1 border-b border-gray-700"
