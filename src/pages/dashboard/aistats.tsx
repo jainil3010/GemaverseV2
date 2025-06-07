@@ -4,7 +4,7 @@ import React from "react";
 import StatsIndex from "@/components/Stats/StatsIndex";
 import useAuth from "../../hooks/useAuth";
 
-const Stats = ({user}:{user:any}) => {
+const AIStats = ({user}:{user:any}) => {
   const isAuthenticated = useAuth();
 
   if (!isAuthenticated) {
@@ -27,4 +27,4 @@ const Stats = ({user}:{user:any}) => {
   );
 };
 
-export default Stats;
+export default AIStats;
