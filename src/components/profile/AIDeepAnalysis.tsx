@@ -26,6 +26,34 @@ interface Props {
   data?: MatchData[];
 }
 
+const sampleData: MatchData[] = [
+  {
+    matchData: {
+      matchInfo: { gameStartMillis: Date.now() - 86400000 * 1 },
+    },
+  },
+  {
+    matchData: {
+      matchInfo: { gameStartMillis: Date.now() - 86400000 * 2 },
+    },
+  },
+  {
+    matchData: {
+      matchInfo: { gameStartMillis: Date.now() - 86400000 * 3 },
+    },
+  },
+  {
+    matchData: {
+      matchInfo: { gameStartMillis: Date.now() - 86400000 * 4 },
+    },
+  },
+  {
+    matchData: {
+      matchInfo: { gameStartMillis: Date.now() - 86400000 * 7 },
+    },
+  },
+];
+
 function getYearWeek(date: Date) {
   const temp = new Date(date.getTime());
   temp.setHours(0, 0, 0, 0);
@@ -36,16 +64,20 @@ function getYearWeek(date: Date) {
 }
 
 const AIDeepAnalysis: React.FC<Props> = ({ data }) => {
+
+  const displayData = data && data.length ? data : sampleData;
   const weeklyReport = useMemo(() => {
-    if (!data) return [] as { week: string; matches: number }[];
+    if (!displayData) return [] as { week: string; matches: number }[];
     const weekMap: Record<string, number> = {};
-    data.forEach((item) => {
+    displayData.forEach((item) => {
+
       const d = new Date(item.matchData.matchInfo.gameStartMillis);
       const w = getYearWeek(d);
       weekMap[w] = (weekMap[w] || 0) + 1;
     });
     return Object.entries(weekMap).map(([week, matches]) => ({ week, matches }));
-  }, [data]);
+  }, [displayData]);
+
 
   const chartData = {
     labels: weeklyReport.map((w) => w.week),
@@ -70,8 +102,9 @@ const AIDeepAnalysis: React.FC<Props> = ({ data }) => {
             <div className="bg-[#060709] opacity-[99] custom-shape2 text-white p-4">
               <h3 className="text-center text-sm sm:text-base mb-4">Match-wise Reports</h3>
               <div className="overflow-y-auto max-h-48 mb-6">
-                {data && data.length ? (
-                  data.map((item, idx) => (
+                {displayData && displayData.length ? (
+                  displayData.map((item, idx) => (
+
                     <div
                       key={idx}
                       className="flex justify-between text-xs sm:text-sm py-1 border-b border-gray-700"
