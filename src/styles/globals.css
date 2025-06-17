@@ -6543,3 +6543,82 @@ svg {
   transition: opacity 1s ease-in-out;
 }
 
+/* Custom styles for Valorant Stats UI with Challenge Theme */
+.valorant-card {
+  @apply bg-[#1A1A27] rounded-lg p-4 border border-gray-800;
+  transition: transform 0.2s ease-in-out, border-color 0.3s ease;
+}
+
+.valorant-card:hover {
+  @apply border-[#00FFFF];
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.valorant-card-highlight {
+  @apply bg-[#1A1A27] rounded-lg p-4 border border-[#00FFFF];
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.valorant-heading {
+  @apply text-gray-400 text-sm font-medium;
+}
+
+.valorant-stat-label {
+  @apply text-gray-400 text-xs;
+}
+
+.valorant-stat-value {
+  @apply text-white font-bold;
+}
+
+.valorant-accent-text {
+  @apply text-[#00FFFF] font-bold;
+}
+
+.valorant-button {
+  @apply bg-[#00FFFF] hover:bg-[#00CCCC] text-white px-4 py-1 rounded text-sm font-medium transition-colors duration-200;
+}
+
+.valorant-button-inactive {
+  @apply text-gray-400 hover:text-white px-4 py-1 rounded text-sm font-medium transition-colors duration-200;
+}
+
+.valorant-link {
+  @apply text-[#00FFFF] text-xs hover:underline cursor-pointer;
+}
+
+/* Win/Loss indicators */
+.win-indicator {
+  @apply border-l-4 border-[#4ADE80] bg-gradient-to-r from-[#1A1A27] to-[#0F1923];
+}
+
+.loss-indicator {
+  @apply border-l-4 border-[#00FFFF] bg-gradient-to-r from-[#1A1A27] to-[#0F1923];
+}
+
+.win-indicator:hover, .loss-indicator:hover {
+  @apply from-[#1E293B];
+}
+
+/* Circular progress indicator */
+.circular-progress {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Glowing effects */
+@keyframes glow {
+  0% { box-shadow: 0 0 5px rgba(0, 255, 255, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); }
+  100% { box-shadow: 0 0 5px rgba(0, 255, 255, 0.3); }
+}
+
+.glow-effect {
+  animation: glow 3s infinite;
+}
+
+/* Background gradient */
+.bg-valorant-gradient {
+  @apply bg-gradient-to-b from-[#0F1923] to-[#1A1A27];
+}
+

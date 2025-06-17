@@ -1,33 +1,51 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Image from "next/image";
 import phoenix from "../../assets/Phoenix_artwork.png";
 import FadeImageSwap from "../utils/FadeImageSwap";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { redirectToGoogleAuth, handlePostLogin } from "../../utils/auth";
 
 const HomeIndex = () => {
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-
-  function setCookie(name: string, value: any, days: number) {
-    const expires = new Date(Date.now() + days * 864e5).toUTCString();
-    document.cookie = name + "=" + value + "; expires=" + expires + "; path=/";
-  }
-
-  async function handleLogin() {
+  useEffect(() => {
+    // Check if this is a redirect after login
     const urlParams = new URLSearchParams(window.location.search);
-    const ref = urlParams.get("ref");
-    if (ref) {
-      setCookie("referralCode", ref, 1);
-
-      window.location.href = `${API_BASE_URL}/auth/google`;
-    } else {
-      window.location.href = `${API_BASE_URL}/auth/google`;
+    if (urlParams.get('from') === 'login') {
+      handlePostLogin();
     }
-  }
+  }, []);
 
-  function handleAndroid() {
+  const setCookie = (name: string, value: string, days: number) => {
+    try {
+      const expires = new Date(Date.now() + days * 864e5).toUTCString();
+      document.cookie = `${name}=${value}; expires=${expires}; path=/`;
+    } catch (error) {
+      console.error('Error setting cookie:', error);
+    }
+  };
+
+  const handleLogin = () => {
+    try {
+      // Handle referral code if present
+      const urlParams = new URLSearchParams(window.location.search);
+      const ref = urlParams.get("ref");
+      
+      if (ref) {
+        setCookie("referralCode", ref, 1);
+      }
+      
+      // Start the Google OAuth flow
+      redirectToGoogleAuth();
+    } catch (error) {
+      console.error("Login error:", error);
+      toast.error("Failed to start login process. Please try again.");
+    }
+  };
+
+  const handleAndroid = () => {
     window.location.href = "https://play.google.com/store/apps/details?id=in.gemaverse.twa&hl=en";
-  }
+  };
+
   return (
     <>
       <ToastContainer

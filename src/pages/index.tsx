@@ -4,6 +4,7 @@ import HomePageMiddle1 from "@/components/homePage/HomePageMiddle1";
 import HomePageMiddle2 from "@/components/homePage/HomePageMiddle2";
 import HomePageMiddle3 from "@/components/homePage/HomePageMiddle3";
 import HomePageMiddle4 from "@/components/homePage/HomePageMiddle4";
+import HomePageMiddle6 from "@/components/homePage/HomePageMiddle6";
 import HomePageMiddle5 from "@/components/homePage/HomepageMiddle5";
 import HomeFooter from "@/components/homePage/HomeFooter";
 import Head from "next/head";
@@ -108,6 +109,8 @@ export default function Home() {
             <HomePageMiddle3 />
 
             <HomePageMiddle4 />
+
+            <HomePageMiddle6 />
 
             <HomePageMiddle5 />
 
