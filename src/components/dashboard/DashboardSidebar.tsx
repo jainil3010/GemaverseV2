@@ -130,7 +130,7 @@ const DashboardSidebar = () => {
                   </div>
                 </Link>
 
-                <Link href={"/dashboard/aistats"}>
+                {/* <Link href={"/dashboard/aistats"}>
                   <div
                     className={`${
                       dashboarScreendName === "aistats"
@@ -140,7 +140,7 @@ const DashboardSidebar = () => {
                   >
                     <AiOutlineBarChart className="text-xl cursor-pointer" />
                   </div>
-                </Link>
+                </Link> */}
 
                 <Link href={"/dashboard/Tournament"}>
                   <div

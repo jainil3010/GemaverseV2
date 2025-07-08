@@ -110,7 +110,7 @@ export default function Home() {
 
             <HomePageMiddle4 />
 
-            <HomePageMiddle6 />
+            {/* <HomePageMiddle6 /> */}
 
             <HomePageMiddle5 />
 
