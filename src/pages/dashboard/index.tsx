@@ -35,10 +35,6 @@ const IndexPage = () => {
     fetchAuth();
   }, [dispatch, router]);
 
-  if (!isAuthenticated) {
-    return <>Loading...</>; // Or a loading spinner
-  }
-
   return <DashboardIndex user={user} />;
 };
 

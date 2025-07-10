@@ -2,20 +2,16 @@ import React, { useEffect } from "react";
 import DashboardSidebar from "../../components/dashboard/DashboardSidebar";
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import InventoryIndex from "@/components/inventory/InventoryIndex";
-import useAuth from "../../hooks/useAuth";
 import { logEvent } from "firebase/analytics";
 import { analytics } from "@/utils/firebase";
 
 const Inventory = ({user}:{user:any}) => {
-  const isAuthenticated = useAuth();
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
       logEvent(analytics, "page_view", { page_title: "Inventory Page" });
     }
   }, []);
-  if (!isAuthenticated) {
-    return <>Loading...</>; // Or a loading spinner
-  }
+
   return (
     <div className="flex bgImage">
       <div className="w-24 relative min-h-full">

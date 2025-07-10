@@ -2,20 +2,16 @@ import React, { useEffect } from "react";
 import DashboardSidebar from "../../components/dashboard/DashboardSidebar";
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import PremiumIndex from "@/components/premium/PremiumIndex";
-import useAuth from "../../hooks/useAuth";
 import { logEvent } from "firebase/analytics";
 import { analytics } from "@/utils/firebase";
 
 const Premium = ({user}:{user:any}) => {
-  const isAuthenticated = useAuth();
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
       logEvent(analytics, "page_view", { page_title: "Premium Page" });
     }
   }, []);
-  if (!isAuthenticated) {
-    return <>Loading...</>; // Or a loading spinner
-  }
+
   return (
     <div className="flex bgImage">
       <div className="w-24 relative min-h-full">
