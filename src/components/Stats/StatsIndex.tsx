@@ -1,59 +1,22 @@
 import React from "react";
 import { mockData } from "../mockData";
 
-// Sidebar component
-const Sidebar = () => {
+// Navigation component (platform-style colors)
+const Navigation = ({user}:{user:any}) => {
   return (
-    <div className="bg-[#1A1A27] h-full w-16 flex flex-col items-center py-4 border-r border-gray-800">
-      <div className="mb-8">
-        <img src="/logo.png" alt="Valorant Logo" className="w-8 h-8" />
-      </div>
-      <div className="flex flex-col gap-8">
-        <div className="w-8 h-8 bg-[#00FFFF] rounded-md flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-white" viewBox="0 0 20 20" fill="currentColor">
-            <path fillRule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm11 1H6v8l4-2 4 2V6z" clipRule="evenodd" />
-          </svg>
-        </div>
-        <div className="w-8 h-8 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500" viewBox="0 0 20 20" fill="currentColor">
-            <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z" />
-          </svg>
-        </div>
-        <div className="w-8 h-8 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500" viewBox="0 0 20 20" fill="currentColor">
-            <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
-          </svg>
-        </div>
-        <div className="w-8 h-8 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500" viewBox="0 0 20 20" fill="currentColor">
-            <path fillRule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-          </svg>
-        </div>
-        <div className="w-8 h-8 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500" viewBox="0 0 20 20" fill="currentColor">
-            <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0010 11z" clipRule="evenodd" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-// Navigation component
-const Navigation = () => {
-  return (
-    <div className="bg-[#1A1A27] p-4 flex justify-between items-center border-b border-gray-800">
+    <div className="bg-black/60 backdrop-blur p-4 flex justify-between items-center border-b border-gray-800">
       <div className="flex gap-6">
-        <button className="bg-[#00FFFF] text-white px-4 py-1 rounded text-sm font-medium">COMPETITIVE</button>
-        <button className="text-gray-400 px-4 py-1 rounded text-sm font-medium">UNRATED</button>
-        <button className="text-gray-400 px-4 py-1 rounded text-sm font-medium">DEATHMATCH</button>
-        <button className="text-gray-400 px-4 py-1 rounded text-sm font-medium">SPIKE RUSH</button>
-        <button className="text-gray-400 px-4 py-1 rounded text-sm font-medium">ESCALATION</button>
+        <button className="dashBoardRedBtn text-white px-4 py-1 rounded text-sm font-medium">ALL</button>
+        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium">COMPETITIVE</button>
+        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium">UNRATED</button>
+        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium">DEATHMATCH</button>
+        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium">SPIKE RUSH</button>
+        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium">POST ANALYSIS (LAST MATCH)</button>
       </div>
       <div className="flex items-center gap-2">
-        <span className="text-white text-sm">✓ {mockData.user.username} {mockData.user.tag}</span>
+        <span className="text-white text-sm">✓ {user?.name} #{user?.tag}</span>
         <div className="w-8 h-8 rounded-full bg-gray-700 overflow-hidden">
-          <img src={mockData.user.avatar} alt="User avatar" className="w-full h-full object-cover" />
+          <img src={user?.avatar} alt="User avatar" className="w-full h-full object-cover" />
         </div>
       </div>
     </div>
@@ -225,7 +188,7 @@ const CompetitiveOverview = () => {
               fill="none"
               stroke="#00FFFF"
               strokeWidth="2"
-              strokeDasharray={`${competitiveOverview.winRate.replace('%', '') * 100 / 100}, 100`}
+              strokeDasharray={`${Number(String(competitiveOverview.winRate).replace('%', '')) || 0}, 100`}
               strokeLinecap="round"
             />
           </svg>
@@ -295,15 +258,16 @@ const TopWeapon = () => {
 };
 
 // Main Dashboard component
-const StatsIndex = () => {
+const StatsIndex = ({user}:{user:any}) => {
+
+  console.log(user);
   return (
-    <div className="flex h-screen bg-[#0F1923] text-white">
-      <Sidebar />
+    <div className="flex h-screen text-white">
       
       <div className="flex-1 flex flex-col">
-        <Navigation />
+        <Navigation user={user}/>
         
-        <div className="flex-1 p-4 overflow-auto bg-gradient-to-b from-[#0F1923] to-[#1A1A27]">
+        <div className="flex-1 p-4 overflow-auto">
           <div className="grid grid-cols-12 gap-4">
             <div className="col-span-8">
               <div className="grid grid-cols-12 gap-4">
