@@ -22,7 +22,7 @@ const useAuth = () => {
       .catch(() => {
         router.push("/");
       });
-  }, [router]);
+  }, [router, API_BASE_URL]);
 
   return isAuthenticated;
 };

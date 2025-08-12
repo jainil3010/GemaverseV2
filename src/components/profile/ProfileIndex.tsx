@@ -106,7 +106,7 @@ const ProfileIndex = () => {
     fetchUserLastFiveData();
     fetchUserLastFiveKillData();
     fetchUserChallengeHistory();
-  }, [API_BASE_URL]);
+  }, [API_BASE_URL, userId]);
 
   const handleclick = async () => {
     router.push({

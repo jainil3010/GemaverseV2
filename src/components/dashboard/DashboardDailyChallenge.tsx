@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import coins from "../../assets/solochallengeCoin.svg";
 import avatar from "../../assets/soloChallengeAvatar2.png";
 import Image from "next/image";
@@ -48,7 +48,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [authModel, setAuthModel] = useState(false);
 
-  const fetchChallenges = async () => {
+  const fetchChallenges = useCallback(async () => {
     try {
       const response = await fetch(
         `${API_BASE_URL}/challenge/getValorantChallenges`
@@ -63,7 +63,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
     } catch (error) {
       console.error("Error fetching challenges:", error);
     }
-  };
+  }, [API_BASE_URL]);
 
   const handleActivateClick = async (id: string) => {
     try {
@@ -101,7 +101,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
 
   useEffect(() => {
     fetchChallenges();
-  }, []);
+  }, [fetchChallenges]);
 
   if (!userdata) {
     return null;
