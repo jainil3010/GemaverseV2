@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/router";
 import { checkAuthClientSide } from "@/utils/auth";
+import { apiFetch, apiFetchVoid } from "@/lib/api";
 
 type Player = {
   puuid: string;
@@ -47,27 +48,20 @@ export default function ValorantBehaviorPage() {
     if (!userId) return;
     (async () => {
       try {
-        const res = await fetch(`${API_BASE_URL}/user/getuserdata?uid=${encodeURIComponent(userId)}`, {
-          credentials: "include",
-        });
-        if (res.ok) {
-          const user = await res.json();
-          setMyPuuid(user?.valorant_puuid || null);
-        }
+        const user = await apiFetch<any>(`/user/getuserdata?uid=${encodeURIComponent(userId)}`);
+        setMyPuuid(user?.valorant_puuid || null);
       } catch (_) {
         // ignore
       }
     })();
-  }, [userId, API_BASE_URL]);
+  }, [userId]);
 
   useEffect(() => {
     if (!matchId) return;
     (async () => {
       setLoading(true);
       try {
-        const res = await fetch(`${API_BASE_URL}/valorant-behavior/match/${encodeURIComponent(matchId)}`);
-        if (!res.ok) throw new Error("Failed to fetch match");
-        const data = await res.json();
+        const data = await apiFetch<any>(`/valorant-behavior/match/${encodeURIComponent(matchId)}`);
         const playersList: Player[] = Array.isArray(data?.match?.matchData?.players)
           ? data.match.matchData.players
           : [];
@@ -79,7 +73,7 @@ export default function ValorantBehaviorPage() {
         setLoading(false);
       }
     })();
-  }, [matchId, API_BASE_URL]);
+  }, [matchId]);
 
   const handleTag = async (targetPuuid: string, label: string) => {
     if (!userId || !matchId) return;
@@ -90,16 +84,12 @@ export default function ValorantBehaviorPage() {
     }
     setTagging(`${targetPuuid}:${label}`);
     try {
-      const res = await fetch(`${API_BASE_URL}/valorant-behavior/tag`, {
+      await apiFetchVoid(`/valorant-behavior/tag`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
         body: JSON.stringify({ matchId, taggerUserId: userId, targetPuuid, label }),
       });
-      if (!res.ok) {
-        const j = await res.json().catch(() => ({}));
-        throw new Error(j?.error || "Failed to submit tag");
-      }
       alert("Tag submitted");
     } catch (e: any) {
       alert(e?.message || "Error submitting tag");

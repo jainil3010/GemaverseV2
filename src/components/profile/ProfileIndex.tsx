@@ -6,6 +6,7 @@ import { NextRouter, useRouter } from "next/router";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
 import AIDeepAnalysis from "./AIDeepAnalysis";
+import { apiFetch } from "@/lib/api";
 
 const ProfileIndex = () => {
   const router: NextRouter = useRouter();
@@ -22,17 +23,10 @@ const ProfileIndex = () => {
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        const response = await fetch(
-          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setUserData(data);
-          setTotalTokens(data.usedTokens + data.tokens);
-          setIsPremium(data.premium);
-        } else {
-          console.error("Error fetching users data:", response.status);
-        }
+        const data = await apiFetch<any>(`/user/getuserdata?uid=${userId}`);
+        setUserData(data);
+        setTotalTokens(data.usedTokens + data.tokens);
+        setIsPremium(data.premium);
       } catch (error) {
         console.error("Error fetching users data:", error);
       }
@@ -40,15 +34,8 @@ const ProfileIndex = () => {
 
     const fetchUserStats = async () => {
       try {
-        const response = await fetch(
-          `${API_BASE_URL}/user/getuserstats?uid=${userId}`
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setUserStats(data);
-        } else {
-          console.error("Error fetching users stats:", response.status);
-        }
+        const data = await apiFetch<any>(`/user/getuserstats?uid=${userId}`);
+        setUserStats(data);
       } catch (error) {
         console.error("Error fetching users data:", error);
       }
@@ -56,31 +43,17 @@ const ProfileIndex = () => {
 
     const fetchUserLastFiveData = async () => {
       try {
-        const response = await fetch(
-          `${API_BASE_URL}/user/getuserlastfivedata?uid=${userId}`
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setUserLastFiveData(data);
-        } else {
-          console.error("Error fetching users stats:", response.status);
-        }
+        const data = await apiFetch<any>(`/user/getuserlastfivedata?uid=${userId}`);
+        setUserLastFiveData(data);
       } catch (error) {
-        console.error("Error fetching users data:", error);
+        console.error("Error fetching users stats:", error);
       }
     };
 
     const fetchUserLastFiveKillData = async () => {
       try {
-        const response = await fetch(
-          `${API_BASE_URL}/user/getuserlastfivekilldata?uid=${userId}`
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setUserLastFiveKillData(data);
-        } else {
-          console.error("Error fetching users stats:", response.status);
-        }
+        const data = await apiFetch<any>(`/user/getuserlastfivekilldata?uid=${userId}`);
+        setUserLastFiveKillData(data);
       } catch (error) {
         console.error("Error fetching users data:", error);
       }
@@ -88,15 +61,8 @@ const ProfileIndex = () => {
 
     const fetchUserChallengeHistory = async () => {
       try {
-        const response = await fetch(
-          `${API_BASE_URL}/user/getchallengehistory?uid=${userId}`
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setChallengeHistory(data);
-        } else {
-          console.error("Error fetching users challenge:", response.status);
-        }
+        const data = await apiFetch<any>(`/user/getchallengehistory?uid=${userId}`);
+        setChallengeHistory(data);
       } catch (error) {
         console.error("Error fetching users challenge data:", error);
       }

@@ -7,6 +7,7 @@ import Link from "next/link";
 import UserProfile from "../../assets/megaPrizeUserIon.png";
 import { AppState } from "@/utils/store";
 import { useSelector } from "react-redux";
+import { apiFetch } from "@/lib/api";
 
 interface DashboardNavbarProps {
   user: any | null;
@@ -28,21 +29,14 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        const response = await fetch(
-          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setUserdata(data);
-        } else {
-          console.error("Error fetching users data:", response.status);
-        }
+        const data = await apiFetch<any>(`/user/getuserdata?uid=${userId}`);
+        setUserdata(data);
       } catch (error) {
         console.error("Error fetching users data:", error);
       }
     };
     fetchUserData();
-  }, [API_BASE_URL, userId]);
+  }, [userId]);
 
   function handleLogIn() {
     window.location.href = `${API_BASE_URL}/auth/riot`;
