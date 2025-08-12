@@ -7,6 +7,14 @@ export interface AnalysisResult {
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
+export async function apiFetch<T = any>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`, init);
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
+  return res.json();
+}
+
 export async function getCurrentUser(): Promise<any | null> {
   try {
     const response = await fetch(`${API_BASE_URL}/auth/get-user`, {

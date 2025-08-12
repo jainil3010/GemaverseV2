@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { HiPencil } from "react-icons/hi";
 import Image from "next/image";
 import Link from "next/link";
 import { useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { apiFetch } from "@/lib/api";
 
 // Assets
 import flag from "../../assets/flagSettings.png";
@@ -52,50 +53,43 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
   const phoneNumberInputRef = useRef<HTMLInputElement>(null);
 
   // API Calls
-  const fetchUserData = async () => {
+  const fetchUserData = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await fetch(`${API_BASE_URL}/user/getuserdata?uid=${userId}`);
-      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-      const data = await response.json();
+      const data = await apiFetch<UserData>(`/user/getuserdata?uid=${userId}`);
       setUser(data);
       setUserName(data.name);
       setPhoneNumber(data.phone);
     } catch (error) {
       toast.error("Failed to load user data");
+      // eslint-disable-next-line no-console
       console.error("Error fetching user data:", error);
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [userId, setUser]);
 
-  const handleSave = async () => {
+  const handleSave = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await fetch(
-        `${API_BASE_URL}/user/updateuser?uid=${userId}&name=${encodeURIComponent(
-          userName
-        )}&phone=${encodeURIComponent(phoneNumber)}`,
+      const updatedUser = await apiFetch<UserData>(
+        `/user/updateuser?uid=${userId}&name=${encodeURIComponent(userName)}&phone=${encodeURIComponent(phoneNumber)}`,
         { method: "PUT" }
       );
-      const updatedUser: UserData = await response.json();
-
-      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
       setUser(updatedUser);
-
       toast.success("Profile updated successfully");
       setIsEditingUserName(false);
       setIsEditingPhoneNumber(false);
-
     } catch (error) {
       toast.error("Failed to update profile");
+      // eslint-disable-next-line no-console
       console.error("Error updating user data:", error);
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [userId, userName, phoneNumber, setUser]);
 
-  const handleManageSubscription = async () => {
+  const handleManageSubscription = useCallback(async () => {
     if (!user?.premium) {
       toast.error("This feature is only available for premium users");
       return;
@@ -103,27 +97,24 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
 
     try {
       setIsLoading(true);
-      const response = await fetch(
-        `${API_BASE_URL}/payment/cancel-subscription?uid=${userId}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      await apiFetch(`/payment/cancel-subscription?uid=${userId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+      });
       toast.success("Your subscription has been successfully canceled");
     } catch (error) {
       toast.error("Failed to cancel subscription");
+      // eslint-disable-next-line no-console
       console.error("Error canceling subscription:", error);
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [user?.premium, userId]);
 
   // Effects
   useEffect(() => {
     fetchUserData();
-  }, [API_BASE_URL, userId]);
+  }, [fetchUserData]);
 
   // Event Handlers
   const handleEditUserNameClick = () => {
