@@ -1,6 +1,4 @@
 import React, { useEffect, useState } from "react";
-import DashboardSidebar from "../../components/dashboard/DashboardSidebar"
-import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
 import SettingsIndex from "@/components/settings/SettingsIndex";
 import useAuth from "../../hooks/useAuth";
 import { logEvent } from "firebase/analytics";
@@ -12,7 +10,6 @@ interface UserData {
   phone: string;
   email: string;
   premium: boolean;
-  // Add any additional properties that UserData might have
 }
 
 const Settings = () => {
@@ -24,25 +21,9 @@ const Settings = () => {
     }
   }, []);
   if (!isAuthenticated) {
-    return <>Loading...</>; // Or a loading spinner
+    return <>Loading...</>;
   }
-  return (
-    <div className="flex bgImage">
-      <div className="w-24 relative min-h-full">
-        <div className="md:sticky top-0">
-          <DashboardSidebar />
-        </div>
-      </div>
-
-      <div className="w-full relative bgOverlay ">
-        <div className="mb-8 md:mb-1 ">
-          <DashboardNavbar user={user} />
-        </div>
-        <br />
-        <SettingsIndex user={user} setUser={setUser} />
-      </div>
-    </div>
-  );
+  return <SettingsIndex user={user} setUser={setUser} />;
 };
 
 export default Settings;

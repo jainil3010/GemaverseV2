@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useRouter } from "next/router";
 import { useDispatch } from "react-redux";
 import { setUserId } from "../../utils/authSlice";
@@ -13,7 +13,6 @@ const IndexPage = () => {
   const router = useRouter();
   const dispatch = useDispatch();
   const isAuthenticated = useAuth();
-  const [user, setUser] = useState<string | null>(null);
 
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
@@ -29,7 +28,6 @@ const IndexPage = () => {
       } else {
         if (userId) {
           dispatch(setUserId(userId));
-          setUser(userId);
         }
       }
     };
@@ -37,7 +35,7 @@ const IndexPage = () => {
     fetchAuth();
   }, [dispatch, router]);
 
-  return <DashboardIndex user={user} />;
+  return <DashboardIndex />;
 };
 
 export default IndexPage;
