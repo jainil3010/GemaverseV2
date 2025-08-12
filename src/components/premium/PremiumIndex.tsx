@@ -1,45 +1,50 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import tick from "../../assets//premiumTick.svg";
 import Image from "next/image";
 import { analytics } from "@/utils/firebase";
 import { logEvent } from "firebase/analytics";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
-import { ClassNames } from "@emotion/react";
+
+// Razorpay is declared globally in `types/global.d.ts`
 
 const PremiumIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const userId = useSelector((state: AppState) => state.auth.userId);
   const [userData, setUserData] = useState<any>();
   const [isLoading, setIsLoading] = useState(false);
-  useEffect(() => {
-    const loadRazorpay = () => {
-      const script = document.createElement("script");
-      script.src = "https://checkout.razorpay.com/v1/checkout.js";
-      script.async = true;
-      document.body.appendChild(script);
-    };
 
-    const fetchUserData = async () => {
-      try {
-        const response = await fetch(
-          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setUserData(data);
-        } else {
-          console.error("Error fetching users data:", response.status);
-        }
-      } catch (error) {
-        console.error("Error fetching users data:", error);
-      }
-    };
-    fetchUserData();
-    loadRazorpay();
+  const loadRazorpay = useCallback(() => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    document.body.appendChild(script);
   }, []);
 
-  const handlePayment = async () => {
+  const fetchUserData = useCallback(async () => {
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/user/getuserdata?uid=${userId}`
+      );
+      if (response.ok) {
+        const data = await response.json();
+        setUserData(data);
+      } else {
+        // eslint-disable-next-line no-console
+        console.error("Error fetching users data:", response.status);
+      }
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error("Error fetching users data:", error);
+    }
+  }, [API_BASE_URL, userId]);
+
+  useEffect(() => {
+    fetchUserData();
+    loadRazorpay();
+  }, [fetchUserData, loadRazorpay]);
+
+  const handlePayment = useCallback(async () => {
     setIsLoading(true);
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
       logEvent(analytics, "select_item", { page_title: "Premium click" });
@@ -90,14 +95,16 @@ const PremiumIndex = () => {
         rzp.open();
         setIsLoading(false);
       } else {
+        // eslint-disable-next-line no-console
         console.log("Error");
       }
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.log(error, "Error in payment");
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [API_BASE_URL, userId]);
 
   return (
     <div>
@@ -143,42 +150,6 @@ const PremiumIndex = () => {
                   No Discount on Marketplace
                 </p>
               </div>
-
-              {/* CROSS  */}
-
-              {/* <div className="flex gap-7 justify-evenly items-center">
-                <Image src={wrong} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
-                </p>
-              </div>
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={wrong} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
-                </p>
-              </div>
-
-              <div className="flex gap-7 justify-evenly items-center">
-                <Image src={wrong} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
-                </p>
-              </div>
-
-              <div className="flex gap-7 justify-evenly items-center mb-9">
-                <Image src={wrong} alt="" quality={100} />
-                <p className="text-white capitalize">
-                  GET abcd 10 amount with dash rupee
-                </p>
-              </div> */}
-
-              {/* <div>
-                <button className="text-white dashBoardHeroBtn uppercase h-11 whitespace-nowrap w-48">
-                  current plan
-                </button>
-              </div> */}
 
               <br />
             </div>
@@ -255,7 +226,6 @@ const PremiumIndex = () => {
                     onClick={() => handlePayment()}
                     disabled={isLoading}
                   >
-
                     <p>Pay <span className="line-through">199</span> 99 INR/Month</p>
                   </button>
                 ) : (
