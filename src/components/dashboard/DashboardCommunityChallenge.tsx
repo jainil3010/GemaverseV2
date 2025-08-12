@@ -115,7 +115,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
   );
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
-  const fetchChallenges = async () => {
+  const fetchChallenges = useCallback(async () => {
     try {
       const response = await fetch(
         `${API_BASE_URL}/challenge/getvalorantcommunitychallenges`
@@ -152,7 +152,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
     } catch (error) {
       console.error("Error fetching challenges:", error);
     }
-  };
+  }, [API_BASE_URL]);
 
   const fetchParticipateData = useCallback(async () => {
     if (userdata !== undefined) {
@@ -170,7 +170,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
         console.error("Error fetching Participate data:", error);
       }
     }
-  }, [userdata]);
+  }, [userdata, API_BASE_URL]);
 
   const fetchCOCUserData = async () => {
     try {
@@ -347,11 +347,11 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
   };
   useEffect(() => {
     fetchParticipateData();
-  }, [userdata, fetchParticipateData]);
+  }, [fetchParticipateData]);
 
   useEffect(() => {
     fetchChallenges();
-  }, []);
+  }, [fetchChallenges]);
 
   if (!userdata) {
     return null;

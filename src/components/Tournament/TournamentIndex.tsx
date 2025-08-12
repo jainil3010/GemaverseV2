@@ -10,6 +10,7 @@ import { AppState } from "@/utils/store";
 import { useSelector } from "react-redux";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { apiFetchVoid, apiFetch } from "@/lib/api";
 
 interface UserData {
   premium: boolean;
@@ -27,11 +28,11 @@ const TournamentIndex = () => {
 
   useEffect(() => {
     const fetchUserData = async () => {
-      const response = await fetch(`${API_BASE_URL}/user/getuserdata?uid=${userId}`);
-      setUserData(await response.json());
+      const data = await apiFetch<UserData>(`/user/getuserdata?uid=${userId}`);
+      setUserData(data);
     };
     fetchUserData();
-  }, [API_BASE_URL, userId]);
+  }, [userId]);
 
   const handleSubmit = (e: any) => {
     e.preventDefault();
@@ -48,7 +49,6 @@ const TournamentIndex = () => {
       imageUrl: "/path/to/marketPlace1.jpg",
       status: "UpComing",
     },
-    // Add more tournaments as needed...
   ];
 
   const filteredTournaments = tournaments.filter((tournament) => {
@@ -75,11 +75,7 @@ const TournamentIndex = () => {
   };
 
   const handleNotify = async () => {
-    const response = await fetch(
-      `${API_BASE_URL}/user/notifyme?uid=${userId}`,
-      { method: "PUT" }
-    );
-    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    await apiFetchVoid(`/user/notifyme?uid=${userId}`, { method: "PUT" });
     toast.success("We will notify you when the tournament starts");
   }
   return (

@@ -46,7 +46,7 @@ const TeamIndex = () => {
   const [isAdmin, setisAdmin] = useState(false);
   const [pendingReceiverIds, setpendingReceiverIds] = useState<any>([]);
 
-  const fetchTeams = async (page: number, search: string = "") => {
+  const fetchTeams = useCallback(async (page: number, search: string = "") => {
     try {
       const response = await fetch(
         `${API_BASE_URL}/team/allteams?page=${page}&pageSize=${pageSize}&search=${search}`
@@ -63,9 +63,9 @@ const TeamIndex = () => {
     } catch (error) {
       console.log(error, "Error fetching Team Data");
     }
-  };
+  }, [API_BASE_URL, pageSize, userId]);
 
-  const fetchPlayers = async (
+  const fetchPlayers = useCallback(async (
     page: number,
     search: string = "",
     valorant_name: string = ""
@@ -87,9 +87,9 @@ const TeamIndex = () => {
     } catch (error) {
       console.log(error, "Error fetching Player Data");
     }
-  };
+  }, [API_BASE_URL, pageSize, userId]);
 
-  const fetchRequest = async (page: number, search: string = "") => {
+  const fetchRequest = useCallback(async (page: number, search: string = "") => {
     try {
       const response = await fetch(
         `${API_BASE_URL}/team/allrequests/${userId}?page=${page}&pageSize=${pageSize}&search=${search}`
@@ -99,56 +99,58 @@ const TeamIndex = () => {
     } catch (error) {
       console.log(error, "Error fetching Player Data");
     }
-  };
+  }, [API_BASE_URL, pageSize, userId]);
+
+  const getInitialTeams = useCallback(async (search: string) => {
+    const initialTeams = await fetchTeams(teamPage, search);
+    setTeams({
+      totalTeams: initialTeams?.totalTeams,
+      teamsData: initialTeams?.teams,
+    });
+  }, [fetchTeams, teamPage]);
+
+  const getInitialPlayers = useCallback(async (search: string) => {
+    const initialPlayers = await fetchPlayers(playerPage, search);
+    setPlayers({
+      totalPlayers: initialPlayers?.totalCount,
+      playersData: initialPlayers?.users,
+    });
+  }, [fetchPlayers, playerPage]);
+
+  const getInitialRequest = useCallback(async (search: string) => {
+    const initialRequests = await fetchRequest(requestPage, search);
+    setRequest({
+      totalRequest: initialRequests?.totalReq,
+      requestData: initialRequests?.requests,
+    });
+  }, [fetchRequest, requestPage]);
 
   const debouncedGetInitialTeams = useCallback(
     debounce((search) => {
       getInitialTeams(search);
     }, 1000),
-    []
+    [getInitialTeams]
   );
 
   const debouncedGetInitialPlayers = useCallback(
     debounce((search) => {
       getInitialPlayers(search);
     }, 1000),
-    []
+    [getInitialPlayers]
   );
 
   const debouncedGetInitialRequests = useCallback(
     debounce((search) => {
       getInitialRequest(search);
     }, 1000),
-    []
+    [getInitialRequest]
   );
-
-  const getInitialTeams = async (search: string) => {
-    const initialTeams = await fetchTeams(teamPage, search);
-    setTeams({
-      totalTeams: initialTeams?.totalTeams,
-      teamsData: initialTeams?.teams,
-    });
-  };
-  const getInitialPlayers = async (search: string) => {
-    const initialPlayers = await fetchPlayers(playerPage, search);
-    setPlayers({
-      totalPlayers: initialPlayers?.totalCount,
-      playersData: initialPlayers?.users,
-    });
-  };
-  const getInitialRequest = async (search: string) => {
-    const initialRequests = await fetchRequest(requestPage, search);
-    setRequest({
-      totalRequest: initialRequests?.totalReq,
-      requestData: initialRequests?.requests,
-    });
-  };
 
   useEffect(() => {
     getInitialTeams("");
     getInitialPlayers("");
     getInitialRequest("");
-  }, []);
+  }, [getInitialTeams, getInitialPlayers, getInitialRequest]);
 
   const handleCreateTeam = async () => {
     if (
@@ -195,11 +197,7 @@ const TeamIndex = () => {
 
   const [isUserInTeam, setIsUserInTeam] = useState(false);
 
-  useEffect(() => {
-    checkIfUserIsInTeam();
-  }, [userId]);
-
-  const checkIfUserIsInTeam = async () => {
+  const checkIfUserIsInTeam = useCallback(async () => {
     try {
       const response = await fetch(`${API_BASE_URL}/team/checkUser/${userId}`, {
         method: "GET",
@@ -219,7 +217,11 @@ const TeamIndex = () => {
     } catch (error) {
       console.error("Error checking user team status:", error);
     }
-  };
+  }, [API_BASE_URL, userId]);
+
+  useEffect(() => {
+    checkIfUserIsInTeam();
+  }, [checkIfUserIsInTeam]);
 
   const router = useRouter();
 

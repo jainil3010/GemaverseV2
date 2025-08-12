@@ -5,6 +5,7 @@ import { analytics } from "@/utils/firebase";
 import { logEvent } from "firebase/analytics";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
+import { apiFetch, apiFetchVoid } from "@/lib/api";
 
 // Razorpay is declared globally in `types/global.d.ts`
 
@@ -23,21 +24,13 @@ const PremiumIndex = () => {
 
   const fetchUserData = useCallback(async () => {
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/user/getuserdata?uid=${userId}`
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setUserData(data);
-      } else {
-        // eslint-disable-next-line no-console
-        console.error("Error fetching users data:", response.status);
-      }
+      const data = await apiFetch<any>(`/user/getuserdata?uid=${userId}`);
+      setUserData(data);
     } catch (error) {
       // eslint-disable-next-line no-console
       console.error("Error fetching users data:", error);
     }
-  }, [API_BASE_URL, userId]);
+  }, [userId]);
 
   useEffect(() => {
     fetchUserData();
@@ -50,11 +43,7 @@ const PremiumIndex = () => {
       logEvent(analytics, "select_item", { page_title: "Premium click" });
     }
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/payment/subscription?uid=${userId}`,
-        { method: "PUT" }
-      );
-      const data = await response.json();
+      const data = await apiFetch<any>(`/payment/subscription?uid=${userId}`, { method: "PUT" });
       if (data.success) {
         const options = {
           key_id:
@@ -69,8 +58,8 @@ const PremiumIndex = () => {
             "Unlock the full potential of Gamaverse with our exclusive subscription plan. Designed to help gamers cultivate healthier habits, this plan provides access to premium challenges.",
           image: "https://gemaverse-assets.s3.ap-south-1.amazonaws.com/LOGO+Gemaverse+Without+BG.png",
           handler: async function (response: any) {
-            const verifyResponse = await fetch(
-              `${API_BASE_URL}/payment/verify-payment?uid=${userId}`,
+            const verification = await apiFetch<any>(
+              `/payment/verify-payment?uid=${userId}`,
               {
                 method: "POST",
                 headers: {
@@ -79,8 +68,6 @@ const PremiumIndex = () => {
                 body: JSON.stringify(response),
               }
             );
-
-            const verification = await verifyResponse.json();
 
             if (verification.status === "success") {
               alert("Payment verified successfully");
@@ -104,7 +91,7 @@ const PremiumIndex = () => {
     } finally {
       setIsLoading(false);
     }
-  }, [API_BASE_URL, userId]);
+  }, [userId]);
 
   return (
     <div>

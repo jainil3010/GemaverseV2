@@ -5,27 +5,24 @@ import StatsIndex from "@/components/Stats/StatsIndex";
 import useAuth from "../../hooks/useAuth";
 import { useSelector } from "react-redux";
 import type { AppState } from "@/utils/store";
+import { apiFetch } from "@/lib/api";
 
 const AIStats = () => {
   const isAuthenticated = useAuth();
   const userId = useSelector((state: AppState) => state.auth.userId);
   const [user, setUser] = useState<any>(null);
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL as string;
 
   useEffect(() => {
     if (!userId) return;
     (async () => {
       try {
-        const res = await fetch(`${API_BASE_URL}/user/getuserdata?uid=${userId}`);
-        if (res.ok) {
-          const data = await res.json();
-          setUser(data);
-        }
+        const data = await apiFetch<any>(`/user/getuserdata?uid=${userId}`);
+        setUser(data);
       } catch (_) {
         // ignore
       }
     })();
-  }, [userId, API_BASE_URL]);
+  }, [userId]);
 
   if (!isAuthenticated) {
     return <>Loading...</>; // Or a loading spinner

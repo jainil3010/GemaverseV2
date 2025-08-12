@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { mockData } from "../mockData";
 
 // Navigation component (platform-style colors)
@@ -16,7 +17,7 @@ const Navigation = ({user}:{user:any}) => {
       <div className="flex items-center gap-2">
         <span className="text-white text-sm">✓ {user?.name} #{user?.tag}</span>
         <div className="w-8 h-8 rounded-full bg-gray-700 overflow-hidden">
-          <img src={user?.avatar} alt="User avatar" className="w-full h-full object-cover" />
+          <Image src={user?.avatar} alt="User avatar" width={32} height={32} className="w-full h-full object-cover" />
         </div>
       </div>
     </div>
@@ -54,24 +55,24 @@ const TopAgent = () => {
             <p className="text-gray-400 text-xs mb-2">Ability Kills/Match</p>
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-[#1E293B] flex items-center justify-center">
-                <img src={topAgent.abilityKillsPerMatch.icon} alt="Ability kills" className="w-4 h-4" />
+                <Image src={topAgent.abilityKillsPerMatch.icon} alt="Ability kills" width={16} height={16} className="w-4 h-4" />
               </div>
               <span className="text-white font-bold">{topAgent.abilityKillsPerMatch.value}</span>
               
               <div className="w-6 h-6 rounded-full bg-[#1E293B] flex items-center justify-center ml-4">
-                <img src={topAgent.utilityPerRound.icon} alt="Utility" className="w-4 h-4" />
+                <Image src={topAgent.utilityPerRound.icon} alt="Utility" width={16} height={16} className="w-4 h-4" />
               </div>
               <span className="text-white font-bold">{topAgent.utilityPerRound.value}</span>
               
               <div className="w-6 h-6 rounded-full bg-[#1E293B] flex items-center justify-center ml-4">
-                <img src={topAgent.firstBloodsPerMatch.icon} alt="First bloods" className="w-4 h-4" />
+                <Image src={topAgent.firstBloodsPerMatch.icon} alt="First bloods" width={16} height={16} className="w-4 h-4" />
               </div>
               <span className="text-white font-bold">{topAgent.firstBloodsPerMatch.value}</span>
             </div>
           </div>
         </div>
         <div className="w-1/3 relative">
-          <img src={topAgent.image} alt={topAgent.name} className="absolute bottom-0 right-0 h-full" />
+          <Image src={topAgent.image} alt={topAgent.name} width={256} height={256} className="absolute bottom-0 right-0 h-full w-auto" />
         </div>
       </div>
     </div>
@@ -92,7 +93,7 @@ const OtherAgents = () => {
             <p className="text-white font-bold">{agent.winRate}</p>
           </div>
           <div className="w-24 h-24 relative">
-            <img src={agent.image} alt={agent.name} className="absolute bottom-0 right-0 h-full" />
+            <Image src={agent.image} alt={agent.name} width={96} height={96} className="absolute bottom-0 right-0 h-full w-auto" />
           </div>
         </div>
       ))}
@@ -119,7 +120,7 @@ const LastMatch = () => {
         {lastMatches.map((match, index) => (
           <div key={index} className={`flex items-center p-2 rounded ${match.result === 'win' ? 'border-l-4 border-[#4ADE80]' : 'border-l-4 border-[#00FFFF]'} bg-gradient-to-r from-[#1A1A27] to-[#0F1923] hover:from-[#1E293B] transition-colors duration-300`}>
             <div className="w-8 h-8 mr-2">
-              <img src={match.agent.image} alt={match.agent.name} className="w-full h-full object-cover rounded" />
+              <Image src={match.agent.image} alt={match.agent.name} width={32} height={32} className="w-full h-full object-cover rounded" />
             </div>
             <div className="flex-1">
               <p className="text-white text-xs">{match.agent.name}</p>
@@ -129,7 +130,7 @@ const LastMatch = () => {
               <p className="text-gray-400 text-xs">{match.kda}</p>
             </div>
             <div className="ml-2 w-6 h-6 rounded-full bg-gray-700 overflow-hidden">
-              <img src={mockData.user.avatar} alt="User avatar" className="w-full h-full object-cover" />
+              <Image src={mockData.user.avatar} alt="User avatar" width={24} height={24} className="w-full h-full object-cover" />
             </div>
           </div>
         ))}
@@ -151,7 +152,7 @@ const Rating = () => {
       <h2 className="text-gray-400 text-sm font-medium mb-2">RATING</h2>
       <div className="flex flex-col items-center">
         <div className="w-16 h-16 glow-effect">
-          <img src={rating.icon} alt="Rank" className="w-full h-full" />
+          <Image src={rating.icon} alt="Rank" width={64} height={64} className="w-full h-full" />
         </div>
         <p className="text-[#00FFFF] font-bold mt-2">{rating.tier}</p>
       </div>
@@ -246,7 +247,7 @@ const TopWeapon = () => {
       <h2 className="text-gray-400 text-sm font-medium mb-2">TOP WEAPON</h2>
       <div className="flex items-center">
         <div className="flex-1">
-          <img src={topWeapon.image} alt={topWeapon.name} className="w-full" />
+          <Image src={topWeapon.image} alt={topWeapon.name} width={400} height={120} className="w-full h-auto" />
         </div>
       </div>
       <div className="mt-2">

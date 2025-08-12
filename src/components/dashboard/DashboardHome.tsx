@@ -11,6 +11,7 @@ import { AppState } from "../../utils/store";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
+import { apiFetch, apiFetchVoid } from "@/lib/api";
 
 const DashboardHome: React.FC = () => {
   const router: NextRouter = useRouter();
@@ -57,18 +58,11 @@ const DashboardHome: React.FC = () => {
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        const response = await fetch(
-          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setUserData(data);
+        const data = await apiFetch<any>(`/user/getuserdata?uid=${userId}`);
+        setUserData(data);
 
-          if (shouldShowWelcomeModal(data)) {
-            setShowWelcomeModal(true);
-          }
-        } else {
-          console.error("Error fetching users data:", response.status);
+        if (shouldShowWelcomeModal(data)) {
+          setShowWelcomeModal(true);
         }
       } catch (error) {
         console.error("Error fetching users data:", error);
@@ -110,40 +104,30 @@ const DashboardHome: React.FC = () => {
 
   const verifyAndRequestNotifications = async () => {
     try {
-      // 1. Check if service worker is supported
       if (!('serviceWorker' in navigator)) {
         toast.error("Service Workers are not supported");
         return false;
       }
 
-      // 2. Check if Push messaging is supported
       if (!('PushManager' in window)) {
         toast.error("Push notifications are not supported");
         return false;
       }
 
-      // 3. Check notification permission
       if (Notification.permission === 'denied') {
         toast.error("Notifications are blocked. Please enable them in your browser settings.");
         return false;
       }
 
-      // 4. Register/Get Service Worker
       const registration = await navigator.serviceWorker.ready;
-      console.log('Service Worker registered:', registration);
-
-      // 5. Check existing subscription
       let subscription = await registration.pushManager.getSubscription();
-      console.log('Existing subscription:', subscription);
 
       if (!subscription) {
-        // 6. Get new subscription
         try {
           subscription = await registration.pushManager.subscribe({
             userVisibleOnly: true,
             applicationServerKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY
           });
-          console.log('New subscription created:', subscription);
         } catch (error) {
           console.error('Subscription error:', error);
           toast.error("Failed to subscribe to push notifications");
@@ -151,21 +135,11 @@ const DashboardHome: React.FC = () => {
         }
       }
 
-      // 7. Send subscription to server
       await axios.post(`${API_BASE_URL}/notification/subscribe`, {
         userId,
         subscription: JSON.stringify(subscription)
       });
 
-      // 8. Test notification
-      // const testResponse = await axios.post(`${API_BASE_URL}/notification/send-notification`, {
-      //   userId,
-      //   title: 'Test Notification',
-      //   body: 'This is a test notification ' + new Date().toLocaleTimeString(),
-      //   url: window.location.origin
-      // });
-
-      // console.log('Test notification response:', testResponse.data);
       return true;
     } catch (error) {
       console.error('Verification error:', error);
@@ -178,11 +152,7 @@ const DashboardHome: React.FC = () => {
     const notificationSetup = await verifyAndRequestNotifications();
 
     if (notificationSetup) {
-      const response = await fetch(
-        `${API_BASE_URL}/user/notifyme?uid=${userId}`,
-        { method: "PUT" }
-      );
-      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      await apiFetchVoid(`/user/notifyme?uid=${userId}`, { method: "PUT" });
       toast.success("Notification setup complete!");
     }
   };
