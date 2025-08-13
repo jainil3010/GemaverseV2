@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import discord from "../../assets/discorLoginDashboard.svg";
 import riotId from "../../assets/riotDashboardLogin.svg";
 import coins from "../../assets/solochallengeCoin.svg";
 import Link from "next/link";
@@ -97,10 +96,6 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
       <div className="w-full">
         <div className="flex justify-end">
           <div className="flex items-center w-56 h-12 overflow-hidden justify-center userProfileHold">
-            <div className="flex">
-              <p className="userProfileLine w-1"></p>
-              <p className="userProfileLine w-1"></p>
-            </div>
             <Link href={"/dashboard/Profile"}>
               <div className="flex items-center gap-4">
                 <div className="flex flex-col">
@@ -167,13 +162,7 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
           </div>
         </div>
 
-        <div className="flex justify-end">
-          <div className="flex items-center gap-12 w-48 mt-4 justify-center">
-            <Link href="https://discord.gg/Jzed6pEmYz" target="_blank">
-              <Image src={discord} alt="Discord" className=" cursor-pointer" />
-            </Link>
-          </div>
-        </div>
+        
       </div>
     </div>
   );

@@ -437,10 +437,6 @@ const DashboardSidebar = () => {
           </>
         </div>
 
-        <div className="hidden md:block">
-          <Image src={dashboardLine} alt="" quality={100} />
-        </div>
-
         <div
           className="expandButtonHold rounded w-10 h-10 md:hidden flex relative cursor-pointer ml-4 top-6 z-10 justify-center items-center"
           onClick={onOpen}

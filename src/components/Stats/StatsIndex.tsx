@@ -24,6 +24,28 @@ const Navigation = ({user}:{user:any}) => {
   );
 };
 
+// Profile header (banner-like)
+const ProfileHeader = ({user}:{user:any}) => {
+  return (
+    <div className="bg-gradient-to-r from-[#0F1923] to-[#1A1A27] p-4 border-b border-gray-800">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-700">
+            <Image src={user?.avatar} alt="User avatar" width={48} height={48} className="w-full h-full object-cover" />
+          </div>
+          <div>
+            <p className="text-white text-lg font-semibold">{user?.name} <span className="text-[#00FFFF] text-xs align-top">#{user?.tag}</span></p>
+            <p className="text-gray-400 text-xs">Overview • Matches • Performance • Agents • Maps • Weapons</p>
+          </div>
+        </div>
+        <div>
+          <button className="dashBoardRedBtn text-white px-4 py-2 uppercase">Premium</button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 // Top Agent component
 const TopAgent = () => {
   const { topAgent } = mockData;
@@ -74,6 +96,30 @@ const TopAgent = () => {
         <div className="w-1/3 relative">
           <Image src={topAgent.image} alt={topAgent.name} width={256} height={256} className="absolute bottom-0 right-0 h-full w-auto" />
         </div>
+      </div>
+    </div>
+  );
+};
+
+// Top Agents table (summary list)
+const TopAgentsTable = () => {
+  const { topAgentsTable } = mockData;
+  return (
+    <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
+      <div className="flex justify-between items-center mb-2">
+        <h2 className="text-gray-400 text-sm font-medium">TOP AGENTS</h2>
+        <button className="text-[#00FFFF] text-xs hover:underline">View All Agents</button>
+      </div>
+      <div className="divide-y divide-gray-800">
+        {topAgentsTable.map((a:any, i:number) => (
+          <div key={i} className="py-3 grid grid-cols-6 items-center">
+            <div className="col-span-2 text-white text-sm font-semibold">{a.name}</div>
+            <div className="text-gray-300 text-xs">{a.matches} matches</div>
+            <div className="text-gray-300 text-xs">{a.winRate}</div>
+            <div className="text-gray-300 text-xs">K/D {a.kd}</div>
+            <div className="text-gray-300 text-xs">ADR {a.adr} <span className="text-[#4ADE80] ml-1">{a.dda}</span></div>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -258,10 +304,249 @@ const TopWeapon = () => {
   );
 };
 
+// Behavior Score component
+const BehaviorScore = () => {
+  const score = 85; // Example score, you can make this dynamic
+  return (
+    <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
+      <h2 className="text-gray-400 text-sm font-medium mb-3">BEHAVIOR SCORE</h2>
+      <div className="flex items-center justify-between">
+        <div className="flex-1">
+          <div className="relative w-24 h-24">
+            <svg viewBox="0 0 36 36" className="w-full h-full">
+              <path
+                d="M18 2.0845
+                  a 15.9155 15.9155 0 0 1 0 31.831
+                  a 15.9155 15.9155 0 0 1 0 -31.831"
+                fill="none"
+                stroke="#444"
+                strokeWidth="2"
+              />
+              <path
+                d="M18 2.0845
+                  a 15.9155 15.9155 0 0 1 0 31.831
+                  a 15.9155 15.9155 0 0 1 0 -31.831"
+                fill="none"
+                stroke="#00FFFF"
+                strokeWidth="2"
+                strokeDasharray={`${score}, 100`}
+                strokeLinecap="round"
+              />
+            </svg>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="text-white font-bold text-lg">{score}</span>
+            </div>
+          </div>
+        </div>
+        <div className="flex-1 text-right">
+          <p className="text-white text-sm font-semibold mb-2">Team Communication</p>
+          <p className="text-gray-400 text-xs mb-1">Positive Attitude</p>
+          <p className="text-gray-400 text-xs mb-1">Sportsmanship</p>
+          <p className="text-gray-400 text-xs">Fair Play</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Skill Score component
+const SkillScore = () => {
+  const score = 72; // Example score, you can make this dynamic
+  return (
+    <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
+      <h2 className="text-gray-400 text-sm font-medium mb-3">SKILL SCORE</h2>
+      <div className="flex items-center justify-between">
+        <div className="flex-1">
+          <div className="relative w-24 h-24">
+            <svg viewBox="0 0 36 36" className="w-full h-full">
+              <path
+                d="M18 2.0845
+                  a 15.9155 15.9155 0 0 1 0 31.831
+                  a 15.9155 15.9155 0 0 1 0 -31.831"
+                fill="none"
+                stroke="#444"
+                strokeWidth="2"
+              />
+              <path
+                d="M18 2.0845
+                  a 15.9155 15.9155 0 0 1 0 31.831
+                  a 15.9155 15.9155 0 0 1 0 -31.831"
+                fill="none"
+                stroke="#4ADE80"
+                strokeWidth="2"
+                strokeDasharray={`${score}, 100`}
+                strokeLinecap="round"
+              />
+            </svg>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="text-white font-bold text-lg">{score}</span>
+            </div>
+          </div>
+        </div>
+        <div className="flex-1 text-right">
+          <p className="text-white text-sm font-semibold mb-2">Mechanical Skills</p>
+          <p className="text-gray-400 text-xs mb-1">Game Sense</p>
+          <p className="text-gray-400 text-xs mb-1">Positioning</p>
+          <p className="text-gray-400 text-xs">Aim Accuracy</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Large last matches section (up to 20)
+const LastMatchesLarge = () => {
+  const data: any = mockData as any;
+  const source = data.last18Matches || data.lastMatches || [];
+  const matches = source.slice(0, 20);
+
+  return (
+    <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
+      <div className="flex justify-between items-center mb-3">
+        <h2 className="text-gray-400 text-sm font-medium">LAST 20 MATCHES</h2>
+        <button className="text-[#00FFFF] text-xs hover:underline">All Matches</button>
+      </div>
+      <div className="divide-y divide-gray-800">
+        {matches.map((m:any, i:number) => (
+          <div key={i} className="py-3 flex items-center gap-3">
+            <div className="text-gray-400 text-[10px] w-12">{m.day || 'N/A'}</div>
+            <span className={`text-[10px] px-2 py-0.5 rounded-full border ${m.result === 'win' ? 'border-[#4ADE80] text-[#4ADE80]' : 'border-[#00FFFF] text-[#00FFFF]'}`}>{m.result === 'win' ? 'W' : 'L'}</span>
+            <div className="flex-1 grid grid-cols-6 gap-2 items-center">
+              <div className="col-span-2 text-white text-xs font-semibold">{m.map}</div>
+              <div className="text-gray-300 text-xs">{m.score}</div>
+              <div className={`${(m.rr ?? 0) >= 0 ? 'text-[#4ADE80]' : 'text-[#F87171]'} text-xs`}>{m.rr ?? 0}</div>
+              <div className="text-gray-300 text-[11px]">K/D/A {m.kda}</div>
+              <div className="text-gray-300 text-[11px]">ADR {m.adr ?? '-'}</div>
+              <div className="text-gray-300 text-[11px]">ACS {m.acs ?? '-'}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+// Sidebar: current/peak rating
+const RatingsPanel = () => {
+  const { currentRating, peakRating } = mockData as any;
+  return (
+    <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800 space-y-4">
+      <div>
+        <h3 className="text-gray-400 text-xs mb-2">CURRENT RATING</h3>
+        <div className="flex items-center gap-3">
+          <Image src={currentRating.icon} alt="Current" width={40} height={40} />
+          <p className="text-white text-sm font-semibold">{currentRating.tier}</p>
+        </div>
+      </div>
+      <div className="border-t border-gray-800 pt-3">
+        <h3 className="text-gray-400 text-xs mb-2">PEAK RATING</h3>
+        <div className="flex items-center gap-3">
+          <Image src={peakRating.icon} alt="Peak" width={40} height={40} />
+          <p className="text-white text-sm font-semibold">{peakRating.tier}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Sidebar: premier roster
+const PremierRoster = () => {
+  const { premierRoster } = mockData as any;
+  return (
+    <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
+      <h3 className="text-gray-400 text-sm mb-2">PREMIER ROSTER</h3>
+      <p className="text-white text-sm font-semibold">{premierRoster.teamName}</p>
+      <p className="text-gray-400 text-xs mb-3">{premierRoster.server}</p>
+      <div className="space-y-2">
+        {premierRoster.members.map((m:any, i:number) => (
+          <div key={i} className="text-gray-300 text-xs">{m.name}</div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+// Sidebar: accuracy and roles, maps, weapons
+const AccuracyPanel = () => {
+  const { accuracy } = mockData as any;
+  return (
+    <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
+      <h3 className="text-gray-400 text-sm mb-3">ACCURACY</h3>
+      <div className="grid grid-cols-3 gap-2 text-center">
+        <div>
+          <p className="text-gray-400 text-xs">HEAD</p>
+          <p className="text-white text-sm font-semibold">{accuracy.head}%</p>
+        </div>
+        <div>
+          <p className="text-gray-400 text-xs">BODY</p>
+          <p className="text-white text-sm font-semibold">{accuracy.body}%</p>
+        </div>
+        <div>
+          <p className="text-gray-400 text-xs">LEG</p>
+          <p className="text-white text-sm font-semibold">{accuracy.leg}%</p>
+        </div>
+      </div>
+      <p className="text-gray-400 text-xs mt-2">AVG HS% {accuracy.avgHs}</p>
+    </div>
+  );
+};
+
+const RolesPanel = () => {
+  const { roles } = mockData as any;
+  return (
+    <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
+      <h3 className="text-gray-400 text-sm mb-3">ROLES</h3>
+      <div className="space-y-2">
+        {roles.map((r:any, i:number) => (
+          <div key={i} className="flex items-center justify-between text-xs text-gray-300">
+            <span className="text-white">{r.name}</span>
+            <span>WR {r.wr}</span>
+            <span>KDA {r.kda}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const TopWeaponsList = () => {
+  const { topWeaponsList } = mockData as any;
+  return (
+    <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
+      <h3 className="text-gray-400 text-sm mb-3">TOP WEAPONS</h3>
+      <div className="space-y-2">
+        {topWeaponsList.map((w:any, i:number) => (
+          <div key={i} className="flex items-center justify-between text-xs text-gray-300">
+            <span className="text-white">{w.name}</span>
+            <span>{w.type}</span>
+            <span>{w.kills} Kills</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const TopMaps = () => {
+  const { topMaps } = mockData as any;
+  return (
+    <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
+      <h3 className="text-gray-400 text-sm mb-3">TOP MAPS</h3>
+      <div className="space-y-2">
+        {topMaps.map((m:any, i:number) => (
+          <div key={i} className="flex items-center justify-between text-xs text-gray-300">
+            <span className="text-white">{m.name}</span>
+            <span>{m.winRate}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 // Main Dashboard component
 const StatsIndex = ({user}:{user:any}) => {
 
-  console.log(user);
   return (
     <div className="flex h-screen text-white">
       
@@ -270,7 +555,7 @@ const StatsIndex = ({user}:{user:any}) => {
         
         <div className="flex-1 p-4 overflow-auto">
           <div className="grid grid-cols-12 gap-4">
-            <div className="col-span-8">
+            <div className="col-span-9">
               <div className="grid grid-cols-12 gap-4">
                 <div className="col-span-8">
                   <TopAgent />
@@ -278,17 +563,32 @@ const StatsIndex = ({user}:{user:any}) => {
                 <div className="col-span-4">
                   <OtherAgents />
                 </div>
+                <div className="col-span-6">
+                  <BehaviorScore />
+                </div>
+                <div className="col-span-6">
+                  <SkillScore />
+                </div>
                 <div className="col-span-12">
                   <CompetitiveOverview />
+                </div>
+                <div className="col-span-12">
+                  <TopAgentsTable />
+                </div>
+                <div className="col-span-12">
+                  <LastMatchesLarge />
                 </div>
               </div>
             </div>
             
-            <div className="col-span-4">
+            <div className="col-span-3">
               <div className="space-y-4">
-                <LastMatch />
-                <Rating />
-                <TopWeapon />
+                <RatingsPanel />
+                <PremierRoster />
+                <AccuracyPanel />
+                <RolesPanel />
+                <TopWeaponsList />
+                <TopMaps />
               </div>
             </div>
           </div>

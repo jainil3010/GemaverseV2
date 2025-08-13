@@ -34,9 +34,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
       </div>
 
       <div className="w-full relative bgOverlay">
-        <div className="mb-8 md:mb-1">
           <DashboardNavbar user={user} />
-        </div>
         <br />
         {children}
       </div>
