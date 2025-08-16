@@ -770,15 +770,12 @@ textline .homepageNavbarLOginButton {
 }
 
 .sidebarIndivitualIcon {
-  clip-path: polygon(0% 25%, 0% 75%, 50% 100%, 100% 75%, 100% 25%, 50% 0%);
-  border-radius: 6px;
+  border-radius: 8px;
   width: 2.2rem;
   height: 2.7rem;
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
-  /*background: #013656;*/
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .expandButtonHold {
