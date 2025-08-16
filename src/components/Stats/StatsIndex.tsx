@@ -6,13 +6,13 @@ import { mockData } from "../mockData";
 const Navigation = ({user}:{user:any}) => {
   return (
     <div className="bg-black/60 backdrop-blur p-4 flex justify-between items-center border-b border-gray-800">
-      <div className="flex gap-6">
-        <button className="dashBoardRedBtn text-white px-4 py-1 rounded text-sm font-medium">ALL</button>
-        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium">COMPETITIVE</button>
-        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium">UNRATED</button>
-        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium">DEATHMATCH</button>
-        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium">SPIKE RUSH</button>
-        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium">POST ANALYSIS (LAST MATCH)</button>
+      <div className="flex gap-6 overflow-x-auto no-scrollbar">
+        <button className="dashBoardRedBtn text-white px-4 py-1 rounded text-sm font-medium whitespace-nowrap">ALL</button>
+        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">COMPETITIVE</button>
+        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">UNRATED</button>
+        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">DEATHMATCH</button>
+        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">SPIKE RUSH</button>
+        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">POST ANALYSIS (LAST MATCH)</button>
       </div>
       <div className="flex items-center gap-2">
         <span className="text-white text-sm">✓ {user?.name} #{user?.tag}</span>
@@ -93,7 +93,7 @@ const TopAgent = () => {
             </div>
           </div>
         </div>
-        <div className="w-1/3 relative">
+        <div className="w-1/3 relative hidden md:block">
           <Image src={topAgent.image} alt={topAgent.name} width={256} height={256} className="absolute bottom-0 right-0 h-full w-auto" />
         </div>
       </div>
@@ -112,12 +112,12 @@ const TopAgentsTable = () => {
       </div>
       <div className="divide-y divide-gray-800">
         {topAgentsTable.map((a:any, i:number) => (
-          <div key={i} className="py-3 grid grid-cols-6 items-center">
-            <div className="col-span-2 text-white text-sm font-semibold">{a.name}</div>
-            <div className="text-gray-300 text-xs">{a.matches} matches</div>
-            <div className="text-gray-300 text-xs">{a.winRate}</div>
-            <div className="text-gray-300 text-xs">K/D {a.kd}</div>
-            <div className="text-gray-300 text-xs">ADR {a.adr} <span className="text-[#4ADE80] ml-1">{a.dda}</span></div>
+          <div key={i} className="py-3 grid grid-cols-6 gap-2 items-center text-xs md:text-[13px]">
+            <div className="col-span-3 md:col-span-2 text-white font-semibold">{a.name}</div>
+            <div className="text-gray-300">{a.matches} matches</div>
+            <div className="text-gray-300">{a.winRate}</div>
+            <div className="text-gray-300">K/D {a.kd}</div>
+            <div className="text-gray-300">ADR {a.adr} <span className="text-[#4ADE80] ml-1">{a.dda}</span></div>
           </div>
         ))}
       </div>
@@ -138,7 +138,7 @@ const OtherAgents = () => {
             <p className="text-gray-400 text-xs">Win Rate</p>
             <p className="text-white font-bold">{agent.winRate}</p>
           </div>
-          <div className="w-24 h-24 relative">
+          <div className="w-24 h-24 relative hidden md:block">
             <Image src={agent.image} alt={agent.name} width={96} height={96} className="absolute bottom-0 right-0 h-full w-auto" />
           </div>
         </div>
@@ -408,16 +408,16 @@ const LastMatchesLarge = () => {
       </div>
       <div className="divide-y divide-gray-800">
         {matches.map((m:any, i:number) => (
-          <div key={i} className="py-3 flex items-center gap-3">
+          <div key={i} className="py-3 flex flex-col md:flex-row md:items-center gap-3">
             <div className="text-gray-400 text-[10px] w-12">{m.day || 'N/A'}</div>
             <span className={`text-[10px] px-2 py-0.5 rounded-full border ${m.result === 'win' ? 'border-[#4ADE80] text-[#4ADE80]' : 'border-[#00FFFF] text-[#00FFFF]'}`}>{m.result === 'win' ? 'W' : 'L'}</span>
-            <div className="flex-1 grid grid-cols-6 gap-2 items-center">
-              <div className="col-span-2 text-white text-xs font-semibold">{m.map}</div>
-              <div className="text-gray-300 text-xs">{m.score}</div>
+            <div className="flex-1 grid grid-cols-3 md:grid-cols-6 gap-2 items-center text-xs">
+              <div className="col-span-1 md:col-span-2 text-white font-semibold">{m.map}</div>
+              <div className="text-gray-300">{m.score}</div>
               <div className={`${(m.rr ?? 0) >= 0 ? 'text-[#4ADE80]' : 'text-[#F87171]'} text-xs`}>{m.rr ?? 0}</div>
-              <div className="text-gray-300 text-[11px]">K/D/A {m.kda}</div>
-              <div className="text-gray-300 text-[11px]">ADR {m.adr ?? '-'}</div>
-              <div className="text-gray-300 text-[11px]">ACS {m.acs ?? '-'}</div>
+              <div className="text-gray-300">K/D/A {m.kda}</div>
+              <div className="text-gray-300">ADR {m.adr ?? '-'}</div>
+              <div className="text-gray-300">ACS {m.acs ?? '-'}</div>
             </div>
           </div>
         ))}
@@ -548,25 +548,25 @@ const TopMaps = () => {
 const StatsIndex = ({user}:{user:any}) => {
 
   return (
-    <div className="flex h-screen text-white">
+    <div className="flex min-h-screen text-white">
       
       <div className="flex-1 flex flex-col">
         <Navigation user={user}/>
         
         <div className="flex-1 p-4 overflow-auto">
-          <div className="grid grid-cols-12 gap-4">
-            <div className="col-span-9">
-              <div className="grid grid-cols-12 gap-4">
-                <div className="col-span-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div className="md:col-span-9 col-span-12">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div className="md:col-span-8 col-span-12">
                   <TopAgent />
                 </div>
-                <div className="col-span-4">
+                <div className="md:col-span-4 col-span-12">
                   <OtherAgents />
                 </div>
-                <div className="col-span-6">
+                <div className="md:col-span-6 col-span-12">
                   <BehaviorScore />
                 </div>
-                <div className="col-span-6">
+                <div className="md:col-span-6 col-span-12">
                   <SkillScore />
                 </div>
                 <div className="col-span-12">
@@ -581,7 +581,7 @@ const StatsIndex = ({user}:{user:any}) => {
               </div>
             </div>
             
-            <div className="col-span-3">
+            <div className="md:col-span-3 col-span-12">
               <div className="space-y-4">
                 <RatingsPanel />
                 <PremierRoster />
