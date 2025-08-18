@@ -187,6 +187,7 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
                               />
                               <p className="text-white text-xs">
                                 {item?.Token}
+                                {userdata?.premium ? " (+ bonus)" : ""}
                               </p>
                             </div>
                           </div>

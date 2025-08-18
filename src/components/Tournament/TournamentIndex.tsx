@@ -11,6 +11,7 @@ import { useSelector } from "react-redux";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { apiFetchVoid, apiFetch } from "@/lib/api";
+import TournamentCreateForm from "@/components/Tournament/TournamentCreateForm";
 
 interface UserData {
   premium: boolean;
@@ -25,6 +26,17 @@ const TournamentIndex = () => {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [TournamentModel, settournamentModel] = useState(false);
+  const [tournamentList, setTournamentList] = useState<any[]>([
+    {
+      id: 1,
+      name: "Coming Soon",
+      teamsParticipated: 0,
+      startTime: "Few Days",
+      imageUrl: "/path/to/marketPlace1.jpg",
+      status: "UpComing",
+      visibility: "Public",
+    },
+  ]);
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -34,10 +46,19 @@ const TournamentIndex = () => {
     fetchUserData();
   }, [userId]);
 
-  const handleSubmit = (e: any) => {
-    e.preventDefault();
-    settournamentModel(false);
-    toast.success("Succefully Submit We will Contact you Soon!");
+  const handleCreated = (created: any) => {
+    setTournamentList((prev) => [
+      {
+        id: created?._id || Math.random(),
+        name: created?.name || name || "New Tournament",
+        teamsParticipated: 0,
+        startTime: created?.startDate || "TBA",
+        imageUrl: created?.imageUrl || "/path/to/marketPlace1.jpg",
+        status: "UpComing",
+        visibility: created?.visibility || "Public",
+      },
+      ...prev,
+    ]);
   };
 
   const tournaments = [
@@ -51,7 +72,7 @@ const TournamentIndex = () => {
     },
   ];
 
-  const filteredTournaments = tournaments.filter((tournament) => {
+  const filteredTournaments = tournamentList.filter((tournament) => {
     if (!selectedCategory) return true;
     return tournament.status === selectedCategory;
   });
@@ -132,9 +153,14 @@ const TournamentIndex = () => {
                   className="soloTournamentIndivitualCard text-white montestratFont text-sm p-2 overflow-hidden"
                 >
                   <div className="flex justify-end items-center">
-                    <p className="rounded-full h-6 text-black uppercase bg-sky-500 px-2 py-1 flex items-center text-xs mt-1 mb-1">
-                      {tournament.status}
-                    </p>
+                    <div className="flex items-center gap-2">
+                      <p className="rounded-full h-6 text-black uppercase bg-sky-500 px-2 py-1 flex items-center text-xs mt-1 mb-1">
+                        {tournament.status}
+                      </p>
+                      <p className="rounded-full h-6 text-white uppercase bg-gray-700 px-2 py-1 flex items-center text-xs mt-1 mb-1">
+                        {tournament.visibility === "Private" ? "Private" : "Open"}
+                      </p>
+                    </div>
                   </div>
                   <div className="relative w-full h-40">
                     <Image
@@ -183,69 +209,7 @@ const TournamentIndex = () => {
                 />
               </div>
               <ModalBody>
-                <div className="flex justify-center">
-                  <div>
-                    <p className="text-[#EBEBEB] montestratFont text-center uppercase text-lg md:text-2xl whitespace-nowrap tracking-[0.065em]">
-                      CREATE TOURNAMENT
-                    </p>
-                    <div className="flex justify-center">
-                      <p className="purpleDividerModal"></p>
-                    </div>
-                    <br />
-                    <div className=" text-white w-[82%] mx-auto">
-                      <div className="flex justify-center items-center w-[full]">
-                        <p className="  text-lg tracking-[0.17em]">Name</p>
-                        <input
-                          type="text"
-                          className="md:w-[full] w-[full] bg-transparent mx-2 border-1 outline-none placeholder-[#4E4E4E]  border-b-2 pb-2"
-                          placeholder="Boogyman"
-                          value={name}
-                          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                            setName(e.target.value)
-                          }
-                        />
-                      </div>
-                      <br />
-                      <div className="flex justify-center items-start w-[full]">
-                        <p className="  text-base tracking-[0.17em]">MobNo</p>
-                        <input
-                          type="text"
-                          className="md:w-[full] w-[full] bg-transparent border-1 mx-2 outline-none placeholder-[#4E4E4E]  border-b-2 "
-                          placeholder="+91 9898989898"
-                          value={phone}
-                          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                            setPhone(e.target.value)
-                          }
-                        />
-                      </div>
-                      <br />
-                      <div className="flex justify-center w-[full]">
-                        <p className="  text-lg tracking-[0.17em]">Email</p>
-                        <input
-                          type="text"
-                          className="md:w-[full] w-[full] bg-transparent border-1 mx-2 placeholder-[#4E4E4E]  border-b-2 pb-2"
-                          placeholder="abcdefgh@gmail.com"
-                          value={email}
-                          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                            setEmail(e.target.value)
-                          }
-                        />
-                      </div>
-                    </div>
-
-                    <br />
-                    <br />
-                    <div className="flex justify-center">
-                      <button
-                        className="dashBoardHeroBtn text-white h-10"
-                        onClick={handleSubmit}
-                      >
-                        CONTACT US
-                      </button>
-                    </div>
-                    <br />
-                  </div>
-                </div>
+                <TournamentCreateForm onClose={closeAuthModel} onCreated={handleCreated} />
               </ModalBody>
             </ModalContent>
           </Modal>
