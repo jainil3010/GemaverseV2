@@ -394,7 +394,13 @@ const TeamIndex = () => {
         ) : (
           <button
             className="text-white montestratFont text-xs md:text-base lg:w-[11rem] lg:h-8 dashBoardHeroBtn mb-2"
-            onClick={() => setTeamModel(true)}
+            onClick={() => {
+              if (!userData?.premium) {
+                toast.error("Premium required to create a team");
+                return;
+              }
+              setTeamModel(true)
+            }}
           >
             CREATE TEAM
           </button>
