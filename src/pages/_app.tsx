@@ -1,5 +1,6 @@
 import "@/styles/globals.css";
 import "@/styles/Animation.css";
+import "react-datepicker/dist/react-datepicker.css";
 import { AppProps } from "next/app";
 import { PersistGate } from "redux-persist/integration/react";
 import { store, persistor } from "../utils/store";
