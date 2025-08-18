@@ -4,7 +4,6 @@ import Valorantlogo from "../../assets/CITYPNG 1.png";
 import { NextRouter, useRouter } from "next/router";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
-import AIDeepAnalysis from "./AIDeepAnalysis";
 import { apiFetch } from "@/lib/api";
 
 const ProfileIndex = () => {
@@ -130,9 +129,7 @@ const ProfileIndex = () => {
         </div>
       </div>
 
-      <div className="mt-6">
-        <AIDeepAnalysis data={userLastFiveData} />
-      </div>
+      {/* AI Deep Analysis removed as requested */}
     </div>
   );
 };
