@@ -25,6 +25,7 @@ interface UserData {
   clash_of_royal_name?: string;
   brawl_stars_name?: string;
   premium: boolean;
+  bio?: string;
 }
 
 interface SubscriptionData {
@@ -45,16 +46,20 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [isEditingUserName, setIsEditingUserName] = useState(false);
   const [isEditingPhoneNumber, setIsEditingPhoneNumber] = useState(false);
+  const [userBio, setUserBio] = useState("");
+  const [isEditingBio, setIsEditingBio] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [subscriptionData, setSubscriptionData] = useState<SubscriptionData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [themePreference, setThemePreference] = useState<"system" | "dark" | "light">("system");
   const [privacyShowStats, setPrivacyShowStats] = useState<boolean>(true);
   const [notificationsEmail, setNotificationsEmail] = useState<boolean>(true);
+  const [profileBanner, setProfileBanner] = useState<string>("default");
 
   // Refs
   const userNameInputRef = useRef<HTMLInputElement>(null);
   const phoneNumberInputRef = useRef<HTMLInputElement>(null);
+  const bioInputRef = useRef<HTMLTextAreaElement>(null);
 
   // API Calls
   const fetchUserData = useCallback(async () => {
@@ -64,18 +69,21 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
       setUser(data);
       setUserName(data.name);
       setPhoneNumber(data.phone);
+      setUserBio(data.bio || "");
       // Load saved prefs from API if available (fallback to localStorage)
       try {
         const prefs = (await apiFetch<any>(`/user/get-preferences?uid=${userId}`)) || {};
         if (prefs.theme) setThemePreference(prefs.theme);
         if (typeof prefs.showStats === "boolean") setPrivacyShowStats(prefs.showStats);
         if (typeof prefs.notificationsEmail === "boolean") setNotificationsEmail(prefs.notificationsEmail);
+        if (typeof prefs.profileBanner === "string") setProfileBanner(prefs.profileBanner);
       } catch (_) {
         const ls = typeof window !== "undefined" ? window.localStorage : undefined;
         if (ls) {
           setThemePreference((ls.getItem("pref_theme") as any) || "system");
           setPrivacyShowStats(ls.getItem("pref_show_stats") !== "false");
           setNotificationsEmail(ls.getItem("pref_email_notif") !== "false");
+          setProfileBanner(ls.getItem("pref_profile_banner") || "default");
         }
       }
     } catch (error) {
@@ -91,13 +99,14 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
     try {
       setIsLoading(true);
       const updatedUser = await apiFetch<UserData>(
-        `/user/updateuser?uid=${userId}&name=${encodeURIComponent(userName)}&phone=${encodeURIComponent(phoneNumber)}`,
+        `/user/updateuser?uid=${userId}&name=${encodeURIComponent(userName)}&phone=${encodeURIComponent(phoneNumber)}&bio=${encodeURIComponent(userBio)}`,
         { method: "PUT" }
       );
       setUser(updatedUser);
       toast.success("Profile updated successfully");
       setIsEditingUserName(false);
       setIsEditingPhoneNumber(false);
+      setIsEditingBio(false);
     } catch (error) {
       toast.error("Failed to update profile");
       // eslint-disable-next-line no-console
@@ -139,12 +148,14 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
           theme: themePreference,
           showStats: privacyShowStats,
           notificationsEmail,
+          profileBanner,
         }),
       });
       if (typeof window !== "undefined") {
         localStorage.setItem("pref_theme", themePreference);
         localStorage.setItem("pref_show_stats", String(privacyShowStats));
         localStorage.setItem("pref_email_notif", String(notificationsEmail));
+        localStorage.setItem("pref_profile_banner", profileBanner);
       }
       toast.success("Preferences saved");
     } catch (error) {
@@ -170,6 +181,11 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
   const handleEditPhoneNumberClick = () => {
     setIsEditingPhoneNumber(true);
     setTimeout(() => phoneNumberInputRef.current?.focus(), 0);
+  };
+
+  const handleEditBioClick = () => {
+    setIsEditingBio(true);
+    setTimeout(() => bioInputRef.current?.focus(), 0);
   };
 
   if (isLoading) {
@@ -274,6 +290,31 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
             ) : (
               <p className="md:w-[60%] w-[85%] pb-2 border-b-2">
                 {phoneNumber}
+              </p>
+            )}
+          </div>
+          <br />
+          <div className="flex flex-col gap-4">
+            <div className="flex justify-between w-[60%]">
+              <p className=" uppercase text-lg tracking-[0.17em]">Bio</p>
+              <HiPencil
+                className="text-2xl text-white cursor-pointer"
+                onClick={handleEditBioClick}
+              />
+            </div>
+            {isEditingBio ? (
+              <textarea
+                ref={bioInputRef}
+                rows={4}
+                maxLength={280}
+                className="md:w-[60%] w-[85%] bg-transparent border border-gray-700 rounded p-2 outline-none placeholder-[#4E4E4E]"
+                value={userBio}
+                onChange={(e) => setUserBio(e.target.value)}
+                placeholder="Tell others about your playstyle, favorite games, and goals..."
+              />
+            ) : (
+              <p className="md:w-[60%] w-[85%] pb-2 border-b-2 min-h-[2rem] text-gray-300">
+                {userBio || "No bio yet"}
               </p>
             )}
           </div>
@@ -415,6 +456,21 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
                   <span>Receive product updates and challenge alerts</span>
                 </label>
               </div>
+              {user?.premium && (
+                <div>
+                  <p className="text-sm text-gray-400 mb-1">Profile banner (Premium)</p>
+                  <select
+                    className="bg-transparent border border-yellow-600 rounded px-3 py-2 w-full"
+                    value={profileBanner}
+                    onChange={(e) => setProfileBanner(e.target.value)}
+                  >
+                    <option className="bg-[#1A1A27]" value="default">Default</option>
+                    <option className="bg-[#1A1A27]" value="gold">Gold</option>
+                    <option className="bg-[#1A1A27]" value="neon">Neon</option>
+                    <option className="bg-[#1A1A27]" value="valorant">Valorant</option>
+                  </select>
+                </div>
+              )}
             </div>
             <div className="mt-4">
               <button className="blueButton w-36" onClick={savePreferences}>Save prefs</button>

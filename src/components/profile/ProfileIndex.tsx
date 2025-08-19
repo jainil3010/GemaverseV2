@@ -20,6 +20,7 @@ const ProfileIndex = () => {
   const [userLastFiveData, setUserLastFiveData] = useState<any>();
   const [challengeHistory, setChallengeHistory] = useState<any>();
   const [streakDays, setStreakDays] = useState<number>(0);
+  const [profileBanner, setProfileBanner] = useState<string>("default");
 
   useEffect(() => {
     const fetchAll = async () => {
@@ -47,6 +48,22 @@ const ProfileIndex = () => {
       }
     };
     fetchAll();
+  }, [userId]);
+
+  useEffect(() => {
+    // Load saved/remote preferences for banner
+    const fetchPrefs = async () => {
+      try {
+        const prefs = await apiFetch<any>(`/user/get-preferences?uid=${userId}`);
+        if (prefs?.profileBanner) setProfileBanner(prefs.profileBanner);
+      } catch (_) {
+        if (typeof window !== "undefined") {
+          const localBanner = window.localStorage.getItem("pref_profile_banner");
+          if (localBanner) setProfileBanner(localBanner);
+        }
+      }
+    };
+    if (userId) fetchPrefs();
   }, [userId]);
 
   useEffect(() => {
@@ -99,7 +116,7 @@ const ProfileIndex = () => {
   return (
     <div className="p-4 text-white">
       {/* Header */}
-      <div className="bg-gradient-to-r from-[#0F1923] to-[#1A1A27] p-4 rounded-lg border border-gray-800">
+      <div className={`p-4 rounded-lg border border-gray-800 ${profileBanner === "gold" ? "bg-gradient-to-r from-yellow-900/30 to-yellow-700/10" : profileBanner === "neon" ? "bg-gradient-to-r from-fuchsia-900/30 to-cyan-900/20" : profileBanner === "valorant" ? "bg-gradient-to-r from-[#0F1923] to-[#1A1A27]" : "bg-gradient-to-r from-[#0F1923] to-[#1A1A27]"}`}>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <div className={`w-16 h-16 rounded-full overflow-hidden ${userData?.premium ? "p-[2px] bg-gradient-to-tr from-yellow-400 via-yellow-200 to-yellow-500" : "border border-gray-700"}`}>
