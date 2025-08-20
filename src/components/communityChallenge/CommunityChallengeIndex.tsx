@@ -7,6 +7,7 @@ import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { apiFetch } from "@/lib/api";
 
 type challengeDataType = {
   id: number;
@@ -26,32 +27,20 @@ const CommunityChallengeIndex = () => {
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        const response = await fetch(
-          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setUserData(data);
-        } else {
-          console.error("Error fetching users data:", response.status);
-        }
+        const data = await apiFetch<any>(`/user/getuserdata?uid=${userId}`);
+        setUserData(data);
       } catch (error) {
         console.error("Error fetching users data:", error);
       }
     };
     fetchUserData();
-  }, [API_BASE_URL, userId]);
+  }, [userId]);
 
   useEffect(() => {
-    const fetchData = async (url: any, handleData: any) => {
+    const fetchData = async (path: string, handleData: any) => {
       try {
-        const response = await fetch(url);
-        if (response.ok) {
-          const data = await response.json();
-          handleData(data);
-        } else {
-          console.error("Error fetching data:", response.status);
-        }
+        const data = await apiFetch<any>(path);
+        handleData(data);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -59,9 +48,8 @@ const CommunityChallengeIndex = () => {
 
     const fetchParticipateData = () => {
       if (UserData !== null) {
-        const url = `${API_BASE_URL}/challenge/getparticipatedata?challengeId=${router.query.Id}&userId=${UserData._id}`;
-
-        fetchData(url, (data: any) => {
+        const path = `/challenge/getparticipatedata?challengeId=${router.query.Id}&userId=${UserData._id}`;
+        fetchData(path, (data: any) => {
           setParticipateData(data.allplayerdata);
           setuserDataPoint(data.userdata);
           setuserRank(data.userrank);
@@ -71,9 +59,8 @@ const CommunityChallengeIndex = () => {
 
     const fetchChallenge = () => {
       if (router.query.Id !== undefined) {
-        const url = `${API_BASE_URL}/challenge/getchallengedata?id=${router.query.Id}`;
-
-        fetchData(url, setChallengeData);
+        const path = `/challenge/getchallengedata?id=${router.query.Id}`;
+        fetchData(path, setChallengeData);
       }
     };
 
@@ -83,7 +70,7 @@ const CommunityChallengeIndex = () => {
       fetchParticipateData();
     }, 5000);
     return () => clearInterval(interval);
-  }, [router.query.Id, UserData, API_BASE_URL]);
+  }, [router.query.Id, UserData]);
 
   if (UserData && ChallengeData === null) {
     return null;

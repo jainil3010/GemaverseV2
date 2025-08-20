@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useRouter } from "next/router";
 import { useDispatch } from "react-redux";
 import { setUserId } from "../../utils/authSlice";
-import { checkAuthClientSide } from "@/utils/auth";
+import { checkAuthClientSide } from "../../utils/auth";
 import DashboardIndex from "@/components/dashboard/DashboardIndex";
 import useAuth from "@/hooks/useAuth";
 import Head from "next/head";
@@ -13,7 +13,6 @@ const IndexPage = () => {
   const router = useRouter();
   const dispatch = useDispatch();
   const isAuthenticated = useAuth();
-  const [user, setUser] = useState(null);
 
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
@@ -27,19 +26,16 @@ const IndexPage = () => {
       if (!authenticated) {
         router.push("/");
       } else {
-        dispatch(setUserId(userId));
-        setUser(userId);
+        if (userId) {
+          dispatch(setUserId(userId));
+        }
       }
     };
 
     fetchAuth();
   }, [dispatch, router]);
 
-  if (!isAuthenticated) {
-    return <>Loading...</>; // Or a loading spinner
-  }
-
-  return <DashboardIndex user={user} />;
+  return <DashboardIndex />;
 };
 
 export default IndexPage;

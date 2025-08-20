@@ -1,33 +1,49 @@
-import React from "react";
+import React, { useCallback, useEffect } from "react";
 import Image from "next/image";
 import phoenix from "../../assets/Phoenix_artwork.png";
 import FadeImageSwap from "../utils/FadeImageSwap";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { redirectToGoogleAuth, handlePostLogin } from "@/utils/auth";
 
 const HomeIndex = () => {
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-
-  function setCookie(name: string, value: any, days: number) {
-    const expires = new Date(Date.now() + days * 864e5).toUTCString();
-    document.cookie = name + "=" + value + "; expires=" + expires + "; path=/";
-  }
-
-  async function handleLogin() {
+  useEffect(() => {
+    // Check if this is a redirect after login
     const urlParams = new URLSearchParams(window.location.search);
-    const ref = urlParams.get("ref");
-    if (ref) {
-      setCookie("referralCode", ref, 1);
-
-      window.location.href = `${API_BASE_URL}/auth/google`;
-    } else {
-      window.location.href = `${API_BASE_URL}/auth/google`;
+    if (urlParams.get('from') === 'login') {
+      handlePostLogin();
     }
-  }
+  }, []);
 
-  function handleAndroid() {
+  const setCookie = useCallback((name: string, value: string, days: number) => {
+    try {
+      const expires = new Date(Date.now() + days * 864e5).toUTCString();
+      document.cookie = `${name}=${value}; expires=${expires}; path=/`;
+    } catch (error) {
+      console.error('Error setting cookie:', error);
+    }
+  }, []);
+
+  const handleLogin = useCallback(() => {
+    try {
+      // Handle referral code if present
+      const urlParams = new URLSearchParams(window.location.search);
+      const ref = urlParams.get("ref");
+      if (ref) {
+        setCookie("referralCode", ref, 1);
+      }
+      // Start the Google OAuth flow
+      redirectToGoogleAuth();
+    } catch (error) {
+      console.error("Login error:", error);
+      toast.error("Failed to start login process. Please try again.");
+    }
+  }, [setCookie]);
+
+  const handleAndroid = useCallback(() => {
     window.location.href = "https://play.google.com/store/apps/details?id=in.gemaverse.twa&hl=en";
-  }
+  }, []);
+
   return (
     <>
       <ToastContainer
@@ -77,15 +93,12 @@ const HomeIndex = () => {
                   <path fill="#EA4335" d="M46.884 45.762 10.337 84.18a.745.745 0 0 0 .006.023c1.121 4.171 4.967 7.243 9.534 7.243a9.918 9.918 0 0 0 5.008-1.346l.116-.069 41.138-23.509-19.255-20.76z" />
                   <path fill="#FBBC04" d="m83.858 39.22-.035-.023-17.76-10.198-20.009 17.635 20.079 19.883L83.8 56.422c3.097-1.657 5.2-4.89 5.2-8.618 0-3.705-2.074-6.921-5.142-8.584z" />
                   <path fill="#4285F4" d="M10.335 11.264A9.54 9.54 0 0 0 10 13.78v67.886c.036.974.115 1.715.337 2.514l37.804-37.434-37.806-35.482z" />
-                  <path fill="#34A853" d="m47.154 47.723 18.915-18.73L24.978 5.398A9.962 9.962 0 0 0 19.877 4c-4.567 0-8.419 3.078-9.54 7.255l-.002.01 36.819 36.458z" />
+                  <path fill="#34A853" d="m47.154 47.723 18.915-18.73L24.978 5.398A9.962 9.962 0 0 0 19.877 4c-4.567 0-8.419 3.078-9.54 7.255l-.002 .01 36.819 36.458z" />
                 </svg>
                 <div className="flex flex-col items-start text-left">
                   <span className="text-xs">GET IT ON</span>
                   <span className="text-sm font-semibold">Google Play</span>
                 </div>
-                {/* <p className="uppercase proxonFont cursor-pointer px-4 text-[16px] sm:text-[16px] md:text-lg lg:text-lg">
-                  JOIN ANDROID TESTING
-                </p> */}
               </button>
             </div>
           </div>
@@ -120,4 +133,4 @@ const HomeIndex = () => {
   );
 };
 
-export default HomeIndex;
+export default React.memo(HomeIndex);

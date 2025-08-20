@@ -1,53 +1,37 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import HomepageNavbar from '@/components/homePage/HomepageNavbar';
 import Head from 'next/head';
-
-interface AnalysisResult {
-    status: number;
-    success: boolean;
-    message?: string;
-    domain: string;
-};
-
+import { AnalysisResult, validateWebsite } from '@/lib/api';
 
 const AnalyzeURL = () => {
     const [url, setUrl] = useState('');
     const [loading, setLoading] = useState(false);
     const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
 
-    const handleAnalyze = async () => {
+    const handleAnalyze = useCallback(async () => {
         if (!url) {
             toast.error('Please enter a URL');
             return;
         }
-
         try {
             setLoading(true);
-            const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/websitechecker/validate`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ domain: url }),
-            });
-
-            const data: AnalysisResult = await response.json();
+            const data = await validateWebsite(url);
             setAnalysis(data);
             if (data.success) {
-                setAnalysis(data);
                 toast.success('Valid Website!');
             } else {
                 toast.error(data.message || 'Failed to analyze URL');
             }
         } catch (error) {
+            // eslint-disable-next-line no-console
             console.error('Error analyzing URL:', error);
             toast.error('An error occurred while analyzing the URL');
         } finally {
             setLoading(false);
         }
-    };
+    }, [url]);
 
     return (
         <>
@@ -90,6 +74,8 @@ const AnalyzeURL = () => {
                                     ? 'bg-gray-600 cursor-not-allowed'
                                     : 'bg-blue-600 hover:bg-blue-700'
                                     } transition-colors`}
+                                aria-busy={loading}
+                                aria-live="polite"
                             >
                                 {loading ? 'Checking...' : 'Check Website'}
                             </button>
@@ -97,7 +83,7 @@ const AnalyzeURL = () => {
 
                         {/* Results Section */}
                         {analysis && (
-                            <div className="mt-8 space-y-4">
+                            <div className="mt-8 space-y-4" aria-live="polite">
                                 <h2 className="text-xl font-semibold border-b border-gray-700 pb-2">
                                     Analysis Results
                                 </h2>

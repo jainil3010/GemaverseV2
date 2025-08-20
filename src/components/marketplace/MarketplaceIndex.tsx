@@ -10,6 +10,7 @@ import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { apiFetch, apiFetchVoid } from "@/lib/api";
 
 const availableTypes = new Set<string>();
 
@@ -23,44 +24,31 @@ const MarketplaceIndex = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>("All");
   const [userData, setUserData] = useState<any>(null);
 
-
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        const response = await fetch(
-          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setUserData(data);
-        } else {
-          console.error("Error fetching users data:", response.status);
-        }
+        const data = await apiFetch<any>(`/user/getuserdata?uid=${userId}`);
+        setUserData(data);
       } catch (error) {
         console.error("Error fetching users data:", error);
       }
     };
     fetchUserData();
-  }, [API_BASE_URL, userId]);
+  }, [userId]);
 
   const fetchmarketplacedata = useCallback(async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/market/getmarketplace`);
-      if (response.ok) {
-        const data = await response.json();
-        setMarketPlaceData(data);
-        setFilteredData(data); // Initialize with all data
-      } else {
-        console.error("Error fetching marketplace data:", response.status);
-      }
+      const data = await apiFetch<any[]>(`/market/getmarketplace`);
+      setMarketPlaceData(data);
+      setFilteredData(data);
     } catch (error) {
       console.error("Error fetching marketplace data:", error);
     }
-  }, [API_BASE_URL]);
+  }, []);
 
   useEffect(() => {
     fetchmarketplacedata();
-  }, [API_BASE_URL, fetchmarketplacedata]);
+  }, [fetchmarketplacedata]);
 
   // Populate available types based on marketplace data
   MarketPlaceData.forEach((item) => availableTypes.add(item.Type));
@@ -77,27 +65,19 @@ const MarketplaceIndex = () => {
 
   const handlePurchase = async () => {
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/market/buyproduct?productId=${encodeURIComponent(
-          PurchasingId
-        )}&uid=${userId}`,
-        {
-          method: "POST",
-        }
-      )
-        .then((response) => response.json())
-        .then((data) => {
-          if (data.redirectUrl) {
-            toast.info("Successfully Purchased and Email sent!");
-            fetchmarketplacedata();
-            setHandlePurchaseVerify(false);
-            setPurchasingId("");
-            window.location.href = data.redirectUrl;
-          } else {
-            toast.error(data);
-          }
-        })
-        .catch((error) => console.error("Error:", error));
+      const data = await apiFetch<any>(
+        `/market/buyproduct?productId=${encodeURIComponent(PurchasingId)}&uid=${userId}`,
+        { method: "POST" }
+      );
+      if (data.redirectUrl) {
+        toast.info("Successfully Purchased and Email sent!");
+        fetchmarketplacedata();
+        setHandlePurchaseVerify(false);
+        setPurchasingId("");
+        window.location.href = data.redirectUrl;
+      } else {
+        toast.error(data);
+      }
     } catch (error) {
       console.log(error, "ERROR");
     }
