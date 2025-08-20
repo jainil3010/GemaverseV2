@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
 import UserProfile from "../../assets/megaPrizeUserIon.png";
 import diamondPremium from "../../assets/megaPrizePremium.svg";
@@ -59,7 +59,7 @@ const MegaPrizeIndex = () => {
     }
   };
 
-  const handleAuthPoints = async () => {
+  const handleAuthPoints = useCallback(async () => {
     if (userData?.isValorantConnected && !hasClaimedAuthPoints) {
       try {
         const response = await fetch(`${API_BASE_URL}/user/claimAuthPoints`, {
@@ -79,13 +79,13 @@ const MegaPrizeIndex = () => {
         toast.error('Failed to claim points');
       }
     }
-  };
+  }, [API_BASE_URL, userData?.isValorantConnected, hasClaimedAuthPoints, userId]);
 
   useEffect(() => {
     if (userData?.isValorantConnected) {
       handleAuthPoints();
     }
-  }, [userData?.isValorantConnected]);
+  }, [userData?.isValorantConnected, handleAuthPoints]);
 
   // const megaChallengeData: challendDataType = [
   //   {

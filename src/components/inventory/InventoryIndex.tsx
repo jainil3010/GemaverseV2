@@ -11,6 +11,7 @@ import {
 import closeBtn from "../../assets/tipsModalCross.svg";
 import { AppState } from "@/utils/store";
 import { useSelector } from "react-redux";
+import { apiFetch } from "@/lib/api";
 
 const InventoryIndex = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -20,23 +21,16 @@ const InventoryIndex = () => {
   const [ProductData, setProductData] = useState<any>();
   const fetchInventoryData = useCallback(async () => {
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/market/getinventory?uid=${userId}`
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setInventoryData(data);
-      } else {
-        console.error("Error fetching users data:", response.status);
-      }
+      const data = await apiFetch<any>(`/market/getinventory?uid=${userId}`);
+      setInventoryData(data);
     } catch (error) {
       console.error("Error fetching users data:", error);
     }
-  }, [API_BASE_URL, userId]);
+  }, [userId]);
 
   useEffect(() => {
     fetchInventoryData();
-  }, [API_BASE_URL, fetchInventoryData]);
+  }, [fetchInventoryData]);
   const openDetail = async (data: any) => {
     setProductData(data);
     setHandleInventoryDetail(true);

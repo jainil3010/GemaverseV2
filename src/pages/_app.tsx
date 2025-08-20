@@ -1,5 +1,6 @@
 import "@/styles/globals.css";
 import "@/styles/Animation.css";
+import "react-datepicker/dist/react-datepicker.css";
 import { AppProps } from "next/app";
 import { PersistGate } from "redux-persist/integration/react";
 import { store, persistor } from "../utils/store";
@@ -7,6 +8,8 @@ import { Provider } from "react-redux";
 import { ChakraProvider } from "@chakra-ui/react";
 import Head from "next/head";
 import { useEffect } from "react";
+import { useRouter } from "next/router";
+import DashboardLayout from "@/components/layouts/DashboardLayout";
 
 interface WindowWithWorkbox extends Window {
   workbox?: {
@@ -29,6 +32,9 @@ function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
     }
   }, []);
 
+  const router = useRouter();
+  const isDashboardRoute = router.pathname.startsWith("/dashboard");
+
   return (
     <>
       <Head>
@@ -40,7 +46,13 @@ function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
       <Provider store={store}>
         <PersistGate loading={null} persistor={persistor}>
           <ChakraProvider>
-            <Component {...pageProps} />
+            {isDashboardRoute ? (
+              <DashboardLayout>
+                <Component {...pageProps} />
+              </DashboardLayout>
+            ) : (
+              <Component {...pageProps} />
+            )}
           </ChakraProvider>
         </PersistGate>
       </Provider>

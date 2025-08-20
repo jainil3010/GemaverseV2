@@ -1,38 +1,18 @@
 import React, { useEffect } from "react";
-import DashboardSidebar from "../../components/dashboard/DashboardSidebar";
-import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
-import PremiumIndex from "@/components/premium/PremiumIndex";
-import useAuth from "../../hooks/useAuth";
+import dynamic from "next/dynamic";
 import { logEvent } from "firebase/analytics";
 import { analytics } from "@/utils/firebase";
 
-const Premium = ({user}:{user:any}) => {
-  const isAuthenticated = useAuth();
+const PremiumIndex = dynamic(() => import("@/components/premium/PremiumIndex"), { ssr: false });
+
+const Premium = () => {
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
       logEvent(analytics, "page_view", { page_title: "Premium Page" });
     }
   }, []);
-  if (!isAuthenticated) {
-    return <>Loading...</>; // Or a loading spinner
-  }
-  return (
-    <div className="flex bgImage">
-      <div className="w-24 relative min-h-full">
-        <div className="md:sticky top-0">
-          <DashboardSidebar />
-        </div>
-      </div>
 
-      <div className="w-full relative -left-[3.2rem] bgOverlay md:top-0 md:-left-0 ">
-        <div className="mb-8 md:mb-1">
-          <DashboardNavbar user={user} />
-        </div>
-        <br />
-        <PremiumIndex />
-      </div>
-    </div>
-  );
+  return <PremiumIndex />;
 };
 
 export default Premium;

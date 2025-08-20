@@ -6,6 +6,7 @@ import { AppState } from "@/utils/store";
 import { Img } from "@chakra-ui/react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { apiFetch, apiFetchVoid } from "@/lib/api";
 
 const Teamindexcomp = () => {
   const router: NextRouter = useRouter();
@@ -18,66 +19,43 @@ const Teamindexcomp = () => {
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        const response = await fetch(
-          `${API_BASE_URL}/user/getuserdata?uid=${userId}`
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setUserData(data);
-        } else {
-          console.error("Error fetching users data:", response.status);
-        }
+        const data = await apiFetch<any>(`/user/getuserdata?uid=${userId}`);
+        setUserData(data);
       } catch (error) {
         console.error("Error fetching users data:", error);
       }
     };
     fetchUserData();
-  }, [API_BASE_URL, userId]);
+  }, [userId]);
 
   useEffect(() => {
     const fetchteamData = async () => {
       if (router.query.Id != null) {
-        const teamData = await fetch(
-          `${API_BASE_URL}/team/teamPage/${router.query.Id}`
-        );
-
-        if (teamData.ok) {
-          const data = await teamData.json();
-          fetchRequest(data?.admin?._id);
-          setTeamData(data);
-        }
+        const data = await apiFetch<any>(`/team/teamPage/${router.query.Id}`);
+        fetchRequest(data?.admin?._id);
+        setTeamData(data);
       }
     };
     const fetchRequest = async (id: any) => {
       try {
-        const response = await fetch(`${API_BASE_URL}/team/teamrequests/${id}`);
-        if (response.ok) {
-          const data = await response.json();
-          setAllReq(data?.requests);
-        }
+        const data = await apiFetch<any>(`/team/teamrequests/${id}`);
+        setAllReq(data?.requests);
       } catch (error) {
         console.log(error, "Error fetching Player Data");
       }
     };
 
     fetchteamData();
-  }, [router.query.Id, API_BASE_URL]);
+  }, [router.query.Id]);
 
   const handleApproval = async (Id: any) => {
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/team/approveJoinRequest/${Id}`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to send req.");
-      }
+      await apiFetchVoid(`/team/approveJoinRequest/${Id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
       toast.success("Successfully Accepted");
     } catch (error) {
       console.log(error);
@@ -86,19 +64,12 @@ const Teamindexcomp = () => {
 
   const handleReject = async (Id: any) => {
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/team/rejectJoinRequest/${Id}`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to send req.");
-      }
+      await apiFetchVoid(`/team/rejectJoinRequest/${Id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
       toast.success("Successfully Rejected");
     } catch (error) {
       console.log(error);

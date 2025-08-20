@@ -6,8 +6,6 @@ import { IoBagHandleOutline } from "react-icons/io5";
 import { MdInventory } from "react-icons/md";
 import { IoSettingsOutline } from "react-icons/io5";
 import expandBtn from "../../assets/dashboardExpandBtn.png";
-import diamondSidebarIconsHold from "../../assets/sidebarIconHold.png";
-import dashboardSidebarDiamond2 from "../../assets/dashboardSidebarDiamon2.png";
 import { BsBoxArrowInLeft } from "react-icons/bs";
 import { useState, useRef } from "react";
 import { MdWorkspacePremium } from "react-icons/md";
@@ -15,6 +13,7 @@ import { FaUsers } from "react-icons/fa";
 import { BiUserCircle } from "react-icons/bi";
 import { MdDashboard } from "react-icons/md";
 import { TbTournament } from "react-icons/tb";
+import { AiOutlineBarChart } from "react-icons/ai";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import {
   Drawer,
@@ -71,129 +70,115 @@ const DashboardSidebar = () => {
               <Image quality={100} src={expandBtn} priority alt="expand" />
             </div>
             {/* sidebar non-expanded */}
-            <div className="relative mt-4 -top-5">
-              <Image
-                src={diamondSidebarIconsHold}
-                alt="expand"
-                className="diamondSidebarIconsHold "
-              />
-              <div className="flex flex-col sidebarIconsHold absolute top-1/2 left-1/2 transform items-center gap-3 -translate-x-1/2 -translate-y-1/2">
-                <Link href={"/dashboard"}>
-                  <div
-                    className={`${dashboarScreendName === undefined
+            <div className="mt-4 -top-5 flex flex-col items-center gap-4">
+              <Link href={"/dashboard"}>
+                <div
+                  className={`${dashboarScreendName === undefined
+                      ? "activeTabSidebar"
+                      : dashboarScreendName === "Megaprize"
                         ? "activeTabSidebar"
-                        : dashboarScreendName === "Megaprize"
+                        : dashboarScreendName === "Communitychallenge"
                           ? "activeTabSidebar"
-                          : dashboarScreendName === "Communitychallenge"
-                            ? "activeTabSidebar"
-                            : "inactiveTabSidebar"
-                      } flex justify-center items-center w-12 h-12 sidebarIndivitualIcon`}
-                  >
-                    <MdDashboard
-                      className="text-lg cursor-pointer"
-                      onClick={() => setTabState("dashboard")}
-                    />
-                  </div>
-                </Link>
+                          : "inactiveTabSidebar"
+                    } flex justify-center items-center w-12 h-12 sidebarIndivitualIcon`}
+                >
+                  <MdDashboard
+                    className="text-lg cursor-pointer"
+                    onClick={() => setTabState("dashboard")}
+                  />
+                </div>
+              </Link>
 
-                <Link href={"/dashboard/Marketplace"}>
-                  <div
-                    className={`${dashboarScreendName === "Marketplace"
-                        ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
-                        : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
-                      }`}
-                  >
-                    <IoBagHandleOutline className="text-lg cursor-pointer font-bold" />
-                  </div>
-                </Link>
-
-                <Link href={"/dashboard/Inventory"}>
-                  <div
-                    className={`${dashboarScreendName === "Inventory"
-                        ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
-                        : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
-                      }`}
-                  >
-                    <MdInventory className="text-lg cursor-pointer" />
-                  </div>
-                </Link>
-
-                <Link href={"/dashboard/Premium"}>
-                  <div
-                    className={`${dashboarScreendName === "Premium"
-                        ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
-                        : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
-                      }`}
-                  >
-                    <MdWorkspacePremium className="text-lg cursor-pointer" />
-                  </div>
-                </Link>
-
-                {/* <Link href={"/dashboard/Stats"}>
-                  <div
-                    className={`${
-                      dashboarScreendName === "Stats"
-                        ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
-                        : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+              <Link href={"/dashboard/Marketplace"}>
+                <div
+                  className={`${dashboarScreendName === "Marketplace"
+                      ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                      : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                     }`}
-                  >
-                    <AiOutlineBarChart className="text-xl cursor-pointer" />
-                  </div>
-                </Link> */}
+                >
+                  <IoBagHandleOutline className="text-lg cursor-pointer font-bold" />
+                </div>
+              </Link>
 
-                <Link href={"/dashboard/Tournament"}>
-                  <div
-                    className={`${dashboarScreendName === "Tournament"
-                        ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
-                        : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
-                      }`}
-                  >
-                    <TbTournament className="text-xl cursor-pointer" />
-                  </div>
-                </Link>
+              <Link href={"/dashboard/Inventory"}>
+                <div
+                  className={`${dashboarScreendName === "Inventory"
+                      ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                      : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                    }`}
+                >
+                  <MdInventory className="text-lg cursor-pointer" />
+                </div>
+              </Link>
 
-                <Link href={"/dashboard/Team"}>
-                  <div
-                    className={`${dashboarScreendName === "Team"
-                        ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
-                        : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
-                      }`}
-                  >
-                    <FaUsers className="text-xl cursor-pointer" />
-                  </div>
-                </Link>
-              </div>
+              <Link href={"/dashboard/Premium"}>
+                <div
+                  className={`${dashboarScreendName === "Premium"
+                      ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                      : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                    }`}
+                >
+                  <MdWorkspacePremium className="text-lg cursor-pointer" />
+                </div>
+              </Link>
+
+              <Link href={"/dashboard/aistats"}>
+                <div
+                  className={`${
+                    dashboarScreendName === "aistats"
+                      ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                      : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                  }`}
+                >
+                  <AiOutlineBarChart className="text-xl cursor-pointer" />
+                </div>
+              </Link>
+
+              <Link href={"/dashboard/Tournament"}>
+                <div
+                  className={`${dashboarScreendName === "Tournament"
+                      ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                      : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                    }`}
+                >
+                  <TbTournament className="text-xl cursor-pointer" />
+                </div>
+              </Link>
+
+              <Link href={"/dashboard/Team"}>
+                <div
+                  className={`${dashboarScreendName === "Team"
+                      ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                      : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                    }`}
+                >
+                  <FaUsers className="text-xl cursor-pointer" />
+                </div>
+              </Link>
             </div>
 
-            <div className="relative">
-              <Image
-                src={dashboardSidebarDiamond2}
-                alt="expand"
-                className=" h-28"
-              />
-              <div className="flex flex-col sidebarIconsHold absolute top-1/2 left-1/2 transform items-center gap-3 -translate-x-1/2 -translate-y-1/2">
-                <Link href={"/dashboard/Profile"}>
-                  <div
-                    className={`${dashboarScreendName === "Profile"
-                        ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
-                        : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
-                      }`}
-                  >
-                    <BiUserCircle className="text-2xl cursor-pointer" />
-                  </div>
-                </Link>
+            <div className="mt-8 flex flex-col items-center gap-3">
+              <Link href={"/dashboard/Profile"}>
+                <div
+                  className={`${dashboarScreendName === "Profile"
+                      ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                      : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                    }`}
+                >
+                  <BiUserCircle className="text-2xl cursor-pointer" />
+                </div>
+              </Link>
 
-                <Link href={"/dashboard/Settings"}>
-                  <div
-                    className={`${dashboarScreendName === "Settings"
-                        ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
-                        : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
-                      }`}
-                  >
-                    <IoSettingsOutline className="text-lg cursor-pointer" />
-                  </div>
-                </Link>
-              </div>
+              <Link href={"/dashboard/Settings"}>
+                <div
+                  className={`${dashboarScreendName === "Settings"
+                      ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                      : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
+                    }`}
+                >
+                  <IoSettingsOutline className="text-lg cursor-pointer" />
+                </div>
+              </Link>
             </div>
 
             <div className="mt-12 cursor-pointer" onClick={openSecondModal}>
@@ -312,11 +297,11 @@ const DashboardSidebar = () => {
                         </div>
                       </Link>
 
-                      {/* <Link href={"/dashboard/Stats"}>
+                      <Link href={"/dashboard/aistats"}>
                         <div className="flex gap-6 items-center">
                           <div
                             className={`${
-                              dashboarScreendName === "Stats"
+                              dashboarScreendName === "aistats"
                                 ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                                 : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                             }`}
@@ -324,16 +309,16 @@ const DashboardSidebar = () => {
                             <AiOutlineBarChart className="text-xl cursor-pointer" />
                             <p
                               className={`${
-                                dashboarScreendName === "Stats"
+                                dashboarScreendName === "aistats"
                                   ? "text-white interFont md:text-lg lg:text-xl drawerText text-sm"
                                   : "sidebarText drawerText md:text-lg lg:text-xl text-sm interFont"
                               }`}
                             >
-                              Stats
+                              AI Stats
                             </p>
                           </div>
                         </div>
-                      </Link> */}
+                      </Link>
 
                       <Link href={"/dashboard/Tournament"}>
                         <div className="flex gap-6 items-center">
@@ -434,10 +419,6 @@ const DashboardSidebar = () => {
               </DrawerContent>
             </Drawer>
           </>
-        </div>
-
-        <div className="hidden md:block">
-          <Image src={dashboardLine} alt="" quality={100} />
         </div>
 
         <div
@@ -568,11 +549,11 @@ const DashboardSidebar = () => {
                         </Link>
                       </div>
 
-                      {/* <div className="flex gap-6 items-center">
-                        <Link href={"/dashboard/Stats"}>
+                      <div className="flex gap-6 items-center">
+                        <Link href={"/dashboard/aistats"}>
                           <div
                             className={`${
-                              dashboarScreendName === "Stats"
+                              dashboarScreendName === "aistats"
                                 ? "activeTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                                 : "inactiveTabSidebar flex justify-center items-center w-12 h-12 sidebarIndivitualIcon"
                             }`}
@@ -581,18 +562,18 @@ const DashboardSidebar = () => {
                           </div>
                         </Link>
 
-                        <Link href={"/dashboard/Stats"}>
+                        <Link href={"/dashboard/aistats"}>
                           <p
                             className={`${
-                              dashboarScreendName === "Stats"
+                              dashboarScreendName === "aistats"
                                 ? "text-white interFont md:text-lg lg:text-xl drawerText text-sm"
                                 : "sidebarText drawerText md:text-lg lg:text-xl text-sm interFont"
                             }`}
                           >
-                            Stats
+                            AI Stats
                           </p>
                         </Link>
-                      </div> */}
+                      </div>
 
                       <div className="flex gap-6 items-center">
                         <Link href={"/dashboard/Tournament"}>
