@@ -413,55 +413,14 @@ const SkillScore = () => {
 
 // Large last matches section (up to 20)
 const LastMatchesLarge = ({ overview }: { overview?: any }) => {
-  if (overview && Array.isArray(overview.lastMatches) && overview.lastMatches.length > 0) {
-    const matches = overview.lastMatches.slice(0, 20).map((m:any) => {
-      const d = m.date ? new Date(m.date) : null;
-      const month = d ? d.toLocaleString('en-US', { month: 'short' }).toUpperCase() : '';
-      const day = d ? String(d.getDate()) : '';
-      return {
-        day: d ? `${month} ${day}` : 'N/A',
-        result: m.won ? 'win' : 'loss',
-        map: m.map || '-',
-        score: '-',
-        rr: 0,
-        kda: `${m.kills ?? 0}/${m.deaths ?? 0}/${m.assists ?? 0}`,
-        adr: '-',
-        acs: m.acs ?? '-',
-      };
-    });
+  const hasOverview = !!(overview && Array.isArray(overview.lastMatches) && overview.lastMatches.length > 0);
 
-    return (
-      <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
-        <div className="flex justify-between items-center mb-3">
-          <h2 className="text-gray-400 text-sm font-medium">LAST 20 MATCHES</h2>
-          <button className="text-[#00FFFF] text-xs hover:underline">All Matches</button>
-        </div>
-        <div className="divide-y divide-gray-800">
-          {matches.map((m:any, i:number) => (
-            <div key={i} className="py-3 flex flex-col md:flex-row md:items-center gap-3">
-              <div className="text-gray-400 text-[10px] w-12">{m.day}</div>
-              <span className={`text-[10px] px-2 py-0.5 rounded-full border ${m.result === 'win' ? 'border-[#4ADE80] text-[#4ADE80]' : 'border-[#00FFFF] text-[#00FFFF]'}`}>{m.result === 'win' ? 'W' : 'L'}</span>
-              <div className="flex-1 grid grid-cols-3 md:grid-cols-6 gap-2 items-center text-xs">
-                <div className="col-span-1 md:col-span-2 text-white font-semibold">{m.map}</div>
-                <div className="text-gray-300">{m.score}</div>
-                <div className={`${(m.rr ?? 0) >= 0 ? 'text-[#4ADE80]' : 'text-[#F87171]'} text-xs`}>{m.rr ?? 0}</div>
-                <div className="text-gray-300">K/D/A {m.kda}</div>
-                <div className="text-gray-300">ADR {m.adr}</div>
-                <div className="text-gray-300">ACS {m.acs}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  const data: any = mockData as any;
-  const source = data.last18Matches || data.lastMatches || [];
-  const matches = source.slice(0, 20);
+  // Always declare hooks at top level
   const [mapNameById, setMapNameById] = useState<Record<string, string>>({});
 
   useEffect(() => {
+    // Only fetch map content for the fallback path
+    if (hasOverview) return;
     (async () => {
       try {
         const content = await apiFetch<any>(`/valorant-content?locale=en-US`);
@@ -470,7 +429,31 @@ const LastMatchesLarge = ({ overview }: { overview?: any }) => {
         // ignore
       }
     })();
-  }, []);
+  }, [hasOverview]);
+
+  // Build matches depending on data source
+  const matches = hasOverview
+    ? overview.lastMatches.slice(0, 20).map((m:any) => {
+        const d = m.date ? new Date(m.date) : null;
+        const month = d ? d.toLocaleString('en-US', { month: 'short' }).toUpperCase() : '';
+        const day = d ? String(d.getDate()) : '';
+        return {
+          day: d ? `${month} ${day}` : 'N/A',
+          result: m.won ? 'win' : 'loss',
+          map: m.map || '-',
+          mapName: m.map || undefined,
+          score: '-',
+          rr: 0,
+          kda: `${m.kills ?? 0}/${m.deaths ?? 0}/${m.assists ?? 0}`,
+          adr: '-',
+          acs: m.acs ?? '-',
+        };
+      })
+    : (() => {
+        const data: any = mockData as any;
+        const source = data.last18Matches || data.lastMatches || [];
+        return source.slice(0, 20);
+      })();
 
   return (
     <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">

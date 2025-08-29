@@ -114,7 +114,7 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
     } finally {
       setIsLoading(false);
     }
-  }, [userId, userName, phoneNumber, setUser]);
+  }, [userId, userName, phoneNumber, userBio, setUser]);
 
   const handleManageSubscription = useCallback(async () => {
     if (!user?.premium) {
@@ -165,7 +165,7 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
     } finally {
       setIsLoading(false);
     }
-  }, [userId, themePreference, privacyShowStats, notificationsEmail]);
+  }, [userId, themePreference, privacyShowStats, notificationsEmail, profileBanner]);
 
   // Effects
   useEffect(() => {
