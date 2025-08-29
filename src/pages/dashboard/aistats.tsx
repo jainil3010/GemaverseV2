@@ -9,6 +9,7 @@ const AIStats = () => {
   const isAuthenticated = useAuth();
   const userId = useSelector((state: AppState) => state.auth.userId);
   const [user, setUser] = useState<any>(null);
+  const [overview, setOverview] = useState<any>(null);
 
   useEffect(() => {
     if (!userId) return;
@@ -19,6 +20,12 @@ const AIStats = () => {
       } catch (_) {
         // ignore
       }
+      try {
+        const ov = await apiFetch<any>(`/valorant-aistats/overview?userId=${userId}`);
+        setOverview(ov);
+      } catch (_) {
+        // ignore
+      }
     })();
   }, [userId]);
 
@@ -26,7 +33,13 @@ const AIStats = () => {
     return <>Loading...</>;
   }
 
-  return <StatsIndex user={user} />;
+  const uiUser = user ? {
+    name: user.valorant_name || user.name || "",
+    tag: user.valorant_tag || "",
+    avatar: (user.valorant_card && (user.valorant_card.small || user.valorant_card.smallIcon || user.valorant_card.icon)) || user.image || "/avatar.png",
+  } : null;
+
+  return <StatsIndex user={uiUser} overview={overview} />;
 };
 
 export default AIStats;
