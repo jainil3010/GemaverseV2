@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { mockData } from "../mockData";
+import { apiFetch } from "@/lib/api";
 
 // Navigation component (platform-style colors)
 const Navigation = ({user}:{user:any}) => {
@@ -399,6 +400,18 @@ const LastMatchesLarge = () => {
   const data: any = mockData as any;
   const source = data.last18Matches || data.lastMatches || [];
   const matches = source.slice(0, 20);
+  const [mapNameById, setMapNameById] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const content = await apiFetch<any>(`/valorant-content?locale=en-US`);
+        setMapNameById((content?.byId?.maps as Record<string, string>) || {});
+      } catch (_) {
+        // ignore
+      }
+    })();
+  }, []);
 
   return (
     <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
@@ -412,7 +425,7 @@ const LastMatchesLarge = () => {
             <div className="text-gray-400 text-[10px] w-12">{m.day || 'N/A'}</div>
             <span className={`text-[10px] px-2 py-0.5 rounded-full border ${m.result === 'win' ? 'border-[#4ADE80] text-[#4ADE80]' : 'border-[#00FFFF] text-[#00FFFF]'}`}>{m.result === 'win' ? 'W' : 'L'}</span>
             <div className="flex-1 grid grid-cols-3 md:grid-cols-6 gap-2 items-center text-xs">
-              <div className="col-span-1 md:col-span-2 text-white font-semibold">{m.map}</div>
+              <div className="col-span-1 md:col-span-2 text-white font-semibold">{m.mapName || mapNameById[m.map] || m.map}</div>
               <div className="text-gray-300">{m.score}</div>
               <div className={`${(m.rr ?? 0) >= 0 ? 'text-[#4ADE80]' : 'text-[#F87171]'} text-xs`}>{m.rr ?? 0}</div>
               <div className="text-gray-300">K/D/A {m.kda}</div>

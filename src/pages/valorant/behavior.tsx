@@ -32,6 +32,7 @@ export default function ValorantBehaviorPage() {
   const [tagging, setTagging] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [myPuuid, setMyPuuid] = useState<string | null>(null);
+  const [agentNameById, setAgentNameById] = useState<Record<string, string>>({});
 
   useEffect(() => {
     (async () => {
@@ -74,6 +75,19 @@ export default function ValorantBehaviorPage() {
       }
     })();
   }, [matchId]);
+
+  // Fetch Valorant content for mapping IDs → names
+  useEffect(() => {
+    (async () => {
+      try {
+        const content = await apiFetch<any>(`/valorant-content?locale=en-US`);
+        const byId = content?.byId || {};
+        setAgentNameById(byId.agents || {});
+      } catch (_) {
+        // ignore
+      }
+    })();
+  }, []);
 
   const handleTag = async (targetPuuid: string, label: string) => {
     if (!userId || !matchId) return;
@@ -126,7 +140,7 @@ export default function ValorantBehaviorPage() {
                 <div style={{ fontWeight: 600 }}>
                   {p.gameName || p.puuid} {p.tagLine ? `#${p.tagLine}` : ""}
                 </div>
-                <div style={{ fontSize: 12, opacity: 0.8, marginBottom: 8 }}>Agent: {p.characterId || "-"}</div>
+                <div style={{ fontSize: 12, opacity: 0.8, marginBottom: 8 }}>Agent: {agentNameById[p.characterId || ""] || p.characterId || "-"}</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                   {LABELS.map((l) => (
                     <button
