@@ -28,7 +28,7 @@ const Navigation = ({user}:{user:any}) => {
 const TopAgent = ({ overview }: { overview?: any }) => {
   const topAgent = Array.isArray(overview?.topAgents) && overview?.topAgents.length > 0 ? overview.topAgents[0] : null;
   const name = topAgent?.agentName || "NA";
-  const playTime = "NA";
+  const playTime = topAgent?.totalPlaytime || "NA";
   const winRatio = typeof topAgent?.winRate === "number" ? `${(topAgent.winRate * 100).toFixed(1)}%` : "NA";
   const kdRatio = typeof topAgent?.kdRatio === "number" ? topAgent.kdRatio.toFixed(2) : "NA";
   const dmgPerRound = typeof topAgent?.damagePerRound === "number" ? topAgent.damagePerRound.toFixed(1) : "NA";
@@ -58,7 +58,7 @@ const TopAgent = ({ overview }: { overview?: any }) => {
           </div>
 
           <div className="mt-4">
-            <p className="text-gray-400 text-xs mb-2">Ability Kills/Match</p>
+            <p className="text-gray-400 text-xs mb-2">Ability usage</p>
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-[#1E293B] flex items-center justify-center">
                 <Image src="/icons/ability-kill.png" alt="Ability kills" width={16} height={16} className="w-4 h-4" />
@@ -94,7 +94,7 @@ const TopAgentsTable = ({ overview }: { overview?: any }) => {
       </div>
       <div className="divide-y divide-gray-800">
         {(agents.length > 0 ? agents : [{ agentName: "NA", matches: "NA", winRate: null, kdRatio: null, damagePerRound: null }]).map((a:any, i:number) => {
-          const name = a.agentId ?? "NA";
+          const name = a.agentName ?? "NA";
           const matches = typeof a.matches === "number" ? a.matches : "NA";
           const winRate = typeof a.winRate === "number" ? `${(a.winRate * 100).toFixed(1)}%` : "NA";
           const kd = typeof a.kdRatio === "number" ? a.kdRatio.toFixed(2) : "NA";
@@ -303,7 +303,7 @@ const CompetitiveOverview = ({ overview }: { overview?: any }) => {
 
 // Top Weapon component
 const TopWeapon = ({ overview }: { overview?: any }) => {
-  const name = overview?.topWeapon?.weaponId || "NA";
+  const name = overview?.topWeapon?.weaponName || "NA";
   const kills = typeof overview?.topWeapon?.kills === "number" ? overview.topWeapon.kills : "NA";
   return (
     <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
@@ -544,7 +544,7 @@ const RolesPanel = () => {
 };
 
 const TopWeaponsList = ({ overview }: { overview?: any }) => {
-  const items = overview?.topWeapon ? [{ name: overview.topWeapon.weaponId || 'NA', type: 'NA', kills: typeof overview.topWeapon.kills === 'number' ? overview.topWeapon.kills : 'NA' }] : [];
+  const items = overview?.topWeapon ? [{ name: overview.topWeapon.weaponName || 'NA', type: 'NA', kills: typeof overview.topWeapon.kills === 'number' ? overview.topWeapon.kills : 'NA' }] : [];
   return (
     <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
       <h3 className="text-gray-400 text-sm mb-3">TOP WEAPONS</h3>
