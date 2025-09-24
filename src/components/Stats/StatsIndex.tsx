@@ -1,24 +1,25 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { apiFetch } from "@/lib/api";
+import PostAnalysis from "./PostAnalysis";
 
 // Navigation component (platform-style colors)
-const Navigation = ({user}:{user:any}) => {
+const Navigation = ({ user, activeTab, onTabChange }: { user: any, activeTab: 'last20' | 'postAnalysis', onTabChange: (tab: 'last20' | 'postAnalysis') => void }) => {
+  console.log(user);
   return (
     <div className="bg-black/60 backdrop-blur p-4 flex justify-between items-center border-b border-gray-800">
       <div className="flex gap-6 overflow-x-auto no-scrollbar">
-        <button className="dashBoardRedBtn text-white px-4 py-1 rounded text-sm font-medium whitespace-nowrap">ALL</button>
-        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">COMPETITIVE</button>
-        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">UNRATED</button>
-        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">DEATHMATCH</button>
-        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">SPIKE RUSH</button>
-        <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">POST ANALYSIS (LAST MATCH)</button>
+        <button onClick={() => onTabChange('last20')} className={`${activeTab === 'last20' ? 'dashBoardRedBtn text-white' : 'text-gray-300'} px-4 py-1 rounded text-sm font-medium whitespace-nowrap`}>STATS(LAST 20 MATCHES)</button>
+        {/* <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">COMPETITIVE</button> */}
+        {/* <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">UNRATED</button> */}
+        {/* <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">DEATHMATCH</button> */}
+        {/* <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">SPIKE RUSH</button> */}
+        <button onClick={() => onTabChange('postAnalysis')} className={`${activeTab === 'postAnalysis' ? 'dashBoardRedBtn text-white' : 'text-gray-300'} px-4 py-1 rounded text-sm font-medium whitespace-nowrap`}>POST ANALYSIS (LAST MATCHE)</button>
       </div>
       <div className="flex items-center gap-2">
-        <span className="text-white text-sm">✓ {user?.name} {user?.tag ? `#${user.tag}` : ''}</span>
+        <span className="text-white text-sm"> {user?.name} {user?.tag ? `#${user.tag}` : ''}</span>
         <div className="w-8 h-8 rounded-full bg-gray-700 overflow-hidden">
-          <Image src={user?.image || "/avatar.png"} alt="User avatar" width={32} height={32} className="w-full h-full object-cover" />
-        </div>
+          <Image src={user?.avatar} alt="User avatar" width={32} height={32} className="w-full h-full object-cover" />
+        </div>  
       </div>
     </div>
   );
@@ -28,19 +29,19 @@ const Navigation = ({user}:{user:any}) => {
 const TopAgent = ({ overview }: { overview?: any }) => {
   const topAgent = Array.isArray(overview?.topAgents) && overview?.topAgents.length > 0 ? overview.topAgents[0] : null;
   const name = topAgent?.agentName || "NA";
-  const playTime = topAgent?.totalPlaytime || "NA";
+  const playTime = topAgent?.totalPlaytime.toFixed(1) || "NA";
   const winRatio = typeof topAgent?.winRate === "number" ? `${(topAgent.winRate * 100).toFixed(1)}%` : "NA";
   const kdRatio = typeof topAgent?.kdRatio === "number" ? topAgent.kdRatio.toFixed(2) : "NA";
   const dmgPerRound = typeof topAgent?.damagePerRound === "number" ? topAgent.damagePerRound.toFixed(1) : "NA";
   const abilityKillsPerMatch = overview && typeof overview.abilityKillsPerMatch === "number" ? overview.abilityKillsPerMatch.toFixed(2) : "NA";
 
   return (
-    <div className="bg-[#1A1A27] rounded-lg p-4 border border-[#00FFFF] shadow-glow">
+    <div className="bg-[#1A1A27] rounded-lg p-4 border border-[#00FFFF] shadow-glow relative overflow-visible">
       <h2 className="text-gray-400 text-sm font-medium mb-2">TOP AGENT</h2>
       <div className="flex">
-        <div className="flex-1">
+        <div className="flex-1 relative z-10">
           <h3 className="text-[#00FFFF] text-3xl font-bold">{name}</h3>
-          <p className="text-gray-400 text-xs">PLAYED {playTime}</p>
+          <p className="text-gray-400 text-xs">PLAYED {playTime} Hours</p>
 
           <div className="mt-4 grid grid-cols-3 gap-4">
             <div>
@@ -61,23 +62,38 @@ const TopAgent = ({ overview }: { overview?: any }) => {
             <p className="text-gray-400 text-xs mb-2">Ability usage</p>
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-[#1E293B] flex items-center justify-center">
-                <Image src="/icons/ability-kill.png" alt="Ability kills" width={16} height={16} className="w-4 h-4" />
+                <Image src={topAgent?.abilityImages?.ability1} alt="Ability kills" width={16} height={16} className="w-4 h-4" />
               </div>
-              <span className="text-white font-bold">{abilityKillsPerMatch}</span>
+              <span className="text-white font-bold">{topAgent?.abilityNames?.ability1}</span>
 
               <div className="w-6 h-6 rounded-full bg-[#1E293B] flex items-center justify-center ml-4">
-                <Image src="/icons/utility.png" alt="Utility" width={16} height={16} className="w-4 h-4" />
+                <Image src={topAgent?.abilityImages?.ability2} alt="Utility" width={16} height={16} className="w-4 h-4" />
               </div>
-              <span className="text-white font-bold">NA</span>
+              <span className="text-white font-bold">{topAgent?.abilityNames?.ability2}</span>
 
               <div className="w-6 h-6 rounded-full bg-[#1E293B] flex items-center justify-center ml-4">
-                <Image src="/icons/first-blood.png" alt="First bloods" width={16} height={16} className="w-4 h-4" />
+                <Image src={topAgent?.abilityImages?.grenade} alt="First bloods" width={16} height={16} className="w-4 h-4" />
               </div>
-              <span className="text-white font-bold">NA</span>
+              <span className="text-white font-bold">{topAgent?.abilityNames?.grenade}</span>
+
+              <div className="w-6 h-6 rounded-full bg-[#1E293B] flex items-center justify-center ml-4">
+                <Image src={topAgent?.abilityImages?.ultimate} alt="First bloods" width={16} height={16} className="w-4 h-4" />
+              </div>
+              <span className="text-white font-bold">{topAgent?.abilityNames?.ultimate}</span>
             </div>
           </div>
         </div>
-        {/* No agent image available in API yet */}
+        
+      </div>
+      {/* Decorative agent image with slight 3D tilt, peeking outside the card */}
+      <div className="absolute right-[-10px] -top-6 md:right-[-60px] md:-top-10 pointer-events-none select-none [transform:perspective(900px)_rotateY(-12deg)_rotateZ(2deg)]">
+        <Image
+          src={topAgent?.agentImages?.bustPortrait || topAgent?.agentImages?.displayIcon || '/vercel.svg'}
+          alt="Agent portrait"
+          width={580}
+          height={580}
+          className="w-56 md:w-64 lg:w-[19.3rem] h-auto object-contain drop-shadow-[0_18px_40px_rgba(0,0,0,0.6)]"
+        />
       </div>
     </div>
   );
@@ -93,7 +109,7 @@ const TopAgentsTable = ({ overview }: { overview?: any }) => {
         {/* <button className="text-[#00FFFF] text-xs hover:underline">View All Agents</button> */}
       </div>
       <div className="divide-y divide-gray-800">
-        {(agents.length > 0 ? agents : [{ agentName: "NA", matches: "NA", winRate: null, kdRatio: null, damagePerRound: null }]).map((a:any, i:number) => {
+        {(agents.length > 0 ? agents : [{ agentName: "NA", matches: "NA", winRate: null, kdRatio: null, damagePerRound: null }]).map((a: any, i: number) => {
           const name = a.agentName ?? "NA";
           const matches = typeof a.matches === "number" ? a.matches : "NA";
           const winRate = typeof a.winRate === "number" ? `${(a.winRate * 100).toFixed(1)}%` : "NA";
@@ -119,7 +135,7 @@ const OtherAgents = ({ overview }: { overview?: any }) => {
   const agents = Array.isArray(overview?.topAgents) ? overview.topAgents.slice(1, 3) : [];
   return (
     <div className="space-y-4">
-      {(agents.length > 0 ? agents : [{ agentName: "NA", winRate: null }, { agentName: "NA", winRate: null }]).map((agent:any, index:number) => {
+      {(agents.length > 0 ? agents : [{ agentName: "NA", winRate: null }, { agentName: "NA", winRate: null }]).map((agent: any, index: number) => {
         const name = agent.agentName ?? "NA";
         const winRate = typeof agent?.winRate === "number" ? `${(agent.winRate * 100).toFixed(1)}%` : "NA";
         return (
@@ -132,76 +148,6 @@ const OtherAgents = ({ overview }: { overview?: any }) => {
           </div>
         );
       })}
-    </div>
-  );
-};
-
-// Last Match component
-const LastMatch = ({ user, overview }: { user: any, overview?: any }) => {
-  const lastMatches = Array.isArray(overview?.lastMatches) ? overview.lastMatches.slice(0, 5) : [];
-  const formatDate = (d: any) => {
-    try {
-      const date = d ? new Date(d) : null;
-      if (!date) return "NA";
-      const month = date.toLocaleString('en-US', { month: 'short' }).toUpperCase();
-      const day = String(date.getDate());
-      return `${month} ${day}`;
-    } catch (_) {
-      return "NA";
-    }
-  };
-
-  return (
-    <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-gray-400 text-sm font-medium">LAST MATCH</h2>
-        <button className="text-[#00FFFF] text-xs hover:underline">View All Matches</button>
-      </div>
-
-      {lastMatches[0]?.date && (
-        <p className="text-gray-400 text-xs mb-2">{formatDate(lastMatches[0]?.date)}</p>
-      )}
-
-      <div className="space-y-2">
-        {(lastMatches.length > 0 ? lastMatches : [{ agentName: "NA", won: false, kills: 0, deaths: 0, assists: 0, date: null }]).map((match:any, index:number) => {
-          const result = match.won ? 'win' : 'loss';
-          const agentName = match.agentName || "NA";
-          const kda = `${match.kills ?? 'NA'} / ${match.deaths ?? 'NA'} / ${match.assists ?? 'NA'}`;
-          return (
-            <div key={index} className={`flex items-center p-2 rounded ${result === 'win' ? 'border-l-4 border-[#4ADE80]' : 'border-l-4 border-[#00FFFF]'} bg-gradient-to-r from-[#1A1A27] to-[#0F1923] hover:from-[#1E293B] transition-colors duration-300`}>
-              <div className="w-8 h-8 mr-2 hidden md:block" />
-              <div className="flex-1">
-                <p className="text-white text-xs">{agentName}</p>
-              </div>
-              <div className="text-right">
-                <p className="text-white text-xs">NA</p>
-                <p className="text-gray-400 text-xs">{kda}</p>
-              </div>
-              <div className="ml-2 w-6 h-6 rounded-full bg-gray-700 overflow-hidden">
-                <Image src={user?.avatar || "/avatar.png"} alt="User avatar" width={24} height={24} className="w-full h-full object-cover" />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {lastMatches[4]?.date && (
-        <p className="text-gray-400 text-xs mt-2">{formatDate(lastMatches[4]?.date)}</p>
-      )}
-    </div>
-  );
-};
-
-// Rating component
-const Rating = ({ overview }: { overview?: any }) => {
-  const tierText = typeof overview?.latestCompetitiveTier === "number" && overview.latestCompetitiveTier > 0 ? `Tier ${overview.latestCompetitiveTier}` : "NA";
-  return (
-    <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
-      <h2 className="text-gray-400 text-sm font-medium mb-2">RATING</h2>
-      <div className="flex flex-col items-center">
-        <div className="w-16 h-16 glow-effect" />
-        <p className="text-[#00FFFF] font-bold mt-2">{tierText}</p>
-      </div>
     </div>
   );
 };
@@ -296,21 +242,6 @@ const CompetitiveOverview = ({ overview }: { overview?: any }) => {
           <p className="text-gray-400 text-xs">Deaths/Round</p>
           <p className="text-white font-bold">{computed.ratios.deathsPerRound}</p>
         </div>
-      </div>
-    </div>
-  );
-};
-
-// Top Weapon component
-const TopWeapon = ({ overview }: { overview?: any }) => {
-  const name = overview?.topWeapon?.weaponName || "NA";
-  const kills = typeof overview?.topWeapon?.kills === "number" ? overview.topWeapon.kills : "NA";
-  return (
-    <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
-      <h2 className="text-gray-400 text-sm font-medium mb-2">TOP WEAPON</h2>
-      <div className="mt-2">
-        <h3 className="text-[#00FFFF] font-bold">{name}</h3>
-        <p className="text-gray-400 text-xs">Kills: {kills}</p>
       </div>
     </div>
   );
@@ -411,21 +342,21 @@ const LastMatchesLarge = ({ overview }: { overview?: any }) => {
   const hasOverview = !!(overview && Array.isArray(overview.lastMatches) && overview.lastMatches.length > 0);
 
   const matches = hasOverview
-    ? overview.lastMatches.slice(0, 20).map((m:any) => {
-        const d = m.date ? new Date(m.date) : null;
-        const month = d ? d.toLocaleString('en-US', { month: 'short' }).toUpperCase() : '';
-        const day = d ? String(d.getDate()) : '';
-        return {
-          day: d ? `${month} ${day}` : 'N/A',
-          result: m.won ? 'win' : 'loss',
-          map: m.mapName || m.map || '-',
-          score: 'NA',
-          rr: 0,
-          kda: `${m.kills ?? 'NA'}/${m.deaths ?? 'NA'}/${m.assists ?? 'NA'}`,
-          adr: 'NA',
-          acs: (typeof m.acs === 'number') ? m.acs : 'NA',
-        };
-      })
+    ? overview.lastMatches.slice(0, 20).map((m: any) => {
+      const d = m.date ? new Date(m.date) : null;
+      const month = d ? d.toLocaleString('en-US', { month: 'short' }).toUpperCase() : '';
+      const day = d ? String(d.getDate()) : '';
+      return {
+        day: d ? `${month} ${day}` : 'N/A',
+        result: m.won ? 'win' : 'loss',
+        map: m.mapName || m.map || '-',
+        score: 'NA',
+        rr: 0,
+        kda: `${m.kills ?? 'NA'}/${m.deaths ?? 'NA'}/${m.assists ?? 'NA'}`,
+        adr: 'NA',
+        acs: (typeof m.acs === 'number') ? m.acs.toFixed(1) : 'NA',
+      };
+    })
     : [{ day: 'NA', result: 'loss', map: 'NA', score: 'NA', rr: 0, kda: 'NA', adr: 'NA', acs: 'NA' }];
 
   return (
@@ -435,7 +366,7 @@ const LastMatchesLarge = ({ overview }: { overview?: any }) => {
         <button className="text-[#00FFFF] text-xs hover:underline">All Matches</button>
       </div>
       <div className="divide-y divide-gray-800">
-        {matches.map((m:any, i:number) => (
+        {matches.map((m: any, i: number) => (
           <div key={i} className="py-3 flex flex-col md:flex-row md:items-center gap-3">
             <div className="text-gray-400 text-[10px] w-12">{m.day || 'N/A'}</div>
             <span className={`text-[10px] px-2 py-0.5 rounded-full border ${m.result === 'win' ? 'border-[#4ADE80] text-[#4ADE80]' : 'border-[#00FFFF] text-[#00FFFF]'}`}>{m.result === 'win' ? 'W' : 'L'}</span>
@@ -453,6 +384,8 @@ const LastMatchesLarge = ({ overview }: { overview?: any }) => {
     </div>
   );
 };
+
+// PostAnalysis component moved to its own file
 
 // Sidebar: current/peak rating
 const RatingsPanel = ({ overview }: { overview?: any }) => {
@@ -473,20 +406,6 @@ const RatingsPanel = ({ overview }: { overview?: any }) => {
           <div className="w-10 h-10" />
           <p className="text-white text-sm font-semibold">{peak}</p>
         </div>
-      </div>
-    </div>
-  );
-};
-
-// Sidebar: premier roster
-const PremierRoster = () => {
-  return (
-    <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
-      <h3 className="text-gray-400 text-sm mb-2">PREMIER ROSTER</h3>
-      <p className="text-white text-sm font-semibold">NA</p>
-      <p className="text-gray-400 text-xs mb-3">NA</p>
-      <div className="space-y-2">
-        <div className="text-gray-300 text-xs">NA</div>
       </div>
     </div>
   );
@@ -549,10 +468,10 @@ const TopWeaponsList = ({ overview }: { overview?: any }) => {
     <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
       <h3 className="text-gray-400 text-sm mb-3">TOP WEAPONS</h3>
       <div className="space-y-2">
-        {(items.length > 0 ? items : [{ name: 'NA', type: 'NA', kills: 'NA' }]).map((w:any, i:number) => (
+        {(items.length > 0 ? items : [{ name: 'NA', type: 'NA', kills: 'NA' }]).map((w: any, i: number) => (
           <div key={i} className="flex items-center justify-between text-xs text-gray-300">
             <span className="text-white">{w.name}</span>
-            <span>{w.type}</span>
+            {/* <span>{w.type}</span> */}
             <span>{w.kills} Kills</span>
           </div>
         ))}
@@ -581,7 +500,7 @@ const TopMaps = ({ overview }: { overview?: any }) => {
     <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
       <h3 className="text-gray-400 text-sm mb-3">TOP MAPS</h3>
       <div className="space-y-2">
-        {(maps.length > 0 ? maps : [{ name: 'NA', winRate: 'NA' }]).map((m:any, i:number) => (
+        {(maps.length > 0 ? maps : [{ name: 'NA', winRate: 'NA' }]).map((m: any, i: number) => (
           <div key={i} className="flex items-center justify-between text-xs text-gray-300">
             <span className="text-white">{m.name}</span>
             <span>{m.winRate}</span>
@@ -593,52 +512,60 @@ const TopMaps = ({ overview }: { overview?: any }) => {
 };
 
 // Main Dashboard component
-const StatsIndex = ({user, overview}:{user:any, overview?: any}) => {
+const StatsIndex = ({ user, overview }: { user: any, overview?: any }) => {
+  const [activeTab, setActiveTab] = useState<'last20' | 'postAnalysis'>('last20');
   return (
     <div className="flex min-h-screen text-white">
-      
+
       <div className="flex-1 flex flex-col">
-        <Navigation user={user}/>
-        
+        <Navigation user={user} activeTab={activeTab} onTabChange={setActiveTab} />
+
         <div className="flex-1 p-4 overflow-auto">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-            <div className="md:col-span-9 col-span-12">
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-                <div className="md:col-span-8 col-span-12">
-                  <TopAgent overview={overview} />
+          {activeTab === 'postAnalysis' ? (
+            <div className="grid grid-cols-1">
+              <div className="col-span-1">
+                <PostAnalysis overview={overview} />
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+              <div className="md:col-span-9 col-span-12">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+                  <div className="md:col-span-8 col-span-12">
+                    <TopAgent overview={overview} />
+                  </div>
+                  <div className="md:col-span-4 col-span-12">
+                    <OtherAgents overview={overview} />
+                  </div>
+                  <div className="md:col-span-6 col-span-12">
+                    <BehaviorScore />
+                  </div>
+                  <div className="md:col-span-6 col-span-12">
+                    <SkillScore />
+                  </div>
+                  <div className="col-span-12">
+                    <CompetitiveOverview overview={overview} />
+                  </div>
+                  <div className="col-span-12">
+                    <TopAgentsTable overview={overview} />
+                  </div>
+                  <div className="col-span-12">
+                    <LastMatchesLarge overview={overview} />
+                  </div>
                 </div>
-                <div className="md:col-span-4 col-span-12">
-                  <OtherAgents overview={overview} />
-                </div>
-                <div className="md:col-span-6 col-span-12">
-                  <BehaviorScore />
-                </div>
-                <div className="md:col-span-6 col-span-12">
-                  <SkillScore />
-                </div>
-                <div className="col-span-12">
-                  <CompetitiveOverview overview={overview} />
-                </div>
-                <div className="col-span-12">
-                  <TopAgentsTable overview={overview} />
-                </div>
-                <div className="col-span-12">
-                  <LastMatchesLarge overview={overview} />
+              </div>
+
+              <div className="md:col-span-3 col-span-12">
+                <div className="space-y-4">
+                  <RatingsPanel overview={overview} />
+                  <AccuracyPanel overview={overview} />
+                  <RolesPanel />
+                  <TopWeaponsList overview={overview} />
+                  <TopMaps overview={overview} />
                 </div>
               </div>
             </div>
-            
-            <div className="md:col-span-3 col-span-12">
-              <div className="space-y-4">
-                <RatingsPanel overview={overview} />
-                <PremierRoster />
-                <AccuracyPanel overview={overview} />
-                <RolesPanel />
-                <TopWeaponsList overview={overview} />
-                <TopMaps overview={overview} />
-              </div>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </div>
