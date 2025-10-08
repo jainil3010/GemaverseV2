@@ -13,7 +13,7 @@ const Navigation = ({ user, activeTab, onTabChange }: { user: any, activeTab: 'l
         {/* <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">UNRATED</button> */}
         {/* <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">DEATHMATCH</button> */}
         {/* <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">SPIKE RUSH</button> */}
-        <button onClick={() => onTabChange('postAnalysis')} className={`${activeTab === 'postAnalysis' ? 'dashBoardRedBtn text-white' : 'text-gray-300'} px-4 py-1 rounded text-sm font-medium whitespace-nowrap`}>POST ANALYSIS (LAST MATCHE)</button>
+        <button onClick={() => onTabChange('postAnalysis')} className={`${activeTab === 'postAnalysis' ? 'dashBoardRedBtn text-white' : 'text-gray-300'} px-4 py-1 rounded text-sm font-medium whitespace-nowrap`}>POST ANALYSIS (LAST MATCH)</button>
       </div>
       <div className="flex items-center gap-2">
         <span className="text-white text-sm"> {user?.name} {user?.tag ? `#${user.tag}` : ''}</span>
@@ -341,7 +341,7 @@ const SkillScore = () => {
 const LastMatchesLarge = ({ overview }: { overview?: any }) => {
   const hasOverview = !!(overview && Array.isArray(overview.lastMatches) && overview.lastMatches.length > 0);
 
-  const matches = hasOverview
+      const matches = hasOverview
     ? overview.lastMatches.slice(0, 20).map((m: any) => {
       const d = m.date ? new Date(m.date) : null;
       const month = d ? d.toLocaleString('en-US', { month: 'short' }).toUpperCase() : '';
@@ -350,10 +350,10 @@ const LastMatchesLarge = ({ overview }: { overview?: any }) => {
         day: d ? `${month} ${day}` : 'N/A',
         result: m.won ? 'win' : 'loss',
         map: m.mapName || m.map || '-',
-        score: 'NA',
-        rr: 0,
+            score: m.scoreline || 'NA',
+            rr: typeof m.rr === 'number' ? m.rr : 0,
         kda: `${m.kills ?? 'NA'}/${m.deaths ?? 'NA'}/${m.assists ?? 'NA'}`,
-        adr: 'NA',
+            adr: (typeof m.adr === 'number') ? m.adr.toFixed(1) : 'NA',
         acs: (typeof m.acs === 'number') ? m.acs.toFixed(1) : 'NA',
       };
     })
@@ -447,16 +447,37 @@ const AccuracyPanel = ({ overview }: { overview?: any }) => {
   );
 };
 
-const RolesPanel = () => {
+const RolesPanel = ({ overview }: { overview?: any }) => {
+  const items = useMemo(() => {
+    const list = Array.isArray(overview?.topAgents) ? overview.topAgents : [];
+    const byRole: Record<string, { wins: number; matches: number; kills: number; deaths: number; assists: number }> = {};
+    for (const a of list) {
+      const role = a?.role || 'Unknown';
+      if (!byRole[role]) byRole[role] = { wins: 0, matches: 0, kills: 0, deaths: 0, assists: 0 };
+      byRole[role].matches += (typeof a?.matches === 'number' ? a.matches : 0);
+      byRole[role].wins += (typeof a?.winRate === 'number' && typeof a?.matches === 'number') ? Math.round(a.winRate * a.matches) : 0;
+      byRole[role].kills += (typeof a?.kills === 'number' ? a.kills : 0);
+      byRole[role].deaths += (typeof a?.deaths === 'number' ? a.deaths : 0);
+      byRole[role].assists += (typeof a?.assists === 'number' ? a.assists : 0);
+    }
+    const rows = Object.entries(byRole).map(([role, v]) => {
+      const wr = v.matches > 0 ? `${((v.wins / v.matches) * 100).toFixed(1)}%` : 'NA';
+      const kda = v.deaths > 0 ? ((v.kills + v.assists) / v.deaths).toFixed(2) : (v.kills + v.assists).toFixed(2);
+      return { role, wr, kda };
+    }).sort((a, b) => (a.role === 'Unknown' ? 1 : -1));
+    return rows.length > 0 ? rows : [{ role: 'NA', wr: 'NA', kda: 'NA' }];
+  }, [overview]);
   return (
     <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
       <h3 className="text-gray-400 text-sm mb-3">ROLES</h3>
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs text-gray-300">
-          <span className="text-white">NA</span>
-          <span>WR NA</span>
-          <span>KDA NA</span>
-        </div>
+        {items.map((r: any, i: number) => (
+          <div key={i} className="flex items-center justify-between text-xs text-gray-300">
+            <span className="text-white">{r.role}</span>
+            <span>WR {r.wr}</span>
+            <span>KDA {r.kda}</span>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -559,7 +580,7 @@ const StatsIndex = ({ user, overview }: { user: any, overview?: any }) => {
                 <div className="space-y-4">
                   <RatingsPanel overview={overview} />
                   <AccuracyPanel overview={overview} />
-                  <RolesPanel />
+                  <RolesPanel overview={overview} />
                   <TopWeaponsList overview={overview} />
                   <TopMaps overview={overview} />
                 </div>

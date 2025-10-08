@@ -1,11 +1,16 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { fetchPostAnalysis, triggerPostAnalysis } from "@/lib/api";
+import { useSelector } from "react-redux";
+import type { AppState } from "@/utils/store";
+// heatmap.js loaded via CDN script tag in _document.tsx, accessible as window.h337
 
 const PostAnalysis = ({ overview }: { overview?: any }) => {
   const [status, setStatus] = useState<'idle' | 'pending' | 'completed' | 'failed' | 'not_found'>('idle');
   const [analysis, setAnalysis] = useState<any | null>(null);
+  const [raw, setRaw] = useState<any | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const userId = useSelector((state: AppState) => state.auth.userId);
 
   const latestMatchId = useMemo(() => {
     const list = Array.isArray(overview?.lastMatches) ? overview.lastMatches : [];
@@ -17,15 +22,17 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
     let cancelled = false;
     let timer: any = null;
     async function initial() {
-      if (!latestMatchId) return;
+      if (!latestMatchId || !userId) return;
       setLoading(true);
       try {
-        const res = await fetchPostAnalysis(latestMatchId);
+        const res = await fetchPostAnalysis(latestMatchId, userId);
         if (cancelled) return;
         if (res.status === 'not_found') {
-          await triggerPostAnalysis(latestMatchId);
+          await triggerPostAnalysis(latestMatchId, userId);
           setStatus('pending');
         } else if (res.status === 'completed') {
+          // console.log(res.raw, res.content);
+          setRaw(res.raw);
           setAnalysis(res.content || null);
           setStatus('completed');
         } else {
@@ -40,9 +47,9 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
     }
 
     async function poll() {
-      if (!latestMatchId) return;
+      if (!latestMatchId || !userId) return;
       try {
-        const res = await fetchPostAnalysis(latestMatchId);
+        const res = await fetchPostAnalysis(latestMatchId, userId);
         if (cancelled) return;
         if (res.status === 'completed') {
           setAnalysis(res.content || null);
@@ -65,7 +72,7 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
       cancelled = true;
       if (timer) clearTimeout(timer);
     };
-  }, [latestMatchId]);
+  }, [latestMatchId, userId]);
 
   const header = useMemo(() => {
     const m = analysis?.metadata || {};
@@ -89,6 +96,131 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
 
   const agentImgSrc = ((overview?.topAgents && Array.isArray(overview.topAgents) && overview.topAgents[0]?.agentImages?.displayIcon) ||
     "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/displayicon.png");
+
+  // --- HEATMAP section ---
+  const heatContainerRefKills = useRef<HTMLDivElement | null>(null);
+  const heatContainerRefDeaths = useRef<HTMLDivElement | null>(null);
+  const heatInstanceKills = useRef<any>(null);
+  const heatInstanceDeaths = useRef<any>(null);
+  const W = 640, H = 640;
+  const [showKills, setShowKills] = useState<boolean>(true);
+  const [showDeaths, setShowDeaths] = useState<boolean>(false);
+
+  function extractHeatPoints(matchData: any, puuid: string | null, kind: 'kills' | 'deaths') {
+    const rounds = Array.isArray(matchData?.roundResults) ? matchData.roundResults : [];
+    const rawPoints: Array<{ x: number; y: number }> = [];
+    // Collect all raw XYs to infer bounds if per-map bounds are not stored
+    for (const rr of rounds) {
+      for (const ps of (rr?.playerStats || [])) {
+        for (const k of (ps?.kills || [])) {
+          if (k?.victimLocation) rawPoints.push(k.victimLocation);
+          if (k?.killerLocation) rawPoints.push(k.killerLocation);
+          if (Array.isArray(k?.playerLocations)) {
+            for (const pl of k.playerLocations) if (pl?.location) rawPoints.push(pl.location);
+          }
+        }
+      }
+    }
+    if (rawPoints.length === 0) return [];
+    const minX = Math.min(...rawPoints.map(p => Number(p.x) || 0));
+    const maxX = Math.max(...rawPoints.map(p => Number(p.x) || 0));
+    const minY = Math.min(...rawPoints.map(p => Number(p.y) || 0));
+    const maxY = Math.max(...rawPoints.map(p => Number(p.y) || 0));
+    
+    // Add padding to keep points within map bounds (10% margin)
+    const padding = 0.1;
+    const rangeX = maxX - minX;
+    const rangeY = maxY - minY;
+    const paddedMinX = minX - rangeX * padding;
+    const paddedMaxX = maxX + rangeX * padding;
+    const paddedMinY = minY - rangeY * padding;
+    const paddedMaxY = maxY + rangeY * padding;
+    
+    const toPixel = (loc: any) => {
+      const nx = (Number(loc.x) - paddedMinX) / (paddedMaxX - paddedMinX || 1);
+      const ny = (Number(loc.y) - paddedMinY) / (paddedMaxY - paddedMinY || 1);
+      // Clamp coordinates to stay within bounds
+      const clampedX = Math.max(0, Math.min(W, nx * W));
+      const clampedY = Math.max(0, Math.min(H, H - ny * H));
+      return { x: clampedX, y: clampedY };
+    };
+    const pts: Array<{ x: number; y: number }> = [];
+    for (const rr of rounds) {
+      for (const ps of (rr?.playerStats || [])) {
+        for (const k of (ps?.kills || [])) {
+          let loc: any = null;
+          if (kind === 'deaths' && k?.victim === puuid && k?.victimLocation) loc = k.victimLocation;
+          if (kind === 'kills' && k?.killer === puuid && k?.killerLocation) loc = k.killerLocation;
+          if (!loc && kind === 'kills' && Array.isArray(k?.playerLocations)) {
+            const me = k.playerLocations.find((pl: any) => pl?.puuid === puuid);
+            if (me?.location) loc = me.location;
+          }
+          if (loc) {
+            const px = toPixel(loc);
+            pts.push({ x: px.x, y: px.y });
+          }
+        }
+      }
+    }
+    return pts;
+  }
+
+  // Render the heatmaps when analysis updates and heatmap.js is loaded
+  useEffect(() => {
+    const hlib: any = (window as any).h337;
+    console.log('Heatmap effect triggered. h337:', hlib, 'showKills:', showKills, 'showDeaths:', showDeaths);
+    if (!hlib || !hlib.create) {
+      console.error('heatmap.js (h337) not loaded or missing .create method');
+      return;
+    }
+    // Create instances once with explicit dimensions
+    if (heatContainerRefKills.current && !heatInstanceKills.current && hlib?.create) {
+      console.log('Creating kills heatmap instance on container:', heatContainerRefKills.current);
+      heatInstanceKills.current = hlib.create({
+        container: heatContainerRefKills.current,
+        radius: 15,
+        maxOpacity: 0.8,
+        minOpacity: 0.1,
+        blur: 0.85,
+        gradient: { 0.0: 'transparent', 0.3: '#1e3a8a', 0.6: '#0ea5e9', 0.8: '#06b6d4', 1.0: '#22d3ee' },
+        width: W,
+        height: H
+      });
+      console.log('Kills heatmap instance created:', heatInstanceKills.current);
+    }
+    if (heatContainerRefDeaths.current && !heatInstanceDeaths.current && hlib?.create) {
+      console.log('Creating deaths heatmap instance');
+      heatInstanceDeaths.current = hlib.create({
+        container: heatContainerRefDeaths.current,
+        radius: 15,
+        maxOpacity: 0.8,
+        minOpacity: 0.1,
+        blur: 0.85,
+        gradient: { 0.0: 'transparent', 0.3: '#dc2626', 0.6: '#ef4444', 0.8: '#f97316', 1.0: '#fbbf24' },
+        width: W,
+        height: H
+      });
+    }
+    // Populate data (requires raw.matchData and raw.puuid present in analysis)
+    try {
+      const kills = extractHeatPoints(raw?.matchData, raw?.puuid || null, 'kills').map((p: any) => ({ x: Math.round(p.x), y: Math.round(p.y), value: 10 }));
+      const deaths = extractHeatPoints(raw?.matchData, raw?.puuid || null, 'deaths').map((p: any) => ({ x: Math.round(p.x), y: Math.round(p.y), value: 10 }));
+      // Always show demo points for testing - centered on map
+     
+      if (heatInstanceKills.current) {
+        heatInstanceKills.current.setData({ max: 20, data: kills });
+        console.log('Kills heatmap data set with max=20');
+      } else {
+        console.warn('heatInstanceKills.current is null');
+      }
+      if (heatInstanceDeaths.current) {
+        heatInstanceDeaths.current.setData({ max: 20, data: deaths });
+        console.log('Deaths heatmap data set');
+      }
+    } catch (e) {
+      console.error('Heatmap data error:', e);
+    }
+  }, [raw?.matchData, raw?.puuid, showKills, showDeaths]);
 
   return (
     <div className="max-w-7xl mx-auto p-4 space-y-4 text-neutral-200">
@@ -200,13 +332,46 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
           <div className="flex items-center justify-between mb-2">
             <h3 className="font-semibold">Kill / Death Heatmap</h3>
             <div className="flex gap-2 text-xs">
-              <label className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs bg-neutral-800 border border-neutral-700"><input type="checkbox" className="accent-white mr-1" defaultChecked />Kills</label>
-              <label className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs bg-neutral-800 border border-neutral-700"><input type="checkbox" className="accent-white mr-1" />Deaths</label>
+              <label className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs bg-neutral-800 border border-neutral-700">
+                <input type="checkbox" className="accent-white mr-1" checked={showKills} onChange={(e)=>setShowKills(e.target.checked)} />Kills
+              </label>
+              <label className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs bg-neutral-800 border border-neutral-700">
+                <input type="checkbox" className="accent-white mr-1" checked={showDeaths} onChange={(e)=>setShowDeaths(e.target.checked)} />Deaths
+              </label>
               <label className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs bg-neutral-800 border border-neutral-700"><input type="checkbox" className="accent-white mr-1" />Trades</label>
             </div>
           </div>
-          <div className="aspect-[4/3] rounded-lg border border-dashed border-neutral-700 grid place-items-center text-neutral-500">
-            Map heatmap placeholder
+          <div className="grid grid-cols-1 md:grid-cols-1 gap-3">
+            {showKills && (<div>
+              <div className="text-xs text-neutral-400 mb-1">Kills</div>
+              <div
+                ref={heatContainerRefKills}
+                className="heatmap-container"
+                style={{ 
+                  width: `${W}px`, 
+                  height: `${H}px`, 
+                  backgroundImage: `url(${raw?.mapImage || '/vercel.svg'})`, 
+                  backgroundSize: 'cover', 
+                  backgroundPosition: 'center',
+                  borderRadius: 8
+                }}
+              />
+            </div>)}
+            {showDeaths && (<div>
+              <div className="text-xs text-neutral-400 mb-1">Deaths</div>
+              <div
+                ref={heatContainerRefDeaths}
+                className="heatmap-container"
+                style={{ 
+                  width: `${W}px`, 
+                  height: `${H}px`, 
+                  backgroundImage: `url(${raw?.mapImage || '/vercel.svg'})`, 
+                  backgroundSize: 'cover', 
+                  backgroundPosition: 'center',
+                  borderRadius: 8
+                }}
+              />
+            </div>)}
           </div>
         </div>
         {/* Entry map */}

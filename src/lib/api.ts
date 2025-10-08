@@ -47,7 +47,13 @@ export async function validateWebsite(domain: string): Promise<AnalysisResult> {
 }
 
 // Valorant Post Analysis API
-export type PostAnalysisResponse = { status: 'pending' | 'completed' | 'failed' | 'not_found'; content?: any; schemaVersion?: string; updatedAt?: string };
+export type PostAnalysisResponse = {
+  status: 'pending' | 'completed' | 'failed' | 'not_found';
+  content?: any;
+  schemaVersion?: string;
+  updatedAt?: string;
+  raw?: { matchData?: any; puuid?: string | null; mapImage?: string | null };
+};
 
 export async function fetchPostAnalysis(matchId: string, userId?: string): Promise<PostAnalysisResponse> {
   const url = new URL(`${API_BASE_URL}/valorant-post-analysis/${encodeURIComponent(matchId)}`);
