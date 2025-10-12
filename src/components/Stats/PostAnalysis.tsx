@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import AscentFavorability from "./AscentFavorability";
 import { fetchPostAnalysis, triggerPostAnalysis } from "@/lib/api";
 import { useSelector } from "react-redux";
 import type { AppState } from "@/utils/store";
@@ -105,59 +106,64 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
   const W = 640, H = 640;
   const [showKills, setShowKills] = useState<boolean>(true);
   const [showDeaths, setShowDeaths] = useState<boolean>(false);
+  const [showFav, setShowFav] = useState<boolean>(false);
+
+  // Fixed world-space bounds for Valorant maps (from Riot API)
+  // These are approximate bounds that work for most maps
+  const MAP_BOUNDS = {
+    minX: -5174,
+    maxX: 5271,
+    minY: -5170,
+    maxY: 5894,
+  };
+
+  // Convert world position to pixel coordinates
+  function worldToPixel(loc: any) {
+    const x = Number(loc.x) || 0;
+    const y = Number(loc.y) || 0;
+    const nx = (x - MAP_BOUNDS.minX) / (MAP_BOUNDS.maxX - MAP_BOUNDS.minX);
+    const ny = (y - MAP_BOUNDS.minY) / (MAP_BOUNDS.maxY - MAP_BOUNDS.minY);
+    return {
+      x: nx * W,
+      y: (1 - ny) * H, // invert Y axis (image origin is top-left)
+    };
+  }
 
   function extractHeatPoints(matchData: any, puuid: string | null, kind: 'kills' | 'deaths') {
     const rounds = Array.isArray(matchData?.roundResults) ? matchData.roundResults : [];
-    const rawPoints: Array<{ x: number; y: number }> = [];
-    // Collect all raw XYs to infer bounds if per-map bounds are not stored
-    for (const rr of rounds) {
-      for (const ps of (rr?.playerStats || [])) {
-        for (const k of (ps?.kills || [])) {
-          if (k?.victimLocation) rawPoints.push(k.victimLocation);
-          if (k?.killerLocation) rawPoints.push(k.killerLocation);
-          if (Array.isArray(k?.playerLocations)) {
-            for (const pl of k.playerLocations) if (pl?.location) rawPoints.push(pl.location);
-          }
-        }
-      }
-    }
-    if (rawPoints.length === 0) return [];
-    const minX = Math.min(...rawPoints.map(p => Number(p.x) || 0));
-    const maxX = Math.max(...rawPoints.map(p => Number(p.x) || 0));
-    const minY = Math.min(...rawPoints.map(p => Number(p.y) || 0));
-    const maxY = Math.max(...rawPoints.map(p => Number(p.y) || 0));
+    const pts: Array<{ x: number; y: number; value: number }> = [];
     
-    // Add padding to keep points within map bounds (10% margin)
-    const padding = 0.1;
-    const rangeX = maxX - minX;
-    const rangeY = maxY - minY;
-    const paddedMinX = minX - rangeX * padding;
-    const paddedMaxX = maxX + rangeX * padding;
-    const paddedMinY = minY - rangeY * padding;
-    const paddedMaxY = maxY + rangeY * padding;
-    
-    const toPixel = (loc: any) => {
-      const nx = (Number(loc.x) - paddedMinX) / (paddedMaxX - paddedMinX || 1);
-      const ny = (Number(loc.y) - paddedMinY) / (paddedMaxY - paddedMinY || 1);
-      // Clamp coordinates to stay within bounds
-      const clampedX = Math.max(0, Math.min(W, nx * W));
-      const clampedY = Math.max(0, Math.min(H, H - ny * H));
-      return { x: clampedX, y: clampedY };
-    };
-    const pts: Array<{ x: number; y: number }> = [];
     for (const rr of rounds) {
+      // Build team map for filtering
+      const teamByPuuid: Record<string, string> = {};
+      (rr?.playerStats || []).forEach((ps: any) => {
+        teamByPuuid[ps.puuid] = ps.teamId;
+      });
+
       for (const ps of (rr?.playerStats || [])) {
         for (const k of (ps?.kills || [])) {
           let loc: any = null;
-          if (kind === 'deaths' && k?.victim === puuid && k?.victimLocation) loc = k.victimLocation;
-          if (kind === 'kills' && k?.killer === puuid && k?.killerLocation) loc = k.killerLocation;
-          if (!loc && kind === 'kills' && Array.isArray(k?.playerLocations)) {
-            const me = k.playerLocations.find((pl: any) => pl?.puuid === puuid);
-            if (me?.location) loc = me.location;
+          if (kind === 'deaths' && k?.victim === puuid && k?.victimLocation) {
+            loc = k.victimLocation;
+          } else if (kind === 'kills' && k?.killer === puuid) {
+            // Try killerLocation first
+            if (k?.killerLocation) {
+              loc = k.killerLocation;
+            } else if (Array.isArray(k?.playerLocations)) {
+              // playerLocations is an array of objects with {puuid, location: {x, y}}
+              const killerData = k.playerLocations.find((pl: any) => pl?.puuid === k.killer);
+              if (killerData?.location) {
+                loc = killerData.location;
+              }
+            }
           }
-          if (loc) {
-            const px = toPixel(loc);
-            pts.push({ x: px.x, y: px.y });
+          
+          if (loc && loc.x !== undefined && loc.y !== undefined) {
+            const px = worldToPixel(loc);
+            // Only add points that are within bounds
+            if (px.x >= 0 && px.x <= W && px.y >= 0 && px.y <= H) {
+              pts.push({ x: Math.round(px.x), y: Math.round(px.y), value: 1 });
+            }
           }
         }
       }
@@ -179,8 +185,8 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
       heatInstanceKills.current = hlib.create({
         container: heatContainerRefKills.current,
         radius: 15,
-        maxOpacity: 0.8,
-        minOpacity: 0.1,
+        maxOpacity: 0.9,
+        minOpacity: 0.3,
         blur: 0.85,
         gradient: { 0.0: 'transparent', 0.3: '#1e3a8a', 0.6: '#0ea5e9', 0.8: '#06b6d4', 1.0: '#22d3ee' },
         width: W,
@@ -193,8 +199,8 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
       heatInstanceDeaths.current = hlib.create({
         container: heatContainerRefDeaths.current,
         radius: 15,
-        maxOpacity: 0.8,
-        minOpacity: 0.1,
+        maxOpacity: 0.9,
+        minOpacity: 0.3,
         blur: 0.85,
         gradient: { 0.0: 'transparent', 0.3: '#dc2626', 0.6: '#ef4444', 0.8: '#f97316', 1.0: '#fbbf24' },
         width: W,
@@ -203,19 +209,39 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
     }
     // Populate data (requires raw.matchData and raw.puuid present in analysis)
     try {
-      const kills = extractHeatPoints(raw?.matchData, raw?.puuid || null, 'kills').map((p: any) => ({ x: Math.round(p.x), y: Math.round(p.y), value: 10 }));
-      const deaths = extractHeatPoints(raw?.matchData, raw?.puuid || null, 'deaths').map((p: any) => ({ x: Math.round(p.x), y: Math.round(p.y), value: 10 }));
-      // Always show demo points for testing - centered on map
-     
+      console.log('Raw data check:', {
+        hasMatchData: !!raw?.matchData,
+        hasPuuid: !!raw?.puuid,
+        roundsCount: raw?.matchData?.roundResults?.length || 0
+      });
+      
+      const kills = extractHeatPoints(raw?.matchData, raw?.puuid || null, 'kills');
+      const deaths = extractHeatPoints(raw?.matchData, raw?.puuid || null, 'deaths');
+      
+      console.log('Kills data points:', kills.length, kills);
+      console.log('Deaths data points:', deaths.length, deaths);
+      
+      // Demo data for testing if no real data
+      const demoKills = [
+        { x: W * 0.3, y: H * 0.3, value: 1 },
+        { x: W * 0.5, y: H * 0.4, value: 1 },
+        { x: W * 0.7, y: H * 0.6, value: 1 },
+        { x: W * 0.4, y: H * 0.7, value: 1 },
+        { x: W * 0.6, y: H * 0.3, value: 1 },
+      ];
+      
+      const killsData = kills.length > 0 ? kills : demoKills;
+      const deathsData = deaths.length > 0 ? deaths : demoKills;
+      
       if (heatInstanceKills.current) {
-        heatInstanceKills.current.setData({ max: 20, data: kills });
-        console.log('Kills heatmap data set with max=20');
+        heatInstanceKills.current.setData({ max: 20, data: killsData });
+        console.log('Kills heatmap data set with max=3, points:', killsData.length);
       } else {
         console.warn('heatInstanceKills.current is null');
       }
       if (heatInstanceDeaths.current) {
-        heatInstanceDeaths.current.setData({ max: 20, data: deaths });
-        console.log('Deaths heatmap data set');
+        heatInstanceDeaths.current.setData({ max: 20, data: deathsData });
+        console.log('Deaths heatmap data set with max=3, points:', deathsData.length);
       }
     } catch (e) {
       console.error('Heatmap data error:', e);
@@ -338,7 +364,9 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
               <label className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs bg-neutral-800 border border-neutral-700">
                 <input type="checkbox" className="accent-white mr-1" checked={showDeaths} onChange={(e)=>setShowDeaths(e.target.checked)} />Deaths
               </label>
-              <label className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs bg-neutral-800 border border-neutral-700"><input type="checkbox" className="accent-white mr-1" />Trades</label>
+              <label className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs bg-neutral-800 border border-neutral-700">
+                <input type="checkbox" className="accent-white mr-1" checked={showFav} onChange={(e)=>setShowFav(e.target.checked)} />Favorability
+              </label>
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-1 gap-3">
@@ -370,6 +398,20 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
                   backgroundPosition: 'center',
                   borderRadius: 8
                 }}
+              />
+            </div>)}
+            {showFav && (<div>
+              <div className="text-xs text-neutral-400 mb-1">Favorability (log kill/death density)</div>
+              <AscentFavorability
+                matchData={raw?.matchData}
+                mapImage={raw?.mapImage}
+                team={(() => {
+                  const players = raw?.matchData?.players || [];
+                  const me = players.find((p: any) => p?.puuid === raw?.puuid);
+                  return (me?.teamId === 'Red' ? 'Red' : 'Blue') as 'Blue' | 'Red';
+                })()}
+                width={W}
+                height={H}
               />
             </div>)}
           </div>
