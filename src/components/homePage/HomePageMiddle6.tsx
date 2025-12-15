@@ -12,50 +12,81 @@ const HomePageMiddle6 = () => {
     }
   }
 
+  const aiFeatures = [
+    "Performance Analysis",
+    "Strategy Recommendations",
+    "Skill Improvement Tips",
+    "Match Breakdown"
+  ];
+
   return (
-    <div
-      className="container md:px-[10rem] lg:mt-[170px] md:mt-[100px] sm:mt-[50px] mt-[50px] lg:mb-[158px] mb-[50px]"
+    <section
+      className="relative py-20 md:py-32 bg-gradient-to-b from-transparent to-purple-900/10"
       id="ai-analysis-section"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:ml-[104px] md:ml-[60px] ">
-        {/* Right Section (Image) - appears first on mobile */}
-        <div className="text-white order-1 md:order-2">
-          <div className="flex justify-center md:justify-center md:ml-[166px]">
-            <Image
-              src={statsRobot}
-              alt="AI Analysis"
-              quality={100}
-              className="w-[200px] sm:w-[300px] md:w-[350px] lg:w-[400px] h-auto"
-            />
-          </div>
-        </div>
+      <div className="container mx-auto px-4 md:px-8 lg:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          {/* Content */}
+          <div className="space-y-6 order-2 lg:order-1">
+            <div className="inline-block px-4 py-2 bg-pink-500/20 rounded-full border border-pink-500/30">
+              <span className="proxonFont text-pink-300 text-sm uppercase tracking-wider">
+                POWERED BY AI
+              </span>
+            </div>
+            
+            <h2 className="AmericanCaptain text-white text-4xl md:text-5xl lg:text-6xl leading-tight">
+              AI MATCH ANALYSIS
+              <br />
+              <span className="bg-gradient-to-r from-pink-300 to-purple-300 bg-clip-text text-transparent">
+                & STATS
+              </span>
+            </h2>
+            
+            <p className="proxonFont text-white/80 text-lg md:text-xl leading-relaxed">
+              Get post-match feedback from your personal Valorant AI coach. Analyze your gameplay, 
+              identify weaknesses, and level up your skills with data-driven insights.
+            </p>
 
-        {/* Left Section (Text) - appears second on mobile */}
-        <div className="text-white order-2 md:order-1">
-          <div>
-            <p className="AmericanCaptain lg:tracking-widest md:text-widest lg:text-[70px] md:text-[60px] sm:text-[50px] text-[40px] text-center md:text-left">
-              AI MATCH ANALYSIS & STATS
-            </p>
+            {/* AI Features */}
+            <div className="grid grid-cols-2 gap-3 pt-4">
+              {aiFeatures.map((feature, index) => (
+                <div
+                  key={index}
+                  className="p-4 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors"
+                >
+                  <div className="text-white font-semibold mb-1">{feature}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-4">
+              <button
+                onClick={handleLogIn}
+                className="px-6 py-3 bg-gradient-to-r from-pink-600 to-purple-600 rounded-lg text-white hover:scale-105 transition-transform uppercase tracking-wider font-semibold"
+              >
+                Try AI Analysis
+              </button>
+            </div>
           </div>
-          <div>
-            <p className="proxonFont md:text-[18px] lg:text-[24px] text-[16px] mt-4 md:mt-[33px] mb-4 md:mb-[40px] text-center md:text-left">
-              GET POST-MATCH FEEDBACK FROM YOUR PERSONAL VALORANT AI COACH.
-            </p>
-          </div>
-          <div className="flex justify-center md:justify-start">
-            <button
-              className="flex homepageNavbarLOginButton relative z-10 md:gap-4 justify-evenly w-auto"
-              onClick={handleLogIn}
-            >
-              <p className="text-white p-4 uppercase proxonFont cursor-pointer hover:text-blue-500">
-                LEARN MORE
-              </p>
-            </button>
+
+          {/* Image */}
+          <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-pink-500/20 to-purple-500/20 rounded-full blur-3xl"></div>
+              <Image
+                src={statsRobot}
+                alt="AI Analysis"
+                quality={100}
+                width={500}
+                height={500}
+                className="relative z-10 w-full max-w-md h-auto animate-float"
+              />
+            </div>
           </div>
         </div>
       </div>
-    </div>
-
+    </section>
   );
 };
 

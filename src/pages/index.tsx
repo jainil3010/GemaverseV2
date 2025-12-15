@@ -14,6 +14,7 @@ const HomePageMiddle3 = dynamic(() => import("@/components/homePage/HomePageMidd
 const HomePageMiddle4 = dynamic(() => import("@/components/homePage/HomePageMiddle4"));
 const HomePageMiddle5 = dynamic(() => import("@/components/homePage/HomepageMiddle5"));
 const HomeFooter = dynamic(() => import("@/components/homePage/HomeFooter"));
+const AIAnalyticsSection = dynamic(() => import("@/components/homePage/AIAnalyticsSection"));
 
 /*Diya */
 export default function Home() {
@@ -41,21 +42,30 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (!loading && user) {
+    // Check user?.authenticated instead of just user (user object is truthy even when authenticated: false)
+    if (!loading && user && user.authenticated) {
       router.replace("/dashboard");
     }
   }, [loading, user, router]);
 
   if (loading) {
-    return <div aria-busy="true">Loading...</div>;
+    return (
+      <div className="min-h-screen bg-[#151515] flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-purple-500"></div>
+      </div>
+    );
   }
 
-  if (user) {
+  // Check user?.authenticated instead of just user (user object is truthy even when authenticated: false)
+  if (user && user.authenticated) {
     return null;
   }
 
   return (
-    <div>
+    <div className="bg-[#151515] relative">
+      {/* Global Background Grid - Entire Page */}
+      <div className="fixed inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:48px_48px] pointer-events-none z-0"></div>
+      
       <Head>
         <title>Gemaverse - Enhance Your Gaming Skills & Earn Rewards</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -84,18 +94,20 @@ export default function Home() {
         />
         <link rel="canonical" href="https://www.gemaverse.in/" />
       </Head>
-      <HomepageNavbar />
-      <div className="flex justify-center">
-        <div className="flex flex-col">
+      <div className="relative z-10">
+        <HomepageNavbar />
+        
+        <main className="bg-[#151515]">
           <HomeIndex />
           <HomePageMiddle1 />
           <HomePageMiddle2 />
           <HomePageMiddle3 />
           <HomePageMiddle4 />
-          {/* <HomePageMiddle6 /> */}
-          <HomePageMiddle5 />
-          <HomeFooter />
-        </div>
+          <AIAnalyticsSection />
+          {/* <HomePageMiddle5 /> */}
+        </main>
+        
+        <HomeFooter />
       </div>
     </div>
   );

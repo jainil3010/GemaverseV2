@@ -3,7 +3,6 @@ import React from "react";
 import Asset3 from "../../assets/cup.png";
 
 const HomePageMiddle2 = () => {
-
   function handleLogIn() {
     const nextSection = document.getElementById("coin-section");
     if (nextSection) {
@@ -12,53 +11,71 @@ const HomePageMiddle2 = () => {
       console.error("Element not found");
     }
   }
+  
   return (
-    <div className="container md:px-[10rem] lg:mt-[179px] md:mt-[60px] sm:mt-[40px] mt-[40px]">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:ml-[104px] md:ml-[60px]">
-        {/* Image Div - appears first on mobile, second on desktop */}
-        <div className="text-white order-1 md:order-2">
-          <div className="flex justify-center lg:mt-[98px] mt-0 lg:ml-[150px] lg:mb-[84px] lg:mr-[204px] lg:h-[300px] md:w-[300px]">
-            <Image
-              src={Asset3}
-              alt="Asset3"
-              quality={100}
-              className="w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] md:w-[250px] md:h-[250px] lg:w-[200px] lg:h-[200px]"
-            />
+    <section className="relative py-20 md:py-32 bg-gradient-to-b from-purple-900/10 to-transparent">
+      <div className="container mx-auto px-4 md:px-8 lg:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          {/* Image */}
+          <div className="order-2 lg:order-1 flex justify-center lg:justify-end">
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-cyan-500/20 rounded-full blur-3xl"></div>
+              <Image
+                src={Asset3}
+                alt="Trophy"
+                quality={100}
+                width={400}
+                height={400}
+                className="relative z-10 w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 animate-float"
+              />
+            </div>
           </div>
-        </div>
 
-        {/* Text Div - appears second on mobile, first on desktop */}
-        <div className="text-white order-2 md:order-1">
-          <div>
-            <p className="proxonFont text-[14px] md:text-[16px] lg:text-[20px] text-center md:text-left">
-              START COMPETING IN CHALLENGES
+          {/* Content */}
+          <div className="order-1 lg:order-2 space-y-6">
+            <div className="inline-block px-4 py-2 bg-purple-500/20 rounded-full border border-purple-500/30">
+              <span className="proxonFont text-purple-300 text-sm uppercase tracking-wider">
+                START COMPETING IN CHALLENGES
+              </span>
+            </div>
+            
+            <h2 className="AmericanCaptain text-white text-4xl md:text-5xl lg:text-6xl leading-tight">
+              JOIN COMMUNITY
+              <br />
+              <span className="bg-gradient-to-r from-purple-300 to-cyan-300 bg-clip-text text-transparent">
+                CHALLENGES
+              </span>
+            </h2>
+            
+            <p className="proxonFont text-white/80 text-lg md:text-xl leading-relaxed">
+              Dive into thrilling community challenges where gamers unite to conquer epic quests together. 
+              Collaborate, compete, and earn rewards while building lasting friendships in the gaming community.
             </p>
-          </div>
-          <div>
-            <p className="lg:text-[70px] md:text-[60px] sm:text-[50px] text-[40px] AmericanCaptain lg:tracking-widest mt-[21px] text-center md:text-left">
-              JOIN COMMUNITY CHALLENGES
-            </p>
-          </div>
-          <div>
-            <p className="proxonFont md:text-[18px] lg:text-[24px] text-[16px] mt-[33px] mb-[40px] text-center md:text-left">
-              DIVE INTO THRILLING COMMUNITY CHALLENGES WHERE GAMERS UNITE TO
-              CONQUER EPIC QUESTS TOGETHER. COLLABORATE, COMPETE, AND EARN!
-            </p>
-          </div>
-          <div className="flex justify-center md:justify-start">
-            <button
-              className="flex homepageNavbarLOginButton relative z-10 md:gap-4 justify-evenly w-auto"
-              onClick={handleLogIn}
-            >
-              <p className="text-white p-4 uppercase proxonFont cursor-pointer hover:text-blue-500">
-                FOR WHAT?
-              </p>
-            </button>
+
+            <div className="flex flex-wrap gap-4 pt-4">
+              <div className="flex-1 min-w-[150px] p-4 bg-white/5 rounded-lg border border-white/10">
+                <div className="text-2xl font-bold text-white">24/7</div>
+                <div className="text-sm text-white/60">Active Challenges</div>
+              </div>
+              <div className="flex-1 min-w-[150px] p-4 bg-white/5 rounded-lg border border-white/10">
+                <div className="text-2xl font-bold text-white">₹50K+</div>
+                <div className="text-sm text-white/60">Prize Pool</div>
+              </div>
+            </div>
+
+            <div className="pt-4">
+              <button
+                onClick={handleLogIn}
+                className="px-6 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white hover:bg-white/20 transition-all duration-300 uppercase tracking-wider"
+              >
+                Learn More
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-
+    </section>
   );
 };
 
