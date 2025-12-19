@@ -1,22 +1,15 @@
 import dynamic from "next/dynamic";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { logEvent } from "firebase/analytics";
 import { analytics } from "../utils/firebase";
 import { getCurrentUser } from "@/lib/api";
 
 const HomepageNavbar = dynamic(() => import("@/components/homePage/HomepageNavbar"));
-const HomeIndex = dynamic(() => import("@/components/homePage/HomeIndex"));
-const HomePageMiddle1 = dynamic(() => import("@/components/homePage/HomePageMiddle1"));
-const HomePageMiddle2 = dynamic(() => import("@/components/homePage/HomePageMiddle2"));
-const HomePageMiddle3 = dynamic(() => import("@/components/homePage/HomePageMiddle3"));
-const HomePageMiddle4 = dynamic(() => import("@/components/homePage/HomePageMiddle4"));
-const HomePageMiddle5 = dynamic(() => import("@/components/homePage/HomepageMiddle5"));
-const HomeFooter = dynamic(() => import("@/components/homePage/HomeFooter"));
-const AIAnalyticsSection = dynamic(() => import("@/components/homePage/AIAnalyticsSection"));
+const RefinedLandingPage = dynamic(() => import("@/components/homePage/RefinedLandingPage"));
 
-/*Diya */
+
 export default function Home() {
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_IS_PRODUCTION === "true" && analytics) {
@@ -42,7 +35,6 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    // Check user?.authenticated instead of just user (user object is truthy even when authenticated: false)
     if (!loading && user && user.authenticated) {
       router.replace("/dashboard");
     }
@@ -50,65 +42,61 @@ export default function Home() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#151515] flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-purple-500"></div>
+      <div className="min-h-screen bg-[#080312] flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-cyan-500"></div>
+          <div className="text-cyan-500 font-mono text-sm animate-pulse">Loading Gemaverse...</div>
+        </div>
       </div>
     );
   }
 
-  // Check user?.authenticated instead of just user (user object is truthy even when authenticated: false)
   if (user && user.authenticated) {
     return null;
   }
 
   return (
-    <div className="bg-[#151515] relative">
-      {/* Global Background Grid - Entire Page */}
-      <div className="fixed inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:48px_48px] pointer-events-none z-0"></div>
-      
+    <div className="relative min-h-screen bg-[#080312] overflow-x-hidden">
       <Head>
-        <title>Gemaverse - Enhance Your Gaming Skills & Earn Rewards</title>
+        <title>Gemaverse - Elevate Your Gaming Potential</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           name="description"
-          content="Gemaverse - Take on Gamer's Health Challenges, level up your gaming skills, and earn rewards for your victories on our innovative platform."
+          content="Gemaverse - The ultimate AI-powered gaming companion. Get real-time coaching, comprehensive analytics, and earn real rewards for your victories in Valorant and more."
         />
         <meta
           name="keywords"
-          content="gaming community, valorant, health challenges, gaming rewards, Gemaverse"
+          content="gaming coaching, ai coaching, valorant analytics, gaming rewards, Gemaverse, esports training"
         />
-        <meta name="author" content="jainil patel gemaverse gemaverse founder gemaverse ceo" />
+        <meta name="author" content="Gemaverse Team" />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Gemaverse - Enhance Your Gaming Skills & Earn Rewards" />
-        <meta
-          property="og:description"
-          content="Take on Gamer's Health Challenges, level up your gaming skills, and earn rewards for your victories on our platform."
-        />
-        <meta property="og:url" content="https://www.gemaverse.in/" />
+
+        {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Gemaverse - Enhance Your Gaming Skills & Earn Rewards" />
-        <meta
-          name="twitter:description"
-          content="Take on Gamer's Health Challenges, level up your gaming skills, and earn rewards for your victories on our platform."
-        />
+        <meta property="og:url" content="https://www.gemaverse.in/" />
+        <meta property="og:title" content="Gemaverse - Elevate Your Gaming Potential" />
+        <meta property="og:description" content="The ultimate AI-powered gaming companion. Get real-time coaching and earn real rewards." />
+        <meta property="og:image" content="https://www.gemaverse.in/og-image.jpg" />
+
+        {/* Twitter */}
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content="https://www.gemaverse.in/" />
+        <meta property="twitter:title" content="Gemaverse - Elevate Your Gaming Potential" />
+        <meta property="twitter:description" content="The ultimate AI-powered gaming companion. Get real-time coaching and earn real rewards." />
+        <meta property="twitter:image" content="https://www.gemaverse.in/twitter-image.jpg" />
+
         <link rel="canonical" href="https://www.gemaverse.in/" />
       </Head>
-      <div className="relative z-10">
+
+      <div className="relative z-50 absolute top-0 left-0 w-full">
         <HomepageNavbar />
-        
-        <main className="bg-[#151515]">
-          <HomeIndex />
-          <HomePageMiddle1 />
-          <HomePageMiddle2 />
-          <HomePageMiddle3 />
-          <HomePageMiddle4 />
-          <AIAnalyticsSection />
-          {/* <HomePageMiddle5 /> */}
-        </main>
-        
-        <HomeFooter />
       </div>
+
+      <main className="relative z-0">
+        <RefinedLandingPage />
+      </main>
+
+
     </div>
   );
 }

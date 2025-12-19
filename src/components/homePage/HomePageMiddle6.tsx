@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import statsRobot from "../../assets/statsRobot.svg";
+import { GlowingEffect } from "../ui/glowing-effect";
 
 const HomePageMiddle6 = () => {
   function handleLogIn() {
@@ -24,7 +25,7 @@ const HomePageMiddle6 = () => {
       className="relative py-20 md:py-32 bg-gradient-to-b from-transparent to-purple-900/10"
       id="ai-analysis-section"
     >
-      <div className="container mx-auto px-4 md:px-8 lg:px-16">
+      <div className="container mx-auto px-6 md:px-12 lg:px-24 xl:px-32 max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           
           {/* Content */}
@@ -53,9 +54,21 @@ const HomePageMiddle6 = () => {
               {aiFeatures.map((feature, index) => (
                 <div
                   key={index}
-                  className="p-4 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors"
+                  className="relative min-h-[6rem]"
                 >
-                  <div className="text-white font-semibold mb-1">{feature}</div>
+                  <div className="relative h-full rounded-lg border border-white/10 p-2 overflow-hidden">
+                    <GlowingEffect
+                      spread={40}
+                      glow={true}
+                      disabled={false}
+                      proximity={64}
+                      inactiveZone={0.01}
+                      borderWidth={2}
+                    />
+                    <div className="relative flex h-full items-center bg-white/5 backdrop-blur-sm rounded-lg border border-white/10 p-4">
+                      <div className="text-white font-semibold">{feature}</div>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
@@ -74,15 +87,15 @@ const HomePageMiddle6 = () => {
           <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-r from-pink-500/20 to-purple-500/20 rounded-full blur-3xl"></div>
-              <Image
-                src={statsRobot}
-                alt="AI Analysis"
-                quality={100}
+            <Image
+              src={statsRobot}
+              alt="AI Analysis"
+              quality={100}
                 width={500}
                 height={500}
                 className="relative z-10 w-full max-w-md h-auto animate-float"
-              />
-            </div>
+            />
+          </div>
           </div>
         </div>
       </div>

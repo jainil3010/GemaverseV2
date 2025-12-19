@@ -19,7 +19,7 @@ const HomePageMiddle5 = () => {
 
   return (
     <section className="relative py-20 md:py-32 bg-gradient-to-b from-purple-900/10 to-transparent" id="games-section">
-      <div className="container mx-auto px-4 md:px-8 lg:px-16">
+      <div className="container mx-auto px-6 md:px-12 lg:px-24 xl:px-32 max-w-7xl">
         {/* Title */}
         <div className="text-center mb-12 md:mb-16">
           <div className="inline-block px-4 py-2 bg-blue-500/20 rounded-full border border-blue-500/30 mb-6">
