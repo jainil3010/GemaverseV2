@@ -1,4 +1,4 @@
-import React, { useCallback, useState, useEffect } from "react";
+import React, { useCallback, useState } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import {
     Gamepad2,
@@ -12,10 +12,18 @@ import {
     Instagram,
     Twitter,
     Facebook,
-    Youtube
+    Youtube,
+    Music,
+    X,
+    Target,
+    Activity,
+    AlertCircle,
+    CheckCircle2,
+    TrendingDown
 
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { toast } from "react-toastify";
 import { redirectToGoogleAuth } from "@/utils/auth";
 import phoenix from "../../assets/Phoenix_artwork.png";
@@ -26,6 +34,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 const RefinedLandingPage = () => {
     const { scrollYProgress } = useScroll();
     const [isHovered, setIsHovered] = useState(false);
+    const [showNotification, setShowNotification] = useState(true);
 
     // Background parallax
     const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
@@ -71,6 +80,44 @@ const RefinedLandingPage = () => {
     return (
         <div className="relative min-h-screen bg-[#080312] text-white overflow-hidden selection:bg-purple-500/30">
 
+            {/* Platform Song Notification */}
+            {showNotification && (
+                <motion.div
+                    initial={{ opacity: 0, y: 50, x: 50 }}
+                    animate={{ opacity: 1, y: 0, x: 0 }}
+                    exit={{ opacity: 0, y: 50, x: 50 }}
+                    className="fixed bottom-4 right-4 z-50 max-w-xs"
+                >
+                    <div className="bg-gradient-to-r from-purple-900/95 to-cyan-900/95 border border-purple-400/50 rounded-lg p-3 shadow-[0_0_20px_rgba(168,85,247,0.4)] backdrop-blur-md">
+                        <div className="flex items-center gap-2">
+                            <div className="flex-shrink-0">
+                                <Music className="w-4 h-4 text-purple-300 animate-pulse" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                                <p className="text-white font-medium text-xs">
+                                    🎵 Check out our platform song!
+                                </p>
+                            </div>
+                            <a
+                                href="https://www.youtube.com/watch?v=YAqS4MTqDMs"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-1 px-2 py-1 bg-gradient-to-r from-purple-500 to-cyan-500 text-white text-xs font-semibold rounded hover:shadow-[0_0_15px_rgba(168,85,247,0.6)] transition-all duration-300 flex-shrink-0"
+                            >
+                                <Play className="w-3 h-3 fill-current" />
+                            </a>
+                            <button
+                                onClick={() => setShowNotification(false)}
+                                className="flex-shrink-0 p-0.5 hover:bg-white/10 rounded transition-colors"
+                                aria-label="Close notification"
+                            >
+                                <X className="w-4 h-4 text-gray-300" />
+                            </button>
+                        </div>
+                    </div>
+                </motion.div>
+            )}
+
             {/* Dynamic Background */}
             <div className="fixed inset-0 z-0 pointer-events-none">
                 <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-900/20 rounded-full blur-[120px] animate-pulse" />
@@ -79,7 +126,7 @@ const RefinedLandingPage = () => {
             </div>
 
             {/* Hero Section */}
-            <section className="relative z-10 min-h-[90vh] flex flex-col justify-center px-4 md:px-12 pt-20">
+            <section className="relative z-10 min-h-[90vh] flex flex-col justify-center px-4 md:px-16 lg:px-32 xl:px-48 pt-20">
                 <motion.div
                     variants={containerVariants}
                     initial="hidden"
@@ -98,15 +145,15 @@ const RefinedLandingPage = () => {
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f2ea] to-[#ff0050]">GAMEPLAY</span>
                         </motion.h1>
 
-                        <motion.p variants={itemVariants} className="proxonFont text-gray-400 text-lg md:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed tracking-wide">
-                            The world's first AI-powered gaming companion. Get real-time caching,
-                            join health challenges, and earn real rewards for every victory.
+                        <motion.p variants={itemVariants} className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed tracking-wide font-sans">
+                            The world&apos;s first AI-powered gaming companion. Get real-time analysis,
+                            join daily challenges, and earn real rewards for every victory.
                         </motion.p>
 
                         <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                             <button
                                 onClick={handleLogin}
-                                className="group relative px-8 py-4 bg-white text-black font-bold font-bg-blackbox text-lg skew-x-[-12deg] hover:bg-cyan-400 transition-colors duration-300"
+                                className="group relative px-8 py-4 bg-white text-black font-bold font-bg-blackbox text-lg skew-x-[-12deg] hover:bg-gradient-to-r hover:from-cyan-400 hover:to-purple-500 hover:text-white hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] transition-all duration-300"
                             >
                                 <div className="skew-x-[12deg] flex items-center gap-2">
                                     <span>START FREE</span>
@@ -116,7 +163,7 @@ const RefinedLandingPage = () => {
 
                             <button
                                 onClick={handleAndroid}
-                                className="group px-8 py-4 bg-transparent border border-white/20 text-white font-bold font-bg-blackbox text-lg skew-x-[-12deg] hover:border-cyan-400 hover:text-cyan-400 transition-colors duration-300 backdrop-blur-sm"
+                                className="group px-8 py-4 bg-transparent border-2 border-white/20 text-white font-bold font-bg-blackbox text-lg skew-x-[-12deg] hover:border-purple-400 hover:text-purple-300 hover:bg-purple-500/10 hover:shadow-[0_0_20px_rgba(168,85,247,0.4)] transition-all duration-300 backdrop-blur-sm"
                             >
                                 <div className="skew-x-[12deg] flex items-center gap-2">
                                     <Play className="w-5 h-5 fill-current" />
@@ -167,28 +214,30 @@ const RefinedLandingPage = () => {
 
             {/* Feature Bands */}
             <div className="w-full bg-[#0a0518] border-y border-white/5 overflow-hidden">
-                <div className="flex whitespace-nowrap py-4 animate-marquee">
-                    {[...Array(6)].map((_, i) => (
-                        <div key={i} className="flex items-center mx-8 gap-4 opacity-50">
-                            <span className="text-2xl font-bold AmericanCaptain tracking-widest text-[#00f2ea]">VALORANT</span>
-                            <span className="w-2 h-2 rounded-full bg-white/20" />
-                            <span className="text-2xl font-bold AmericanCaptain tracking-widest text-[#ff0050]">LEAGUE OF LEGENDS</span>
-                            <span className="w-2 h-2 rounded-full bg-white/20" />
-                            <span className="text-2xl font-bold AmericanCaptain tracking-widest text-white">CS:GO</span>
-                            <span className="w-2 h-2 rounded-full bg-white/20" />
-                        </div>
-                    ))}
+                <div className="flex whitespace-nowrap py-4">
+                    <div className="flex items-center gap-8 animate-marquee" style={{ width: 'fit-content' }}>
+                        {[...Array(10)].map((_, i) => (
+                            <div key={i} className="flex items-center gap-8 flex-shrink-0 px-8">
+                                <span className="text-2xl font-bold tracking-widest text-[#00f2ea]">VALORANT</span>
+                                <span className="w-2 h-2 rounded-full bg-white/20" />
+                                <span className="text-2xl font-bold tracking-widest text-[#ff0050]">CLASH ROYALE</span>
+                                <span className="w-2 h-2 rounded-full bg-white/20" />
+                                <span className="text-2xl font-bold tracking-widest text-[#ffd700]">BRAWL STARS</span>
+                                <span className="w-2 h-2 rounded-full bg-white/20" />
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
 
             {/* Bento Grid Features */}
-            <section className="relative z-10 py-32 px-4 md:px-12">
+            <section className="relative z-10 py-32 px-4 md:px-16 lg:px-32 xl:px-48">
                 <div className="container mx-auto">
                     <div className="text-center mb-20">
                         <h2 className="AmericanCaptain text-5xl md:text-6xl mb-4 bg-clip-text text-transparent bg-gradient-to-b from-white to-gray-500">
                             DOMINATE THE LOBBY
                         </h2>
-                        <p className="proxonFont text-gray-400 max-w-xl mx-auto">
+                        <p className="text-gray-400 max-w-xl mx-auto font-sans">
                             Our advanced AI algorithms analyze every frame of your gameplay to provide pro-level coaching instantly.
                         </p>
                     </div>
@@ -207,29 +256,22 @@ const RefinedLandingPage = () => {
                                     <Brain className="w-6 h-6" />
                                 </div>
                                 <h3 className="text-2xl font-bold mb-2 AmericanCaptain tracking-wide">AI-Powered Coaching</h3>
-                                <p className="text-gray-400 mb-8 proxonFont">Get personalized tips, line-up guides, and aim analysis directly from our advanced AI engine. Better than a human coach, available 24/7.</p>
+                                <p className="text-gray-400 mb-8 font-sans">Get personalized tips, line-up guides, and aim analysis directly from our advanced AI engine. Better than a human coach, available 24/7.</p>
 
                                 <div className="mt-auto relative rounded-xl overflow-hidden border border-white/10 bg-black/50 aspect-video">
-                                    {/* Mock UI Overlay */}
-                                    <div className="absolute top-4 left-4 flex gap-2">
-                                        <div className="h-2 w-16 bg-red-500/50 rounded-full animate-pulse" />
-                                        <div className="h-2 w-8 bg-gray-500/50 rounded-full" />
-                                    </div>
-                                    <div className="absolute inset-0 flex items-center justify-center text-gray-600 font-mono text-xs">
-                                        [AI ANALYSIS OVERLAY DEMO]
-                                    </div>
-                                    {/* Grid/Chart lines fake */}
-                                    <div className="absolute bottom-0 left-0 right-0 h-1/2 flex items-end justify-between px-4 pb-4 gap-1">
-                                        {[40, 60, 30, 80, 50, 90, 70].map((h, i) => (
-                                            <div key={i} className="w-full bg-cyan-500/20 rounded-t-sm relative group-hover:bg-cyan-500/40 transition-colors">
-                                                <motion.div
-                                                    initial={{ height: 0 }}
-                                                    whileInView={{ height: `${h}%` }}
-                                                    transition={{ duration: 1, delay: i * 0.1 }}
-                                                    className="w-full bg-gradient-to-t from-cyan-600 to-cyan-300 absolute bottom-0"
-                                                />
-                                            </div>
-                                        ))}
+                                    <video
+                                        className="w-full h-full object-cover"
+                                        autoPlay
+                                        loop
+                                        muted
+                                        playsInline
+                                    >
+                                        <source src="/dashboard-demo.mp4" type="video/mp4" />
+                                        Your browser does not support the video tag.
+                                    </video>
+                                    {/* Fallback text if video doesn't load */}
+                                    <div className="absolute inset-0 flex items-center justify-center bg-[#0a0518] text-gray-500 text-sm">
+                                        Dashboard Demo Video
                                     </div>
                                 </div>
                             </div>
@@ -246,8 +288,8 @@ const RefinedLandingPage = () => {
                             <div className="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center mb-6 text-pink-400">
                                 <TrendingUp className="w-6 h-6" />
                             </div>
-                            <h3 className="text-2xl font-bold mb-2 AmericanCaptain tracking-wide">Real-time Analytics</h3>
-                            <p className="text-gray-400 text-sm proxonFont">Track your headshot percentage, ADR, and win-rates over time with detailed graphs.</p>
+                            <h3 className="text-2xl font-bold mb-2 AmericanCaptain tracking-wide">Deep Analytics</h3>
+                            <p className="text-gray-400 text-sm font-sans">Dive deep into comprehensive performance analysis. Track your headshot percentage, ADR, win-rates, and uncover hidden patterns with detailed insights.</p>
                         </motion.div>
 
                         {/* Small Card 2 */}
@@ -263,29 +305,14 @@ const RefinedLandingPage = () => {
                                 <Trophy className="w-6 h-6" />
                             </div>
                             <h3 className="text-2xl font-bold mb-2 AmericanCaptain tracking-wide">Earn Rewards</h3>
-                            <p className="text-gray-400 text-sm proxonFont">Convert your improving skills into real rewards. Earn GG coins for every challenge completed.</p>
+                            <p className="text-gray-400 text-sm font-sans">Convert your improving skills into real rewards. Earn GG coins for every challenge completed.</p>
                         </motion.div>
                     </div>
                 </div>
             </section>
 
-            {/* Video Section */}
-            <section className="py-20 bg-black/40">
-                <div className="container mx-auto px-4 text-center">
-                    <div className="relative max-w-4xl mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_100px_rgba(168,85,247,0.1)]">
-                        <iframe
-                            className="w-full aspect-video"
-                            src="https://www.youtube.com/embed/YAqS4MTqDMs?si=cb-7f5WUopISQpei"
-                            title="Gemaverse Trailer"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowFullScreen
-                        />
-                    </div>
-                </div>
-            </section>
-
             {/* CTA Footer */}
-            <section className="relative py-32 px-4 overflow-hidden">
+            <section className="relative py-32 px-4 md:px-16 lg:px-32 xl:px-48 overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent to-purple-900/20" />
                 <div className="container mx-auto relative z-10 text-center">
                     <h2 className="AmericanCaptain text-5xl md:text-7xl mb-8">
@@ -293,7 +320,7 @@ const RefinedLandingPage = () => {
                     </h2>
                     <button
                         onClick={handleLogin}
-                        className="group relative px-12 py-5 bg-white text-black font-bold font-bg-blackbox text-xl skew-x-[-12deg] hover:scale-105 transition-transform duration-300"
+                        className="group relative px-12 py-5 bg-white text-black font-bold font-bg-blackbox text-xl skew-x-[-12deg] hover:bg-gradient-to-r hover:from-purple-500 hover:to-cyan-400 hover:text-white hover:scale-105 hover:shadow-[0_0_40px_rgba(168,85,247,0.6)] transition-all duration-300"
                     >
                         <span className="skew-x-[12deg] block">JOIN GEMAVERSE NOW</span>
                     </button>
@@ -304,7 +331,7 @@ const RefinedLandingPage = () => {
             </section>
 
             {/* Footer Section */}
-            <footer className="relative z-10 py-12 px-4 border-t border-white/10 bg-black/60 backdrop-blur-md">
+            <footer className="relative z-10 py-12 px-4 md:px-16 lg:px-32 xl:px-48 border-t border-white/10 bg-black/60 backdrop-blur-md">
                 <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
                     <div className="flex flex-col items-center md:items-start gap-4">
                         <span className="text-2xl font-bold AmericanCaptain tracking-widest text-white">GEMAVERSE</span>
@@ -314,10 +341,10 @@ const RefinedLandingPage = () => {
                     </div>
 
                     <div className="flex gap-6 text-sm text-gray-400 font-medium">
-                        <a href="/Contactus" className="hover:text-white transition-colors">Contact Us</a>
-                        <a href="/terms-conditions" className="hover:text-white transition-colors">Terms</a>
-                        <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy</a>
-                        <a href="/Cancellation-Refund" className="hover:text-white transition-colors">Refunds</a>
+                        <Link href="/Contactus" className="hover:text-white transition-colors">Contact Us</Link>
+                        <Link href="/terms-conditions" className="hover:text-white transition-colors">Terms</Link>
+                        <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy</Link>
+                        <Link href="/Cancellation-Refund" className="hover:text-white transition-colors">Refunds</Link>
                     </div>
 
                     <div className="flex gap-4">

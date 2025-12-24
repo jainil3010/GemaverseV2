@@ -31,9 +31,14 @@ const HomepageNavbar = () => {
                   Pricing
                 </p>
               </Link>
-              <Link href="/analyze-url">
+              {/* <Link href="/analyze-url">
                 <p className="py-4 px-6 text-white proxonFont font-bold tracking-wider hover:text-blue-400">
                   Fake Website Checker
+                </p>
+              </Link> */}
+              <Link href="/aboutus">
+                <p className="py-4 px-7 text-white proxonFont font-bold tracking-wider hover:text-blue-400">
+                  About Us
                 </p>
               </Link>
               <Link href="/Contactus">

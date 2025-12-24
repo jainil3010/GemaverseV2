@@ -864,12 +864,12 @@ textline .homepageNavbarLOginButton {
 /*  DASHBOARD HOME PAGE START   */
 
 .bgOverlay {
-  background: rgba(0, 0, 0, 0.4);
+  background: transparent;
 }
 
 @media (max-width: 600px) {
   .bgImage {
-    background-color: #000000;
+    background-color: #080312;
     /* overflow-x: hidden; */
   }
 }
