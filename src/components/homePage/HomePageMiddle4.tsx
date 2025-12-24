@@ -12,51 +12,82 @@ const HomePageMiddle4 = () => {
     }
   }
 
+  const rewards = [
+    "Valorant Points",
+    "Amazon Gift Cards",
+    "Swiggy Gift Cards",
+    "Gaming Gear",
+    "Steam Keys",
+    "Premium Subscriptions"
+  ];
+
   return (
-    <div
-      className="container md:px-[10rem] lg:mt-[170px] md:mt-[100px] sm:mt-[50px] mt-[50px] lg:mb-[158px] mb-[50px]"
+    <section
+      className="relative py-8 md:py-10 bg-gradient-to-b from-purple-900/10 to-transparent"
       id="marketplace-section"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:ml-[104px] md:ml-[60px] ">
-        {/* Right Section (Image) - appears first on mobile */}
-        <div className="text-white order-1 md:order-2">
-          <div className="flex justify-center md:justify-center md:ml-[166px]">
-            <Image
-              src={redeem}
-              alt="redeem"
-              quality={100}
-              className="w-[200px] sm:w-[300px] md:w-[350px] lg:w-[400px] h-auto"
-            />
+      <div className="container mx-auto px-6 md:px-12 lg:px-24 xl:px-32 max-w-7xl">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
+          
+          {/* Image */}
+          <div className="order-1 lg:order-1 flex justify-center lg:justify-center">
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 rounded-full blur-3xl"></div>
+              <Image
+                src={redeem}
+                alt="Redeem Rewards"
+                quality={100}
+                width={300}
+                height={300}
+                className="relative z-10 w-40 h-40 md:w-44 md:h-44 lg:w-48 lg:h-48 object-contain animate-float"
+              />
+            </div>
           </div>
-        </div>
 
-        {/* Left Section (Text) - appears second on mobile */}
-        <div className="text-white order-2 md:order-1">
-          <div>
-            <p className="AmericanCaptain lg:tracking-widest md:text-widest lg:text-[70px] md:text-[60px] sm:text-[50px] text-[40px] text-center md:text-left">
-              REDEEM AT THE MARKETPLACE
+          {/* Content */}
+          <div className="space-y-3 order-2 lg:order-2 lg:pl-6">
+            <div className="inline-block px-2.5 py-1 bg-yellow-500/20 rounded-full border border-yellow-500/30">
+              <span className="proxonFont text-yellow-300 text-[10px] uppercase tracking-wider">
+                REDEEM YOUR REWARDS
+              </span>
+            </div>
+            
+            <h2 className="AmericanCaptain text-white text-2xl md:text-3xl lg:text-4xl leading-tight">
+              REDEEM AT THE
+              <br />
+              <span className="bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">
+                MARKETPLACE
+              </span>
+            </h2>
+            
+            <p className="proxonFont text-white/80 text-sm md:text-base leading-relaxed max-w-lg">
+              From Valorant Points to Amazon and Swiggy Gift Cards, gaming gear, and Steam keys—redeem your GG coins with Gemaverse!
             </p>
-          </div>
-          <div>
-            <p className="proxonFont md:text-[18px] lg:text-[24px] text-[16px] mt-4 md:mt-[33px] mb-4 md:mb-[40px] text-center md:text-left">
-              FROM VALORANT POINTS TO AMAZON AND SWIGGY GIFT CARDS, GAMING GEAR, AND
-              STEAM KEYS - REDEEM YOUR GG COINS WITH GEMAVERSE!
-            </p>
-          </div>
-          <div className="flex justify-center md:justify-start">
-            <button
-              className="flex homepageNavbarLOginButton relative z-10 md:gap-4 justify-evenly w-auto"
-              onClick={handleLogIn}
-            >
-              <p className="text-white p-4 uppercase proxonFont cursor-pointer hover:text-blue-500">
-                AWESOME! WHAT CAN I PLAY?
-              </p>
-            </button>
+
+            {/* Rewards Grid */}
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2 pt-1">
+              {rewards.map((reward, index) => (
+                <div
+                  key={index}
+                  className="p-2 bg-white/5 rounded-lg border border-white/10 text-center hover:bg-white/10 transition-colors"
+                >
+                  <div className="text-xs text-white/80 proxonFont">{reward}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-1">
+              <button
+                onClick={handleLogIn}
+                className="px-4 py-2 bg-gradient-to-r from-yellow-600 to-orange-600 rounded-lg text-white hover:scale-105 transition-transform uppercase tracking-wider font-semibold text-xs"
+              >
+                Explore Marketplace
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-
+    </section>
   );
 };
 

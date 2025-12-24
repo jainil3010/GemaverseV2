@@ -16,7 +16,7 @@ const HomepageNavbar = () => {
 
   return (
     <nav className="text-white bg-transparent p-2">
-      <div className="max-w-6xl mx-auto px-4 lg:px-8">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 xl:px-32">
         <div className="flex justify-between items-center">
           <Link href="/">
             <p className="md:text-5xl text-3xl lg:text-4xl proxonFont text-white cursor-pointer">

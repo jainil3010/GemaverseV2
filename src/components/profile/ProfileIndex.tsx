@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { MdWorkspacePremium } from "react-icons/md";
 import { FaCrown } from "react-icons/fa";
 import Valorantlogo from "../../assets/CITYPNG 1.png";
@@ -9,8 +8,6 @@ import { NextRouter, useRouter } from "next/router";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
 import { apiFetch } from "@/lib/api";
-
-const AIDeepAnalysis = dynamic(() => import("./AIDeepAnalysis"), { ssr: false });
 
 const ProfileIndex = () => {
   const router: NextRouter = useRouter();
@@ -238,16 +235,47 @@ const ProfileIndex = () => {
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-gray-400 text-sm font-medium">CHALLENGE HISTORY</h2>
           </div>
+          {/* Header Row */}
+          <div className="grid grid-cols-4 gap-2 text-xs font-semibold text-gray-400 pb-2 border-b border-gray-800 mb-2">
+            <div>#</div>
+            <div>GAME</div>
+            <div>TOKENS</div>
+            <div>DATE & TIME</div>
+          </div>
           <div className="divide-y divide-gray-800">
             {challengeHistory?.length > 0 ? (
-              challengeHistory.map((item: any, index: number) => (
-                <div key={item._id} className="py-2 flex items-center justify-between text-xs">
-                  <div className="text-gray-400">{index + 1}</div>
-                  <div className="flex-1 text-gray-400 ml-2">{item.createdAt}</div>
-                  <div className="uppercase text-white">{item.game}</div>
-                  <div className="text-yellow-400">{item.tokenAwarded}</div>
-                </div>
-              ))
+              challengeHistory.map((item: any, index: number) => {
+                // Format date/time - handle ISO string with Z
+                let dateTime = 'N/A';
+                if (item.createdAt) {
+                  try {
+                    // Remove Z if present and parse
+                    const dateStr = item.createdAt.endsWith('Z') 
+                      ? item.createdAt.slice(0, -1) 
+                      : item.createdAt;
+                    const date = new Date(dateStr);
+                    dateTime = date.toLocaleString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      hour12: true
+                    });
+                  } catch (e) {
+                    dateTime = 'N/A';
+                  }
+                }
+                
+                return (
+                  <div key={item._id} className="py-2 grid grid-cols-4 gap-2 text-xs">
+                    <div className="text-gray-400">#{index + 1}</div>
+                    <div className="uppercase text-white">{item.game || 'N/A'}</div>
+                    <div className="text-yellow-400">{item.tokenAwarded || 0}</div>
+                    <div className="text-gray-400 text-[10px]">{dateTime}</div>
+                  </div>
+                );
+              })
             ) : (
               <p className="text-gray-400 text-xs">No Data Available</p>
             )}
@@ -257,14 +285,86 @@ const ProfileIndex = () => {
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-gray-400 text-sm font-medium">MATCH HISTORY</h2>
           </div>
+          {/* Header Row */}
+          <div className="grid grid-cols-4 gap-2 text-xs font-semibold text-gray-400 pb-2 border-b border-gray-800 mb-2">
+            <div>#</div>
+            <div>DATE & TIME</div>
+            <div>RESULT</div>
+            <div>GAME</div>
+          </div>
           <div className="divide-y divide-gray-800">
             {userLastFiveData?.length > 0 ? (
-              userLastFiveData.map((item: any, index: number) => (
-                <div key={item.id || index} className="py-2 flex items-center justify-between text-xs">
-                  <div className="text-gray-400">#{index + 1}</div>
-                  <div className="flex-1 text-gray-400 ml-2">{item.matchData?.matchInfo?.gameStartMillis}</div>
-                </div>
-              ))
+              userLastFiveData.map((item: any, index: number) => {
+                // Get match date/time
+                let matchTime = 'N/A';
+                if (item.matchData?.matchInfo?.gameStartMillis) {
+                  try {
+                    matchTime = new Date(item.matchData.matchInfo.gameStartMillis).toLocaleString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      hour12: true
+                    });
+                  } catch (e) {
+                    matchTime = 'N/A';
+                  }
+                } else if (item.createdAt) {
+                  try {
+                    // Remove Z if present and parse
+                    const dateStr = item.createdAt.endsWith('Z') 
+                      ? item.createdAt.slice(0, -1) 
+                      : item.createdAt;
+                    const date = new Date(dateStr);
+                    matchTime = date.toLocaleString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      hour12: true
+                    });
+                  } catch (e) {
+                    matchTime = 'N/A';
+                  }
+                }
+
+                // Determine Win/Loss for Valorant matches
+                let matchResult = null;
+                if (item.matchData && userData?.valorant_puuid) {
+                  try {
+                    const player = item.matchData.players?.find(
+                      (p: any) => p.puuid === userData.valorant_puuid
+                    );
+                    if (player && item.matchData.teams) {
+                      const userTeam = item.matchData.teams.find(
+                        (team: any) => team.teamId === player.teamId
+                      );
+                      if (userTeam) {
+                        matchResult = userTeam.won ? 'Win' : 'Loss';
+                      }
+                    }
+                  } catch (e) {
+                    // If error, leave as null
+                  }
+                }
+
+                return (
+                  <div key={item.id || index} className="py-2 grid grid-cols-4 gap-2 text-xs">
+                    <div className="text-gray-400">#{index + 1}</div>
+                    <div className="text-gray-400 text-[10px]">{matchTime}</div>
+                    {matchResult ? (
+                      <div className={`font-semibold ${matchResult === 'Win' ? 'text-green-400' : 'text-red-400'}`}>
+                        {matchResult}
+                      </div>
+                    ) : (
+                      <div className="text-gray-500">-</div>
+                    )}
+                    <div className="text-gray-500 text-[10px]">Valorant</div>
+                  </div>
+                );
+              })
             ) : (
               <p className="text-gray-400 text-xs">No Data Available</p>
             )}
@@ -272,41 +372,16 @@ const ProfileIndex = () => {
         </div>
       </div>
 
-      {/* Premium-only extras */}
-      {userData?.premium ? (
-        <div className="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="bg-gradient-to-br from-yellow-500/20 to-yellow-300/10 rounded-lg p-4 border border-yellow-600/40">
-            <h3 className="text-yellow-300 text-sm font-semibold mb-2">Premium Perks</h3>
-            <ul className="text-xs text-yellow-100/90 list-disc ml-4 space-y-1">
-              <li>+50 Monthly Tokens</li>
-              <li>Premium Marketplace Items & discounts</li>
-              <li>Priority Support</li>
-            </ul>
-            <div className="flex gap-2 mt-3">
-              <Link href="/dashboard/Communitychallenge" className="dashBoardRedBtn text-white px-3 py-1 uppercase">Premium Challenges</Link>
-              <Link href="/dashboard/Tournament" className="dashBoardRedBtn text-white px-3 py-1 uppercase">Tournaments</Link>
-            </div>
-          </div>
-          <div className="lg:col-span-2 bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
-            <h3 className="text-gray-400 text-sm font-medium mb-2">AI DEEP ANALYSIS</h3>
-            {/* Lazy lightweight embed to avoid SSR chart issues */}
-            <p className="text-xs text-gray-400 mb-2">Weekly trends of your recent matches.</p>
-            {/* We import dynamically to keep SSR stable; chart will render client-side in this section */}
-            {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-            <AIDeepAnalysis data={userLastFiveData} />
-          </div>
-        </div>
-      ) : (
+      {/* Premium upgrade section */}
+      {!userData?.premium && (
         <div className="mt-4 bg-[#1A1A27] rounded-lg p-4 border border-gray-800 flex items-center justify-between">
           <div>
             <h3 className="text-white font-semibold">Unlock Premium</h3>
-            <p className="text-gray-400 text-sm">Get badges, AI analysis, monthly tokens, and more.</p>
+            <p className="text-gray-400 text-sm">Get badges, monthly tokens, and more.</p>
           </div>
           <Link href="/dashboard/Premium" className="dashBoardRedBtn text-white px-3 py-2 uppercase">Upgrade</Link>
         </div>
       )}
-
-      {/* AI Deep Analysis removed as requested */}
     </div>
   );
 };

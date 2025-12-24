@@ -51,10 +51,6 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [subscriptionData, setSubscriptionData] = useState<SubscriptionData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [themePreference, setThemePreference] = useState<"system" | "dark" | "light">("system");
-  const [privacyShowStats, setPrivacyShowStats] = useState<boolean>(true);
-  const [notificationsEmail, setNotificationsEmail] = useState<boolean>(true);
-  const [profileBanner, setProfileBanner] = useState<string>("default");
 
   // Refs
   const userNameInputRef = useRef<HTMLInputElement>(null);
@@ -70,22 +66,6 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
       setUserName(data.name);
       setPhoneNumber(data.phone);
       setUserBio(data.bio || "");
-      // Load saved prefs from API if available (fallback to localStorage)
-      try {
-        const prefs = (await apiFetch<any>(`/user/get-preferences?uid=${userId}`)) || {};
-        if (prefs.theme) setThemePreference(prefs.theme);
-        if (typeof prefs.showStats === "boolean") setPrivacyShowStats(prefs.showStats);
-        if (typeof prefs.notificationsEmail === "boolean") setNotificationsEmail(prefs.notificationsEmail);
-        if (typeof prefs.profileBanner === "string") setProfileBanner(prefs.profileBanner);
-      } catch (_) {
-        const ls = typeof window !== "undefined" ? window.localStorage : undefined;
-        if (ls) {
-          setThemePreference((ls.getItem("pref_theme") as any) || "system");
-          setPrivacyShowStats(ls.getItem("pref_show_stats") !== "false");
-          setNotificationsEmail(ls.getItem("pref_email_notif") !== "false");
-          setProfileBanner(ls.getItem("pref_profile_banner") || "default");
-        }
-      }
     } catch (error) {
       toast.error("Failed to load user data");
       // eslint-disable-next-line no-console
@@ -114,7 +94,7 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
     } finally {
       setIsLoading(false);
     }
-  }, [userId, userName, phoneNumber, setUser]);
+  }, [userId, userName, phoneNumber, userBio, setUser]);
 
   const handleManageSubscription = useCallback(async () => {
     if (!user?.premium) {
@@ -138,34 +118,6 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
     }
   }, [user?.premium, userId]);
 
-  const savePreferences = useCallback(async () => {
-    try {
-      setIsLoading(true);
-      await apiFetch(`/user/set-preferences?uid=${userId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          theme: themePreference,
-          showStats: privacyShowStats,
-          notificationsEmail,
-          profileBanner,
-        }),
-      });
-      if (typeof window !== "undefined") {
-        localStorage.setItem("pref_theme", themePreference);
-        localStorage.setItem("pref_show_stats", String(privacyShowStats));
-        localStorage.setItem("pref_email_notif", String(notificationsEmail));
-        localStorage.setItem("pref_profile_banner", profileBanner);
-      }
-      toast.success("Preferences saved");
-    } catch (error) {
-      toast.error("Failed to save preferences");
-      // eslint-disable-next-line no-console
-      console.error("Error saving preferences:", error);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [userId, themePreference, privacyShowStats, notificationsEmail]);
 
   // Effects
   useEffect(() => {
@@ -421,60 +373,6 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
               <p>Connected with {user?.brawl_stars_name} </p>
             )}
             {/* <Image src={riotId} alt="" quality={100} /> */}
-          </div>
-          <br />
-          {/* Preferences */}
-          <div className="settingsHorizontalDivider mb-5"></div>
-          <p className=" uppercase text-xl mb-2 text-gray-400 tracking-[0.17em] font-bold">
-            preferences
-          </p>
-          <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <p className="text-sm text-gray-400 mb-1">Theme</p>
-                <select
-                  className="bg-transparent border border-gray-700 rounded px-3 py-2 w-full"
-                  value={themePreference}
-                  onChange={(e) => setThemePreference(e.target.value as any)}
-                >
-                  <option className="bg-[#1A1A27]" value="system">System</option>
-                  <option className="bg-[#1A1A27]" value="dark">Dark</option>
-                  <option className="bg-[#1A1A27]" value="light">Light</option>
-                </select>
-              </div>
-              <div>
-                <p className="text-sm text-gray-400 mb-1">Show my stats publicly</p>
-                <label className="inline-flex items-center gap-2 text-sm">
-                  <input type="checkbox" checked={privacyShowStats} onChange={(e) => setPrivacyShowStats(e.target.checked)} />
-                  <span>Allow others to view my profile stats</span>
-                </label>
-              </div>
-              <div>
-                <p className="text-sm text-gray-400 mb-1">Email notifications</p>
-                <label className="inline-flex items-center gap-2 text-sm">
-                  <input type="checkbox" checked={notificationsEmail} onChange={(e) => setNotificationsEmail(e.target.checked)} />
-                  <span>Receive product updates and challenge alerts</span>
-                </label>
-              </div>
-              {user?.premium && (
-                <div>
-                  <p className="text-sm text-gray-400 mb-1">Profile banner (Premium)</p>
-                  <select
-                    className="bg-transparent border border-yellow-600 rounded px-3 py-2 w-full"
-                    value={profileBanner}
-                    onChange={(e) => setProfileBanner(e.target.value)}
-                  >
-                    <option className="bg-[#1A1A27]" value="default">Default</option>
-                    <option className="bg-[#1A1A27]" value="gold">Gold</option>
-                    <option className="bg-[#1A1A27]" value="neon">Neon</option>
-                    <option className="bg-[#1A1A27]" value="valorant">Valorant</option>
-                  </select>
-                </div>
-              )}
-            </div>
-            <div className="mt-4">
-              <button className="blueButton w-36" onClick={savePreferences}>Save prefs</button>
-            </div>
           </div>
         </div>
       </div>

@@ -19,6 +19,10 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "media.valorant-api.com",
+      },
+      {
+        protocol: "https",
         hostname: "8nmq9kzovujdtwqq.public.blob.vercel-storage.com",
         pathname: "/**",
       },
