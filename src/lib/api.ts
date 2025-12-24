@@ -73,3 +73,12 @@ export async function triggerPostAnalysis(matchId: string, userId?: string): Pro
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }
+
+// Valorant content (agents, maps, abilities) from our backend cache
+export async function fetchValorantContent(locale: string = 'en-US'): Promise<any> {
+  const url = new URL(`${API_BASE_URL}/valorant-content`);
+  if (locale) url.searchParams.set('locale', locale);
+  const res = await fetch(url.toString(), { method: 'GET', credentials: 'include' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}

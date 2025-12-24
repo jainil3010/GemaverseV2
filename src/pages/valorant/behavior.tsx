@@ -122,14 +122,40 @@ export default function ValorantBehaviorPage() {
     return groups;
   }, [players]);
 
-  if (!matchId) return <div style={{ padding: 24 }}>Missing matchId</div>;
-  if (loading) return <div style={{ padding: 24 }}>Loading...</div>;
-  if (error) return <div style={{ padding: 24, color: "red" }}>{error}</div>;
+  if (!matchId) return (
+    <div className="relative min-h-screen bg-[#080312] text-white">
+      <div className="relative z-10 px-4 py-12 md:px-16 lg:px-32 xl:px-48">
+        <div className="max-w-5xl mx-auto">
+          <div className="p-6">Missing matchId</div>
+        </div>
+      </div>
+    </div>
+  );
+  if (loading) return (
+    <div className="relative min-h-screen bg-[#080312] text-white">
+      <div className="relative z-10 px-4 py-12 md:px-16 lg:px-32 xl:px-48">
+        <div className="max-w-5xl mx-auto">
+          <div className="p-6">Loading...</div>
+        </div>
+      </div>
+    </div>
+  );
+  if (error) return (
+    <div className="relative min-h-screen bg-[#080312] text-white">
+      <div className="relative z-10 px-4 py-12 md:px-16 lg:px-32 xl:px-48">
+        <div className="max-w-5xl mx-auto">
+          <div className="p-6 text-red-400">{error}</div>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
-    <div style={{ padding: 24 }}>
-      <h2 style={{ fontSize: 22, fontWeight: 700, marginBottom: 12 }}>Valorant Behavior Tagging</h2>
-      <p style={{ marginBottom: 20 }}>Match: {matchId}</p>
+    <div className="relative min-h-screen bg-[#080312] text-white">
+      <div className="relative z-10 px-4 py-12 md:px-16 lg:px-32 xl:px-48">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-2xl font-bold mb-3">Valorant Behavior Tagging</h2>
+          <p className="mb-5">Match: {matchId}</p>
 
       {Object.entries(teamGroups).map(([team, list]) => (
         <div key={team} style={{ marginBottom: 24 }}>
@@ -165,6 +191,8 @@ export default function ValorantBehaviorPage() {
           </div>
         </div>
       ))}
+        </div>
+      </div>
     </div>
   );
 }

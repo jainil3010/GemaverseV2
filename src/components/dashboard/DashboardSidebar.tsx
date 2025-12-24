@@ -61,7 +61,7 @@ const DashboardSidebar = () => {
   return (
     <div>
       <div className="flex left-[1rem] relative sm:left-0 sm:static">
-        <div className="sideBarHold min-h-screen w-24 hidden md:flex flex-col gap-8 items-center justify-center">
+        <div className="sideBarHold h-screen w-24 hidden md:flex flex-col gap-8 items-center justify-center">
           <div className="relative  flex flex-col gap-8 items-center justify-center">
             <div
               className="expandButtonHold rounded w-10 h-10 flex relative cursor-pointer -top-6 justify-center items-center"

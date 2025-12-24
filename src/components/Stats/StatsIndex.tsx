@@ -9,10 +9,6 @@ const Navigation = ({ user, activeTab, onTabChange }: { user: any, activeTab: 'l
     <div className="bg-black/60 backdrop-blur p-4 flex justify-between items-center border-b border-gray-800">
       <div className="flex gap-6 overflow-x-auto no-scrollbar">
         <button onClick={() => onTabChange('last20')} className={`${activeTab === 'last20' ? 'dashBoardRedBtn text-white' : 'text-gray-300'} px-4 py-1 rounded text-sm font-medium whitespace-nowrap`}>STATS(LAST 20 MATCHES)</button>
-        {/* <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">COMPETITIVE</button> */}
-        {/* <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">UNRATED</button> */}
-        {/* <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">DEATHMATCH</button> */}
-        {/* <button className="text-gray-300 px-4 py-1 rounded text-sm font-medium whitespace-nowrap">SPIKE RUSH</button> */}
         <button onClick={() => onTabChange('postAnalysis')} className={`${activeTab === 'postAnalysis' ? 'dashBoardRedBtn text-white' : 'text-gray-300'} px-4 py-1 rounded text-sm font-medium whitespace-nowrap`}>POST ANALYSIS (LAST MATCH)</button>
       </div>
       <div className="flex items-center gap-2">
@@ -535,6 +531,7 @@ const TopMaps = ({ overview }: { overview?: any }) => {
 // Main Dashboard component
 const StatsIndex = ({ user, overview }: { user: any, overview?: any }) => {
   const [activeTab, setActiveTab] = useState<'last20' | 'postAnalysis'>('last20');
+
   return (
     <div className="flex min-h-screen text-white">
 

@@ -119,40 +119,31 @@ function mask_to_bins(maskImg: boolean[][], bins: number): boolean[][] {
 	return out;
 }
 
-function team_of(puuid: string, players: any[]): string | null {
-	for (const p of players) if (p?.puuid === puuid) return p.teamId;
-	return null;
-}
-
-function collect_points(matchObj: any, md: MapDef): Record<"Blue" | "Red", Points> {
-	const pts: Record<"Blue" | "Red", Points> = {
-		Blue: { kills: [], deaths: [] },
-		Red: { kills: [], deaths: [] },
-	};
-	const players = matchObj?.players || matchObj?.matchData?.players || [];
+function collect_points_player(matchObj: any, puuid: string, md: MapDef): Points {
+	const pts: Points = { kills: [], deaths: [] };
 	const rounds = matchObj?.roundResults || matchObj?.matchData?.roundResults || [];
 	for (const rd of rounds) {
 		for (const ps of rd?.playerStats || []) {
 			for (const k of ps?.kills || []) {
-				const killer = k?.killer;
-				const victim = k?.victim;
-				const kt = killer ? team_of(killer, players) : null;
-				const vt = victim ? team_of(victim, players) : null;
-
-				let kpos: any = null;
-				if (Array.isArray(k?.playerLocations)) {
-					const found = k.playerLocations.find((pl: any) => pl?.puuid === killer);
-					kpos = found?.location || null;
+				// Player kills: position from playerLocations for killer
+				if (k?.killer === puuid) {
+					let kpos: any = null;
+					if (Array.isArray(k?.playerLocations)) {
+						const found = k.playerLocations.find((pl: any) => pl?.puuid === puuid);
+						kpos = found?.location || null;
+					}
+					if (kpos && Number.isFinite(kpos.x) && Number.isFinite(kpos.y)) {
+						const [nx, ny] = world_to_norm_swap(kpos.x, kpos.y, md);
+						pts.kills.push([nx, ny]);
+					}
 				}
-				if (kt && kpos && Number.isFinite(kpos.x) && Number.isFinite(kpos.y)) {
-					const [nx, ny] = world_to_norm_swap(kpos.x, kpos.y, md);
-					pts[kt as "Blue" | "Red"].kills.push([nx, ny]);
-				}
-
-				const vloc = k?.victimLocation;
-				if (vt && vloc && Number.isFinite(vloc.x) && Number.isFinite(vloc.y)) {
-					const [nx, ny] = world_to_norm_swap(vloc.x, vloc.y, md);
-					pts[vt as "Blue" | "Red"].deaths.push([nx, ny]);
+				// Player deaths: victimLocation
+				if (k?.victim === puuid) {
+					const vloc = k?.victimLocation;
+					if (vloc && Number.isFinite(vloc.x) && Number.isFinite(vloc.y)) {
+						const [nx, ny] = world_to_norm_swap(vloc.x, vloc.y, md);
+						pts.deaths.push([nx, ny]);
+					}
 				}
 			}
 		}
@@ -356,7 +347,7 @@ function plot_callouts(ctx: CanvasRenderingContext2D, w: number, h: number, md: 
 	ctx.restore();
 }
 
-export default function AscentFavorability({ matchData, mapImage, team, width = 640, height = 640 }: { matchData: any; mapImage?: string | null; team: "Blue" | "Red"; width?: number; height?: number; }) {
+export default function AscentFavorabilityPlayer({ matchData, mapImage, puuid, width = 640, height = 640 }: { matchData: any; mapImage?: string | null; puuid: string; width?: number; height?: number; }) {
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
 	useEffect(() => {
@@ -369,8 +360,7 @@ export default function AscentFavorability({ matchData, mapImage, team, width = 
 			if (cancelled) return;
 			const maskImg = buildMask(img);
 			const maskGrid = mask_to_bins(maskImg, BINS);
-			const ptsAll = collect_points({ matchData }, MAP);
-			const pts = ptsAll[team];
+			const pts = collect_points_player({ matchData }, puuid, MAP);
 			const { Hk, Hd } = make_grids(pts, BINS);
 			const { fav, vmax } = favorability(Hk, Hd, SIGMA, EPS);
 			for (let y = 0; y < BINS; y++) for (let x = 0; x < BINS; x++) if (!maskGrid[y][x]) fav[y][x] = NaN;
@@ -405,7 +395,7 @@ export default function AscentFavorability({ matchData, mapImage, team, width = 
 		}
 		run();
 		return () => { cancelled = true; };
-	}, [matchData, mapImage, team, width, height]);
+	}, [matchData, mapImage, puuid, width, height]);
 
 	return (
 		<div style={{ width, height, borderRadius: 8, overflow: "hidden", backgroundColor: "#0b0e13", border: "1px solid #262a34" }}>

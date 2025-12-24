@@ -12,6 +12,8 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import { apiFetch, apiFetchVoid } from "@/lib/api";
+import Link from "next/link";
+import { Brain, BarChart3 } from "lucide-react";
 
 const DashboardHome: React.FC = () => {
   const router: NextRouter = useRouter();
@@ -174,91 +176,39 @@ const DashboardHome: React.FC = () => {
         draggable
         pauseOnHover
       />
-      <div>
-        <div className="w-full flex justify-center">
-          <div className="md:w-[18rem] w-[14rem] left-[-0.1rem] h-14 md:h-[2.8rem] md:-left-12 bg-[#0B111F] premiumBox3 relative top-[2.5rem] md:top-[3rem]">
-            <div className="w-full justify-center flex">
-              <p className="top-[0.5rem] md:top-[1rem] text-[11px] md:text-base text-[#ffffff] -left-[0.1rem] md:-left-11 lg:left-0 text-center tracking-widest relative ">
-                MEGA CHALLENGE
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className="DashboardHeroComponentMainParent relative left-[0.2rem] md:left-0 flex justify-center md:mt-8 ">
-          <div className="xl:w-[1266px] lg:w-[1100px] md:w-[900px] sm:w-[640px sm:h-[280px] h-[400px] border-[1px] backgoundpathmobile2 sm:border-0 border-[#43E5F1]">
-            <div className="xl:w-[1266px] lg:w-[1100px] md:w-[900px] sm:w-[640px] w-[400px] sm:h-[280px] h-[400px] backgoundpathfirst bg-cover sm:bg-center bg-no-repeat flex imageBg backgoundpathmobile justify-start items-start ">
-              {
-                <div className="heroDashboardContainer md:mt-8 lg:mt-0 pb-10 relative top-12 md:ml-8 bg-black bg-opacity-40 heroGlassBox rounded">
-                  <div className="flex flex-col gap-4 md:ml-5 ml-2 pt-2 pb-6 rounded-md ">
-                    <p className="americanCaptainFontText text-white text-6xl pb-4">
-                      Mega prize
-                    </p>
-                    <p className="text-gray-400 mt-[-0.2rem] md:-mt-5 montestratFont lg:w-1/2 md:w-[79%]">
-                      Join the ultimate gaming event, compete for the Mega
-                      Prize! Score points based on your in-game performance,
-                      climb the leaderboard, and <span className="text-[#43E5F1] text-lg md:text-xl font-semibold">win 50$ Valorant Points</span>.
-                    </p>
 
-                    <div className="flex gap-9 items-center ">
-                      {userData?.valorant_connect ? (
-                        <button
-                          onClick={handleNotify}
-                          className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
-                        >
-                          Warm up Starting Soon
-                        </button>
-                      ) : (
-                        <button
-                          onClick={handleLogIn}
-                          className=" uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
-                        >
-                          Authenticate With Riot ID
-                        </button>
-                      )}
-                      {/* <div className="flex flex-col text-white items-start w-16 ml-1 md:w-auto md:ml-0">
-                        <p className="  text-gray-400 text-xs">
-                          Already Registered
-                        </p>
-                        <p className="montestratFont">23k</p>
-                      </div> */}
-
-
-                      <div className="flex gap-0 flex-col items-start">
-                        <p className="  text-gray-400 text-xs">Start in</p>
-                        <p className="text-white montestratFont">Few Days</p>
-                        {/* <div className="interFont items-center  flex">
-                          <div className="text-white">
-                            <span className="mr-0">15</span>{" "}
-                            <span className="text-gray-400 text-xs mr-3 pl-0 timeD uppercase">
-                              D
-                            </span>{" "}
-                          </div>
-                          <div className="text-white">
-                            <span className="mr-0">12</span>{" "}
-                            <span className="text-gray-400 text-xs mr-3 pl-0 timeD uppercase">
-                              H
-                            </span>{" "}
-                          </div>
-                          <div className="text-white">
-                            <span className="mr-0">25</span>{" "}
-                            <span className="text-gray-400 text-xs pl-0 timeD uppercase">
-                              M
-                            </span>{" "}
-                          </div>
-                        </div> */}
-                      </div>
-                    </div>
+      {/* AI Powered Coaching and Analytics Banner */}
+      <div className="px-4 md:px-8 lg:px-16 mb-8">
+        <Link href="/dashboard/aistats">
+          <div className="max-w-7xl md:mx-16 cursor-pointer group">
+            <div className="bg-gradient-to-br from-purple-900/50 to-cyan-900/50 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-purple-500/30 hover:border-purple-400/50 transition-all duration-300 shadow-[0_0_30px_rgba(168,85,247,0.2)] hover:shadow-[0_0_40px_rgba(168,85,247,0.4)]">
+              <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-500/30 to-cyan-500/30 flex items-center justify-center group-hover:from-purple-500/40 group-hover:to-cyan-500/40 transition-all duration-300">
+                    <Brain className="w-8 h-8 text-purple-300" />
+                  </div>
+                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-cyan-500/30 to-purple-500/30 flex items-center justify-center group-hover:from-cyan-500/40 group-hover:to-purple-500/40 transition-all duration-300">
+                    <BarChart3 className="w-8 h-8 text-cyan-300" />
                   </div>
                 </div>
-              }
+                <div className="flex-1">
+                  <h2 className="text-3xl md:text-4xl font-bold text-white mb-2 bg-clip-text text-transparent bg-gradient-to-r from-purple-300 via-cyan-300 to-purple-300">
+                    AI Powered Coaching & Analytics
+                  </h2>
+                  <p className="text-gray-300 text-base md:text-lg leading-relaxed">
+                    Get personalized tips and comprehensive performance analytics. Our advanced AI engine provides insights and tips to help you improve your gameplay on every match.
+                  </p>
+                </div>
+                <div className="flex-shrink-0">
+                  <button className="px-6 py-3 bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 uppercase text-sm md:text-base">
+                    View Stats
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        </Link>
       </div>
-      <br />
-      <br />
-      <br />
-      <br />
 
       <DashboardDailyChallenge userdata={userData} setuserData={setUserData} />
 

@@ -1,8 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import AscentFavorability from "./AscentFavorability";
-import { fetchPostAnalysis, triggerPostAnalysis } from "@/lib/api";
+import Image from "next/image";
+import AscentScatter from "./AscentScatter";
+import { fetchPostAnalysis, triggerPostAnalysis, fetchValorantContent, apiFetch } from "@/lib/api";
 import { useSelector } from "react-redux";
 import type { AppState } from "@/utils/store";
+import InsightCards from "./InsightCards";
+import CoachingRecommendations from "./CoachingRecommendations";
+import EnhancedMetrics from "./EnhancedMetrics";
 // heatmap.js loaded via CDN script tag in _document.tsx, accessible as window.h337
 
 const PostAnalysis = ({ overview }: { overview?: any }) => {
@@ -11,6 +15,8 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
   const [raw, setRaw] = useState<any | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [aiStats, setAiStats] = useState<any | null>(null);
+  const [aiLoading, setAiLoading] = useState<boolean>(false);
   const userId = useSelector((state: AppState) => state.auth.userId);
 
   const latestMatchId = useMemo(() => {
@@ -47,6 +53,19 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
       }
     }
 
+    async function loadAiStats() {
+      if (!latestMatchId || !userId) return;
+      setAiLoading(true);
+      try {
+        const data = await apiFetch<any>(`/valorant-aistats/match/${latestMatchId}?userId=${userId}`);
+        if (!cancelled) setAiStats(data);
+      } catch (e) {
+        if (!cancelled) setAiStats(null);
+      } finally {
+        if (!cancelled) setAiLoading(false);
+      }
+    }
+
     async function poll() {
       if (!latestMatchId || !userId) return;
       try {
@@ -68,6 +87,7 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
     }
 
     initial();
+    loadAiStats();
     timer = setTimeout(poll, 3000);
     return () => {
       cancelled = true;
@@ -81,32 +101,140 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
     const a = Number(score?.[0] || 0);
     const b = Number(score?.[1] || 0);
     const dateLabel = m.dateISO ? new Date(m.dateISO).toLocaleDateString() : undefined;
+    const gameLengthMs = raw?.matchData?.matchInfo?.gameLengthMillis ?? null;
+    const durationLabel = (() => {
+      if (!Number.isFinite(gameLengthMs)) return '—';
+      const totalSeconds = Math.max(0, Math.floor(gameLengthMs / 1000));
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${mins}m ${secs.toString().padStart(2, '0')}s`;
+    })();
     return {
       mapName: m.mapName || 'Ascent',
       scoreA: Number.isFinite(a) ? a : 13,
       scoreB: Number.isFinite(b) ? b : 9,
       dateLabel: dateLabel || '—',
       mode: m.mode || 'Unrated',
-      durationLabel: '—',
-      partyLabel: '—',
+      durationLabel,
       agent: m.agent || 'Jett',
       role: m.role || 'Duelist',
       rankDeltaRR: typeof m.rankDeltaRR === 'number' ? m.rankDeltaRR : 0,
     };
-  }, [analysis]);
+  }, [analysis, raw?.matchData?.matchInfo?.gameLengthMillis]);
 
-  const agentImgSrc = ((overview?.topAgents && Array.isArray(overview.topAgents) && overview.topAgents[0]?.agentImages?.displayIcon) ||
-    "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/displayicon.png");
+  const playerPuuid = raw?.puuid as string | undefined;
+  const roundsCount = raw?.matchData?.roundResults?.length || 0;
+  const [contentCharacters, setContentCharacters] = useState<any[] | null>(null);
+
+  // Derive impact score and economy rating from deterministic AI metrics (aiStats)
+  const derivedTopStats = useMemo(() => {
+    const base = analysis?.topStats || {};
+    const metrics = aiStats?.metrics;
+    let impactScore = base.impactScore;
+    let economyRating = base.economyRating;
+
+    if (metrics) {
+      const parts: number[] = [];
+      const maybePush = (v?: number) => {
+        if (typeof v === "number" && Number.isFinite(v)) parts.push(v);
+      };
+      maybePush(metrics.openingDuels?.openingDuelWinRate);
+      maybePush(metrics.trades?.tradeSuccessRate);
+      maybePush(metrics.clutches?.overallClutchWinRate);
+      maybePush(metrics.multiKills?.multiKillRoundWinRate);
+      maybePush(metrics.postPlant?.postPlantWinRate);
+      maybePush(metrics.plantTiming?.plantSuccessRate);
+
+      if (parts.length > 0) {
+        const avg = parts.reduce((a, b) => a + b, 0) / parts.length;
+        impactScore = avg;
+      }
+
+      if (typeof metrics.economy?.economyEfficiency === "number") {
+        // Scale wins-per-credit to a friendlier number
+        economyRating = metrics.economy.economyEfficiency * 1000;
+      }
+    }
+
+    return {
+      ...base,
+      impactScore,
+      economyRating,
+    };
+  }, [analysis?.topStats, aiStats?.metrics]);
+
+  // Resolve agent portrait from Valorant content (MongoDB-stored) or fallback to overview
+  const agentImgSrc = useMemo(() => {
+    // Prefer: match player's agentId via contentCharacters (fetched from backend Valorant content)
+    const agentId = (() => {
+      if (playerPuuid && raw?.matchData?.players) {
+        const p = raw.matchData.players.find((pl: any) => pl.puuid === playerPuuid);
+        return p?.characterId;
+      }
+      return null;
+    })();
+
+    if (agentId && Array.isArray(contentCharacters)) {
+      const found = contentCharacters.find((c: any) => String(c.id || '').toLowerCase() === String(agentId).toLowerCase());
+      if (found) {
+        return (
+          found.displayIcon ||
+          found.displayIconSmall ||
+          found.killfeedPortrait ||
+          found.minimapPortrait ||
+          found.fullPortraitV2 ||
+          found.fullPortrait ||
+          found.bustPortrait ||
+          found.background
+        );
+      }
+    }
+
+    // Fallback to overview topAgents enriched images
+    const top = Array.isArray(overview?.topAgents) ? overview.topAgents[0] : null;
+    if (top?.agentImages) {
+      return (
+        top.agentImages.displayIcon ||
+        top.agentImages.displayIconSmall ||
+        top.agentImages.killfeedPortrait ||
+        top.agentImages.minimapPortrait ||
+        top.agentImages.fullPortraitV2 ||
+        top.agentImages.fullPortrait ||
+        top.agentImages.bustPortrait ||
+        top.agentImages.background
+      );
+    }
+
+    // Final fallback
+    return "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/displayicon.png";
+  }, [contentCharacters, overview?.topAgents, playerPuuid, raw?.matchData?.players]);
 
   // --- HEATMAP section ---
-  const heatContainerRefKills = useRef<HTMLDivElement | null>(null);
-  const heatContainerRefDeaths = useRef<HTMLDivElement | null>(null);
-  const heatInstanceKills = useRef<any>(null);
-  const heatInstanceDeaths = useRef<any>(null);
   const W = 640, H = 640;
-  const [showKills, setShowKills] = useState<boolean>(true);
-  const [showDeaths, setShowDeaths] = useState<boolean>(false);
-  const [showFav, setShowFav] = useState<boolean>(false);
+  const [showScatter, setShowScatter] = useState<boolean>(true);
+  const [filterKills, setFilterKills] = useState<boolean>(true);
+  const [filterDeaths, setFilterDeaths] = useState<boolean>(true);
+  const [selectedRounds, setSelectedRounds] = useState<number[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const content = await fetchValorantContent('en-US');
+        if (!cancelled) setContentCharacters(Array.isArray(content?.characters) ? content.characters : []);
+      } catch (_) {
+        // ignore; the scatter will fallback to media.valorant-api.com
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+  useEffect(() => {
+    if (roundsCount > 0) {
+      // Initialize only when empty or size mismatch
+      setSelectedRounds(prev => (prev.length === roundsCount ? prev : Array.from({ length: roundsCount }, (_, i) => i + 1)));
+    } else {
+      setSelectedRounds([]);
+    }
+  }, [roundsCount]);
 
   // Fixed world-space bounds for Valorant maps (from Riot API)
   // These are approximate bounds that work for most maps
@@ -116,6 +244,24 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
     minY: -5170,
     maxY: 5894,
   };
+  // AI insights (sanitized: no evidence shown)
+  const sanitizedInsights = useMemo(() => {
+    return (aiStats?.insights?.insights || []).map((ins: any) => ({
+      ...ins,
+      evidence: []
+    }));
+  }, [aiStats]);
+
+  const sanitizedCoaching = useMemo(() => {
+    return (aiStats?.insights?.coachingRecommendations || []).map((c: any) => ({
+      ...c,
+      evidence: []
+    }));
+  }, [aiStats]);
+
+  const trainingPlans = useMemo(() => {
+    return aiStats?.insights?.trainingPlans || [];
+  }, [aiStats]);
 
   // Convert world position to pixel coordinates
   function worldToPixel(loc: any) {
@@ -172,81 +318,7 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
   }
 
   // Render the heatmaps when analysis updates and heatmap.js is loaded
-  useEffect(() => {
-    const hlib: any = (window as any).h337;
-    console.log('Heatmap effect triggered. h337:', hlib, 'showKills:', showKills, 'showDeaths:', showDeaths);
-    if (!hlib || !hlib.create) {
-      console.error('heatmap.js (h337) not loaded or missing .create method');
-      return;
-    }
-    // Create instances once with explicit dimensions
-    if (heatContainerRefKills.current && !heatInstanceKills.current && hlib?.create) {
-      console.log('Creating kills heatmap instance on container:', heatContainerRefKills.current);
-      heatInstanceKills.current = hlib.create({
-        container: heatContainerRefKills.current,
-        radius: 15,
-        maxOpacity: 0.9,
-        minOpacity: 0.3,
-        blur: 0.85,
-        gradient: { 0.0: 'transparent', 0.3: '#1e3a8a', 0.6: '#0ea5e9', 0.8: '#06b6d4', 1.0: '#22d3ee' },
-        width: W,
-        height: H
-      });
-      console.log('Kills heatmap instance created:', heatInstanceKills.current);
-    }
-    if (heatContainerRefDeaths.current && !heatInstanceDeaths.current && hlib?.create) {
-      console.log('Creating deaths heatmap instance');
-      heatInstanceDeaths.current = hlib.create({
-        container: heatContainerRefDeaths.current,
-        radius: 15,
-        maxOpacity: 0.9,
-        minOpacity: 0.3,
-        blur: 0.85,
-        gradient: { 0.0: 'transparent', 0.3: '#dc2626', 0.6: '#ef4444', 0.8: '#f97316', 1.0: '#fbbf24' },
-        width: W,
-        height: H
-      });
-    }
-    // Populate data (requires raw.matchData and raw.puuid present in analysis)
-    try {
-      console.log('Raw data check:', {
-        hasMatchData: !!raw?.matchData,
-        hasPuuid: !!raw?.puuid,
-        roundsCount: raw?.matchData?.roundResults?.length || 0
-      });
-      
-      const kills = extractHeatPoints(raw?.matchData, raw?.puuid || null, 'kills');
-      const deaths = extractHeatPoints(raw?.matchData, raw?.puuid || null, 'deaths');
-      
-      console.log('Kills data points:', kills.length, kills);
-      console.log('Deaths data points:', deaths.length, deaths);
-      
-      // Demo data for testing if no real data
-      const demoKills = [
-        { x: W * 0.3, y: H * 0.3, value: 1 },
-        { x: W * 0.5, y: H * 0.4, value: 1 },
-        { x: W * 0.7, y: H * 0.6, value: 1 },
-        { x: W * 0.4, y: H * 0.7, value: 1 },
-        { x: W * 0.6, y: H * 0.3, value: 1 },
-      ];
-      
-      const killsData = kills.length > 0 ? kills : demoKills;
-      const deathsData = deaths.length > 0 ? deaths : demoKills;
-      
-      if (heatInstanceKills.current) {
-        heatInstanceKills.current.setData({ max: 20, data: killsData });
-        console.log('Kills heatmap data set with max=3, points:', killsData.length);
-      } else {
-        console.warn('heatInstanceKills.current is null');
-      }
-      if (heatInstanceDeaths.current) {
-        heatInstanceDeaths.current.setData({ max: 20, data: deathsData });
-        console.log('Deaths heatmap data set with max=3, points:', deathsData.length);
-      }
-    } catch (e) {
-      console.error('Heatmap data error:', e);
-    }
-  }, [raw?.matchData, raw?.puuid, showKills, showDeaths]);
+  // removed legacy heatmap.js usage
 
   return (
     <div className="max-w-7xl mx-auto p-4 space-y-4 text-neutral-200">
@@ -254,8 +326,14 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
       <div className="flex items-start gap-4">
         {/* Sticky Agent Portrait (desktop) */}
         <aside className="hidden md:block sticky top-4">
-          <div className="w-24 h-24 rounded-xl overflow-hidden border border-neutral-700">
-            <img className="w-full h-full object-cover" alt="Agent" src={agentImgSrc} />
+          <div className="w-24 h-24 rounded-xl overflow-hidden border border-neutral-700 bg-neutral-900">
+            <Image
+              src={agentImgSrc}
+              alt="Agent"
+              width={96}
+              height={96}
+              className="w-full h-full object-cover"
+            />
           </div>
         </aside>
 
@@ -265,41 +343,10 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
             <h1 className="text-lg font-semibold">{header.mapName} — <span className="text-green-400">{header.scoreA}</span> : <span className="text-red-400">{header.scoreB}</span></h1>
             <div className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs bg-neutral-800 border border-neutral-700">{header.dateLabel}</div>
           </div>
-          <p className="text-sm text-neutral-400 mt-1">Mode: {header.mode} • Duration: {header.durationLabel} • Party: {header.partyLabel}</p>
+          <p className="text-sm text-neutral-400 mt-1">Mode: {header.mode} • Duration: {header.durationLabel}</p>
           <p className="mt-1">Agent: <span className="font-semibold">{header.agent}</span> • Role: {header.role} • <span className="text-green-400 font-semibold">Rank Δ: {header.rankDeltaRR >= 0 ? `+${header.rankDeltaRR}` : header.rankDeltaRR} RR</span></p>
         </header>
       </div>
-
-      {/* GLOBAL FILTERS */}
-      <section className="border border-neutral-800 rounded-xl p-3 bg-[#151822]">
-        <div className="flex flex-wrap gap-3 items-center">
-          <label className="text-sm">Half
-            <select className="ml-2 bg-neutral-900 border border-neutral-700 rounded px-2 py-1 text-sm">
-              <option>All</option>
-              <option>Attack</option>
-              <option>Defend</option>
-            </select>
-          </label>
-          <label className="text-sm">Side
-            <select className="ml-2 bg-neutral-900 border border-neutral-700 rounded px-2 py-1 text-sm">
-              <option>Both</option>
-              <option>Attack</option>
-              <option>Defend</option>
-            </select>
-          </label>
-          <label className="text-sm">Buy Type
-            <select className="ml-2 bg-neutral-900 border border-neutral-700 rounded px-2 py-1 text-sm">
-              <option>All</option>
-              <option>Eco</option>
-              <option>Force</option>
-              <option>Full</option>
-            </select>
-          </label>
-          <label className="text-sm">Rounds
-            <input type="range" min={1} max={24} defaultValue={24} className="ml-2 align-middle" />
-          </label>
-        </div>
-      </section>
 
       {/* TOP STATS */}
       <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -313,11 +360,11 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
         </div>
         <div className="bg-[#1a1d24] border border-neutral-800 rounded-xl p-4 text-center">
           <div className="text-neutral-400 text-sm">Impact Score</div>
-          <div className="text-2xl font-bold mt-1">{typeof analysis?.topStats?.impactScore === 'number' ? Math.round(analysis.topStats.impactScore) : '—'}</div>
+          <div className="text-2xl font-bold mt-1">{typeof derivedTopStats?.impactScore === 'number' ? Math.round(derivedTopStats.impactScore) : '—'}</div>
         </div>
         <div className="bg-[#1a1d24] border border-neutral-800 rounded-xl p-4 text-center">
           <div className="text-neutral-400 text-sm">Economy Rating</div>
-          <div className="text-2xl font-bold mt-1">{typeof analysis?.topStats?.economyRating === 'number' ? Math.round(analysis.topStats.economyRating) : '—'}</div>
+          <div className="text-2xl font-bold mt-1">{typeof derivedTopStats?.economyRating === 'number' ? Math.round(derivedTopStats.economyRating) : '—'}</div>
         </div>
       </section>
 
@@ -356,78 +403,76 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
         {/* Heatmap */}
         <div className="bg-[#1a1d24] border border-neutral-800 rounded-xl p-4">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="font-semibold">Kill / Death Heatmap</h3>
+            <h3 className="font-semibold">Ascent Analysis (You)</h3>
             <div className="flex gap-2 text-xs">
               <label className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs bg-neutral-800 border border-neutral-700">
-                <input type="checkbox" className="accent-white mr-1" checked={showKills} onChange={(e)=>setShowKills(e.target.checked)} />Kills
+                <input type="checkbox" className="accent-white mr-1" checked={showScatter} onChange={(e)=>setShowScatter(e.target.checked)} />Scatter
               </label>
               <label className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs bg-neutral-800 border border-neutral-700">
-                <input type="checkbox" className="accent-white mr-1" checked={showDeaths} onChange={(e)=>setShowDeaths(e.target.checked)} />Deaths
+                <input type="checkbox" className="accent-white mr-1" checked={filterKills} onChange={(e)=>setFilterKills(e.target.checked)} />Kills
               </label>
               <label className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs bg-neutral-800 border border-neutral-700">
-                <input type="checkbox" className="accent-white mr-1" checked={showFav} onChange={(e)=>setShowFav(e.target.checked)} />Favorability
+                <input type="checkbox" className="accent-white mr-1" checked={filterDeaths} onChange={(e)=>setFilterDeaths(e.target.checked)} />Killed
               </label>
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-1 gap-3">
-            {showKills && (<div>
-              <div className="text-xs text-neutral-400 mb-1">Kills</div>
-              <div
-                ref={heatContainerRefKills}
-                className="heatmap-container"
-                style={{ 
-                  width: `${W}px`, 
-                  height: `${H}px`, 
-                  backgroundImage: `url(${raw?.mapImage || '/vercel.svg'})`, 
-                  backgroundSize: 'cover', 
-                  backgroundPosition: 'center',
-                  borderRadius: 8
-                }}
-              />
-            </div>)}
-            {showDeaths && (<div>
-              <div className="text-xs text-neutral-400 mb-1">Deaths</div>
-              <div
-                ref={heatContainerRefDeaths}
-                className="heatmap-container"
-                style={{ 
-                  width: `${W}px`, 
-                  height: `${H}px`, 
-                  backgroundImage: `url(${raw?.mapImage || '/vercel.svg'})`, 
-                  backgroundSize: 'cover', 
-                  backgroundPosition: 'center',
-                  borderRadius: 8
-                }}
-              />
-            </div>)}
-            {showFav && (<div>
-              <div className="text-xs text-neutral-400 mb-1">Favorability (log kill/death density)</div>
-              <AscentFavorability
+            {showScatter && (<div>
+              <div className="text-xs text-neutral-400 mb-1">Scatter — You</div>
+              <AscentScatter
                 matchData={raw?.matchData}
                 mapImage={raw?.mapImage}
-                team={(() => {
-                  const players = raw?.matchData?.players || [];
-                  const me = players.find((p: any) => p?.puuid === raw?.puuid);
-                  return (me?.teamId === 'Red' ? 'Red' : 'Blue') as 'Blue' | 'Red';
-                })()}
+                puuid={playerPuuid || ''}
                 width={W}
                 height={H}
+                showKills={filterKills}
+                showDeaths={filterDeaths}
+                rounds={selectedRounds}
               />
             </div>)}
-          </div>
-        </div>
-        {/* Entry map */}
-        <div className="bg-[#1a1d24] border border-neutral-800 rounded-xl p-4">
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="font-semibold">Entry Duel Locations</h3>
-            <div className="flex gap-2 text-xs">
-              <span className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs bg-neutral-800 border border-neutral-700">Attack</span>
-              <span className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs bg-neutral-800 border border-neutral-700">Defend</span>
+            {/* Round selector */}
+            <div>
+              <div className="text-xs text-neutral-400 mb-2">Rounds</div>
+              <div className="flex flex-wrap gap-1">
+                <button
+                  className="px-2 py-1 text-xs rounded bg-neutral-800 border border-neutral-700"
+                  onClick={() => setSelectedRounds(Array.from({ length: roundsCount }, (_, i) => i + 1))}
+                >
+                  All
+                </button>
+                <button
+                  className="px-2 py-1 text-xs rounded bg-neutral-800 border border-neutral-700"
+                  onClick={() => setSelectedRounds([])}
+                >
+                  None
+                </button>
+                {Array.from({ length: roundsCount }, (_, i) => i + 1).map((n) => {
+                  const active = selectedRounds.includes(n);
+                  return (
+                    <button
+                      key={n}
+                      onClick={() => setSelectedRounds(prev => (prev.includes(n) ? prev.filter(x => x !== n) : [...prev, n]))}
+                      className={`w-8 h-8 rounded border text-xs ${active ? 'bg-blue-600 border-blue-500' : 'bg-neutral-800 border-neutral-700'}`}
+                      title={`Round ${n}`}
+                    >
+                      {n}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
-          <div className="aspect-[4/3] rounded-lg border border-dashed border-neutral-700 grid place-items-center text-neutral-500">
-            First-contact dots placeholder
+        </div>
+        {/* AI Insights (sanitized, no evidence) */}
+        <div className="bg-[#1a1d24] border border-neutral-800 rounded-xl p-4">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-semibold">AI Insights (Last Match)</h3>
+            {aiLoading && <span className="text-xs text-neutral-400">Generating…</span>}
           </div>
+          <InsightCards insights={sanitizedInsights} />
+          {!aiLoading && sanitizedInsights.length === 0 && (
+            <div className="text-sm text-neutral-400">No AI insights yet for this match.</div>
+          )}
         </div>
       </section>
 
@@ -547,6 +592,26 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* AI Insights & Enhanced Metrics (no evidence shown) */}
+      <section className="grid md:grid-cols-2 gap-3">
+        <div className="bg-[#1a1d24] border border-neutral-800 rounded-xl p-4">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-semibold">AI Insights</h3>
+            {aiLoading && <span className="text-xs text-neutral-400">Generating…</span>}
+          </div>
+          <InsightCards insights={sanitizedInsights} />
+        </div>
+        <div className="bg-[#1a1d24] border border-neutral-800 rounded-xl p-4">
+          <h3 className="font-semibold mb-3">Coaching & Training</h3>
+          <CoachingRecommendations coaching={sanitizedCoaching} training={trainingPlans} />
+        </div>
+      </section>
+
+      <section className="bg-[#1a1d24] border border-neutral-800 rounded-xl p-4">
+        <h3 className="font-semibold mb-3">Enhanced Performance Metrics</h3>
+        <EnhancedMetrics metrics={aiStats?.metrics || {}} />
       </section>
 
       {/* FOOTER NOTE */}

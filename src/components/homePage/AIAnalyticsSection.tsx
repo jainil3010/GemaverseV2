@@ -19,7 +19,7 @@ const AIAnalyticsSection = () => {
     {
       icon: "🎯",
       title: "Ability Usage Analytics",
-      description: "Analyze how effectively you use agent abilities. Our AI tracks ability casts, hit rates, and optimal usage patterns to help you maximize your agent's potential."
+      description: "Analyze how effectively you use agent abilities. Our AI tracks ability casts, hit rates, and optimal usage patterns to help you maximize your agent&apos;s potential."
     },
     {
       icon: "📈",
@@ -172,7 +172,7 @@ const AIAnalyticsSection = () => {
             </h3>
             
             <p className="proxonFont text-white/80 text-sm md:text-base leading-relaxed">
-              Our AI analyzes every aspect of your gameplay using advanced machine learning and OpenAI's cutting-edge technology. 
+              Our AI analyzes every aspect of your gameplay using advanced machine learning and OpenAI&apos;s cutting-edge technology. 
               From ability usage to positioning, from aim accuracy to game sense—we break down what you did right and what you can improve.
             </p>
 
