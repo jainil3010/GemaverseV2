@@ -1,4 +1,5 @@
 import { Html, Head, Main, NextScript } from "next/document";
+import Script from "next/script";
 
 const scriptContent = `
   function isInWebView() {
@@ -105,7 +106,7 @@ export default function Document() {
         <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#5bbad5" />
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500&display=optional" />
-        <script src="https://cdn.jsdelivr.net/npm/heatmap.js@2.0.5/build/heatmap.min.js"></script>
+        <Script src="https://cdn.jsdelivr.net/npm/heatmap.js@2.0.5/build/heatmap.min.js" strategy="afterInteractive" />
 
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Gemaverse" />
@@ -117,26 +118,27 @@ export default function Document() {
         <meta property="og:site_name" content="Gemaverse" />
         <meta property="og:url" content="https://gemaverse.in" />
 
-        {typeof window !== "undefined" && window.location.hostname.includes("13.233.105.179") && (
-          <>
-            <script async src={`https://www.googletagmanager.com/gtag/js?id=G-86W7HEDWK0`}></script>
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-                  gtag('config', 'G-86W7HEDWK0');
-                `,
-              }}
-            ></script>
-          </>
-        )}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-86W7HEDWK0"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="gtag-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-86W7HEDWK0');
+            `,
+          }}
+        />
       </Head>
       <body>
         <Main />
         <NextScript />
-        <script id="detect-webview" dangerouslySetInnerHTML={{ __html: scriptContent }} />
+        <Script id="detect-webview" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: scriptContent }} />
       </body>
     </Html>
   );

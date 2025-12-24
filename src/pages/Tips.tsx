@@ -7,14 +7,18 @@ import TipsIndex from "@/components/profile/TipsIndex";
 
 const Tips = ({ user }: { user: any }) => {
   return (
-    <div className="flex bgImage">
-      <div className="w-24 relative min-h-full">
-        <div className="md:sticky top-0">
-          <DashboardSidebar />
-        </div>
+    <div className="flex relative min-h-screen bg-[#080312] text-white selection:bg-purple-500/30">
+      {/* Dynamic Background */}
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-900/20 rounded-full blur-[120px] animate-pulse" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-cyan-900/20 rounded-full blur-[120px] animate-pulse delay-1000" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+      </div>
+      <div className="w-24 fixed md:sticky top-0 h-screen z-20">
+        <DashboardSidebar />
       </div>
 
-      <div className="w-full relative top-4 bgOverlay -left-[2.5rem] md:top-0 md:-left-0 ">
+      <div className="w-full relative top-4 z-10 -left-[2.5rem] md:top-0 md:-left-0 ">
         <div className="flex justify-between items-center md:items-start">
           <Link
             href={"/dashboard"}

@@ -40,7 +40,7 @@ const AnalyzeURL = () => {
                 <meta name="description" content="Verify the authenticity of VALORANT-related websites and protect your account from suspicious URLs." />
             </Head>
             <HomepageNavbar />
-            <div className="min-h-screen bg-[#151515] text-white">
+            <div className="relative min-h-screen bg-[#080312] text-white">
                 <ToastContainer />
 
                 {/* Header */}
@@ -49,7 +49,8 @@ const AnalyzeURL = () => {
                 </div>
 
                 {/* Main Content */}
-                <div className="container mx-auto px-4 py-12 max-w-3xl">
+                <div className="relative z-10 px-4 py-12 md:px-16 lg:px-32 xl:px-48">
+                    <div className="max-w-5xl mx-auto">
                     <div className="bg-black/40 rounded-lg p-6 backdrop-blur-sm">
                         {/* Input Section */}
                         <div className="space-y-4">
@@ -164,6 +165,7 @@ const AnalyzeURL = () => {
                                 </div>
                             </div>
                         </div>
+                    </div>
                     </div>
                 </div>
             </div>
