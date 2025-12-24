@@ -24,7 +24,7 @@ const HomeFoooter = () => {
     window.location.href = `https://gemaverse.in`;
   }
   return (
-    <div className="HomeFoooterMainParent md:px-[16rem]">
+    <div className="HomeFoooterMainParent px-6 md:px-12 lg:px-24 xl:px-32">
       <div className="flex flex-wrap mt-10 sm:mt-20 gap-10 sm:gap-[50%] pl-6 ">
         <div className="flex flex-col gap-8 w-72 ">
           <p

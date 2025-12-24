@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import closeBtn from "../../assets/tipsModalCross.svg";
@@ -125,26 +125,31 @@ const TeamIndex = () => {
     });
   }, [fetchRequest, requestPage]);
 
-  const debouncedGetInitialTeams = useCallback(
-    debounce((search) => {
+  const debouncedGetInitialTeams = useMemo(() =>
+    debounce((search: string) => {
       getInitialTeams(search);
-    }, 1000),
-    [getInitialTeams]
-  );
+    }, 1000)
+  , [getInitialTeams]);
 
-  const debouncedGetInitialPlayers = useCallback(
-    debounce((search) => {
+  const debouncedGetInitialPlayers = useMemo(() =>
+    debounce((search: string) => {
       getInitialPlayers(search);
-    }, 1000),
-    [getInitialPlayers]
-  );
+    }, 1000)
+  , [getInitialPlayers]);
 
-  const debouncedGetInitialRequests = useCallback(
-    debounce((search) => {
+  const debouncedGetInitialRequests = useMemo(() =>
+    debounce((search: string) => {
       getInitialRequest(search);
-    }, 1000),
-    [getInitialRequest]
-  );
+    }, 1000)
+  , [getInitialRequest]);
+
+  useEffect(() => {
+    return () => {
+      debouncedGetInitialTeams.cancel();
+      debouncedGetInitialPlayers.cancel();
+      debouncedGetInitialRequests.cancel();
+    };
+  }, [debouncedGetInitialTeams, debouncedGetInitialPlayers, debouncedGetInitialRequests]);
 
   useEffect(() => {
     getInitialTeams("");

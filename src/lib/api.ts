@@ -45,3 +45,31 @@ export async function validateWebsite(domain: string): Promise<AnalysisResult> {
   });
   return response.json();
 }
+
+// Valorant Post Analysis API
+export type PostAnalysisResponse = {
+  status: 'pending' | 'completed' | 'failed' | 'not_found';
+  content?: any;
+  schemaVersion?: string;
+  updatedAt?: string;
+  raw?: { matchData?: any; puuid?: string | null; mapImage?: string | null };
+};
+
+export async function fetchPostAnalysis(matchId: string, userId?: string): Promise<PostAnalysisResponse> {
+  const url = new URL(`${API_BASE_URL}/valorant-post-analysis/${encodeURIComponent(matchId)}`);
+  if (userId) url.searchParams.set('userId', userId);
+  const res = await fetch(url.toString(), { method: 'GET', credentials: 'include' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+export async function triggerPostAnalysis(matchId: string, userId?: string): Promise<{ status: 'pending' }>{
+  const res = await fetch(`${API_BASE_URL}/valorant-post-analysis/generate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ matchId, userId }),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
