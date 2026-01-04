@@ -8,6 +8,8 @@ import { AppState } from "@/utils/store";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { apiFetch } from "@/lib/api";
+import { Trophy, Users, Award, Clock, Share2 } from "lucide-react";
+import coins from "../../assets/solochallengeCoin.svg";
 
 type challengeDataType = {
   id: number;
@@ -109,7 +111,7 @@ const CommunityChallengeIndex = () => {
   };
 
   return (
-    <div className="flex flex-wrap justify-evenly gap-0">
+    <div className="px-4 md:px-8 lg:px-16 py-6">
       <ToastContainer
         position="top-right"
         autoClose={5000}
@@ -121,29 +123,48 @@ const CommunityChallengeIndex = () => {
         draggable
         pauseOnHover
       />
-      <div className="flex flex-col gap-5 items-center">
-        <div className="maegaPrizeBox1 md:pl-7 pl-4 pt-3">
-          {UserData?.premium && (
-            <div className="flex justify-end">
-              <div className="gap-3 items-center rounded-full w-28 flex justify-center h-10 border-yellow-500 border bg-black">
-                <Image src={diamondPremium} alt="" quality={100} />
-                <p className="uppercase text-xs text-white">premium</p>
-              </div>
+      
+      {/* Section Header */}
+      <div className="max-w-7xl mx-auto mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500/30 to-cyan-500/30 flex items-center justify-center">
+              <Trophy className="w-5 h-5 text-purple-300" />
             </div>
-          )}
+            <h2 className="text-lg md:text-xl font-semibold uppercase tracking-wider text-white">
+              Community Challenge
+            </h2>
+          </div>
+        </div>
+        <div className="section-divider-modern mt-4" />
+      </div>
 
-          <div className="flex justify-around md:gap-12 mt-2 w-full items-center">
-            <div className="flex flex-col justify-around items-center">
-              {UserData?.premium ? (
-                <div className="wrapper-animation-community">
-                  <div className="border-animation"></div>
-                  <div className="main-element-animation">
+      <div className="max-w-7xl mx-auto">
+        {/* Main Layout: Left (User + Challenge) and Right (Prize + Leaderboard) */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Left Side: User Info + Challenge Info Combined */}
+          <div className="lg:col-span-1 space-y-6">
+            {/* User Info Card */}
+            <div className="glass-card p-6">
+              {UserData?.premium && (
+                <div className="flex justify-end mb-4">
+                  <div className="flex items-center gap-2 rounded-full px-3 py-1.5 border border-yellow-500/50 bg-yellow-500/10">
+                    <Image src={diamondPremium} alt="" quality={100} className="w-4 h-4" />
+                    <p className="uppercase text-xs text-yellow-400 font-medium">premium</p>
+                  </div>
+                </div>
+              )}
+
+              <div className="flex flex-col items-center gap-4 mb-6">
+                {UserData?.premium ? (
+                  <div className="relative">
+                    <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full animate-pulse opacity-50 blur-md" />
                     {UserData?.image ? (
                       <Image
                         src={UserData.image}
                         height={100}
                         width={100}
-                        className="w-24 border-white border border-solid rounded-full profile-image"
+                        className="w-24 h-24 border-2 border-white/20 rounded-full relative z-10 object-cover"
                         alt="User Profile"
                       />
                     ) : (
@@ -151,201 +172,169 @@ const CommunityChallengeIndex = () => {
                         src={UserProfile}
                         height={100}
                         width={100}
-                        className="w-24 border-white border border-solid rounded-full profile-image"
+                        className="w-24 h-24 border-2 border-white/20 rounded-full relative z-10 object-cover"
                         alt="Default Profile"
                       />
                     )}
                   </div>
-                </div>
-              ) : (
-                <div>
-                  {UserData?.image ? (
-                    <Image
-                      src={UserData.image}
-                      height={100}
-                      width={100}
-                      className="w-24 border-white border border-solid rounded-full profile-image"
-                      alt=""
-                    />
-                  ) : (
-                    <Image
-                      src={UserProfile}
-                      height={100}
-                      width={100}
-                      className="w-24 border-white border border-solid rounded-full profile-image"
-                      alt=""
-                    />
-                  )}
-                </div>
-              )}
-              <p
-                className={`uppercase text-lg
-                   ${UserData?.premium ? "text-[#FFF32D]" : "text-white"}`}
-              >
-                {UserData?.name}
-              </p>
-            </div>
+                ) : (
+                  <div>
+                    {UserData?.image ? (
+                      <Image
+                        src={UserData.image}
+                        height={100}
+                        width={100}
+                        className="w-24 h-24 border-2 border-white/10 rounded-full object-cover"
+                        alt="User Profile"
+                      />
+                    ) : (
+                      <Image
+                        src={UserProfile}
+                        height={100}
+                        width={100}
+                        className="w-24 h-24 border-2 border-white/10 rounded-full object-cover"
+                        alt="Default Profile"
+                      />
+                    )}
+                  </div>
+                )}
+                <p className={`text-lg font-semibold ${UserData?.premium ? "text-yellow-400" : "text-white"}`}>
+                  {UserData?.name}
+                </p>
+              </div>
 
-            <div className="bg-gray-500 h-32 megaPrizeDivider"></div>
-
-            <div className="flex flex-col items-center">
-              <p className="uppercase text-xl text-gray-500">YOUR RANK</p>
-              <p className="text-8xl text-white americanCaptainFontText">
-                {userRank}
-              </p>
-              <button
-                onClick={handleInviteClick}
-                className="uppercase text-white w-auto h-9 montestratFont text-sm md:text-base lg:w-[auto] lg:h-9 dashBoardHeroBtn"
-              >
-                Invite Your Friend
-              </button>
-            </div>
-          </div>
-          <div className="bg-gray-500 w-full h-[1px] my-2"></div>
-          <div className="flex flex-col gap-2 text-gray-400">
-            <p className=" mx-auto pl-5 pr-5">{ChallengeData?.Title}</p>
-            <p className="mx-auto pl-5 pr-5 text-justify">
-              {ChallengeData?.Description}
-            </p>
-          </div>
-        </div>
-
-        {/* <div>
-          <div className="flex w-[93%] justify-center">
-            <div className="lg:h-[3rem] md:h-[2.99rem] bg-[#0B111F] premiumBox3 relative top-[4rem] md:top-[3.7rem] w-[72%] left-[0.5rem] md:left-4 h-12 md:w-[56%] lg:w-[48%] "></div>
-          </div>
-          <p className="text-[#A3C7D7] text-[10px] top-4 md:-left-1 md:text-base relative md:top-5 text-center">
-            COMMUNITY CHALLENGE
-          </p> */}
-          {/* second shape */}
-          {/* <div className="w-[38rem] h-[15.1rem] border-[#43E5F1] border-[1px] bg-[#43E5F1] SecondShapecss2 my-5 ">
-            <div className="w-[38rem] h-[15rem] border-[#43E5F1]  bg-[#000000] SecondShapecss">
-              <div className="flex marker:pl-3 md:pl-0 pt-8 md:pt-14 items-center text-gray-400 w-full h-full">
-                <div>
-                  <p className=" mx-auto pl-5 pr-5">{ChallengeData?.Title}</p>
-                  <br />
-                  <p className="mx-auto pl-5 pr-5 text-justify">
-                    {ChallengeData?.Description}
-                  </p>
-                </div>
+              <div className="flex flex-col items-center gap-4 pt-4 border-t border-white/10">
+                <p className="text-xs uppercase text-gray-400 tracking-wider">Your Rank</p>
+                <p className="text-6xl md:text-7xl font-bold text-white">
+                  {userRank || '—'}
+                </p>
+                <button
+                  onClick={handleInviteClick}
+                  className="btn-modern-primary w-full text-sm py-2 flex items-center justify-center gap-2"
+                >
+                  <Share2 className="w-4 h-4" />
+                  Invite Friend
+                </button>
               </div>
             </div>
-          </div>
-        </div> */}
 
-        {/* other boxex  */}
-        <div>
-          <div className="flex w-[93%] justify-center">
-            <div className="lg:h-[3rem] md:h-[2.99rem] bg-[#0B111F] premiumBox3 relative top-[3.4rem] md:top-[3.3rem] w-[72%] left-[0.5rem] md:left-4 h-12 md:w-[45%] lg:w-[48%] "></div>
-          </div>
-          <p className="text-[#A3C7D7] -left-3 md:left-0 text-lg relative top-3 text-center">
-            PRIZE
-          </p>
-          <div className="w-[38rem] md:h-[16.1rem] h-[18.1rem]   border-[#43E5F1] border-[1px] bg-[#43E5F1]  ThirdShapecss2Iphone ">
-            <div className="w-[38rem] md:h-[16rem]   h-[18rem] border-[#43E5F1]  bg-[#000000] MeagPrizeBoxInnder2">
-              <div className="flex flex-col items-center gap-4 pt-12 ">
+            {/* Challenge Info Card */}
+            <div className="glass-card p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500/30 to-cyan-500/30 flex items-center justify-center">
+                  <Award className="w-5 h-5 text-purple-300" />
+                </div>
+                <h3 className="text-xl font-semibold text-white">{ChallengeData?.Title || 'Challenge'}</h3>
+              </div>
+              <div className="section-divider-modern mb-4" />
+              <p className="text-gray-300 leading-relaxed">
+                {ChallengeData?.Description || 'No description available.'}
+              </p>
+            </div>
+
+            {/* Prize Pool Card */}
+            <div className="glass-card p-6">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-500/30 to-orange-500/30 flex items-center justify-center">
+                  <Trophy className="w-5 h-5 text-yellow-300" />
+                </div>
+                <h3 className="text-lg font-semibold uppercase tracking-wider text-white">Prize Pool</h3>
+              </div>
+              <div className="section-divider-modern mb-4" />
+              <div className="space-y-3">
                 {megaChallengeData?.map((item) => {
                   return (
                     <div
-                      className="flex  h-14 justify-between pr-10 pl-10 items-center megaChallengeIndivitualRow text-white"
+                      className="flex justify-between items-center p-4 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
                       key={item?.id}
                     >
-                      <div className="flex gap-2 text-3xl items-center">
-                        <span className="font-light text-white text-3xl ">
-                          #
-                        </span>
-                        {item?.id}
+                      <div className="flex items-center gap-3">
+                        <span className="text-2xl font-bold text-gray-400">#{item?.id}</span>
+                        <span className="text-sm text-gray-400 uppercase">Place</span>
                       </div>
-                      <div className="flex justify-evenly w-[45%] items-center gap-1">
-                        <p className="font-light text-gray-200 text-sm">
-                          TOKENS
-                        </p>
-                        <p className="americanCaptainFontText text-4xl  text-white">
-                          {item?.points}
-                        </p>
+                      <div className="flex items-center gap-2">
+                        <Image src={coins} alt="coins" quality={100} className="w-5 h-5" />
+                        <span className="text-xl font-bold text-purple-300">{item?.points}</span>
+                        <span className="text-xs text-gray-400 uppercase">Tokens</span>
                       </div>
                     </div>
                   );
                 })}
               </div>
-              <br />
             </div>
           </div>
-        </div>
-      </div>
 
-      <div className="h-[50rem] mt-16 lg:-mt-20">
-        <div className="flex w-[93%] justify-center">
-          <div className="lg:h-[3.2rem] md:h-[3.2rem] bg-[#0B111F] premiumBox3 relative top-[3.9rem] md:top-[3.4rem] w-[81%] left-[0.7rem] md:left-5 h-16 md:w-[72%] lg:w-[48%] "></div>
-        </div>
-
-        <p className="text-[#A3C7D7]  md:text-xl w-full text-center top-4 md:-left-[0.3rem] relative">
-          LEADERBOARD
-        </p>
-        <div className="w-[40rem] h-[100%] border-[#43E5F1] border-[1px] bg-[#43E5F1] FirstShapecss2">
-          <div className="w-[40rem] h-[100%] bg-[#000000]  FirstShapecss ">
-            <div className="flex flex-col pt-20 gap-2 items-center">
-              <div className="flex w-full justify-around gap-4 mb-3 items-center">
-                <p className="uppercase text-white">rank</p>
-                <p className="uppercase text-white">name</p>
-                <p className="uppercase text-white">points</p>
+          {/* Right Side: Leaderboard Only */}
+          <div className="lg:col-span-2">
+            <div className="glass-card p-6">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500/30 to-cyan-500/30 flex items-center justify-center">
+                  <Users className="w-5 h-5 text-purple-300" />
+                </div>
+                <h3 className="text-lg font-semibold uppercase tracking-wider text-white">Leaderboard</h3>
               </div>
-
-              {ParticipateData?.map((item: any, index: number) => {
-                let rankClass = "leaderBoardRankText";
-                if (index === 0) {
-                  rankClass = "goldText"; // assign golden color to rank 1
-                } else if (index === 1) {
-                  rankClass = "silverText"; // assign silver color to rank 2
-                } else if (index === 2) {
-                  rankClass = "bronzeText"; // assign bronze color to rank 3
-                }
-                return (
-                  <div
-                    className="flex items-center w-full h-12 justify-around gap-3 leaderBoardIndivitualRow"
-                    key={item._id}
-                  >
-                    <p className={rankClass}>
-                      {index < 3 && <span>#</span>} {index + 1}
-                    </p>
-                    <div className="flex flex-col items-center justify-center">
-                      <p
-                        className={`font-light uppercase text-xl ${item?.user?.premium ? "text-[#FFF32D]" : "text-white"
-                          }`}
-                      >
-                        {item?.user?.name}
+              <div className="section-divider-modern mb-4" />
+              
+              {/* Header */}
+              <div className="grid grid-cols-3 gap-4 mb-4 pb-3 border-b border-white/10">
+                <p className="text-xs uppercase text-gray-400 tracking-wider">Rank</p>
+                <p className="text-xs uppercase text-gray-400 tracking-wider">Name</p>
+                <p className="text-xs uppercase text-gray-400 tracking-wider text-right">Points</p>
+              </div>
+              
+              <div className="space-y-2 max-h-[500px] overflow-y-auto">
+                {ParticipateData?.map((item: any, index: number) => {
+                  let rankColor = "text-gray-400";
+                  if (index === 0) {
+                    rankColor = "text-yellow-400"; // Gold for rank 1
+                  } else if (index === 1) {
+                    rankColor = "text-gray-300"; // Silver for rank 2
+                  } else if (index === 2) {
+                    rankColor = "text-orange-400"; // Bronze for rank 3
+                  }
+                  
+                  return (
+                    <div
+                      className="grid grid-cols-3 gap-4 items-center p-3 rounded-lg hover:bg-white/5 transition-colors"
+                      key={item._id}
+                    >
+                      <p className={`font-bold ${rankColor}`}>
+                        #{index + 1}
                       </p>
-                      <p className="text-white">
-                        Playing as {item?.user?.valorant_name}
-                      </p>
+                      <div className="flex flex-col">
+                        <p className={`text-sm font-medium ${item?.user?.premium ? "text-yellow-400" : "text-white"}`}>
+                          {item?.user?.name}
+                        </p>
+                        {item?.user?.valorant_name && (
+                          <p className="text-xs text-gray-400">
+                            {item?.user?.valorant_name}
+                          </p>
+                        )}
+                      </div>
+                      <p className="text-white font-semibold text-right">{item?.points || 0}</p>
                     </div>
+                  );
+                })}
 
-                    <p className="text-white"> {item?.points} </p>
+                {/* User's Rank */}
+                {userRank && userDataPoint && (
+                  <div className="my-4 border-t border-white/10 pt-4">
+                    <div className="grid grid-cols-3 gap-4 items-center p-3 rounded-lg bg-purple-500/10 border border-purple-500/30">
+                      <p className="font-bold text-purple-300">#{userRank}</p>
+                      <div className="flex flex-col">
+                        <p className="text-sm font-medium text-white">
+                          {userDataPoint?.user?.name || 'You'}
+                        </p>
+                      </div>
+                      <p className="text-purple-300 font-semibold text-right">{userDataPoint?.points || 0}</p>
+                    </div>
                   </div>
-                );
-              })}
-
-              <div className="flex flex-col text-xs">
-                <p className="text-white">.</p>
-                <p className="text-gray-500 -mt-2">.</p>
-                <p className="text-gray-500 -mt-2">.</p>
-              </div>
-              <div
-                className="flex items-center w-full h-12 justify-around gap-3 leaderBoardIndivitualRow "
-                key={userRank}
-              >
-                <p className={"text-white"}> {userRank} </p>
-                <p className="text-white font-light uppercase text-xl">
-                  {userDataPoint?.user?.name}
-                </p>
-                <p className="text-white"> {userDataPoint?.points} </p>
+                )}
               </div>
             </div>
           </div>
         </div>
       </div>
-      <br />
-      <br />
     </div>
   );
 };

@@ -151,8 +151,8 @@ const DashboardSidebar = () => {
           {/* Desktop Drawer */}
           <Drawer placement={"left"} onClose={onClose} isOpen={isOpen}>
             <DrawerOverlay className="backdrop-blur-sm" />
-            <DrawerContent className="drawer-modern">
-              <DrawerHeader>
+            <DrawerContent className="drawer-modern" style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
+              <DrawerHeader style={{ flexShrink: 0 }}>
                 <div
                   className="glass-card-subtle rounded-xl w-10 h-10 flex relative mt-6 ml-2 justify-center items-center cursor-pointer hover:scale-105 transition-transform"
                   onClick={onClose}
@@ -166,7 +166,15 @@ const DashboardSidebar = () => {
                   />
                 </div>
               </DrawerHeader>
-              <DrawerBody className="scrollbar-modern">
+              <DrawerBody 
+                className="scrollbar-modern" 
+                style={{ 
+                  overflowY: 'auto', 
+                  flex: 1, 
+                  minHeight: 0,
+                  paddingBottom: '2rem'
+                }}
+              >
                 <div className="flex flex-col md:gap-6 gap-5 mt-3 items-start">
                   {mainNavItems.map((item) => (
                     <Link href={item.href} key={item.href} className="w-full">
@@ -257,8 +265,8 @@ const DashboardSidebar = () => {
         <div className="md:hidden">
           <Drawer placement={"left"} onClose={onClose} isOpen={isOpen}>
             <DrawerOverlay className="backdrop-blur-sm" />
-            <DrawerContent className="drawer-modern">
-              <DrawerHeader>
+            <DrawerContent className="drawer-modern" style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
+              <DrawerHeader style={{ flexShrink: 0 }}>
                 <div
                   className="glass-card-subtle rounded-xl w-10 h-10 flex relative mt-6 ml-2 justify-center items-center cursor-pointer hover:scale-105 transition-transform"
                   onClick={onClose}
@@ -272,7 +280,15 @@ const DashboardSidebar = () => {
                   />
                 </div>
               </DrawerHeader>
-              <DrawerBody className="scrollbar-modern">
+              <DrawerBody 
+                className="scrollbar-modern" 
+                style={{ 
+                  overflowY: 'auto', 
+                  flex: 1, 
+                  minHeight: 0,
+                  paddingBottom: '2rem'
+                }}
+              >
                 <div className="flex flex-col gap-5 mt-3 items-start">
                   {mainNavItems.map((item) => (
                     <Link href={item.href} key={item.href} className="w-full">

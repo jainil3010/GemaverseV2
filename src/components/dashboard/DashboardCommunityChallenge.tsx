@@ -5,6 +5,7 @@ import tokens from "../../assets/solochallengeCoin.svg";
 import rightArrbox from "../../assets/communityRightArr.svg";
 import lefArrBox from "../../assets/communityLeftArr.svg";
 import { BsArrowRight, BsArrowLeft } from "react-icons/bs";
+import { Users, Clock } from "lucide-react";
 import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import modalTop from "../../assets/modalTop.svg";
@@ -415,7 +416,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
   };
 
   return (
-    <div className="">
+    <div className="px-4 md:px-8 lg:px-16">
       <ToastContainer
         position="top-right"
         autoClose={5000}
@@ -427,245 +428,144 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
         draggable
         pauseOnHover
       />
-      <div className="w92percent">
-        <div className="flex justify-end">
-          <p className="activePlayersMonthly">
-            10K ACTIVE PLAYER
-            <br />
-            MONTHLY
-          </p>
+
+      {/* Section Header */}
+      <div className="max-w-7xl md:mx-16 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500/30 to-cyan-500/30 flex items-center justify-center">
+              <svg className="w-5 h-5 text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0V6m0 0a3 3 0 11-6 0 3 3 0 016 0zM7 20v-2a3 3 0 012.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2m0 0a3 3 0 012.356-1.857M7 6a3 3 0 00-5.356 1.857M7 6v2m0 0a3 3 0 00-5.356 1.857M7 6h10m0 0v2m0-2a3 3 0 015.356 1.857M17 6v2m0 0a3 3 0 015.356 1.857M17 6H2m15 2v2m0-2v2m0 0v2m0-2v2" />
+              </svg>
+            </div>
+            <h2 className="text-lg md:text-xl font-semibold uppercase tracking-wider text-white">
+              Community & Health Challenge
+            </h2>
+          </div>
+          {/* <div className="flex items-center gap-2 text-xs text-gray-400">
+            <Users className="w-4 h-4" />
+            <span>10K Active Players Monthly</span>
+          </div> */}
         </div>
+        <div className="section-divider-modern mt-4" />
       </div>
 
-      <div className="flex flex-wrap justify-between mx-auto w80percent">
-        <p className="text-lg font-semibold uppercase montestratFont soloChallengeHeader text-[#BFC6CC]">
-          community & health challenge
-        </p>
-        <div className="flex mb-8 md:mb-2 mt-6 md:mt-2 lg:mt-0">
-          <Image src={lefArrBox} quality={100} alt="" className="-mr-4" />
-          <div className="leftArrDashboard relative">
-            <BsArrowLeft className="text-gray-500 text-sm cursor-pointer" />
-          </div>
-
-          <Image src={rightArrbox} quality={100} alt="" />
-          <div className="rightArrDashboard relative">
-            <BsArrowRight className="text-white text-sm cursor-pointer " />
-          </div>
-        </div>
-      </div>
-      <div className="dashboardDividerLine  w80percent mt-3 mb-7 hidden md:block"></div>
-      <div className="soloChallengesHold relative left-[0.3rem] md:left-0 flex flex-wrap gap-32 justify-center">
-        {challenges.map((item: any) => {
+      {/* Challenge Cards */}
+      <div className="max-w-7xl md:mx-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {challenges.map((item: any, index: number) => {
+          // Calculate completion status based on ending_date
+          const isCompleted = item.ending_date 
+            ? new Date().getTime() > new Date(item.ending_date).getTime()
+            : false;
+          const status = isCompleted ? "completed" : "ongoing";
+          
           return (
             <div
-              className={`${item.completionStatus === "ongoing"
-                ? "communityChallengeIndivitual overflow-hidden"
-                : " overflow-hidden communityGreenBorder"
-                }`}
               key={item._id}
+              className="challenge-card-modern animate-fade-in-up"
+              style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="flex gap-4 items-center mt-4 justify-around pr-2">
-                <Image
-                  src={item.Image}
-                  width={70}
-                  height={70}
-                  alt=""
-                  quality={100}
-                  className=""
-                />
-                <div className="flex items-center gap-3">
-                  {item.ending_date && (
-                    <p className="text-gray-300 font-light whitespace-nowrap">
-                      Ends in :
-                    </p>
-                  )}
-                  <p className="text-red-500 font-semibold">
+              {/* Status Badge */}
+              <div className="flex items-center justify-between mb-4">
+                <div className={`${status === "ongoing" ? "badge-modern bg-blue-500/20 text-blue-400 border-blue-500/30" : "badge-modern bg-green-500/20 text-green-400 border-green-500/30"} inline-block`}>
+                  {status === "ongoing" ? "Ongoing" : "Completed"}
+                </div>
+                {item.ending_date && (
+                  <div className="flex items-center gap-1 text-xs text-gray-400">
+                    <Clock className="w-3 h-3" />
                     <Countdown
-                      // onComplete={() => window.location.reload()}
                       date={item.ending_date}
                       renderer={({ days, hours, minutes, seconds }) => (
-                        <>
+                        <span className="font-mono text-red-400">
                           {String(days) === "0" ? (
-                            <>
-                              {hours}H {minutes}M {seconds}S
-                            </>
+                            `${hours}H ${minutes}M ${seconds}S`
                           ) : (
-                            <>
-                              {days}D <br />
-                              {hours}H {minutes}M {seconds}S
-                            </>
+                            `${days}D ${hours}H ${minutes}M`
                           )}
-                        </>
+                        </span>
                       )}
                     />
-                  </p>
-                </div>
-                {/* <p className={`${item.completionStatus === "ongoing" ? "rounded-full w-24 h-7 bg-blue-400 flex justify-center items-center text-xs uppercase font-semibold " : " uppercase font-semibold rounded-full w-24 h-7 bg-green-400 flex justify-center items-center text-xs"}`}>{item.completionStatus}</p> */}
-              </div>
-
-              <br />
-              {item.ending_date ? <br /> : <p className="mt-3"></p>}
-              <div className="flex justify-around">
-                <div className="flex flex-col gap-3">
-                  <p className=" uppercase text-white text-lg">{item.Title}</p>
-                  <p className="text-white uppercase text-xs">
-                    Participants: {item.participants || 0}
-                  </p>
-                </div>
-
-                <div className="flex flex-col gap-2 items-center pr-2">
-                  <p className="text-xs greenText capitalize">Prize Pool</p>
-                  <div className="flex items-center gap-2">
-                    <Image src={tokens} alt="" quality={100} />
-                    <p className="text-white text-xs">
-                      {" "}
-                      {item.Total_prize_pool}{" "}
-                    </p>
                   </div>
-                  {item.Game === "Valorant" ? (
-                    userdata?.valorant_connect ? (
-                      ParticipateData?.some(
-                        (challenge: any) => challenge.challengeId === item._id
-                      ) ? (
-                        <button
-                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                          onClick={() => openpage(item._id)}
-                        >
-                          View
-                        </button>
-                      ) : (
-                        <button
-                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                          onClick={() =>
-                            joinfun(item._id, item.Game, item.Duration)
-                          }
-                        >
-                          Join
-                        </button>
-                      )
-                    ) : (
-                      <button
-                        className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                        onClick={() =>
-                          openAuthModel(item._id, item.Game, item.Duration)
-                        }
-                      >
-                        Join
-                      </button>
-                    )
-                  ) : item.Game === "Clash of Clan" ? (
-                    userdata?.clash_of_clan_connect ? (
-                      ParticipateData?.some(
-                        (challenge: any) => challenge.challengeId === item._id
-                      ) ? (
-                        <button
-                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                          onClick={() => openpage(item._id)}
-                        >
-                          View
-                        </button>
-                      ) : (
-                        <button
-                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                          onClick={() =>
-                            joinfun(item._id, item.Game, item.Duration)
-                          }
-                        >
-                          Join
-                        </button>
-                      )
-                    ) : (
-                      <button
-                        className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                        onClick={() =>
-                          openAuthModel(item._id, item.Game, item.Duration)
-                        }
-                      >
-                        Join
-                      </button>
-                    )
-                  ) : item.Game === "Clash Royal" ? (
-                    userdata?.clash_of_royal_connect ? (
-                      ParticipateData?.some(
-                        (challenge: any) => challenge.challengeId === item._id
-                      ) ? (
-                        <button
-                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                          onClick={() => openpage(item._id)}
-                        >
-                          View
-                        </button>
-                      ) : (
-                        <button
-                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                          onClick={() =>
-                            joinfun(item._id, item.Game, item.Duration)
-                          }
-                        >
-                          Join
-                        </button>
-                      )
-                    ) : (
-                      <button
-                        className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                        onClick={() =>
-                          openAuthModel(item._id, item.Game, item.Duration)
-                        }
-                      >
-                        Join
-                      </button>
-                    )
-                  ) : item.Game === "Brawl Stars" ? (
-                    userdata?.brawl_stars_connect ? (
-                      ParticipateData?.some(
-                        (challenge: any) => challenge.challengeId === item._id
-                      ) ? (
-                        <button
-                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                          onClick={() => openpage(item._id)}
-                        >
-                          View
-                        </button>
-                      ) : (
-                        <button
-                          className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                          onClick={() =>
-                            joinfun(item._id, item.Game, item.Duration)
-                          }
-                        >
-                          Join
-                        </button>
-                      )
-                    ) : (
-                      <button
-                        className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                        onClick={() =>
-                          openAuthModel(item._id, item.Game, item.Duration)
-                        }
-                      >
-                        Join
-                      </button>
-                    )
-                  ) : (
-                    <></>
-                  )}
-                </div>
+                )}
               </div>
 
-              <div className="flex justify-end">
-                <p
-                  className={`${item.completionStatus === "ongoing"
-                    ? "redGradient rounded-full w-12 h-12 relative left-4"
-                    : "greenGradient rounded-full w-12 h-12 relative left-4"
-                    }`}
-                ></p>
+              {/* Challenge Image */}
+              <div className="flex justify-center mb-4">
+                <Image
+                  src={item.Image}
+                  width={80}
+                  height={80}
+                  alt=""
+                  quality={100}
+                  className="rounded-lg"
+                />
               </div>
-              {/* <div className='flex justify-end'>
-                                <Image src={redTri} alt='' quality={100} className='communityChallengeTriangle' />
-                            </div> */}
+
+              {/* Challenge Title */}
+              <h3 className="text-white font-semibold text-lg mb-3 line-clamp-2">
+                {item.Title}
+              </h3>
+
+              {/* Participants */}
+              <div className="flex items-center gap-2 mb-4 text-sm text-gray-400">
+                <Users className="w-4 h-4" />
+                <span>{item.participants || 0} Participants</span>
+              </div>
+
+              {/* Prize Pool */}
+              <div className="flex items-center gap-2 mb-4">
+                <Image src={tokens} alt="coins" quality={100} className="w-5 h-5" />
+                <div className="flex flex-col">
+                  <span className="text-xs text-gray-400 uppercase">Prize Pool</span>
+                  <span className="text-purple-300 font-semibold">{item.Total_prize_pool || 0} Tokens</span>
+                </div>
+              </div>
+              {/* Action Button */}
+              {(() => {
+                const isConnected = 
+                  (item.Game === "Valorant" && userdata?.valorant_connect) ||
+                  (item.Game === "Clash of Clan" && userdata?.clash_of_clan_connect) ||
+                  (item.Game === "Clash Royal" && userdata?.clash_of_royal_connect) ||
+                  (item.Game === "Brawl Stars" && userdata?.brawl_stars_connect);
+                
+                const isParticipating = ParticipateData?.some(
+                  (challenge: any) => challenge.challengeId === item._id
+                );
+
+                if (isConnected && isParticipating) {
+                  return (
+                    <button
+                      className="btn-modern-primary w-full text-sm py-2"
+                      onClick={() => openpage(item._id)}
+                    >
+                      View Challenge
+                    </button>
+                  );
+                } else if (isConnected) {
+                  return (
+                    <button
+                      className="btn-modern-primary w-full text-sm py-2"
+                      onClick={() => joinfun(item._id, item.Game, item.Duration)}
+                    >
+                      Join Challenge
+                    </button>
+                  );
+                } else {
+                  return (
+                    <button
+                      className="btn-modern-primary w-full text-sm py-2"
+                      onClick={() => openAuthModel(item._id, item.Game, item.Duration)}
+                    >
+                      Connect & Join
+                    </button>
+                  );
+                }
+              })()}
             </div>
           );
         })}
+        </div>
       </div>
 
       {/*  authenticate modal */}
