@@ -177,11 +177,11 @@ const RefinedLandingPage = () => {
                         <motion.div variants={itemVariants} className="pt-8 flex items-center justify-center lg:justify-start gap-8 text-sm text-gray-500 font-mono">
                             <div className="flex items-center gap-2">
                                 <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                                <span>100K+ Matches Analyzed</span>
+                                <span>100+ Matches Analyzed</span>
                             </div>
                             <div className="flex items-center gap-2">
                                 <div className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />
-                                <span>50K+ Active Players</span>
+                                <span>50+ Active Players</span>
                             </div>
                         </motion.div>
                     </div>
