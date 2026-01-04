@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Package, Eye, X, Key, Gift, ExternalLink, Copy, Check } from "lucide-react";
 import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import { AppState } from "@/utils/store";
@@ -108,10 +109,10 @@ const InventoryIndex = () => {
                 <Package className="w-16 h-16 text-gray-600 mx-auto mb-4" />
                 <h3 className="text-xl font-semibold text-white mb-2">Your Inventory is Empty</h3>
                 <p className="text-gray-400 mb-6">Purchase items from the marketplace to see them here</p>
-                <a href="/dashboard/Marketplace" className="btn-modern-primary inline-flex items-center gap-2">
+                <Link href="/dashboard/Marketplace" className="btn-modern-primary inline-flex items-center gap-2">
                   <Gift className="w-4 h-4" />
                   Browse Marketplace
-                </a>
+                </Link>
               </div>
             )}
           </div>

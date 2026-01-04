@@ -71,7 +71,7 @@ const FeedbackPrompt: React.FC = () => {
           </button>
         </div>
         <p className="text-gray-300 text-xs mb-4">
-          You've been using Gemaverse for a while now. We'd love to hear your feedback to make the platform even better!
+          You&apos;ve been using Gemaverse for a while now. We&apos;d love to hear your feedback to make the platform even better!
         </p>
         <div className="flex gap-2">
           <button

@@ -291,7 +291,7 @@ const PostAnalysis = ({ overview, matchId }: { overview?: any; matchId?: string 
     }
 
     return { ...base, impactScore, economyRating };
-  }, [analysis?.topStats, aiStats?.metrics]);
+  }, [analysis?.topStats, aiStats?.metrics, analysis?.economySummary?.winRateByBuy]);
 
   const agentImgSrc = useMemo(() => {
     const agentId = (() => {
@@ -869,7 +869,7 @@ const PostAnalysis = ({ overview, matchId }: { overview?: any; matchId?: string 
               );
             }
 
-            const maxRemaining = Math.max(...economyData.map(d => d.remaining), 5000);
+            const maxRemaining = Math.max(...economyData.map((d: any) => d.remaining), 5000);
             const chartHeight = 100;
             const chartWidth = 600;
             const padding = 20;
@@ -877,7 +877,7 @@ const PostAnalysis = ({ overview, matchId }: { overview?: any; matchId?: string 
             const plotHeight = chartHeight - padding * 2;
             const stepX = plotWidth / Math.max(economyData.length - 1, 1);
 
-            const points = economyData.map((d, idx) => {
+            const points = economyData.map((d: any, idx: number) => {
               const x = padding + (idx * stepX);
               const y = padding + plotHeight - (d.remaining / maxRemaining) * plotHeight;
               return `${x},${y}`;
@@ -888,7 +888,7 @@ const PostAnalysis = ({ overview, matchId }: { overview?: any; matchId?: string 
                 <div className="flex justify-between items-center mb-2">
                   <div className="text-gray-400 text-xs">Remaining Credits Over Rounds</div>
                   <div className="text-gray-500 text-xs">
-                    Avg: {Math.round(economyData.reduce((sum, d) => sum + d.remaining, 0) / economyData.length).toLocaleString()} credits
+                    Avg: {Math.round(economyData.reduce((sum: number, d: any) => sum + d.remaining, 0) / economyData.length).toLocaleString()} credits
                   </div>
                 </div>
                 <svg viewBox={`0 0 ${chartWidth} ${chartHeight}`} className="w-full h-24">
@@ -925,7 +925,7 @@ const PostAnalysis = ({ overview, matchId }: { overview?: any; matchId?: string 
                     points={points}
                   />
                   {/* Round markers */}
-                  {economyData.map((d, idx) => {
+                  {economyData.map((d: any, idx: number) => {
                     const x = padding + (idx * stepX);
                     const y = padding + plotHeight - (d.remaining / maxRemaining) * plotHeight;
                     return (

@@ -77,7 +77,7 @@ export default function ValorantBehaviorPage() {
         
         // Get already tagged players
         const existingTags = Array.isArray(data?.tags) ? data.tags : [];
-        const tagged = new Set(existingTags.map((t: any) => t.targetPuuid));
+        const tagged = new Set<string>(existingTags.map((t: any) => t.targetPuuid).filter((puuid: any): puuid is string => typeof puuid === 'string'));
         setTaggedPlayers(tagged);
         
         // Calculate time remaining
@@ -140,7 +140,7 @@ export default function ValorantBehaviorPage() {
         credentials: "include",
         body: JSON.stringify({ matchId, taggerUserId: userId, targetPuuid, label }),
       });
-      setTaggedPlayers((prev) => new Set([...prev, targetPuuid]));
+      setTaggedPlayers((prev) => new Set([...Array.from(prev), targetPuuid]));
       // Show success feedback
       const button = document.querySelector(`[data-puuid="${targetPuuid}"][data-label="${label}"]`);
       if (button) {
