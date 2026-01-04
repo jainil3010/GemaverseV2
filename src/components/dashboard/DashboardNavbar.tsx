@@ -6,18 +6,11 @@ import UserProfile from "../../assets/megaPrizeUserIon.png";
 import { AppState } from "@/utils/store";
 import { useSelector } from "react-redux";
 import { apiFetch } from "@/lib/api";
+import { MessageSquare, ExternalLink } from "lucide-react";
 
 interface DashboardNavbarProps {
   user: any | null;
 }
-
-const truncateName = (name: string, maxLength: number) => {
-  if (name.length <= maxLength) {
-    return name;
-  } else {
-    return name.substring(0, maxLength) + "...";
-  }
-};
 
 const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
   const [userdata, setUserdata] = useState<any>(null);
@@ -35,76 +28,91 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
     fetchUserData();
   }, [userId]);
 
+  const displayUser = user || userdata;
+
   return (
-    <div>
-      <div className="w-full">
-        <div className="flex justify-end">
-          <div className="flex items-center w-56 h-12 overflow-hidden justify-center userProfileHold">
-            <Link href={"/dashboard/Profile"}>
-              <div className="flex items-center gap-4">
-                <div className="flex flex-col">
-                  {(user || userdata) && (
-                    <>
-                      <p className="uppercase font-semibold text-white text-sm">
-                        {user?.name || userdata?.name}
-                      </p>
-                      <div className="flex items-center justify-end space-x-2">
-                        <Image src={coins} alt="" className="w-4 h-4" />
-                        <p className="text-xs text-white uppercase">
-                          {user?.tokens || userdata?.tokens}
-                        </p>
-                      </div>
-                    </>
+    <div className="w-full">
+      <div className="flex justify-end items-center gap-4">
+        <button
+          onClick={() => window.open('https://gemaverse.userjot.com/', '_blank', 'noopener,noreferrer')}
+          className="flex items-center gap-2 px-4 py-2 glass-card-subtle hover:bg-purple-500/20 border border-purple-500/30 rounded-lg transition-all text-sm text-gray-300 hover:text-white"
+          title="Share your feedback"
+        >
+          <MessageSquare className="w-4 h-4" />
+          <span className="hidden sm:inline">Feedback</span>
+          <ExternalLink className="w-3 h-3" />
+        </button>
+        <Link href={"/dashboard/Profile"}>
+          <div className="navbar-profile-modern group cursor-pointer">
+            <div className="flex flex-col items-end">
+              {displayUser && (
+                <>
+                  <p className="text-white font-medium text-sm tracking-wide">
+                    {displayUser.name}
+                  </p>
+                  <div className="flex items-center gap-1.5">
+                    <Image src={coins} alt="coins" className="w-4 h-4" />
+                    <span className="text-xs text-purple-300 font-semibold">
+                      {displayUser.tokens?.toLocaleString() || 0}
+                    </span>
+                  </div>
+                </>
+              )}
+            </div>
+            
+            {/* Avatar with gradient border */}
+            <div className={`${displayUser?.premium ? "avatar-modern" : ""}`}>
+              {displayUser?.premium ? (
+                <div className="relative">
+                  <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full animate-pulse opacity-50 blur-sm" />
+                  {displayUser?.image ? (
+                    <Image
+                      src={displayUser.image}
+                      height={40}
+                      width={40}
+                      className="rounded-full relative z-10 border-2 border-[#151515]"
+                      alt="User Profile"
+                    />
+                  ) : (
+                    <Image
+                      src={UserProfile}
+                      height={40}
+                      width={40}
+                      className="rounded-full relative z-10 border-2 border-[#151515]"
+                      alt="Default Profile"
+                    />
+                  )}
+                  {/* Premium badge */}
+                  <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full flex items-center justify-center z-20">
+                    <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                  </div>
+                </div>
+              ) : (
+                <div className="relative">
+                  {displayUser?.image ? (
+                    <Image
+                      src={displayUser.image}
+                      height={40}
+                      width={40}
+                      className="w-10 h-10 rounded-full object-cover border-2 border-white/10 group-hover:border-purple-500/50 transition-colors"
+                      alt="User Profile"
+                    />
+                  ) : (
+                    <Image
+                      src={UserProfile}
+                      height={40}
+                      width={40}
+                      className="w-10 h-10 rounded-full object-cover border-2 border-white/10 group-hover:border-purple-500/50 transition-colors"
+                      alt="Default Profile"
+                    />
                   )}
                 </div>
-                {user?.premium || userdata?.premium ? (
-                  <div className="wrapper-animation">
-                    <div className="border-animation"></div>
-                    <div className="main-element-animation">
-                      {user?.image || userdata?.image ? (
-                        <Image
-                          src={user?.image || userdata?.image}
-                          height={33}
-                          width={33}
-                          className="profile-image"
-                          alt="User Profile"
-                        />
-                      ) : (
-                        <Image
-                          src={UserProfile}
-                          height={33}
-                          width={33}
-                          className="profile-image"
-                          alt="Default Profile"
-                        />
-                      )}
-                    </div>
-                  </div>
-                ) : (
-                  <div>
-                    {user?.image || userdata?.image ? (
-                      <Image
-                        src={user?.image || userdata?.image}
-                        height={100}
-                        width={100}
-                        className="w-10 h-10 rounded-full object-cover"
-                        alt=""
-                      />
-                    ) : (
-                      <Image
-                        src={UserProfile}
-                        height={100}
-                        width={100}
-                        className="w-10 h-10 rounded-full object-cover"
-                        alt=""
-                      />
-                    )}
-                  </div>
-                )}
-              </div>
-            </Link>
+              )}
+            </div>
           </div>
-        </div>
+        </Link>
       </div>
     </div>
   );

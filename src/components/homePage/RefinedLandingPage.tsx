@@ -19,7 +19,9 @@ import {
     Activity,
     AlertCircle,
     CheckCircle2,
-    TrendingDown
+    TrendingDown,
+    MessageSquare,
+    ExternalLink
 
 } from "lucide-react";
 import Image from "next/image";
@@ -266,13 +268,10 @@ const RefinedLandingPage = () => {
                                         muted
                                         playsInline
                                     >
-                                        <source src="/dashboard-demo.mp4" type="video/mp4" />
+                                        <source src="https://rl1fjmwcnypubjyc.public.blob.vercel-storage.com/landing%20page%20video/AI_STATS" type="video/webm" />
                                         Your browser does not support the video tag.
                                     </video>
-                                    {/* Fallback text if video doesn't load */}
-                                    <div className="absolute inset-0 flex items-center justify-center bg-[#0a0518] text-gray-500 text-sm">
-                                        Dashboard Demo Video
-                                    </div>
+                                   
                                 </div>
                             </div>
                         </motion.div>
@@ -340,11 +339,21 @@ const RefinedLandingPage = () => {
                         </p>
                     </div>
 
-                    <div className="flex gap-6 text-sm text-gray-400 font-medium">
-                        <Link href="/Contactus" className="hover:text-white transition-colors">Contact Us</Link>
-                        <Link href="/terms-conditions" className="hover:text-white transition-colors">Terms</Link>
-                        <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy</Link>
-                        <Link href="/Cancellation-Refund" className="hover:text-white transition-colors">Refunds</Link>
+                    <div className="flex flex-col md:flex-row gap-4 md:gap-6 text-sm">
+                        <div className="flex flex-wrap gap-4 md:gap-6 text-gray-400 font-medium">
+                            <Link href="/Contactus" className="hover:text-white transition-colors">Contact Us</Link>
+                            <Link href="/terms-conditions" className="hover:text-white transition-colors">Terms</Link>
+                            <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy</Link>
+                            <Link href="/Cancellation-Refund" className="hover:text-white transition-colors">Refunds</Link>
+                        </div>
+                        <button
+                            onClick={() => window.open('https://gemaverse.userjot.com/', '_blank', 'noopener,noreferrer')}
+                            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500/80 to-cyan-500/80 hover:from-purple-500 hover:to-cyan-500 text-white rounded-lg transition-all text-sm font-medium"
+                        >
+                            <MessageSquare className="w-4 h-4" />
+                            <span>Give Feedback</span>
+                            <ExternalLink className="w-3 h-3" />
+                        </button>
                     </div>
 
                     <div className="flex gap-4">

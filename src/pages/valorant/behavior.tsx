@@ -1,7 +1,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/router";
+import Image from "next/image";
 import { checkAuthClientSide } from "@/utils/auth";
 import { apiFetch, apiFetchVoid } from "@/lib/api";
+import { Tag, Clock, Users, AlertCircle, X, CheckCircle, ArrowLeft } from "lucide-react";
+import DashboardLayout from "@/components/layouts/DashboardLayout";
 
 type Player = {
   puuid: string;
@@ -13,12 +16,12 @@ type Player = {
 };
 
 const LABELS = [
-  { key: "GOOD_IGL", text: "Good IGL" },
-  { key: "TEAM_PLAYER", text: "Team Player" },
-  { key: "CLUTCH", text: "Clutch" },
-  { key: "SMURFING", text: "Smurfing" },
-  { key: "GRIEFING", text: "Griefing" },
-  { key: "TOXIC", text: "Toxic" },
+  { key: "GOOD_IGL", text: "Good IGL", color: "from-green-500 to-emerald-500", bgColor: "bg-green-500/20", borderColor: "border-green-500/30", textColor: "text-green-400" },
+  { key: "TEAM_PLAYER", text: "Team Player", color: "from-blue-500 to-cyan-500", bgColor: "bg-blue-500/20", borderColor: "border-blue-500/30", textColor: "text-blue-400" },
+  { key: "CLUTCH", text: "Clutch", color: "from-purple-500 to-pink-500", bgColor: "bg-purple-500/20", borderColor: "border-purple-500/30", textColor: "text-purple-400" },
+  { key: "SMURFING", text: "Smurfing", color: "from-yellow-500 to-orange-500", bgColor: "bg-yellow-500/20", borderColor: "border-yellow-500/30", textColor: "text-yellow-400" },
+  { key: "GRIEFING", text: "Griefing", color: "from-red-500 to-rose-500", bgColor: "bg-red-500/20", borderColor: "border-red-500/30", textColor: "text-red-400" },
+  { key: "TOXIC", text: "Toxic", color: "from-red-600 to-red-800", bgColor: "bg-red-600/20", borderColor: "border-red-600/30", textColor: "text-red-500" },
 ];
 
 export default function ValorantBehaviorPage() {
@@ -33,6 +36,9 @@ export default function ValorantBehaviorPage() {
   const [userId, setUserId] = useState<string | null>(null);
   const [myPuuid, setMyPuuid] = useState<string | null>(null);
   const [agentNameById, setAgentNameById] = useState<Record<string, string>>({});
+  const [taggedPlayers, setTaggedPlayers] = useState<Set<string>>(new Set());
+  const [timeRemaining, setTimeRemaining] = useState<number | null>(null);
+  const [matchData, setMatchData] = useState<any>(null);
 
   useEffect(() => {
     (async () => {
@@ -58,15 +64,31 @@ export default function ValorantBehaviorPage() {
   }, [userId]);
 
   useEffect(() => {
-    if (!matchId) return;
+    if (!matchId || !userId) return;
     (async () => {
       setLoading(true);
       try {
-        const data = await apiFetch<any>(`/valorant-behavior/match/${encodeURIComponent(matchId)}`);
+        const data = await apiFetch<any>(`/valorant-behavior/match/${encodeURIComponent(matchId)}?taggerUserId=${encodeURIComponent(userId)}`);
         const playersList: Player[] = Array.isArray(data?.match?.matchData?.players)
           ? data.match.matchData.players
           : [];
         setPlayers(playersList);
+        setMatchData(data.match);
+        
+        // Get already tagged players
+        const existingTags = Array.isArray(data?.tags) ? data.tags : [];
+        const tagged = new Set(existingTags.map((t: any) => t.targetPuuid));
+        setTaggedPlayers(tagged);
+        
+        // Calculate time remaining
+        if (data?.match?.createdAt) {
+          const matchStoredAt = new Date(data.match.createdAt).getTime();
+          const now = Date.now();
+          const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
+          const remaining = Math.max(0, FIFTEEN_MINUTES_MS - (now - matchStoredAt));
+          setTimeRemaining(remaining);
+        }
+        
         setError(null);
       } catch (e: any) {
         setError(e?.message || "Error");
@@ -74,7 +96,21 @@ export default function ValorantBehaviorPage() {
         setLoading(false);
       }
     })();
-  }, [matchId]);
+  }, [matchId, userId]);
+
+  // Update time remaining countdown
+  useEffect(() => {
+    if (timeRemaining === null || timeRemaining <= 0) return;
+    
+    const interval = setInterval(() => {
+      setTimeRemaining((prev) => {
+        if (prev === null || prev <= 1000) return 0;
+        return prev - 1000;
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [timeRemaining]);
 
   // Fetch Valorant content for mapping IDs → names
   useEffect(() => {
@@ -104,7 +140,13 @@ export default function ValorantBehaviorPage() {
         credentials: "include",
         body: JSON.stringify({ matchId, taggerUserId: userId, targetPuuid, label }),
       });
-      alert("Tag submitted");
+      setTaggedPlayers((prev) => new Set([...prev, targetPuuid]));
+      // Show success feedback
+      const button = document.querySelector(`[data-puuid="${targetPuuid}"][data-label="${label}"]`);
+      if (button) {
+        button.classList.add("tagged-success");
+        setTimeout(() => button.classList.remove("tagged-success"), 2000);
+      }
     } catch (e: any) {
       alert(e?.message || "Error submitting tag");
     } finally {
@@ -122,79 +164,196 @@ export default function ValorantBehaviorPage() {
     return groups;
   }, [players]);
 
-  if (!matchId) return (
-    <div className="relative min-h-screen bg-[#080312] text-white">
-      <div className="relative z-10 px-4 py-12 md:px-16 lg:px-32 xl:px-48">
-        <div className="max-w-5xl mx-auto">
-          <div className="p-6">Missing matchId</div>
-        </div>
-      </div>
-    </div>
-  );
-  if (loading) return (
-    <div className="relative min-h-screen bg-[#080312] text-white">
-      <div className="relative z-10 px-4 py-12 md:px-16 lg:px-32 xl:px-48">
-        <div className="max-w-5xl mx-auto">
-          <div className="p-6">Loading...</div>
-        </div>
-      </div>
-    </div>
-  );
-  if (error) return (
-    <div className="relative min-h-screen bg-[#080312] text-white">
-      <div className="relative z-10 px-4 py-12 md:px-16 lg:px-32 xl:px-48">
-        <div className="max-w-5xl mx-auto">
-          <div className="p-6 text-red-400">{error}</div>
-        </div>
-      </div>
-    </div>
-  );
+  const formatTime = (ms: number) => {
+    const minutes = Math.floor(ms / (60 * 1000));
+    const seconds = Math.floor((ms % (60 * 1000)) / 1000);
+    return `${minutes}m ${seconds}s`;
+  };
 
-  return (
-    <div className="relative min-h-screen bg-[#080312] text-white">
-      <div className="relative z-10 px-4 py-12 md:px-16 lg:px-32 xl:px-48">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-2xl font-bold mb-3">Valorant Behavior Tagging</h2>
-          <p className="mb-5">Match: {matchId}</p>
-
-      {Object.entries(teamGroups).map(([team, list]) => (
-        <div key={team} style={{ marginBottom: 24 }}>
-          <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: 8 }}>Team {team}</h3>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 12 }}>
-            {list.map((p) => (
-              <div key={p.puuid} style={{ border: "1px solid #333", borderRadius: 8, padding: 12 }}>
-                <div style={{ fontWeight: 600 }}>
-                  {p.gameName || p.puuid} {p.tagLine ? `#${p.tagLine}` : ""}
-                </div>
-                <div style={{ fontSize: 12, opacity: 0.8, marginBottom: 8 }}>Agent: {agentNameById[p.characterId || ""] || p.characterId || "-"}</div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                  {LABELS.map((l) => (
-                    <button
-                      key={l.key}
-                      onClick={() => handleTag(p.puuid, l.key)}
-                      disabled={tagging === `${p.puuid}:${l.key}`}
-                      style={{
-                        padding: "6px 10px",
-                        borderRadius: 6,
-                        border: "1px solid #555",
-                        cursor: "pointer",
-                        background: "#111",
-                        color: "#fff",
-                      }}
-                    >
-                      {l.text}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
+  const renderContent = () => {
+    if (!matchId) return (
+      <div className="px-4 md:px-8 lg:px-16 py-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="glass-card p-6 text-center">
+            <AlertCircle className="w-12 h-12 text-red-400 mx-auto mb-4" />
+            <p className="text-gray-400">Missing matchId</p>
           </div>
         </div>
-      ))}
+      </div>
+    );
+
+    if (loading) return (
+      <div className="px-4 md:px-8 lg:px-16 py-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="glass-card p-6 text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-purple-500 mx-auto"></div>
+            <p className="text-gray-400 mt-4">Loading match data...</p>
+          </div>
         </div>
       </div>
+    );
+
+    if (error) return (
+      <div className="px-4 md:px-8 lg:px-16 py-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="glass-card p-6 border-red-500/30">
+            <AlertCircle className="w-6 h-6 text-red-400 mb-2" />
+            <p className="text-red-400">{error}</p>
+          </div>
+        </div>
+      </div>
+    );
+
+    const isTimeExpired = timeRemaining !== null && timeRemaining <= 0;
+
+    return (
+    <div className="px-4 md:px-8 lg:px-16 py-6">
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Back Button and Header */}
+        <div className="flex items-center gap-4 mb-4">
+          <button
+            onClick={() => router.push('/dashboard/aistats')}
+            className="glass-card-subtle p-3 rounded-lg hover:bg-white/10 transition-all flex items-center gap-2 group"
+          >
+            <ArrowLeft className="w-4 h-4 text-gray-400 group-hover:text-white transition-colors" />
+            <span className="text-sm text-gray-400 group-hover:text-white transition-colors">Back to Dashboard</span>
+          </button>
+        </div>
+
+        {/* Header */}
+        <div className="glass-card p-6">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+              <h1 className="text-2xl font-bold gradient-text mb-2 flex items-center gap-2">
+                <Tag className="w-6 h-6" />
+                Behavior Tagging
+              </h1>
+              <p className="text-gray-400 text-sm">Match ID: <span className="text-white font-mono">{matchId}</span></p>
+            </div>
+            {timeRemaining !== null && (
+              <div className={`glass-card-subtle px-4 py-2 rounded-lg flex items-center gap-2 ${isTimeExpired ? 'border-red-500/30' : 'border-yellow-500/30'}`}>
+                <Clock className={`w-4 h-4 ${isTimeExpired ? 'text-red-400' : 'text-yellow-400'}`} />
+                <span className={`text-sm font-medium ${isTimeExpired ? 'text-red-400' : 'text-yellow-400'}`}>
+                  {isTimeExpired ? 'Time Expired' : `${formatTime(timeRemaining)} remaining`}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Info Banner */}
+        {!isTimeExpired && (
+          <div className="glass-card p-4 border-cyan-500/30 bg-gradient-to-r from-cyan-500/10 to-purple-500/10">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" />
+              <div className="flex-1">
+                <p className="text-white text-sm font-medium mb-1">Tag both teammates and enemies</p>
+                <p className="text-gray-400 text-xs">You can tag players from both teams. Tags help build a better gaming community by recognizing positive behavior and identifying issues.</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {isTimeExpired && (
+          <div className="glass-card p-4 border-red-500/30 bg-gradient-to-r from-red-500/10 to-orange-500/10">
+            <div className="flex items-center gap-3">
+              <X className="w-5 h-5 text-red-400" />
+              <p className="text-red-400 text-sm">The tagging window has closed. Tags can only be added within 15 minutes of match completion.</p>
+            </div>
+          </div>
+        )}
+
+        {/* Teams */}
+        {Object.entries(teamGroups).map(([team, list]) => (
+          <div key={team} className="glass-card p-6">
+            <div className="flex items-center gap-2 mb-4">
+              <Users className="w-5 h-5 text-purple-400" />
+              <h2 className="text-lg font-semibold text-white">
+                {team === "Blue" ? "Team Blue" : team === "Red" ? "Team Red" : `Team ${team}`}
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {list.map((p) => {
+                const isMe = myPuuid && p.puuid === myPuuid;
+                const isTagged = taggedPlayers.has(p.puuid);
+                const agentName = agentNameById[p.characterId || ""] || p.characterId || "Unknown";
+                
+                return (
+                  <div
+                    key={p.puuid}
+                    className={`glass-card p-5 rounded-xl border transition-all ${
+                      isMe ? "border-purple-500/50 bg-purple-500/10" : "border-white/10"
+                    } ${isTagged ? "ring-2 ring-green-500/30" : ""}`}
+                  >
+                    {/* Player Info Header */}
+                    <div className="mb-4 pb-3 border-b border-white/10">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center gap-2 flex-1">
+                          <h3 className="text-white font-bold text-base">
+                            {p.gameName || "Unknown"} {p.tagLine ? `#${p.tagLine}` : ""}
+                          </h3>
+                          {isMe && (
+                            <span className="text-xs px-2 py-0.5 bg-purple-500/20 text-purple-400 rounded-full border border-purple-500/30 font-medium">
+                              You
+                            </span>
+                          )}
+                          {isTagged && (
+                            <CheckCircle className="w-5 h-5 text-green-400" />
+                          )}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-4 text-sm">
+                        {p.stats && (
+                          <span className="text-gray-300 font-semibold">
+                            {p.stats.kills || 0}/{p.stats.deaths || 0}/{p.stats.assists || 0} <span className="text-gray-500 font-normal">K/D/A</span>
+                          </span>
+                        )}
+                        <span className="text-gray-400 text-xs">Agent: <span className="text-white">{agentName}</span></span>
+                      </div>
+                    </div>
+                    
+                    {/* Behavior Tags Grid */}
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {LABELS.map((l) => {
+                        const isTagging = tagging === `${p.puuid}:${l.key}`;
+                        return (
+                          <button
+                            key={l.key}
+                            data-puuid={p.puuid}
+                            data-label={l.key}
+                            onClick={() => !isMe && !isTimeExpired && handleTag(p.puuid, l.key)}
+                            disabled={isMe || isTagging || isTimeExpired}
+                            className={`
+                              px-4 py-2.5 rounded-lg transition-all font-semibold text-sm
+                              ${isMe || isTimeExpired
+                                ? "opacity-50 cursor-not-allowed bg-gray-800/50 text-gray-500 border border-gray-700/50"
+                                : `bg-gradient-to-r ${l.color} border-2 ${l.borderColor} text-white hover:scale-105 hover:shadow-lg hover:shadow-${l.textColor.split('-')[1]}-500/30 active:scale-95`
+                              }
+                              ${isTagging ? "opacity-50 cursor-wait" : ""}
+                            `}
+                            style={{
+                              textShadow: isMe || isTimeExpired ? 'none' : '0 1px 2px rgba(0,0,0,0.3)'
+                            }}
+                          >
+                            {isTagging ? "..." : l.text}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
+    );
+  };
+
+  return (
+    <DashboardLayout>
+      {renderContent()}
+    </DashboardLayout>
   );
 }
-
-

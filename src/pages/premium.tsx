@@ -1,7 +1,7 @@
 import React from "react";
 import HomepageNavbar from "@/components/homePage/HomepageNavbar";
 import { motion } from "framer-motion";
-import { Clock, Sparkles } from "lucide-react";
+import { Clock, Sparkles, MessageSquare, ExternalLink } from "lucide-react";
 
 const premium = () => {
   return (
@@ -44,12 +44,36 @@ const premium = () => {
                 Stay tuned for updates!
               </p>
               
-              <div className="bg-gradient-to-br from-purple-900/30 to-cyan-900/30 border border-purple-500/30 rounded-3xl p-8 md:p-12 backdrop-blur-sm max-w-2xl mx-auto">
+              <div className="bg-gradient-to-br from-purple-900/30 to-cyan-900/30 border border-purple-500/30 rounded-3xl p-8 md:p-12 backdrop-blur-sm max-w-2xl mx-auto mb-8">
                 <p className="text-gray-200 text-base md:text-lg leading-relaxed font-sans">
                   Our pricing plans will include premium features, exclusive content, and special benefits 
                   for our community. We&apos;ll notify you as soon as they&apos;re available!
                 </p>
               </div>
+
+              {/* Feedback Section */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="bg-gradient-to-br from-purple-900/40 to-cyan-900/40 border border-purple-500/40 rounded-3xl p-6 md:p-8 backdrop-blur-sm max-w-2xl mx-auto"
+              >
+                <div className="flex items-start gap-4 mb-4">
+                  <MessageSquare className="w-6 h-6 text-purple-400 flex-shrink-0 mt-1" />
+                  <div className="flex-1">
+                    <p className="text-gray-200 text-base md:text-lg leading-relaxed font-sans">
+                      We&apos;d love to hear from you — what do you think is a fair price for these features? Share your thoughts in the comments.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => window.open('https://gemaverse.userjot.com/board/p/pricing', '_blank', 'noopener,noreferrer')}
+                  className="w-full md:w-auto bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white font-semibold px-6 py-3 rounded-lg transition-all flex items-center justify-center gap-2 mx-auto shadow-lg hover:shadow-purple-500/50"
+                >
+                  Share Your Feedback
+                  <ExternalLink className="w-4 h-4" />
+                </button>
+              </motion.div>
             </motion.div>
           </div>
         </div>

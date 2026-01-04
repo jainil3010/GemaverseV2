@@ -1,14 +1,6 @@
 import React, { useEffect, useMemo, useRef } from "react";
 import { fetchValorantContent } from "@/lib/api";
-
-type MapDef = {
-	name: string;
-	displayIcon: string;
-	xMultiplier: number;
-	yMultiplier: number;
-	xScalarToAdd: number;
-	yScalarToAdd: number;
-};
+import { getMapDefinitionFromMatch, type MapDef } from "@/utils/valorantMapDefinitions";
 
 type Points = { kills: number[][]; deaths: number[][] };
 type Segment = {
@@ -27,24 +19,6 @@ type Character = {
 };
 
 const SCATTER_SIZE = 3; // px
-
-const MAP: MapDef = {
-	name: "Ascent",
-	displayIcon:
-		"https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/displayicon.png",
-	xMultiplier: 0.00007,
-	yMultiplier: -0.00007,
-	xScalarToAdd: 0.813895,
-	yScalarToAdd: 0.573242,
-};
-
-const CALLOUTS: Array<[string, number, number]> = [
-	["Attacker Spawn", 60.0, 50.0],
-	["Defender Spawn", 1995.2354, -9744.923],
-	["A Site", 6153.585, -6626.2114],
-	["B Site", -2344.065, -7548.511],
-	["Mid Top", 2753.9297, -2129.6155],
-];
 
 function world_to_norm_swap(x: number, y: number, md: MapDef): [number, number] {
 	const nx = y * md.xMultiplier + md.xScalarToAdd;
@@ -174,55 +148,37 @@ function collect_points_player(
 	return { pts, segments };
 }
 
-function drawStar(ctx: CanvasRenderingContext2D, x: number, y: number, areaPx2: number, fill: string, stroke: string) {
-	const outerR = Math.max(3, Math.sqrt(areaPx2 / Math.PI));
-	const innerR = outerR * 0.5;
-	const spikes = 5;
-	let rot = (Math.PI / 2) * 3;
-	ctx.beginPath();
-	ctx.moveTo(x, y - outerR);
-	for (let i = 0; i < spikes; i++) {
-		let cx = x + Math.cos(rot) * outerR;
-		let cy = y + Math.sin(rot) * outerR;
-		ctx.lineTo(cx, cy);
-		rot += Math.PI / spikes;
-		cx = x + Math.cos(rot) * innerR;
-		cy = y + Math.sin(rot) * innerR;
-		ctx.lineTo(cx, cy);
-		rot += Math.PI / spikes;
-	}
-	ctx.closePath();
-	ctx.fillStyle = fill;
-	ctx.strokeStyle = stroke;
-	ctx.lineWidth = 1.2;
-	ctx.fill();
-	ctx.stroke();
-}
-
-function plot_callouts(ctx: CanvasRenderingContext2D, w: number, h: number, md: MapDef) {
+function plot_callouts(ctx: CanvasRenderingContext2D, w: number, h: number, md: MapDef, showLabels: boolean = true) {
+	if (!md.callouts || md.callouts.length === 0 || !showLabels) return;
+	
 	ctx.save();
-	ctx.font = "bold 12px sans-serif";
-	for (const [label, xw, yw] of CALLOUTS) {
+	ctx.font = "600 11px sans-serif";
+	for (const [label, xw, yw] of md.callouts) {
 		const [nx, ny] = world_to_norm_swap(xw, yw, md);
 		const px = nx * w;
 		const py = ny * h;
-		drawStar(ctx, px, py, 220, "yellow", "black");
+		
+		// Skip if coordinates are out of bounds
+		if (!isWithin01(nx, ny)) continue;
+		
 		const metrics = ctx.measureText(label);
 		const textW = metrics.width;
-		const textH = 14;
-		const bx = px + 12;
-		const by = py - 12 - textH;
-		ctx.globalAlpha = 0.75;
-		ctx.fillStyle = "black";
-		ctx.strokeStyle = "yellow";
-		ctx.lineWidth = 1;
+		const textH = 12;
+		const padding = 6;
+		const bx = px + 8;
+		const by = py - 8 - textH;
+		
+		// Transparent background with subtle border
+		ctx.globalAlpha = 0.3;
+		ctx.fillStyle = "rgba(0, 0, 0, 0.6)";
 		ctx.beginPath();
-		ctx.roundRect?.(bx, by, textW + 12, textH + 8, 6);
+		ctx.roundRect?.(bx, by, textW + padding * 2, textH + padding, 4);
 		ctx.fill();
-		ctx.globalAlpha = 1;
-		ctx.stroke();
-		ctx.fillStyle = "yellow";
-		ctx.fillText(label, bx + 6, by + textH);
+		
+		// Text with transparency
+		ctx.globalAlpha = 0.7;
+		ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+		ctx.fillText(label, bx + padding, by + textH);
 	}
 	ctx.restore();
 }
@@ -236,6 +192,7 @@ export default function AscentScatter({
 	showKills = true,
 	showDeaths = true,
 	rounds,
+	showLabels = true,
 }: {
 	matchData: any;
 	mapImage?: string | null;
@@ -245,6 +202,7 @@ export default function AscentScatter({
 	showKills?: boolean;
 	showDeaths?: boolean;
 	rounds?: number[];
+	showLabels?: boolean;
 }) {
 	const roundsKey = useMemo(() => JSON.stringify(rounds || []), [rounds]);
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -253,7 +211,23 @@ export default function AscentScatter({
 		let cancelled = false;
 		async function run() {
 			if (!canvasRef.current) return;
-			const baseSrc = mapImage || MAP.displayIcon;
+			
+			// Load valorant content for map and agent/ability images
+			let valorantContent: any = undefined;
+			let charById: Record<string, Character> | undefined = undefined;
+			try {
+				valorantContent = await fetchValorantContent('en-US');
+				const chars = Array.isArray(valorantContent?.characters) ? valorantContent.characters : [];
+				charById = Object.fromEntries(chars.map((c: any) => [String(c?.id || '').toLowerCase(), c as Character]));
+			} catch (_) {
+				valorantContent = undefined;
+				charById = undefined;
+			}
+			
+			// Get map definition dynamically from match data
+			const mapDef = await getMapDefinitionFromMatch(matchData, valorantContent);
+			const baseSrc = mapImage || mapDef.displayIcon;
+			
 			let img: HTMLImageElement;
 			try {
 				img = await loadImageElement(baseSrc);
@@ -261,15 +235,7 @@ export default function AscentScatter({
 				return;
 			}
 			if (cancelled) return;
-			// Load valorant content for agent/ability images (fallback to CDN if unavailable)
-			let charById: Record<string, Character> | undefined = undefined;
-			try {
-				const content = await fetchValorantContent('en-US');
-				const chars = Array.isArray(content?.characters) ? content.characters : [];
-				charById = Object.fromEntries(chars.map((c: any) => [String(c?.id || '').toLowerCase(), c as Character]));
-			} catch (_) {
-				charById = undefined;
-			}
+			
 			// Build puuid -> agentId lookup
 			const players = Array.isArray(matchData?.players) ? matchData.players : [];
 			const agentIdByPuuid: Record<string, string> = Object.fromEntries(players.map((p: any) => [p?.puuid, String(p?.characterId || '')]));
@@ -277,7 +243,7 @@ export default function AscentScatter({
 			const { pts, segments } = collect_points_player(
 				{ matchData },
 				puuid,
-				MAP,
+				mapDef,
 				{ showKills: !!showKills, showDeaths: !!showDeaths, rounds: roundsSet }
 			);
 			const cv = canvasRef.current;
@@ -348,13 +314,13 @@ export default function AscentScatter({
 					ctx.fill();
 				}
 			}
-			plot_callouts(ctx, width, height, MAP);
+			plot_callouts(ctx, width, height, mapDef, showLabels);
 		}
 		run();
 		return () => {
 			cancelled = true;
 		};
-	}, [matchData, mapImage, puuid, width, height, showKills, showDeaths, rounds, roundsKey]);
+	}, [matchData, mapImage, puuid, width, height, showKills, showDeaths, rounds, roundsKey, showLabels]);
 
 	return (
 		<div style={{ width, height, borderRadius: 8, overflow: "hidden", backgroundColor: "#0b0e13", border: "1px solid #262a34" }}>

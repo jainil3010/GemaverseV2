@@ -164,106 +164,111 @@ const DashboardHome: React.FC = () => {
   }
 
   return (
-    <div>
-      <ToastContainer
-        position="top-right"
-        autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-      />
+    <div className="relative min-h-screen">
+      {/* Animated Background Orbs */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="orb-purple top-20 left-10 opacity-40" />
+        <div className="orb-cyan bottom-40 right-20 opacity-30" />
+        <div className="orb-purple bottom-20 left-1/3 opacity-25" style={{ width: '16rem', height: '16rem' }} />
+      </div>
 
-      {/* AI Powered Coaching and Analytics Banner */}
-      <div className="px-4 md:px-8 lg:px-16 mb-8">
-        <Link href="/dashboard/aistats">
-          <div className="max-w-7xl md:mx-16 cursor-pointer group">
-            <div className="bg-gradient-to-br from-purple-900/50 to-cyan-900/50 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-purple-500/30 hover:border-purple-400/50 transition-all duration-300 shadow-[0_0_30px_rgba(168,85,247,0.2)] hover:shadow-[0_0_40px_rgba(168,85,247,0.4)]">
-              <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
-                <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-500/30 to-cyan-500/30 flex items-center justify-center group-hover:from-purple-500/40 group-hover:to-cyan-500/40 transition-all duration-300">
-                    <Brain className="w-8 h-8 text-purple-300" />
+      {/* Main Content */}
+      <div className="relative z-10">
+        <ToastContainer
+          position="top-right"
+          autoClose={5000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+        />
+
+        {/* AI Powered Coaching and Analytics Banner */}
+        <div className="px-4 md:px-8 lg:px-16 mb-8">
+          <Link href="/dashboard/aistats">
+            <div className="max-w-7xl md:mx-16 cursor-pointer group">
+              <div className="glass-card p-6 md:p-8 hover:border-purple-400/50 transition-all duration-300 hover:shadow-[0_0_40px_rgba(168,85,247,0.3)]">
+                <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-500/30 to-cyan-500/30 flex items-center justify-center group-hover:from-purple-500/40 group-hover:to-cyan-500/40 transition-all duration-300">
+                      <Brain className="w-8 h-8 text-purple-300" />
+                    </div>
+                    <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-cyan-500/30 to-purple-500/30 flex items-center justify-center group-hover:from-cyan-500/40 group-hover:to-purple-500/40 transition-all duration-300">
+                      <BarChart3 className="w-8 h-8 text-cyan-300" />
+                    </div>
                   </div>
-                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-cyan-500/30 to-purple-500/30 flex items-center justify-center group-hover:from-cyan-500/40 group-hover:to-purple-500/40 transition-all duration-300">
-                    <BarChart3 className="w-8 h-8 text-cyan-300" />
+                  <div className="flex-1">
+                    <h2 className="text-2xl md:text-3xl font-bold mb-2 gradient-text">
+                      AI Powered Coaching & Analytics
+                    </h2>
+                    <p className="text-gray-400 text-sm md:text-base leading-relaxed">
+                      Get personalized tips and comprehensive performance analytics. Our advanced AI engine provides insights and tips to help you improve your gameplay on every match.
+                    </p>
                   </div>
-                </div>
-                <div className="flex-1">
-                  <h2 className="text-3xl md:text-4xl font-bold text-white mb-2 bg-clip-text text-transparent bg-gradient-to-r from-purple-300 via-cyan-300 to-purple-300">
-                    AI Powered Coaching & Analytics
-                  </h2>
-                  <p className="text-gray-300 text-base md:text-lg leading-relaxed">
-                    Get personalized tips and comprehensive performance analytics. Our advanced AI engine provides insights and tips to help you improve your gameplay on every match.
-                  </p>
-                </div>
-                <div className="flex-shrink-0">
-                  <button className="px-6 py-3 bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 uppercase text-sm md:text-base">
-                    View Stats
-                  </button>
+                  <div className="flex-shrink-0">
+                    <button className="btn-modern-primary text-sm">
+                      View Stats
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </Link>
-      </div>
+          </Link>
+        </div>
 
-      <DashboardDailyChallenge userdata={userData} setuserData={setUserData} />
+        <DashboardDailyChallenge userdata={userData} setuserData={setUserData} />
 
-      <br />
-      <br />
-      <DashboardCommunityChallenge
-        userdata={userData}
-        setuserData={setUserData}
-      />
+        <div className="h-12" />
 
-      <br />
-      <br />
-      <br />
-      <br />
+        <DashboardCommunityChallenge
+          userdata={userData}
+          setuserData={setUserData}
+        />
 
-      {/* AI Coach Insights Card removed as requested */}
+        <div className="h-24" />
 
-      <Modal isOpen={showWelcomeModal} onClose={closeWelcomeModal}>
-        <ModalOverlay />
-        <ModalContent>
-          <div className="flex justify-center relative -top-[1.34rem]">
-            <div className="flex flex-col items-center">
-              <Image src={modalTop} alt="Modal Header" quality={100} />
+        {/* Welcome Modal */}
+        <Modal isOpen={showWelcomeModal} onClose={closeWelcomeModal}>
+          <ModalOverlay className="backdrop-blur-sm" />
+          <ModalContent className="modal-modern mx-4">
+            <div className="flex justify-center relative -top-[1.34rem]">
+              <div className="flex flex-col items-center">
+                <Image src={modalTop} alt="Modal Header" quality={100} />
+              </div>
             </div>
-          </div>
 
-          <div className="flex w-full justify-end cursor-pointer relative -top-5">
-            <Image
-              src={closeBtn}
-              alt="Close Button"
-              quality={100}
-              onClick={closeWelcomeModal}
-            />
-          </div>
-          <ModalBody>
-            <div className="flex justify-center">
-              <div>
-                <p className="text-[#EBEBEB] montestratFont text-center uppercase text-lg md:text-2xl tracking-[0.065em]">
+            <div className="flex w-full justify-end cursor-pointer relative -top-5 pr-4">
+              <div
+                className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+                onClick={closeWelcomeModal}
+              >
+                <Image
+                  src={closeBtn}
+                  alt="Close Button"
+                  quality={100}
+                  className="w-5 h-5"
+                />
+              </div>
+            </div>
+            <ModalBody className="pb-8">
+              <div className="text-center">
+                <h2 className="gradient-text text-2xl md:text-3xl font-bold mb-2 tracking-wide">
                   Welcome to GemaVerse!
+                </h2>
+                <div className="flex justify-center mb-6">
+                  <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full" />
+                </div>
+                <p className="text-gray-300 text-base mb-8">
+                  Get started with premium features and unlock exclusive
+                  benefits.
                 </p>
-                <div className="flex justify-center">
-                  <p className="purpleDividerModal"></p>
-                </div>
-                <br />
-                <div className="text-white w-[82%] mx-auto">
-                  <p className="text-center text-lg">
-                    Get started with premium features and unlock exclusive
-                    benefits.
-                  </p>
-                </div>
-                <br />
-                <div className="flex justify-evenly">
+                <div className="flex justify-center gap-4">
                   <button
                     onClick={closeWelcomeModal}
-                    className="dashBoardHeroBtn text-white h-10"
+                    className="btn-modern-secondary px-6"
                   >
                     Maybe Later
                   </button>
@@ -272,16 +277,16 @@ const DashboardHome: React.FC = () => {
                       closeWelcomeModal();
                       router.push("/dashboard/Premium");
                     }}
-                    className="dashBoardHeroBtn text-white h-10"
+                    className="btn-modern-primary px-6"
                   >
                     Explore Premium
                   </button>
                 </div>
               </div>
-            </div>
-          </ModalBody>
-        </ModalContent>
-      </Modal>
+            </ModalBody>
+          </ModalContent>
+        </Modal>
+      </div>
     </div>
   );
 };
