@@ -4,6 +4,7 @@ import type { AppState } from "@/utils/store";
 import { apiFetch } from "@/lib/api";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
+import FeedbackPrompt from "@/components/utils/FeedbackPrompt";
 import Image from "next/image";
 import riotId from "../../assets/riotDashboardLogin.svg";
 import { X } from "lucide-react";
@@ -169,6 +170,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
         <DashboardNavbar user={user} />
         <br />
         {children}
+        <FeedbackPrompt />
       </div>
     </div>
   );

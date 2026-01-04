@@ -13,7 +13,7 @@ import {
   Sparkles, ChevronRight, Activity, BarChart3, Loader2, Star, Plus
 } from "lucide-react";
 
-const PostAnalysis = ({ overview }: { overview?: any }) => {
+const PostAnalysis = ({ overview, matchId }: { overview?: any; matchId?: string | null }) => {
   const [status, setStatus] = useState<'idle' | 'pending' | 'completed' | 'failed' | 'not_found'>('idle');
   const [analysis, setAnalysis] = useState<any | null>(null);
   const [raw, setRaw] = useState<any | null>(null);
@@ -24,9 +24,11 @@ const PostAnalysis = ({ overview }: { overview?: any }) => {
   const userId = useSelector((state: AppState) => state.auth.userId);
 
   const latestMatchId = useMemo(() => {
+    // Use provided matchId if available, otherwise fall back to latest match
+    if (matchId) return matchId;
     const list = Array.isArray(overview?.lastMatches) ? overview.lastMatches : [];
     return list.length > 0 ? list[0]?.matchId || null : null;
-  }, [overview]);
+  }, [overview, matchId]);
 
   useEffect(() => {
     let cancelled = false;

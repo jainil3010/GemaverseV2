@@ -341,7 +341,7 @@ const ScoreCard = ({ title, score, icon: Icon, items, color }: { title: string, 
 };
 
 // Last matches section
-const LastMatchesLarge = ({ overview }: { overview?: any }) => {
+const LastMatchesLarge = ({ overview, onViewAnalytics }: { overview?: any; onViewAnalytics?: (matchId: string) => void }) => {
   const [agentNameMap, setAgentNameMap] = useState<Record<string, string>>({});
   const hasOverview = !!(overview && Array.isArray(overview.lastMatches) && overview.lastMatches.length > 0);
 
@@ -389,6 +389,7 @@ const LastMatchesLarge = ({ overview }: { overview?: any }) => {
       }
 
       return {
+        matchId: m.matchId || null,
         day: d ? `${month} ${day}` : 'N/A',
         result: m.won ? 'win' : 'loss',
         map: m.mapName || m.map || '-',
@@ -416,12 +417,26 @@ const LastMatchesLarge = ({ overview }: { overview?: any }) => {
             <span className={`text-xs px-3 py-1 rounded-full ${m.result === 'win' ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 'bg-red-500/20 text-red-400 border border-red-500/30'}`}>
               {m.result === 'win' ? 'WIN' : 'LOSS'}
             </span>
-            <div className="flex-1 grid grid-cols-3 md:grid-cols-5 gap-2 items-center text-xs">
+            <div className="flex-1 grid grid-cols-3 md:grid-cols-6 gap-2 items-center text-xs">
               <div className="col-span-1 md:col-span-2 text-white font-semibold">{m.map}</div>
               <div className="text-gray-400">{m.score}</div>
               <div className="text-purple-400 font-medium">{m.agentName}</div>
               <div className="text-gray-400">{m.kda}</div>
               <div className="text-cyan-400">{m.adr ?? '-'} ADR</div>
+              {m.matchId && onViewAnalytics ? (
+                <div className="col-span-3 md:col-span-1 flex justify-end md:justify-end">
+                  <button
+                    onClick={() => onViewAnalytics(m.matchId)}
+                    className="text-xs px-3 py-1.5 bg-gradient-to-r from-purple-500/80 to-cyan-500/80 hover:from-purple-500 hover:to-cyan-500 text-white rounded-lg transition-all flex items-center gap-1.5 font-medium whitespace-nowrap"
+                  >
+                    <BarChart3 className="w-3 h-3" />
+                    <span className="hidden sm:inline">Analytics</span>
+                    <span className="sm:hidden">View</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="col-span-3 md:col-span-1"></div>
+              )}
             </div>
           </div>
         ))}
@@ -698,7 +713,13 @@ const StatsIndex = ({
   isRefreshing?: boolean
 }) => {
   const [activeTab, setActiveTab] = useState<'last20' | 'postAnalysis'>('last20');
+  const [selectedMatchId, setSelectedMatchId] = useState<string | null>(null);
   const userId = useSelector((state: AppState) => state.auth.userId);
+
+  const handleViewAnalytics = (matchId: string) => {
+    setSelectedMatchId(matchId);
+    setActiveTab('postAnalysis');
+  };
 
   return (
     <div className="relative min-h-screen text-white px-4 md:px-8 lg:px-12 py-6">
@@ -722,7 +743,7 @@ const StatsIndex = ({
         {activeTab === 'last20' && <BehaviorTagNotification userId={userId} />}
 
         {activeTab === 'postAnalysis' ? (
-          <PostAnalysis overview={overview} />
+          <PostAnalysis overview={overview} matchId={selectedMatchId || undefined} />
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Main Content */}
@@ -743,7 +764,7 @@ const StatsIndex = ({
 
               <CompetitiveOverview overview={overview} />
               <TopAgentsTable overview={overview} />
-              <LastMatchesLarge overview={overview} />
+              <LastMatchesLarge overview={overview} onViewAnalytics={handleViewAnalytics} />
             </div>
 
             {/* Sidebar */}

@@ -6,6 +6,7 @@ import UserProfile from "../../assets/megaPrizeUserIon.png";
 import { AppState } from "@/utils/store";
 import { useSelector } from "react-redux";
 import { apiFetch } from "@/lib/api";
+import { MessageSquare, ExternalLink } from "lucide-react";
 
 interface DashboardNavbarProps {
   user: any | null;
@@ -31,7 +32,16 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ user }) => {
 
   return (
     <div className="w-full">
-      <div className="flex justify-end">
+      <div className="flex justify-end items-center gap-4">
+        <button
+          onClick={() => window.open('https://gemaverse.userjot.com/', '_blank', 'noopener,noreferrer')}
+          className="flex items-center gap-2 px-4 py-2 glass-card-subtle hover:bg-purple-500/20 border border-purple-500/30 rounded-lg transition-all text-sm text-gray-300 hover:text-white"
+          title="Share your feedback"
+        >
+          <MessageSquare className="w-4 h-4" />
+          <span className="hidden sm:inline">Feedback</span>
+          <ExternalLink className="w-3 h-3" />
+        </button>
         <Link href={"/dashboard/Profile"}>
           <div className="navbar-profile-modern group cursor-pointer">
             <div className="flex flex-col items-end">

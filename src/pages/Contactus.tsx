@@ -19,7 +19,7 @@ const Contact: React.FC = () => {
         </header>
         <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-cyan-500 mb-6" />
         <h3 className="text-gray-400 mt-2 font-semibold">
-          Last updated on Apr 3rd 2024
+          Last updated on Jan 4th 2026
         </h3>
         <main className="flex-grow">
           <section className="py-6">
@@ -32,18 +32,9 @@ const Contact: React.FC = () => {
                   <span className="text-purple-400 font-semibold">Merchant Legal entity name:</span> RESPAWNHUB PRIVATE LIMITED
                 </p>
                 <p className="mb-2">
-                  <span className="text-purple-400 font-semibold">Registered Address:</span> SHIVNAGAR SOCIETY, Chikhli Navsari GUJARAT
-                  396521
-                </p>
-                <p className="mb-2">
-                  <span className="text-purple-400 font-semibold">Operational Address:</span> SHIVNAGAR SOCIETY, Chikhli Navsari GUJARAT
-                  396521
-                </p>
-                <p className="mb-2">
-                  <span className="text-purple-400 font-semibold">Phone No:</span> 9409631357
-                </p>
-                <p className="mb-2">
-                  <span className="text-purple-400 font-semibold">E-Mail ID:</span> hello@gemaverse.in
+                  <a href="mailto:gemaverse.in@gmail.com" className="hover:text-white transition-colors">
+                    <span className="text-purple-400 font-semibold">E-Mail ID:</span> gemaverse.in@gmail.com
+                  </a>
                 </p>
               </div>
             </div>
