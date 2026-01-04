@@ -38,7 +38,13 @@ const EnhancedMetrics: React.FC<EnhancedMetricsProps> = ({ metrics }) => {
           {trendIcon}
         </div>
         <p className="text-white text-2xl font-bold">
-          {typeof value === 'number' ? value.toFixed(2) : value}{unit}
+          {typeof value === 'number' 
+            ? (unit === 's' 
+                ? value.toFixed(1) 
+                : unit === '%' 
+                  ? value.toFixed(1) 
+                  : value.toFixed(2))
+            : value}{unit}
         </p>
         {benchmark !== undefined && (
           <p className="text-gray-500 text-xs mt-1">
@@ -114,7 +120,7 @@ const EnhancedMetrics: React.FC<EnhancedMetricsProps> = ({ metrics }) => {
             )}
             {renderMetricCard(
               'Total Clutches',
-              metrics.clutches.totalClutches || 0
+              metrics.clutches.totalClutches || metrics.clutches.clutches?.length || 0
             )}
             {metrics.clutches.clutchStats && (
               <div className="bg-[#1A1A27] rounded-lg p-4 border border-gray-700">
@@ -142,7 +148,7 @@ const EnhancedMetrics: React.FC<EnhancedMetricsProps> = ({ metrics }) => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {renderMetricCard(
               'Economy Efficiency',
-              metrics.economy.economyEfficiency || 0,
+              metrics.economy.economyEfficiency ? (metrics.economy.economyEfficiency * 1000) : 0,
               0.15,
               ' wins/1000 credits'
             )}
@@ -175,7 +181,7 @@ const EnhancedMetrics: React.FC<EnhancedMetricsProps> = ({ metrics }) => {
             )}
             {renderMetricCard(
               'Average Plant Time',
-              metrics.plantTiming.averagePlantTime ? (metrics.plantTiming.averagePlantTime / 1000).toFixed(1) : 0,
+              metrics.plantTiming.averagePlantTime ? Number((metrics.plantTiming.averagePlantTime / 1000).toFixed(1)) : 0,
               undefined,
               's'
             )}
@@ -208,7 +214,7 @@ const EnhancedMetrics: React.FC<EnhancedMetricsProps> = ({ metrics }) => {
             )}
             {metrics.postPlant.averageRetakeTime && renderMetricCard(
               'Average Retake Time',
-              (metrics.postPlant.averageRetakeTime / 1000).toFixed(1),
+              Number((metrics.postPlant.averageRetakeTime / 1000).toFixed(1)),
               undefined,
               's'
             )}

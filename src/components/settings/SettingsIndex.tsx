@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { HiPencil } from "react-icons/hi";
+import { User, Mail, Phone, Globe, Edit3, Save, X, Crown, Gamepad2, Link2, MessageSquare } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { apiFetch } from "@/lib/api";
-import { MdWorkspacePremium } from "react-icons/md";
 
 // Assets
 import flag from "../../assets/flagSettings.png";
@@ -28,17 +27,12 @@ interface UserData {
   bio?: string;
 }
 
-interface SubscriptionData {
-  status: string;
-}
-
 interface SettingsIndexProps {
   user: UserData | null;
   setUser: React.Dispatch<React.SetStateAction<UserData | null>>;
 }
 
 const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const userId = useSelector((state: AppState) => state.auth.userId);
 
   // State
@@ -48,8 +42,6 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
   const [isEditingPhoneNumber, setIsEditingPhoneNumber] = useState(false);
   const [userBio, setUserBio] = useState("");
   const [isEditingBio, setIsEditingBio] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [subscriptionData, setSubscriptionData] = useState<SubscriptionData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   // Refs
@@ -68,7 +60,6 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
       setUserBio(data.bio || "");
     } catch (error) {
       toast.error("Failed to load user data");
-      // eslint-disable-next-line no-console
       console.error("Error fetching user data:", error);
     } finally {
       setIsLoading(false);
@@ -89,7 +80,6 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
       setIsEditingBio(false);
     } catch (error) {
       toast.error("Failed to update profile");
-      // eslint-disable-next-line no-console
       console.error("Error updating user data:", error);
     } finally {
       setIsLoading(false);
@@ -111,15 +101,12 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
       toast.success("Your subscription has been successfully canceled");
     } catch (error) {
       toast.error("Failed to cancel subscription");
-      // eslint-disable-next-line no-console
       console.error("Error canceling subscription:", error);
     } finally {
       setIsLoading(false);
     }
   }, [user?.premium, userId]);
 
-
-  // Effects
   useEffect(() => {
     fetchUserData();
   }, [fetchUserData]);
@@ -140,246 +127,283 @@ const SettingsIndex: React.FC<SettingsIndexProps> = ({ user, setUser }) => {
     setTimeout(() => bioInputRef.current?.focus(), 0);
   };
 
-  if (isLoading) {
+  if (isLoading && !user) {
     return (
       <div className="flex justify-center items-center h-screen">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-white"></div>
+        <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-purple-500"></div>
       </div>
     );
   }
 
   return (
-    <div className="text-white relative -left-[1rem]">
-      <ToastContainer position="top-right" autoClose={5000} />
+    <div className="relative min-h-screen text-white px-4 md:px-8 lg:px-12 py-6">
+      <ToastContainer position="top-right" autoClose={5000} theme="dark" />
 
-      {/* Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white p-8 rounded-lg w-1/2">
-            <h2 className="text-lg font-bold">Manage Subscription</h2>
-            {subscriptionData ? (
-              <p>Subscription Status: {subscriptionData.status}</p>
-            ) : (
-              <p>Loading subscription details...</p>
-            )}
-            <button
-              onClick={() => setIsModalOpen(false)}
-              className="mt-4 px-4 py-2 bg-blue-500 text-white rounded"
-            >
-              Close
-            </button>
-          </div>
+      {/* Background Effects */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="orb-purple top-20 left-10 opacity-30" />
+        <div className="orb-cyan bottom-40 right-20 opacity-25" />
+      </div>
+
+      <div className="relative z-10 max-w-6xl mx-auto">
+        {/* Page Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold gradient-text mb-2">Settings</h1>
+          <p className="text-gray-400">Manage your account and preferences</p>
         </div>
-      )}
 
-      {/* Main Content */}
-      <div className="flex items-start md:ml-4 lg:ml-0 relative top-24 gap-20 md:gap-0 md:top-0 flex-wrap justify-evenly">
-        {/* Left Column - User Details */}
-        <div className="flex flex-col lg:w-[45%] w-full">
-          <p className=" uppercase text-xl mb-1 text-gray-400 tracking-[0.17em] font-bold">
-            my details
-          </p>
-          <div className="settingsHorizontalDivider mb-2"></div>
-          <br />
-          <div className="flex flex-col gap-4">
-            <div className="flex justify-between w-[60%]">
-              <p className=" uppercase text-lg tracking-[0.17em]">DISPLAY NAME</p>
-              <HiPencil
-                className="text-2xl text-white cursor-pointer"
-                onClick={handleEditUserNameClick}
-              />
-            </div>
-            {isEditingUserName ? (
-              <input
-                type="text"
-                ref={userNameInputRef}
-                className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E] border-b-2 pb-2"
-                value={userName}
-                onChange={(e) => setUserName(e.target.value)}
-              />
-            ) : (
-              <p className="md:w-[60%] w-[85%] pb-2 border-b-2">{userName}</p>
-            )}
-          </div>
-          <br />
-          <div className="flex flex-col gap-4">
-            <div className="flex justify-between w-[60%]">
-              <p className=" uppercase text-lg tracking-[0.17em]">Email</p>
-            </div>
-            <p className=" text-lg tracking-[0.17em]">{user?.email}</p>
-          </div>
-          <br />
-          <p className="uppercase text-lg mb-2 mt-2 tracking-[0.17em]">
-            Country
-          </p>
-          <Image
-            src={flag}
-            alt=""
-            quality={100}
-            className="w-24 relative  -left-5"
-          />
-          <br />
-          <div className="flex flex-col gap-4">
-            <div className="flex justify-between w-[60%]">
-              <p className=" uppercase text-lg tracking-[0.17em]">Phone no</p>
-              <HiPencil
-                className="text-2xl text-white cursor-pointer"
-                onClick={handleEditPhoneNumberClick}
-              />
-            </div>
-            {isEditingPhoneNumber ? (
-              <input
-                type="tel"
-                ref={phoneNumberInputRef}
-                name="telphone"
-                pattern="[0-9]{3} [0-9]{3} [0-9]{4}"
-                maxLength={13}
-                className="md:w-[60%] w-[85%] bg-transparent border-0 outline-none placeholder-[#4E4E4E] border-b-2 pb-2"
-                value={phoneNumber}
-                onChange={(e) => setPhoneNumber(e.target.value)}
-                placeholder="+91 8989898989"
-              />
-            ) : (
-              <p className="md:w-[60%] w-[85%] pb-2 border-b-2">
-                {phoneNumber}
-              </p>
-            )}
-          </div>
-          <br />
-          <div className="flex flex-col gap-4">
-            <div className="flex justify-between w-[60%]">
-              <p className=" uppercase text-lg tracking-[0.17em]">Bio</p>
-              <HiPencil
-                className="text-2xl text-white cursor-pointer"
-                onClick={handleEditBioClick}
-              />
-            </div>
-            {isEditingBio ? (
-              <textarea
-                ref={bioInputRef}
-                rows={4}
-                maxLength={280}
-                className="md:w-[60%] w-[85%] bg-transparent border border-gray-700 rounded p-2 outline-none placeholder-[#4E4E4E]"
-                value={userBio}
-                onChange={(e) => setUserBio(e.target.value)}
-                placeholder="Tell others about your playstyle, favorite games, and goals..."
-              />
-            ) : (
-              <p className="md:w-[60%] w-[85%] pb-2 border-b-2 min-h-[2rem] text-gray-300">
-                {userBio || "No bio yet"}
-              </p>
-            )}
-          </div>
-          <br />
-          <br />
-          <div className="flex justify-center  md:gap-16 gap-4 w-full items-center">
-            <button className="blueButton w-36" onClick={() => handleSave()}>
-              Save
-            </button>
-          </div>
-          <br />
-          <div className=". md:gap-16 gap-4 w-full ">
-            <button
-              className={`blueButton w-50 ${!user?.premium ? 'opacity-50 cursor-not-allowed' : ''}`}
-              onClick={handleManageSubscription}
-              disabled={!user?.premium}
-              title={!user?.premium ? "Available only for premium users" : "Cancel Subscription"}
-            >
-              Cancel Subscription
-            </button>
-          </div>
-          {/* Premium Overview */}
-          <div className="mt-6 bg-[#1A1A27] rounded-lg p-4 border border-gray-800">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="uppercase text-sm text-gray-400">Subscription</p>
-                <p className="text-white text-lg font-semibold flex items-center gap-2">
-                  {user?.premium ? (
-                    <>
-                      <MdWorkspacePremium className="text-yellow-400" /> Premium Active
-                    </>
-                  ) : (
-                    "Free Plan"
-                  )}
-                </p>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Left Column - Personal Details */}
+          <div className="space-y-6">
+            {/* My Details Section */}
+            <div className="glass-card p-6">
+              <div className="flex items-center gap-2 mb-6">
+                <User className="w-5 h-5 text-cyan-400" />
+                <h2 className="text-gray-400 text-sm font-medium uppercase tracking-wider">My Details</h2>
               </div>
-              {!user?.premium ? (
-                <Link href="/dashboard/Premium" className="dashBoardRedBtn text-white px-3 py-2 uppercase">Upgrade</Link>
-              ) : null}
+
+              <div className="space-y-6">
+                {/* Display Name */}
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <label className="text-gray-400 text-sm uppercase tracking-wider">Display Name</label>
+                    <button onClick={handleEditUserNameClick} className="text-cyan-400 hover:text-cyan-300 transition-colors">
+                      <Edit3 className="w-4 h-4" />
+                    </button>
+                  </div>
+                  {isEditingUserName ? (
+                    <input
+                      type="text"
+                      ref={userNameInputRef}
+                      className="w-full bg-white/5 border border-purple-500/30 rounded-lg px-4 py-3 text-white focus:border-cyan-400 focus:outline-none transition-colors"
+                      value={userName}
+                      onChange={(e) => setUserName(e.target.value)}
+                    />
+                  ) : (
+                    <div className="w-full glass-card-subtle px-4 py-3 text-white">{userName}</div>
+                  )}
+                </div>
+
+                {/* Email */}
+                <div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Mail className="w-4 h-4 text-gray-500" />
+                    <label className="text-gray-400 text-sm uppercase tracking-wider">Email</label>
+                  </div>
+                  <div className="w-full glass-card-subtle px-4 py-3 text-gray-400">{user?.email}</div>
+                </div>
+
+                {/* Country */}
+                <div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Globe className="w-4 h-4 text-gray-500" />
+                    <label className="text-gray-400 text-sm uppercase tracking-wider">Country</label>
+                  </div>
+                  <Image src={flag} alt="Country flag" quality={100} className="w-20" />
+                </div>
+
+                {/* Phone */}
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <Phone className="w-4 h-4 text-gray-500" />
+                      <label className="text-gray-400 text-sm uppercase tracking-wider">Phone</label>
+                    </div>
+                    <button onClick={handleEditPhoneNumberClick} className="text-cyan-400 hover:text-cyan-300 transition-colors">
+                      <Edit3 className="w-4 h-4" />
+                    </button>
+                  </div>
+                  {isEditingPhoneNumber ? (
+                    <input
+                      type="tel"
+                      ref={phoneNumberInputRef}
+                      className="w-full bg-white/5 border border-purple-500/30 rounded-lg px-4 py-3 text-white focus:border-cyan-400 focus:outline-none transition-colors"
+                      value={phoneNumber}
+                      onChange={(e) => setPhoneNumber(e.target.value)}
+                      placeholder="+91 8989898989"
+                    />
+                  ) : (
+                    <div className="w-full glass-card-subtle px-4 py-3 text-white">{phoneNumber || "Not set"}</div>
+                  )}
+                </div>
+
+                {/* Bio */}
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <MessageSquare className="w-4 h-4 text-gray-500" />
+                      <label className="text-gray-400 text-sm uppercase tracking-wider">Bio</label>
+                    </div>
+                    <button onClick={handleEditBioClick} className="text-cyan-400 hover:text-cyan-300 transition-colors">
+                      <Edit3 className="w-4 h-4" />
+                    </button>
+                  </div>
+                  {isEditingBio ? (
+                    <textarea
+                      ref={bioInputRef}
+                      rows={4}
+                      maxLength={280}
+                      className="w-full bg-white/5 border border-purple-500/30 rounded-lg px-4 py-3 text-white focus:border-cyan-400 focus:outline-none transition-colors resize-none"
+                      value={userBio}
+                      onChange={(e) => setUserBio(e.target.value)}
+                      placeholder="Tell others about your playstyle, favorite games, and goals..."
+                    />
+                  ) : (
+                    <div className="w-full glass-card-subtle px-4 py-3 text-gray-300 min-h-[80px]">
+                      {userBio || "No bio yet"}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Save Button */}
+              <div className="flex justify-center mt-6">
+                <button
+                  className="btn-modern-primary flex items-center gap-2"
+                  onClick={handleSave}
+                  disabled={isLoading}
+                >
+                  <Save className="w-4 h-4" />
+                  {isLoading ? "Saving..." : "Save Changes"}
+                </button>
+              </div>
             </div>
-            {user?.premium ? (
-              <p className="text-xs text-gray-400 mt-2">Enjoy +50 monthly tokens, premium challenges, marketplace discounts, and more.</p>
-            ) : (
-              <p className="text-xs text-gray-400 mt-2">Unlock badges, AI analysis, monthly tokens, and priority support.</p>
-            )}
-          </div>
-        </div>
 
-        {/* Right Column - Social Links */}
-        <div className="flex flex-col lg:w-[45%] w-full">
-          <p className=" uppercase text-xl mb-2 text-gray-400 tracking-[0.17em] font-bold">
-            my social links
-          </p>
-          <div className="settingsHorizontalDivider mb-2"></div>
-          <p className="text-xl text-white mt-4 mb-5 uppercase tracking-[0.17em]">
-            discord
-          </p>
-          <Link href={"https://discord.gg/Jzed6pEmYz"} target={"_blank"}>
-            <div className="flex cursor-pointer w-[90%] items-center mb-4 settingsSocialsButton mr-2 md:mr-0">
-              <p>Connect</p>
-              <Image src={discord} alt="" quality={100} />
+            {/* Subscription Section */}
+            <div className="glass-card p-6">
+              <div className="flex items-center gap-2 mb-4">
+                <Crown className="w-5 h-5 text-yellow-400" />
+                <h2 className="text-gray-400 text-sm font-medium uppercase tracking-wider">Subscription</h2>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-white text-lg font-semibold flex items-center gap-2">
+                    {user?.premium ? (
+                      <>
+                        <span className="w-2 h-2 rounded-full bg-green-500"></span>
+                        Premium Active
+                      </>
+                    ) : (
+                      <>
+                        <span className="w-2 h-2 rounded-full bg-gray-500"></span>
+                        Free Plan
+                      </>
+                    )}
+                  </p>
+                  <p className="text-gray-400 text-sm mt-1">
+                    {user?.premium
+                      ? "Enjoy +50 monthly tokens, premium challenges, and more."
+                      : "Unlock badges, AI analysis, monthly tokens, and priority support."}
+                  </p>
+                </div>
+                {!user?.premium ? (
+                  <Link href="/dashboard/Premium" className="btn-modern-primary">
+                    Upgrade
+                  </Link>
+                ) : (
+                  <button
+                    className="btn-modern-secondary text-red-400 border-red-500/30 hover:bg-red-500/10"
+                    onClick={handleManageSubscription}
+                    disabled={isLoading}
+                  >
+                    Cancel
+                  </button>
+                )}
+              </div>
             </div>
-          </Link>
-          <br />
-          <p className=" uppercase text-xl mb-2 text-gray-400 mt-2 tracking-[0.17em] font-bold">
-            GAME ACCOUNT
-          </p>
-          <div className="settingsHorizontalDivider mb-5"></div>
-          <p className="text-xl text-white mb-3 uppercase tracking-[0.17em]">
-            Riot
-          </p>
-          <div className="flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0">
-            {user?.valorant_name === undefined ? (
-              <p>Connect with Riot</p>
-            ) : (
-              <p>Connected with {user?.valorant_name} </p>
-            )}
-            <Image src={riotId} alt="" quality={100} />
           </div>
-          <br />
 
-          <div className="settingsHorizontalDivider mb-5"></div>
-          <p className="text-xl text-white mb-3 uppercase tracking-[0.17em]">
-            Clash of Royal
-          </p>
-          <div className="flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0">
-            {user?.clash_of_royal_name === undefined ? (
-              <p>Connect with Clash of Royal</p>
-            ) : (
-              <p>Connected with {user?.clash_of_royal_name} </p>
-            )}
+          {/* Right Column - Connections */}
+          <div className="space-y-6">
+            {/* Social Links */}
+            <div className="glass-card p-6">
+              <div className="flex items-center gap-2 mb-6">
+                <Link2 className="w-5 h-5 text-purple-400" />
+                <h2 className="text-gray-400 text-sm font-medium uppercase tracking-wider">Social Links</h2>
+              </div>
 
-            {/* <Image src={riotId} alt="" quality={100} /> */}
-          </div>
-          <br />
-          <div className="settingsHorizontalDivider mb-5"></div>
-          <p className="text-xl text-white mb-3 uppercase tracking-[0.17em]">
-            Brawl Star
-          </p>
-          <div className="flex cursor-pointer w-[90%] items-center settingsSocialsButton mb-2 mr-2 md:mr-0">
-            {user?.brawl_stars_name === undefined ? (
-              <p>Connect with Brawl Star</p>
-            ) : (
-              <p>Connected with {user?.brawl_stars_name} </p>
-            )}
-            {/* <Image src={riotId} alt="" quality={100} /> */}
+              <div className="space-y-4">
+                <div>
+                  <p className="text-gray-400 text-sm uppercase tracking-wider mb-3">Discord</p>
+                  <Link
+                    href="https://discord.gg/Jzed6pEmYz"
+                    target="_blank"
+                    className="glass-card-subtle flex items-center justify-between p-4 hover:border-purple-500/50 transition-colors group"
+                  >
+                    <span className="text-white group-hover:text-purple-300 transition-colors">Connect to Discord</span>
+                    <Image src={discord} alt="Discord" quality={100} className="w-8 h-8" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Game Accounts */}
+            <div className="glass-card p-6">
+              <div className="flex items-center gap-2 mb-6">
+                <Gamepad2 className="w-5 h-5 text-cyan-400" />
+                <h2 className="text-gray-400 text-sm font-medium uppercase tracking-wider">Game Accounts</h2>
+              </div>
+
+              <div className="space-y-4">
+                {/* Riot */}
+                <div>
+                  <p className="text-gray-400 text-sm uppercase tracking-wider mb-3">Riot Games</p>
+                  <div className={`glass-card-subtle flex items-center justify-between p-4 ${user?.valorant_name ? "border-green-500/30" : ""}`}>
+                    <span className="text-white">
+                      {user?.valorant_name ? (
+                        <span className="flex items-center gap-2">
+                          <span className="w-2 h-2 rounded-full bg-green-500"></span>
+                          Connected: {user.valorant_name}
+                        </span>
+                      ) : (
+                        "Connect with Riot"
+                      )}
+                    </span>
+                    <Image src={riotId} alt="Riot" quality={100} className="w-8 h-8" />
+                  </div>
+                </div>
+
+                {/* Clash of Royale */}
+                <div>
+                  <p className="text-gray-400 text-sm uppercase tracking-wider mb-3">Clash Royale</p>
+                  <div className={`glass-card-subtle flex items-center justify-between p-4 ${user?.clash_of_royal_name ? "border-green-500/30" : ""}`}>
+                    <span className="text-white">
+                      {user?.clash_of_royal_name ? (
+                        <span className="flex items-center gap-2">
+                          <span className="w-2 h-2 rounded-full bg-green-500"></span>
+                          Connected: {user.clash_of_royal_name}
+                        </span>
+                      ) : (
+                        "Connect with Clash Royale"
+                      )}
+                    </span>
+                    <div className="w-8 h-8 rounded bg-gradient-to-br from-orange-500 to-yellow-500 flex items-center justify-center text-white font-bold text-xs">CR</div>
+                  </div>
+                </div>
+
+                {/* Brawl Stars */}
+                <div>
+                  <p className="text-gray-400 text-sm uppercase tracking-wider mb-3">Brawl Stars</p>
+                  <div className={`glass-card-subtle flex items-center justify-between p-4 ${user?.brawl_stars_name ? "border-green-500/30" : ""}`}>
+                    <span className="text-white">
+                      {user?.brawl_stars_name ? (
+                        <span className="flex items-center gap-2">
+                          <span className="w-2 h-2 rounded-full bg-green-500"></span>
+                          Connected: {user.brawl_stars_name}
+                        </span>
+                      ) : (
+                        "Connect with Brawl Stars"
+                      )}
+                    </span>
+                    <div className="w-8 h-8 rounded bg-gradient-to-br from-green-500 to-teal-500 flex items-center justify-center text-white font-bold text-xs">BS</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <br />
-      <br />
-      <br />
-      <br />
     </div>
   );
 };
