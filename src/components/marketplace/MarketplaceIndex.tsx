@@ -1,21 +1,16 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { BiFilter } from "react-icons/bi";
-import greenTRI from "../../assets/greenTRI.svg";
-import purpleTRI from "../../assets/purpleTRI.svg";
-import ornageTRI from "../../assets/orangeTRI.svg";
-import closeBtn from "../../assets/tipsModalCross.svg";
+import { Store, Filter, ShoppingCart, Tag, Gamepad2, Gift, Crown, X, Coins, Sparkles } from "lucide-react";
 import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import { useSelector } from "react-redux";
 import { AppState } from "@/utils/store";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { apiFetch, apiFetchVoid } from "@/lib/api";
+import { apiFetch } from "@/lib/api";
 
 const availableTypes = new Set<string>();
 
 const MarketplaceIndex = () => {
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const userId = useSelector((state: AppState) => state.auth.userId);
   const [MarketPlaceData, setMarketPlaceData] = useState<any[]>([]);
   const [filteredData, setFilteredData] = useState<any[]>([]);
@@ -50,7 +45,7 @@ const MarketplaceIndex = () => {
     fetchmarketplacedata();
   }, [fetchmarketplacedata]);
 
-  // Populate available types based on marketplace data
+  // Populate available types
   MarketPlaceData.forEach((item) => availableTypes.add(item.Type));
 
   // Filter handler
@@ -70,7 +65,7 @@ const MarketplaceIndex = () => {
         { method: "POST" }
       );
       if (data.redirectUrl) {
-        toast.info("Successfully Purchased and Email sent!");
+        toast.success("Successfully Purchased! Email sent.");
         fetchmarketplacedata();
         setHandlePurchaseVerify(false);
         setPurchasingId("");
@@ -99,234 +94,232 @@ const MarketplaceIndex = () => {
     }
   };
 
+  const getTypeIcon = (type: string) => {
+    switch (type) {
+      case "Game":
+        return <Gamepad2 className="w-4 h-4" />;
+      case "Coupon":
+        return <Tag className="w-4 h-4" />;
+      case "Gaming Accessories":
+        return <Gift className="w-4 h-4" />;
+      default:
+        return <ShoppingCart className="w-4 h-4" />;
+    }
+  };
+
   return (
     <>
-      <ToastContainer
-        position="top-right"
-        autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-      />
+      <ToastContainer position="top-right" autoClose={5000} theme="dark" />
 
-      <div className="text-white relative  -left-[2.2rem] md:top-0 md:-left-0 ">
-        {/* HERO SECTION */}
-
-        <p className="lg:text-xl md:text-sm text-[#A3C7D7] text-center w-[93%]  top-[4.7rem] md:top-1 lg:top-3 tracking-wide relative ">
-          MARKET PLACE
-        </p>
-
-        <div className="flex justify-center">
-          <div className="maarketPlaceHeroMainParent  bg-[#43E5F1]  Newshape2 Newshape2mobile ">
-            <div className="marketPLaceBGColor h-full  Newshape Newshapemobile ">
-              <div className="flex justify-end">
-                <div className="marketPlaceBlueBall w-16 h-16 mr-6 -mt-1 rounded-full"></div>
-              </div>
-
-              <div className="flex justify-center">
-                <div className="marketPlaceGlassMorphismContainer h-48">
-                  <div className="flex flex-col gap-2 -mt-8 marketPlaceTextContaier">
-                    <span className=" tracking-widest americanCaptainFontText text-white Title">
-                      GET GAMING ACCESSORIES IN HALF PRIZE
-                    </span>
-                    <div className="text-gray-400 tracking-widest montestratFont lg:w-[38rem] md:w-[99%] w-full">
-                      Don&apos;t compromise on your gaming needs because of
-                      price. Pick up our high-end gaming items on sale.
-                    </div>
-                    <button className="uppercase h-10 w-32 mt-3 dashBoardHeroBtn" onClick={handleExplore}>
-                      explore
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex md:justify-end">
-                <div className="marketPlaceBlueBall w-16 h-16 mr-3 md:mt-3 mt-8 rounded-full relative -left-2 -top-6"></div>
-              </div>
-            </div>
-          </div>
+      <div className="relative min-h-screen text-white px-4 md:px-8 lg:px-12 py-6">
+        {/* Background Effects */}
+        <div className="fixed inset-0 overflow-hidden pointer-events-none">
+          <div className="orb-purple top-20 left-10 opacity-30" />
+          <div className="orb-cyan bottom-40 right-20 opacity-25" />
         </div>
 
-        {/* FILTER TABS */}
-
-        <br />
-
-        <div className="flex justify-between w-full marketPLaceFilterHold mt-6">
-          <div className="flex items-center justify-start md:justify-center gap-2 flex-wrap marketPlaceBtnsContainer">
-            <div
-              className=" cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
-              onClick={() => handleFilter("All")}
-            >
-              All
-            </div>
-            <div className="flex justify-end greenTri1">
-              <Image src={greenTRI} alt="" quality={100} />
-            </div>
-            {availableTypes.has("Game") && (
-              <>
-                <div
-                  className="cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
-                  onClick={() => handleFilter("Game")}
-                >
-                  Game
-                </div>
-                <div className="flex justify-end greenTri1">
-                  <Image src={purpleTRI} alt="" quality={100} />
-                </div>
-              </>
-            )}
-
-            {availableTypes.has("Coupon") && (
-              <>
-                <div
-                  className="cursor-pointer marketPlaceFilterBtn text-base uppercase smallCouponBtn"
-                  onClick={() => handleFilter("Coupon")}
-                >
-                  Coupons
-                </div>
-                <div className="flex justify-end greenTri1">
-                  <Image src={ornageTRI} alt="" quality={100} />
-                </div>
-              </>
-            )}
-
-            {availableTypes.has("Gaming Accessories") && (
-              <>
-                <div
-                  className="cursor-pointer marketPlaceFilterBtn text-base uppercase largeCouponBtn"
-                  onClick={() => handleFilter("Gaming Accessories")}
-                >
-                  Gaming Accessories
-                </div>
-                <div className="flex justify-end greenTri1">
-                  <Image src={ornageTRI} alt="" quality={100} />
-                </div>
-              </>
-            )}
-          </div>
-
-          <div className="flex gap-2 items-center">
-            <BiFilter className="text-3xl" />
-            <span className="text-lg font-semibold uppercase hidden md:block">
-              filter
-            </span>
-          </div>
-        </div>
-        <div id="explore" className="w-4/5 mx-auto grid gap-12 mt-12 grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredData.length > 0 ? (
-            filteredData.map((item: any) => (
-              <div
-                key={item._id}
-                className="w-full max-w-sm rounded overflow-hidden shadow-lg bg-white text-black montestratFont text-sm"
+        <div className="relative z-10 max-w-7xl mx-auto">
+          {/* Hero Banner */}
+          <div className="glass-card p-8 mb-8 relative overflow-hidden border-cyan-500/30">
+            {/* Decorative elements */}
+            <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/20 rounded-full blur-3xl" />
+            <div className="absolute bottom-0 left-0 w-24 h-24 bg-purple-500/20 rounded-full blur-2xl" />
+            
+            <div className="relative z-10 max-w-2xl">
+              <div className="flex items-center gap-2 mb-4">
+                <Store className="w-6 h-6 text-cyan-400" />
+                <span className="text-cyan-400 text-sm uppercase tracking-widest">Marketplace</span>
+              </div>
+              <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+                Get Gaming Accessories at <span className="gradient-text">Half Price</span>
+              </h1>
+              <p className="text-gray-400 mb-6">
+                Don&apos;t compromise on your gaming needs because of price. Pick up our high-end gaming items on sale.
+              </p>
+              <button
+                className="btn-modern-primary flex items-center gap-2"
+                onClick={handleExplore}
               >
-                <div className="flex justify-center">
-                  <div className="bg-[#000] h-[13px] w-[22%] my-[20px] rounded-lg relative before:absolute before:w-[16px] before:h-[16px] before:bg-[#000] before:rounded-full before:top-[-9px] before:right-[39%] "></div>
-                </div>
-                <div className="relative w-full h-48">
-                  <Image
-                    src={item.Image}
-                    alt={`Banner of ${item.Name}`}
-                    layout="fill"
-                    objectFit="cover"
-                  />
-                </div>
-                <div className="p-2">
-                  <div className="flex justify-between items-end mt-1">
-                    <div>
-                      <h3 className="text-base tracking-widest BlackLives">
-                        {item.Name}
-                      </h3>
+                <Sparkles className="w-4 h-4" />
+                Explore Now
+              </button>
+            </div>
+          </div>
+
+          {/* Filter Section */}
+          <div className="glass-card p-4 mb-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-center gap-4 flex-wrap">
+                <button
+                  onClick={() => handleFilter("All")}
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
+                    selectedFilter === "All"
+                      ? "bg-gradient-to-r from-purple-500 to-cyan-500 text-white"
+                      : "glass-card-subtle text-gray-400 hover:text-white"
+                  }`}
+                >
+                  <ShoppingCart className="w-4 h-4" />
+                  All
+                </button>
+                {availableTypes.has("Game") && (
+                  <button
+                    onClick={() => handleFilter("Game")}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
+                      selectedFilter === "Game"
+                        ? "bg-gradient-to-r from-purple-500 to-cyan-500 text-white"
+                        : "glass-card-subtle text-gray-400 hover:text-white"
+                    }`}
+                  >
+                    <Gamepad2 className="w-4 h-4" />
+                    Games
+                  </button>
+                )}
+                {availableTypes.has("Coupon") && (
+                  <button
+                    onClick={() => handleFilter("Coupon")}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
+                      selectedFilter === "Coupon"
+                        ? "bg-gradient-to-r from-purple-500 to-cyan-500 text-white"
+                        : "glass-card-subtle text-gray-400 hover:text-white"
+                    }`}
+                  >
+                    <Tag className="w-4 h-4" />
+                    Coupons
+                  </button>
+                )}
+                {availableTypes.has("Gaming Accessories") && (
+                  <button
+                    onClick={() => handleFilter("Gaming Accessories")}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
+                      selectedFilter === "Gaming Accessories"
+                        ? "bg-gradient-to-r from-purple-500 to-cyan-500 text-white"
+                        : "glass-card-subtle text-gray-400 hover:text-white"
+                    }`}
+                  >
+                    <Gift className="w-4 h-4" />
+                    Accessories
+                  </button>
+                )}
+              </div>
+              <div className="flex items-center gap-2 text-gray-400">
+                <Filter className="w-4 h-4" />
+                <span className="text-sm">{filteredData.length} items</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Products Grid */}
+          <div id="explore" className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {filteredData.length > 0 ? (
+              filteredData.map((item: any) => (
+                <div
+                  key={item._id}
+                  className="glass-card overflow-hidden group hover:border-purple-500/50 transition-all duration-300"
+                >
+                  {/* Product Image */}
+                  <div className="relative w-full h-48 overflow-hidden">
+                    <Image
+                      src={item.Image}
+                      alt={`${item.Name}`}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    
+                    {/* Type Badge */}
+                    <div className="absolute top-3 right-3">
+                      <span className="px-3 py-1 rounded-full text-xs font-medium bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center gap-1">
+                        {getTypeIcon(item.Type)}
+                        {item.Type}
+                      </span>
                     </div>
                   </div>
-                  <div>
-                    <p>{item.About}</p>
-                  </div>
-                  <div className="flex gap-4">
-                    <div className="flex flex-col items-start justify-start mt-2">
-                      <p className="uppercase text-sm BlackLives">Price</p>
-                      <div className="flex items-center gap-1">
-                        {!userData?.premium ? (
-                          <>
-                            <p className="font-bold text-sm line-through text-[#B79501]">
-                              {item.Pro_Coin} Coins
-                            </p>
-                            <p className="font-bold text-sm">
-                              {item.Coin} Coins
-                            </p>
-                          </>
-                        ) : (
-                          <p className="font-bold text-sm text-[#B79501]">
-                            {item.Pro_Coin} Coins
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                    <div className="flex justify-end w-full items-center">
-                      <div
-                        className="marketPlaceCardBtn2 cursor-pointer"
-                        onClick={() => handlePurchaseVerify(item._id)}
-                      >
-                        <div className="flex flex-col items-end">
-                          <span className="uppercase font-bold text-white text-sm mb-0">
-                            Pay
-                          </span>
+
+                  {/* Product Info */}
+                  <div className="p-4">
+                    <h3 className="text-lg font-bold text-white mb-2">{item.Name}</h3>
+                    <p className="text-gray-400 text-sm mb-4 line-clamp-2">{item.About}</p>
+
+                    {/* Price Section */}
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-gray-500 text-xs uppercase mb-1">Price</p>
+                        <div className="flex items-center gap-2">
+                          {!userData?.premium ? (
+                            <>
+                              <span className="text-gray-500 line-through text-sm">{item.Coin}</span>
+                              <span className="flex items-center gap-1 text-yellow-400 font-bold">
+                                <Coins className="w-4 h-4" />
+                                {item.Pro_Coin}
+                              </span>
+                            </>
+                          ) : (
+                            <span className="flex items-center gap-1 text-yellow-400 font-bold">
+                              <Crown className="w-4 h-4" />
+                              {item.Pro_Coin}
+                            </span>
+                          )}
                         </div>
                       </div>
+                      <button
+                        className="btn-modern-primary py-2 px-4"
+                        onClick={() => handlePurchaseVerify(item._id)}
+                      >
+                        Buy Now
+                      </button>
                     </div>
                   </div>
                 </div>
+              ))
+            ) : (
+              <div className="col-span-full glass-card p-12 text-center">
+                <Store className="w-16 h-16 text-gray-600 mx-auto mb-4" />
+                <h3 className="text-xl font-semibold text-white mb-2">No Items Found</h3>
+                <p className="text-gray-400">Check back later for new products</p>
               </div>
-            ))
-          ) : (
-            <p>No items found.</p>
-          )}
+            )}
+          </div>
         </div>
 
-      </div>
-
-      {/* Purchase Model */}
-      <div className="relative">
+        {/* Purchase Confirmation Modal */}
         <Modal isOpen={HandlePurchaseVerify} onClose={handleCloseModel}>
-          <ModalOverlay />
-          <ModalContent className="LogoutModel">
-            <div className="flex w-full justify-end cursor-pointer relative">
-              <Image
-                src={closeBtn}
-                alt=""
-                quality={100}
-                onClick={handleCloseModel}
-              />
-            </div>
-            <ModalBody>
-              <div className="Title-logout mt-10">
-                <p className="americanCaptainFontText text-center offWhite text-6xl mt-2 font-normal">
-                  Purchase!
-                </p>
-              </div>
-              <div className="Subtitle-logout">
-                <p className="proxonFont text-center offWhite text-xl mt-2 font-normal">
-                  Are you sure you want to purchase?
-                </p>
-              </div>
-              <div className="Buttons mt-10 justify-evenly flex">
+          <ModalOverlay className="!bg-black/70 backdrop-blur-sm" />
+          <ModalContent className="!bg-transparent !shadow-none !max-w-md">
+            <div className="glass-card p-6 mx-4">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold gradient-text">Confirm Purchase</h2>
                 <button
-                  className="text-white dashBoardHeroBtn uppercase h-9 w-28"
                   onClick={handleCloseModel}
+                  className="text-gray-400 hover:text-white transition-colors"
                 >
-                  Cancel
-                </button>
-                <button
-                  className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                  onClick={() => handlePurchase()}
-                >
-                  Yes
+                  <X className="w-6 h-6" />
                 </button>
               </div>
-            </ModalBody>
+              <ModalBody className="!p-0">
+                <div className="text-center mb-8">
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center mx-auto mb-4">
+                    <ShoppingCart className="w-10 h-10 text-white" />
+                  </div>
+                  <p className="text-gray-300 text-lg">
+                    Are you sure you want to complete this purchase?
+                  </p>
+                </div>
+                <div className="flex gap-3">
+                  <button
+                    className="btn-modern-secondary flex-1"
+                    onClick={handleCloseModel}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    className="btn-modern-primary flex-1"
+                    onClick={() => handlePurchase()}
+                  >
+                    Confirm
+                  </button>
+                </div>
+              </ModalBody>
+            </div>
           </ModalContent>
         </Modal>
       </div>

@@ -2,8 +2,6 @@ import React, { useEffect, useState, useCallback } from "react";
 import coins from "../../assets/solochallengeCoin.svg";
 import avatar from "../../assets/soloChallengeAvatar2.png";
 import Image from "next/image";
-import pinktri from "./../../assets/homePinkTri.svg";
-import browwnTri from "./../../assets/homeBrownTri.svg";
 import { Modal, ModalOverlay, ModalContent, ModalBody } from "@chakra-ui/react";
 import closeBtn from "../../assets/tipsModalCross.svg";
 import modalTop from "../../assets/modalTop.svg";
@@ -12,6 +10,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import riotId from "../../assets/riotDashboardLogin.svg";
 import { StaticImageData } from "next/image";
+import { Clock, Zap } from "lucide-react";
 
 interface DashboardDailyChallengeProps {
   userdata: any;
@@ -119,8 +118,21 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
     window.location.href = `${API_BASE_URL}/auth/riot`;
   }
 
+  const getDifficultyBadgeClass = (difficulty: string) => {
+    switch (difficulty.toLowerCase()) {
+      case 'easy':
+        return 'badge-easy';
+      case 'medium':
+        return 'badge-medium';
+      case 'hard':
+        return 'badge-hard';
+      default:
+        return 'badge-modern';
+    }
+  };
+
   return (
-    <div className="">
+    <div className="px-4 md:px-8 lg:px-16">
       <ToastContainer
         position="top-right"
         autoClose={5000}
@@ -131,142 +143,135 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
         pauseOnFocusLoss
         draggable
         pauseOnHover
-      />      <div className="flex flex-wrap justify-between mx-auto w80percent mb-6 md:mb-2">
-        <p className="text-lg font-semibold uppercase montestratFont soloChallengeHeader text-[#BFC6CC]">
-          daily solo challenge
-        </p>
-        <div>
-          <span className="text-gray-400 text-sm">Reset in</span>{" "}
-          <span className="text-sm text-red-600 font-semibold">
+      />
+
+      {/* Section Header */}
+      <div className="max-w-7xl md:mx-16 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500/30 to-cyan-500/30 flex items-center justify-center">
+              <Zap className="w-5 h-5 text-purple-300" />
+            </div>
+            <h2 className="text-lg md:text-xl font-semibold uppercase tracking-wider text-white">
+              Daily Solo Challenge
+            </h2>
+          </div>
+          <div className="countdown-modern">
+            <Clock className="w-4 h-4" />
+            <span className="text-xs text-gray-400">Reset in</span>
             {newDate && (
               <Countdown
                 onComplete={() => window.location.reload()}
                 date={newDate[0].newDate}
                 renderer={({ hours, minutes, seconds }) => (
-                  <div>
-                    {hours}: {minutes}: {seconds}
-                  </div>
+                  <span className="font-mono">
+                    {String(hours).padStart(2, '0')}:{String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
+                  </span>
                 )}
               />
             )}
-          </span>
+          </div>
         </div>
+        <div className="section-divider-modern mt-4" />
       </div>
-      <div className="dashboardDividerLine w80percent mt-3 mb-7 hidden md:block"></div>
 
-      <div>
-        <div className="soloChallengesHold relative left-[0.3rem] md:left-0 flex flex-wrap gap-32 justify-center">
-          {challenges?.map((item) => {
+      {/* Challenge Cards */}
+      <div className="max-w-7xl md:mx-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {challenges?.map((item, index) => {
+            const progress = userdata?.Valorant_progress || 0;
+            const progressPercent = Math.min((progress / (item?.Amount || 1)) * 100, 100);
+
             return (
-              <div key={item?._id}>
-                <div className="soloChallengeIndivitualCard overflow-hidden">
-                  <div>
-                    <div
-                      className={`${item?.difficulty === "medium"
-                        ? "mediumBg rounded-full w-24 h-6 border-white border text-white uppercase blueTheme flex justify-center items-center text-xs font-semibold mt-4 "
-                        : " mt-4 easyBg rounded-full w-24 h-6 border-white border text-white uppercase blueTheme flex justify-center items-center text-xs font-semibold"
-                        }`}
-                    >
-                      {item?.difficulty}
-                    </div>
+              <div
+                key={item?._id}
+                className="challenge-card-modern animate-fade-in-up"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                {/* Difficulty Badge */}
+                <div className={`${getDifficultyBadgeClass(item?.difficulty)} mb-4 inline-block`}>
+                  {item?.difficulty}
+                </div>
 
-                    <div className="flex gap-0 mt-7">
-                      <div className="flex flex-col">
-                        <p className="text-white h-12 uppercase text-md">
-                          {item?.Title}
-                        </p>
-                        <div className="flex gap-4 mt-4">
-                          <div className="flex flex-col">
-                            <p className="greenText text-xs">Tokens</p>
-                            <div className="flex items-center gap-2 mt-1">
-                              <Image
-                                src={coins}
-                                alt=""
-                                quality={100}
-                                className=" "
-                              />
-                              <p className="text-white text-xs">
-                                {item?.Token}
-                                {userdata?.premium ? " (+ bonus)" : ""}
-                              </p>
-                            </div>
-                          </div>
+                <div className="flex justify-between items-start">
+                  <div className="flex-1">
+                    {/* Challenge Title */}
+                    <h3 className="text-white font-semibold text-lg mb-4 h-12 line-clamp-2">
+                      {item?.Title}
+                    </h3>
 
-                          <div className="challengeDivider mr-3 ml-3"></div>
-                          {userdata ? (
-                            !userdata?.valorant_connect ? (
-                              <button
-                                className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                                onClick={() => openAuthModel(item._id)}
-                              >
-                                {isLoading ? "Loading..." : "Activate"}
-                              </button>
-                            ) : userdata?.ChallengeCompleted?.includes(
-                              item?._id
-                            ) ? ( // Check if the challenge is completed
-                              <button className="text-white dashBoardHeroBtn uppercase h-9 w-28">
-                                Completed
-                              </button>
-                            ) : userdata?.ChallengeOngoing !== item?._id ? (
-                              <button
-                                className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                                onClick={() => handleActivateClick(item._id)}
-                              >
-                                {isLoading ? "Loading..." : "Activate"}
-                              </button>
-                            ) : (
-                              <div className="flex flex-col w-28 mt-2">
-                                <div className="w-full h-2.5 rounded-full bg-gray-700 relative overflow-hidden">
-                                  <div
-                                    className="absolute top-0 left-0 h-full w-full rounded-full bg-gradient-to-r from-[#5C46BF] to-[#A63876]"
-                                    style={{
-                                      clipPath: `inset(0 ${100 - Math.min(((userdata?.Valorant_progress || 0) / (item?.Amount || 1)) * 100, 100)}% 0 0)`
-                                    }}
-                                  ></div>
-                                </div>
-                                <span className="text-white text-xs text-center mt-1">
-                                  {userdata?.Valorant_progress || 0}/{item?.Amount} ({Math.round(((userdata?.Valorant_progress || 0) / (item?.Amount || 1)) * 100)}%)
-                                </span>
-                              </div>
-                            )
-                          ) : (
-                            <button
-                              disabled={isLoading}
-                              className="text-white dashBoardHeroBtn uppercase h-9 w-28"
-                            >
-                              Loading...
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                      <Image
-                        src={item?.Image}
-                        alt=""
-                        quality={100}
-                        width={100}
-                        height={100}
-                        className="relative -top-16 w-40 h-[13rem]"
-                      />
-                    </div>
-
-                    <div className="flex justify-end items-end blurTriangleHold">
-                      {/* <div className="gradient bg-red-500 w-4 h-4 relative top-3 rounded-full blur-md flex justify-end items-end"></div> */}
-                      {item.difficulty === "Easy" ? (
-                        <Image
-                          src={pinktri}
-                          alt=""
-                          quality={100}
-                          className="homeDailyChallengeTri relative top-5 w-7"
-                        />
-                      ) : (
-                        <Image
-                          src={browwnTri}
-                          alt=""
-                          quality={100}
-                          className="homeDailyChallengeTri relative top-5 w-7"
-                        />
+                    {/* Tokens */}
+                    <div className="flex items-center gap-2 mb-4">
+                      <Image src={coins} alt="coins" quality={100} className="w-5 h-5" />
+                      <span className="text-purple-300 font-semibold">{item?.Token}</span>
+                      {userdata?.premium && (
+                        <span className="text-xs text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-full">
+                          + bonus
+                        </span>
                       )}
                     </div>
+
+                    {/* Action Button / Progress */}
+                    {userdata ? (
+                      !userdata?.valorant_connect ? (
+                        <button
+                          className="btn-modern-primary w-full text-sm py-2"
+                          onClick={() => openAuthModel(item._id)}
+                          disabled={isLoading}
+                        >
+                          {isLoading ? "Loading..." : "Activate"}
+                        </button>
+                      ) : userdata?.ChallengeCompleted?.includes(item?._id) ? (
+                        <div className="flex items-center gap-2 text-green-400 bg-green-500/10 px-4 py-2 rounded-lg justify-center">
+                          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                          </svg>
+                          <span className="font-medium">Completed</span>
+                        </div>
+                      ) : userdata?.ChallengeOngoing !== item?._id ? (
+                        <button
+                          className="btn-modern-primary w-full text-sm py-2"
+                          onClick={() => handleActivateClick(item._id)}
+                          disabled={isLoading}
+                        >
+                          {isLoading ? "Loading..." : "Activate"}
+                        </button>
+                      ) : (
+                        <div className="space-y-2">
+                          <div className="progress-modern">
+                            <div
+                              className="progress-modern-fill"
+                              style={{ width: `${progressPercent}%` }}
+                            />
+                          </div>
+                          <div className="flex justify-between text-xs">
+                            <span className="text-gray-400">Progress</span>
+                            <span className="text-purple-300 font-medium">
+                              {progress}/{item?.Amount} ({Math.round(progressPercent)}%)
+                            </span>
+                          </div>
+                        </div>
+                      )
+                    ) : (
+                      <button
+                        disabled
+                        className="btn-modern-secondary w-full text-sm py-2 opacity-50"
+                      >
+                        Loading...
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Character Image */}
+                  <div className="relative ml-4 -mt-8 -mr-4">
+                    <Image
+                      src={item?.Image}
+                      alt=""
+                      quality={100}
+                      width={120}
+                      height={150}
+                      className="w-28 h-36 object-contain"
+                    />
                   </div>
                 </div>
               </div>
@@ -275,69 +280,60 @@ const DashboardDailyChallenge: React.FC<DashboardDailyChallengeProps> = ({
         </div>
       </div>
 
-      {/*  authenticate with riod modal */}
-
-      <div className="relative top-16">
-        <Modal isOpen={authModel} onClose={closeAuthModel}>
-          <ModalOverlay />
-          <ModalContent>
-            <div className="flex justify-center relative -top-[1.34rem]">
-              <div className="flex flex-col items-center">
-                <Image src={modalTop} alt="" quality={100} />
-              </div>
+      {/* Riot Authentication Modal */}
+      <Modal isOpen={authModel} onClose={closeAuthModel}>
+        <ModalOverlay className="backdrop-blur-sm" />
+        <ModalContent className="modal-modern mx-4">
+          <div className="flex justify-center relative -top-[1.34rem]">
+            <div className="flex flex-col items-center">
+              <Image src={modalTop} alt="" quality={100} />
             </div>
+          </div>
 
-            <div className="flex w-full justify-end cursor-pointer relative -top-5">
+          <div className="flex w-full justify-end cursor-pointer relative -top-5 pr-4">
+            <div
+              className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+              onClick={closeAuthModel}
+            >
               <Image
                 src={closeBtn}
                 alt="Close Button"
                 quality={100}
-                onClick={closeAuthModel}
+                className="w-5 h-5"
               />
             </div>
-            <ModalBody>
-              <div className="flex justify-center">
-                <div>
-                  <p className="text-[#EBEBEB] montestratFont text-center uppercase text-lg md:text-2xl whitespace-nowrap tracking-[0.065em]">
-                    AUTHENTICATE WITH RIOT
-                  </p>
-                  <div className="flex justify-center">
-                    <p className="purpleDividerModal "></p>
-                  </div>
-                  <div>
-                    <p className="text-[#EBEBEB] flex justify-center text-center mt-4 pl-2 pr-2">
-                      Connect your Valorant account to participate in exclusive
-                      challenges and events! By linking your Riot account,
-                      you&apos;ll gain access to personalized competitions and
-                      can start climbing the leaderboards. Click
-                      &apos;Authenticate with Riot&apos; to begin.
-                    </p>
-                  </div>
-                  <br />
-
-                  <div className="flex justify-center">
-                    <button
-                      onClick={handleLogIn}
-                      className="dashBoardRedBtn text-white h-10"
-                      disabled={isLoading}
-                    >
-                      AUTHENTICATE WITH RIOT
-                      <span aria-hidden="true" className="ml-2">
-                        <Image
-                          onClick={handleLogIn}
-                          src={riotId}
-                          alt="Riot Auth Button"
-                          className="cursor-pointer w-6"
-                        />
-                      </span>
-                    </button>
-                  </div>
-                </div>
+          </div>
+          <ModalBody className="pb-8">
+            <div className="text-center">
+              <h2 className="gradient-text text-xl md:text-2xl font-bold mb-2 tracking-wide">
+                AUTHENTICATE WITH RIOT
+              </h2>
+              <div className="flex justify-center mb-6">
+                <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full" />
               </div>
-            </ModalBody>
-          </ModalContent>
-        </Modal>
-      </div>
+              <p className="text-gray-300 text-sm md:text-base mb-8 leading-relaxed px-4">
+                Connect your Valorant account to participate in exclusive
+                challenges and events! By linking your Riot account,
+                you&apos;ll gain access to personalized competitions and
+                can start climbing the leaderboards.
+              </p>
+
+              <button
+                onClick={handleLogIn}
+                disabled={isLoading}
+                className="inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105"
+              >
+                AUTHENTICATE WITH RIOT
+                <Image
+                  src={riotId}
+                  alt="Riot Auth Button"
+                  className="w-6"
+                />
+              </button>
+            </div>
+          </ModalBody>
+        </ModalContent>
+      </Modal>
     </div>
   );
 };
