@@ -16,10 +16,10 @@ const BattlePassIntro: React.FC<BattlePassIntroProps> = ({ onContinue }) => {
       >
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold mb-4 AmericanCaptain">
-            Here's Your Battle Pass
+            Here&apos;s Your Battle Pass
           </h1>
           <p className="text-gray-400 text-lg font-sans">
-            You're at <span className="text-[#FFD700] font-bold text-2xl">Tier 1</span>
+            You&apos;re at <span className="text-[#FFD700] font-bold text-2xl">Tier 1</span>
           </p>
         </div>
 

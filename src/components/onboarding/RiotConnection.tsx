@@ -106,7 +106,7 @@ const RiotConnection: React.FC<RiotConnectionProps> = ({ onConnect, onSkip }) =>
                 </button>
               </div>
               <p className="text-gray-400 mb-6 font-sans">
-                Without connecting your Riot account, you won't be able to:
+                Without connecting your Riot account, you won&apos;t be able to:
               </p>
               <ul className="text-gray-400 space-y-2 mb-6 text-sm font-sans">
                 <li>• Earn XP from ranked matches</li>

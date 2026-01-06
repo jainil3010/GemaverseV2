@@ -319,7 +319,7 @@ const BattlePassView: React.FC = () => {
             <div className="flex flex-col items-center text-center">
               <div className="mb-2">
                 <p className="text-3xl font-bold text-white">
-                  You're in the top <span className="text-[#FFD700]">{leaderboardStats.topPercent}%</span>
+                  You&apos;re in the top <span className="text-[#FFD700]">{leaderboardStats.topPercent}%</span>
                 </p>
               </div>
               <div className="mt-2">
