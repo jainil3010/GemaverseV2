@@ -908,7 +908,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
                     Terms And Conditions:{" "}
                     <span className="text-[#5A5A5A]">
                       Don&apos;t Create Toxicity environment due to the
-                      Gemaverse Challenge.
+                      ClutchPass Challenge.
                     </span>{" "}
                   </div>
                 </div>
@@ -971,7 +971,7 @@ const DashboardCommunityChallenge: React.FC<DashboardDailyChallengeProps> = ({
                                     <div className="flex justify-center items-center">
                                         <div className="flex flex-col gap-7 items-center">
                                             <button className='dashBoardHeroBtn text-white h-9'>SUBMIT</button>
-                                            <div className='text-white text-[10px] text-center'>Terms And Conditions: <span className='text-[#5A5A5A]'>Don&apos;t Create Toxicity environment due to the Gemaverse Challenge.</span> </div>
+                                            <div className='text-white text-[10px] text-center'>Terms And Conditions: <span className='text-[#5A5A5A]'>Don&apos;t Create Toxicity environment due to the ClutchPass Challenge.</span> </div>
                                         </div>
                                     </div>
                                 </div>

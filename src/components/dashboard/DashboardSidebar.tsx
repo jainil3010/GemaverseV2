@@ -205,7 +205,7 @@ const DashboardSidebar = () => {
                     </Link>
                   ))}
 
-                  <div className="w-full h-px bg-gradient-to-r from-purple-500/30 to-transparent my-2" />
+                  <div className="w-full h-px bg-gradient-to-r from-[#1E40AF]/30 to-transparent my-2" />
 
                   {bottomNavItems.map((item) => (
                     <Link href={item.href} key={item.href} className="w-full">
@@ -236,7 +236,7 @@ const DashboardSidebar = () => {
                     </Link>
                   ))}
 
-                  <div className="w-full h-px bg-gradient-to-r from-purple-500/30 to-transparent my-2" />
+                  <div className="w-full h-px bg-gradient-to-r from-[#1E40AF]/30 to-transparent my-2" />
 
                   <div
                     className="flex items-center gap-4 p-2 rounded-xl cursor-pointer hover:bg-red-500/10 transition-all duration-300 w-full group"
@@ -319,7 +319,7 @@ const DashboardSidebar = () => {
                     </Link>
                   ))}
 
-                  <div className="w-full h-px bg-gradient-to-r from-purple-500/30 to-transparent my-2" />
+                  <div className="w-full h-px bg-gradient-to-r from-[#1E40AF]/30 to-transparent my-2" />
 
                   {bottomNavItems.map((item) => (
                     <Link href={item.href} key={item.href} className="w-full">
@@ -350,7 +350,7 @@ const DashboardSidebar = () => {
                     </Link>
                   ))}
 
-                  <div className="w-full h-px bg-gradient-to-r from-purple-500/30 to-transparent my-2" />
+                  <div className="w-full h-px bg-gradient-to-r from-[#1E40AF]/30 to-transparent my-2" />
 
                   <div
                     className="flex items-center gap-4 p-2 rounded-xl cursor-pointer hover:bg-red-500/10 transition-all duration-300 w-full group"

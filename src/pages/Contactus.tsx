@@ -5,35 +5,35 @@ const Contact: React.FC = () => {
   return (
     <>
       <HomepageNavbar />
-      <div className="relative min-h-screen bg-[#080312] text-white overflow-hidden selection:bg-purple-500/30">
+      <div className="relative min-h-screen bg-[#0F1419] text-white overflow-hidden selection:bg-[#1E40AF]/30">
         {/* Dynamic Background */}
         <div className="fixed inset-0 z-0 pointer-events-none">
-          <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-900/20 rounded-full blur-[120px] animate-pulse" />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-cyan-900/20 rounded-full blur-[120px] animate-pulse delay-1000" />
+          <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#1E40AF]/20 rounded-full blur-[120px] animate-pulse" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-[#FF4655]/20 rounded-full blur-[120px] animate-pulse delay-1000" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
         </div>
         <div className="relative z-10 px-4 py-12 md:px-16 lg:px-32 xl:px-48">
           <div className="max-w-5xl mx-auto">
         <header className="flex items-center space-x-2">
-          <h1 className="text-4xl md:text-5xl font-bold pb-2 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-cyan-400">Contact us</h1>
+          <h1 className="text-4xl md:text-5xl font-bold pb-2 bg-clip-text text-transparent bg-gradient-to-r from-[#1E40AF] to-[#FF4655]">Contact us</h1>
         </header>
-        <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-cyan-500 mb-6" />
+        <div className="w-24 h-1 bg-gradient-to-r from-[#1E40AF] to-[#FF4655] mb-6" />
         <h3 className="text-gray-400 mt-2 font-semibold">
           Last updated on Jan 4th 2026
         </h3>
         <main className="flex-grow">
           <section className="py-6">
-            <div className="bg-[#120b24] border border-white/10 rounded-3xl p-8 backdrop-blur-sm">
+            <div className="bg-[#0F1419] border border-white/10 rounded-3xl p-8 backdrop-blur-sm">
               <h2 className="text-2xl font-bold mb-6 text-white">
                 You may contact us using the information below:
               </h2>
               <div className="space-y-4 text-gray-300 font-sans">
                 <p className="mb-2">
-                  <span className="text-purple-400 font-semibold">Merchant Legal entity name:</span> RESPAWNHUB PRIVATE LIMITED
+                  <span className="text-[#1E40AF] font-semibold">Merchant Legal entity name:</span> RESPAWNHUB PRIVATE LIMITED
                 </p>
                 <p className="mb-2">
                   <a href="mailto:gemaverse.in@gmail.com" className="hover:text-white transition-colors">
-                    <span className="text-purple-400 font-semibold">E-Mail ID:</span> gemaverse.in@gmail.com
+                    <span className="text-[#1E40AF] font-semibold">E-Mail ID:</span> gemaverse.in@gmail.com
                   </a>
                 </p>
               </div>

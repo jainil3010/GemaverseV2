@@ -20,7 +20,7 @@ const HomepageNavbar = () => {
         <div className="flex justify-between items-center">
           <Link href="/">
             <p className="md:text-5xl text-3xl lg:text-4xl proxonFont text-white cursor-pointer">
-              GEMAVERSE
+              CLUTCHPASS
             </p>
           </Link>
 

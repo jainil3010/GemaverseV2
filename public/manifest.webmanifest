@@ -1,12 +1,12 @@
 {
-    "theme_color": "#4a4a4a",
-    "background_color": "#4a4a4a",
+    "theme_color": "#0F1419",
+    "background_color": "#0F1419",
     "display": "standalone",
     "scope": "/",
     "start_url": "/",
-    "name": "Gemaverse",
-    "short_name": "Gemaverse",
-    "description": "game on",
+    "name": "ClutchPass",
+    "short_name": "ClutchPass",
+    "description": "The Battle Pass That Makes You Better",
     "icons": [
         {
             "src": "/icon-192x192.png",

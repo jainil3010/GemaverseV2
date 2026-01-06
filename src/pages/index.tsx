@@ -42,10 +42,10 @@ export default function Home() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#080312] flex items-center justify-center">
+      <div className="min-h-screen bg-[#0F1419] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-cyan-500"></div>
-          <div className="text-cyan-500 font-mono text-sm animate-pulse">Loading Gemaverse...</div>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#FF4655]"></div>
+          <div className="text-[#FF4655] font-mono text-sm animate-pulse">Loading ClutchPass...</div>
         </div>
       </div>
     );
@@ -56,36 +56,36 @@ export default function Home() {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#080312] overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#0F1419] overflow-x-hidden">
       <Head>
-        <title>Gemaverse - Elevate Your Gaming Potential</title>
+        <title>ClutchPass - The Battle Pass That Makes You Better</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           name="description"
-          content="Gemaverse - The ultimate AI-powered gaming companion. Get real-time coaching, comprehensive analytics, and earn real rewards for your victories in Valorant and more."
+          content="ClutchPass - Built by Global Esports, VCT Pacific. The ultimate AI-powered gaming companion. Get real-time coaching, comprehensive analytics, and earn real rewards for your victories in Valorant and more."
         />
         <meta
           name="keywords"
-          content="gaming coaching, ai coaching, valorant analytics, gaming rewards, Gemaverse, esports training"
+          content="gaming coaching, ai coaching, valorant analytics, gaming rewards, ClutchPass, esports training, Global Esports, VCT Pacific"
         />
-        <meta name="author" content="Gemaverse Team" />
+        <meta name="author" content="ClutchPass Team" />
         <meta name="robots" content="index, follow" />
 
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.gemaverse.in/" />
-        <meta property="og:title" content="Gemaverse - Elevate Your Gaming Potential" />
-        <meta property="og:description" content="The ultimate AI-powered gaming companion. Get real-time coaching and earn real rewards." />
-        <meta property="og:image" content="https://www.gemaverse.in/og-image.jpg" />
+        <meta property="og:url" content="https://www.clutchpass.in/" />
+        <meta property="og:title" content="ClutchPass - The Battle Pass That Makes You Better" />
+        <meta property="og:description" content="Built by Global Esports, VCT Pacific. The ultimate AI-powered gaming companion. Get real-time coaching and earn real rewards." />
+        <meta property="og:image" content="https://www.clutchpass.in/og-image.jpg" />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content="https://www.gemaverse.in/" />
-        <meta property="twitter:title" content="Gemaverse - Elevate Your Gaming Potential" />
-        <meta property="twitter:description" content="The ultimate AI-powered gaming companion. Get real-time coaching and earn real rewards." />
-        <meta property="twitter:image" content="https://www.gemaverse.in/twitter-image.jpg" />
+        <meta property="twitter:url" content="https://www.clutchpass.in/" />
+        <meta property="twitter:title" content="ClutchPass - The Battle Pass That Makes You Better" />
+        <meta property="twitter:description" content="Built by Global Esports, VCT Pacific. The ultimate AI-powered gaming companion. Get real-time coaching and earn real rewards." />
+        <meta property="twitter:image" content="https://www.clutchpass.in/twitter-image.jpg" />
 
-        <link rel="canonical" href="https://www.gemaverse.in/" />
+        <link rel="canonical" href="https://www.clutchpass.in/" />
       </Head>
 
       <div className="relative z-50 absolute top-0 left-0 w-full">

@@ -28,14 +28,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { toast } from "react-toastify";
 import { redirectToGoogleAuth } from "@/utils/auth";
-import phoenix from "../../assets/Phoenix_artwork.png";
 
 // Reusing logic from HomeIndex
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 const RefinedLandingPage = () => {
     const { scrollYProgress } = useScroll();
-    const [isHovered, setIsHovered] = useState(false);
     const [showNotification, setShowNotification] = useState(true);
 
     // Background parallax
@@ -80,7 +78,7 @@ const RefinedLandingPage = () => {
     };
 
     return (
-        <div className="relative min-h-screen bg-[#080312] text-white overflow-hidden selection:bg-purple-500/30">
+        <div className="relative min-h-screen bg-[#0F1419] text-white overflow-hidden selection:bg-[#1E40AF]/30">
 
             {/* Platform Song Notification */}
             {showNotification && (
@@ -90,10 +88,10 @@ const RefinedLandingPage = () => {
                     exit={{ opacity: 0, y: 50, x: 50 }}
                     className="fixed bottom-4 right-4 z-50 max-w-xs"
                 >
-                    <div className="bg-gradient-to-r from-purple-900/95 to-cyan-900/95 border border-purple-400/50 rounded-lg p-3 shadow-[0_0_20px_rgba(168,85,247,0.4)] backdrop-blur-md">
+                    <div className="bg-gradient-to-r from-[#1E40AF]/95 to-[#FF4655]/95 border border-[#1E40AF]/50 rounded-lg p-3 shadow-[0_0_20px_rgba(30,64,175,0.4)] backdrop-blur-md">
                         <div className="flex items-center gap-2">
                             <div className="flex-shrink-0">
-                                <Music className="w-4 h-4 text-purple-300 animate-pulse" />
+                                <Music className="w-4 h-4 text-[#1E40AF] animate-pulse" />
                             </div>
                             <div className="flex-1 min-w-0">
                                 <p className="text-white font-medium text-xs">
@@ -104,7 +102,7 @@ const RefinedLandingPage = () => {
                                 href="https://www.youtube.com/watch?v=YAqS4MTqDMs"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-1 px-2 py-1 bg-gradient-to-r from-purple-500 to-cyan-500 text-white text-xs font-semibold rounded hover:shadow-[0_0_15px_rgba(168,85,247,0.6)] transition-all duration-300 flex-shrink-0"
+                                className="flex items-center gap-1 px-2 py-1 bg-gradient-to-r from-[#1E40AF] to-[#FF4655] text-white text-xs font-semibold rounded hover:shadow-[0_0_15px_rgba(30,64,175,0.6)] transition-all duration-300 flex-shrink-0"
                             >
                                 <Play className="w-3 h-3 fill-current" />
                             </a>
@@ -122,109 +120,103 @@ const RefinedLandingPage = () => {
 
             {/* Dynamic Background */}
             <div className="fixed inset-0 z-0 pointer-events-none">
-                <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-900/20 rounded-full blur-[120px] animate-pulse" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-cyan-900/20 rounded-full blur-[120px] animate-pulse delay-1000" />
+                <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#1E40AF]/20 rounded-full blur-[120px] animate-pulse" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-[#FF4655]/20 rounded-full blur-[120px] animate-pulse delay-1000" />
                 <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
             </div>
 
-            {/* Hero Section */}
+            {/* Hero Section - Full Width Centered */}
             <section className="relative z-10 min-h-[90vh] flex flex-col justify-center px-4 md:px-16 lg:px-32 xl:px-48 pt-20">
                 <motion.div
                     variants={containerVariants}
                     initial="hidden"
                     animate="visible"
-                    className="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+                    className="container mx-auto max-w-6xl text-center"
                 >
-                    <div className="space-y-8 text-center lg:text-left">
-                        <motion.div variants={itemVariants} className="inline-block">
-                            <span className="px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm font-medium tracking-wider backdrop-blur-sm">
-                                Next Gen Gaming Platform
-                            </span>
-                        </motion.div>
+                    <motion.div variants={itemVariants} className="mb-6">
+                        <span className="px-4 py-1.5 rounded-full border border-[#1E40AF]/30 bg-[#1E40AF]/10 text-[#1E40AF] text-sm font-medium tracking-wider backdrop-blur-sm inline-block">
+                            Built by Global Esports, VCT Pacific
+                        </span>
+                    </motion.div>
 
-                        <motion.h1 variants={itemVariants} className="AmericanCaptain text-6xl md:text-8xl lg:text-9xl leading-none tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-white drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
-                            ELEVATE YOUR <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f2ea] to-[#ff0050]">GAMEPLAY</span>
-                        </motion.h1>
+                    <motion.h1 variants={itemVariants} className="AmericanCaptain text-5xl md:text-7xl lg:text-8xl xl:text-9xl leading-tight tracking-wide mb-6">
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white drop-shadow-[0_0_15px_rgba(255,255,255,0.1)] block">
+                            ClutchPass:
+                        </span>
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1E40AF] via-[#FF4655] to-[#FFD700] block mt-2">
+                            The Battle Pass That Makes You Better
+                        </span>
+                    </motion.h1>
 
-                        <motion.p variants={itemVariants} className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed tracking-wide font-sans">
-                            The world&apos;s first AI-powered gaming companion. Get real-time analysis,
-                            join daily challenges, and earn real rewards for every victory.
-                        </motion.p>
+                    <motion.p variants={itemVariants} className="text-gray-400 text-lg md:text-xl lg:text-2xl max-w-3xl mx-auto leading-relaxed tracking-wide font-sans mb-8">
+                        Make Every Game Count. Get real-time analysis,
+                        join daily challenges, and earn real rewards for every victory.
+                    </motion.p>
 
-                        <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                            <button
-                                onClick={handleLogin}
-                                className="group relative px-8 py-4 bg-white text-black font-bold font-bg-blackbox text-lg skew-x-[-12deg] hover:bg-gradient-to-r hover:from-cyan-400 hover:to-purple-500 hover:text-white hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] transition-all duration-300"
-                            >
-                                <div className="skew-x-[12deg] flex items-center gap-2">
-                                    <span>START FREE</span>
-                                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                                </div>
-                            </button>
-
-                            <button
-                                onClick={handleAndroid}
-                                className="group px-8 py-4 bg-transparent border-2 border-white/20 text-white font-bold font-bg-blackbox text-lg skew-x-[-12deg] hover:border-purple-400 hover:text-purple-300 hover:bg-purple-500/10 hover:shadow-[0_0_20px_rgba(168,85,247,0.4)] transition-all duration-300 backdrop-blur-sm"
-                            >
-                                <div className="skew-x-[12deg] flex items-center gap-2">
-                                    <Play className="w-5 h-5 fill-current" />
-                                    <span>GET APP</span>
-                                </div>
-                            </button>
-                        </motion.div>
-
-                        <motion.div variants={itemVariants} className="pt-8 flex items-center justify-center lg:justify-start gap-8 text-sm text-gray-500 font-mono">
-                            <div className="flex items-center gap-2">
-                                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                                <span>100+ Matches Analyzed</span>
+                    <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                        <button
+                            onClick={handleLogin}
+                            className="group relative px-8 py-4 bg-white text-black font-bold font-bg-blackbox text-lg skew-x-[-12deg] hover:bg-gradient-to-r hover:from-[#1E40AF] hover:to-[#FF4655] hover:text-white hover:shadow-[0_0_30px_rgba(30,64,175,0.5)] transition-all duration-300"
+                        >
+                            <div className="skew-x-[12deg] flex items-center gap-2">
+                                <span>START FREE</span>
+                                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                             </div>
-                            <div className="flex items-center gap-2">
-                                <div className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />
-                                <span>50+ Active Players</span>
-                            </div>
-                        </motion.div>
-                    </div>
+                        </button>
 
-                    <motion.div
-                        variants={itemVariants}
-                        className="relative hidden lg:block"
-                        onMouseEnter={() => setIsHovered(true)}
-                        onMouseLeave={() => setIsHovered(false)}
-                    >
-                        <div className="relative w-full aspect-square max-w-[600px] mx-auto">
-                            <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-cyan-500/20 rounded-full blur-[80px] animate-pulse" />
-                            <motion.div
-                                animate={{ y: [0, -20, 0] }}
-                                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                                className="relative z-10"
-                            >
-                                {/* Placeholder for Hero Image - replacing specific image import with a generic composition if image not available, 
-                        but effectively we want to use the imported Phoenix image or similar */}
-                                {phoenix && (
-                                    <Image
-                                        src={phoenix}
-                                        alt="Phoenix Valorant"
-                                        className="w-full h-full object-contain drop-shadow-[0_0_50px_rgba(0,242,234,0.2)]"
-                                    />
-                                )}
-                            </motion.div>
+                        <button
+                            onClick={handleAndroid}
+                            className="group px-8 py-4 bg-transparent border-2 border-white/20 text-white font-bold font-bg-blackbox text-lg skew-x-[-12deg] hover:border-[#1E40AF] hover:text-[#1E40AF] hover:bg-[#1E40AF]/10 hover:shadow-[0_0_20px_rgba(30,64,175,0.4)] transition-all duration-300 backdrop-blur-sm"
+                        >
+                            <div className="skew-x-[12deg] flex items-center gap-2">
+                                <span>GET PREMIUM</span>
+                                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                            </div>
+                        </button>
+                    </motion.div>
+
+                    {/* Hero Video Placeholder */}
+                    <motion.div variants={itemVariants} className="relative w-full max-w-4xl mx-auto aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black/50 backdrop-blur-sm">
+                        <div className="absolute inset-0 bg-gradient-to-br from-[#1E40AF]/20 to-[#FF4655]/20 opacity-50" />
+                        <video
+                            className="w-full h-full object-cover"
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                        >
+                            <source src="https://rl1fjmwcnypubjyc.public.blob.vercel-storage.com/landing%20page%20video/AI_STATS" type="video/webm" />
+                            Your browser does not support the video tag.
+                        </video>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                            <div className="text-white/80 text-sm font-medium">30-second overview video</div>
+                        </div>
+                    </motion.div>
+
+                    <motion.div variants={itemVariants} className="pt-12 flex items-center justify-center gap-8 text-sm text-gray-500 font-mono">
+                        <div className="flex items-center gap-2">
+                            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                            <span>100+ Matches Analyzed</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <div className="w-2 h-2 rounded-full bg-[#1E40AF] animate-pulse" />
+                            <span>50+ Active Players</span>
                         </div>
                     </motion.div>
                 </motion.div>
             </section>
 
             {/* Feature Bands */}
-            <div className="w-full bg-[#0a0518] border-y border-white/5 overflow-hidden">
+            <div className="w-full bg-[#0F1419] border-y border-white/5 overflow-hidden">
                 <div className="flex whitespace-nowrap py-4">
                     <div className="flex items-center gap-8 animate-marquee" style={{ width: 'fit-content' }}>
                         {[...Array(10)].map((_, i) => (
                             <div key={i} className="flex items-center gap-8 flex-shrink-0 px-8">
-                                <span className="text-2xl font-bold tracking-widest text-[#00f2ea]">VALORANT</span>
+                                <span className="text-2xl font-bold tracking-widest text-[#1E40AF]">VALORANT</span>
                                 <span className="w-2 h-2 rounded-full bg-white/20" />
-                                <span className="text-2xl font-bold tracking-widest text-[#ff0050]">CLASH ROYALE</span>
+                                <span className="text-2xl font-bold tracking-widest text-[#FF4655]">CLASH ROYALE</span>
                                 <span className="w-2 h-2 rounded-full bg-white/20" />
-                                <span className="text-2xl font-bold tracking-widest text-[#ffd700]">BRAWL STARS</span>
+                                <span className="text-2xl font-bold tracking-widest text-[#FFD700]">BRAWL STARS</span>
                                 <span className="w-2 h-2 rounded-full bg-white/20" />
                             </div>
                         ))}
@@ -250,11 +242,11 @@ const RefinedLandingPage = () => {
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="md:col-span-2 row-span-2 relative group overflow-hidden rounded-3xl bg-[#120b24] border border-white/10"
+                            className="md:col-span-2 row-span-2 relative group overflow-hidden rounded-3xl bg-[#0F1419] border border-white/10"
                         >
-                            <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="absolute inset-0 bg-gradient-to-br from-[#1E40AF]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                             <div className="p-8 h-full flex flex-col">
-                                <div className="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center mb-6 text-purple-400">
+                                <div className="w-12 h-12 rounded-xl bg-[#1E40AF]/20 flex items-center justify-center mb-6 text-[#1E40AF]">
                                     <Brain className="w-6 h-6" />
                                 </div>
                                 <h3 className="text-2xl font-bold mb-2 AmericanCaptain tracking-wide">AI-Powered Coaching</h3>
@@ -281,10 +273,10 @@ const RefinedLandingPage = () => {
                             initial={{ opacity: 0, x: 20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
-                            className="relative group overflow-hidden rounded-3xl bg-[#120b24] border border-white/10 p-8"
+                            className="relative group overflow-hidden rounded-3xl bg-[#0F1419] border border-white/10 p-8"
                         >
-                            <div className="absolute inset-0 bg-gradient-to-br from-pink-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                            <div className="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center mb-6 text-pink-400">
+                            <div className="absolute inset-0 bg-gradient-to-br from-[#FF4655]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="w-12 h-12 rounded-xl bg-[#FF4655]/20 flex items-center justify-center mb-6 text-[#FF4655]">
                                 <TrendingUp className="w-6 h-6" />
                             </div>
                             <h3 className="text-2xl font-bold mb-2 AmericanCaptain tracking-wide">Deep Analytics</h3>
@@ -297,10 +289,10 @@ const RefinedLandingPage = () => {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.1 }}
-                            className="relative group overflow-hidden rounded-3xl bg-[#120b24] border border-white/10 p-8"
+                            className="relative group overflow-hidden rounded-3xl bg-[#0F1419] border border-white/10 p-8"
                         >
-                            <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                            <div className="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center mb-6 text-cyan-400">
+                            <div className="absolute inset-0 bg-gradient-to-br from-[#FFD700]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="w-12 h-12 rounded-xl bg-[#FFD700]/20 flex items-center justify-center mb-6 text-[#FFD700]">
                                 <Trophy className="w-6 h-6" />
                             </div>
                             <h3 className="text-2xl font-bold mb-2 AmericanCaptain tracking-wide">Earn Rewards</h3>
@@ -312,16 +304,16 @@ const RefinedLandingPage = () => {
 
             {/* CTA Footer */}
             <section className="relative py-32 px-4 md:px-16 lg:px-32 xl:px-48 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-purple-900/20" />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#1E40AF]/20" />
                 <div className="container mx-auto relative z-10 text-center">
                     <h2 className="AmericanCaptain text-5xl md:text-7xl mb-8">
-                        READY TO BECOME A <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">LEGEND?</span>
+                        READY TO BECOME A <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1E40AF] to-[#FF4655]">LEGEND?</span>
                     </h2>
                     <button
                         onClick={handleLogin}
-                        className="group relative px-12 py-5 bg-white text-black font-bold font-bg-blackbox text-xl skew-x-[-12deg] hover:bg-gradient-to-r hover:from-purple-500 hover:to-cyan-400 hover:text-white hover:scale-105 hover:shadow-[0_0_40px_rgba(168,85,247,0.6)] transition-all duration-300"
+                        className="group relative px-12 py-5 bg-white text-black font-bold font-bg-blackbox text-xl skew-x-[-12deg] hover:bg-gradient-to-r hover:from-[#1E40AF] hover:to-[#FF4655] hover:text-white hover:scale-105 hover:shadow-[0_0_40px_rgba(30,64,175,0.6)] transition-all duration-300"
                     >
-                        <span className="skew-x-[12deg] block">JOIN GEMAVERSE NOW</span>
+                        <span className="skew-x-[12deg] block">JOIN CLUTCHPASS NOW</span>
                     </button>
                     <p className="mt-8 text-gray-500 font-mono text-sm">
                         Join 50,000+ gamers refining their skills today.
@@ -333,9 +325,9 @@ const RefinedLandingPage = () => {
             <footer className="relative z-10 py-12 px-4 md:px-16 lg:px-32 xl:px-48 border-t border-white/10 bg-black/60 backdrop-blur-md">
                 <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
                     <div className="flex flex-col items-center md:items-start gap-4">
-                        <span className="text-2xl font-bold AmericanCaptain tracking-widest text-white">GEMAVERSE</span>
+                        <span className="text-2xl font-bold AmericanCaptain tracking-widest text-white">CLUTCHPASS</span>
                         <p className="text-xs text-gray-500 font-mono">
-                            &copy; {new Date().getFullYear()} Respawnhub Pvt Ltd. All rights reserved.
+                            &copy; {new Date().getFullYear()} Global Esports, VCT Pacific. All rights reserved.
                         </p>
                     </div>
 
@@ -348,7 +340,7 @@ const RefinedLandingPage = () => {
                         </div>
                         <button
                             onClick={() => window.open('https://gemaverse.userjot.com/', '_blank', 'noopener,noreferrer')}
-                            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500/80 to-cyan-500/80 hover:from-purple-500 hover:to-cyan-500 text-white rounded-lg transition-all text-sm font-medium"
+                            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#1E40AF]/80 to-[#FF4655]/80 hover:from-[#1E40AF] hover:to-[#FF4655] text-white rounded-lg transition-all text-sm font-medium"
                         >
                             <MessageSquare className="w-4 h-4" />
                             <span>Give Feedback</span>

@@ -29,11 +29,11 @@ const About: React.FC = () => {
   return (
     <>
       <HomepageNavbar />
-      <div className="relative min-h-screen bg-[#080312] text-white overflow-hidden selection:bg-purple-500/30">
+      <div className="relative min-h-screen bg-[#0F1419] text-white overflow-hidden selection:bg-[#1E40AF]/30">
         {/* Dynamic Background */}
         <div className="fixed inset-0 z-0 pointer-events-none">
-          <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-900/20 rounded-full blur-[120px] animate-pulse" />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-cyan-900/20 rounded-full blur-[120px] animate-pulse delay-1000" />
+          <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#1E40AF]/20 rounded-full blur-[120px] animate-pulse" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-[#FF4655]/20 rounded-full blur-[120px] animate-pulse delay-1000" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
         </div>
 
@@ -47,10 +47,10 @@ const About: React.FC = () => {
           >
             {/* Header */}
             <motion.div variants={itemVariants} className="text-center mb-16">
-              <h1 className="font-bold text-5xl md:text-7xl mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white via-cyan-100 to-white">
-                ABOUT GEMAVERSE
+              <h1 className="font-bold text-5xl md:text-7xl mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white via-red-100 to-white">
+                ABOUT CLUTCHPASS
               </h1>
-              <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-cyan-500 mx-auto mb-6" />
+              <div className="w-24 h-1 bg-gradient-to-r from-[#1E40AF] to-[#FF4655] mx-auto mb-6" />
               <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed font-sans">
                 Built by gamers, for gamers. A platform born from passion and frustration.
               </p>
@@ -58,31 +58,30 @@ const About: React.FC = () => {
 
             {/* Solo Founder Section */}
             <motion.section variants={itemVariants} className="mb-20">
-              <div className="bg-gradient-to-br from-purple-900/30 to-cyan-900/30 border-2 border-purple-500/30 rounded-3xl p-8 md:p-12 backdrop-blur-sm">
+              <div className="bg-gradient-to-br from-[#1E40AF]/30 to-[#FF4655]/30 border-2 border-[#1E40AF]/30 rounded-3xl p-8 md:p-12 backdrop-blur-sm">
                 <div className="flex flex-col md:flex-row items-center gap-8">
                   <div className="flex-shrink-0">
-                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-purple-500/30 to-cyan-500/30 flex items-center justify-center border-2 border-purple-400/50">
-                      <User className="w-16 h-16 text-purple-300" />
+                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-[#1E40AF]/30 to-[#FF4655]/30 flex items-center justify-center border-2 border-[#1E40AF]/50">
+                      <User className="w-16 h-16 text-[#1E40AF]" />
                     </div>
                   </div>
                   <div className="flex-1 text-center md:text-left">
-                    <div className="inline-block px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm font-semibold mb-4">
-                      SOLO FOUNDER
+                    <div className="inline-block px-4 py-2 rounded-full border border-[#1E40AF]/30 bg-[#1E40AF]/10 text-[#1E40AF] text-sm font-semibold mb-4">
+                      BUILT BY GLOBAL ESPORTS
                     </div>
-                    <h2 className="font-bold text-3xl md:text-4xl mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-cyan-400">
-                      I&apos;m the Solo Founder of Gemaverse
+                    <h2 className="font-bold text-3xl md:text-4xl mb-4 bg-clip-text text-transparent bg-gradient-to-r from-[#1E40AF] to-[#FF4655]">
+                      ClutchPass - The Battle Pass That Makes You Better
                     </h2>
                     <p className="text-gray-300 text-lg leading-relaxed mb-4 font-sans">
-                      Hi, I&apos;m the solo founder behind Gemaverse. This entire platform—every line of code, 
-                      every feature, every design decision—comes from one person&apos;s vision and determination. 
-                      As a solo founder, I wear many hats: developer, designer, product manager, and most 
-                      importantly, a gamer who understands your struggles firsthand.
+                      ClutchPass is built by Global Esports, VCT Pacific. This platform—every line of code, 
+                      every feature, every design decision—comes from a team that understands competitive gaming 
+                      at the highest level. We&apos;re not just developers; we&apos;re esports professionals, coaches, 
+                      and gamers who know what it takes to improve.
                     </p>
                     <p className="text-gray-300 text-lg leading-relaxed font-sans">
-                      Building Gemaverse solo means I can move fast, listen directly to the community, and 
-                      make decisions that truly serve gamers—without the bureaucracy or compromises that come 
-                      with larger teams. Every update, every feature, every improvement is driven by one simple 
-                      question: <span className="text-cyan-400 font-semibold">&quot;Does this help gamers improve?&quot;</span> If the answer is yes, I build it.
+                      Built by Global Esports means we bring professional-level insights and tools directly to you. 
+                      Every update, every feature, every improvement is driven by one simple 
+                      question: <span className="text-[#FF4655] font-semibold">&quot;Does this help gamers improve?&quot;</span> If the answer is yes, we build it.
                     </p>
                   </div>
                 </div>
@@ -93,31 +92,30 @@ const About: React.FC = () => {
             <motion.section variants={itemVariants} className="mb-20">
               <div className="bg-[#120b24] border border-white/10 rounded-3xl p-8 md:p-12 backdrop-blur-sm">
                 <div className="flex items-start gap-6 mb-6">
-                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-500/20 to-cyan-500/20 flex items-center justify-center flex-shrink-0">
-                    <Gamepad2 className="w-8 h-8 text-purple-400" />
+                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#1E40AF]/20 to-[#FF4655]/20 flex items-center justify-center flex-shrink-0">
+                    <Gamepad2 className="w-8 h-8 text-[#1E40AF]" />
                   </div>
                   <div>
-                    <h2 className="font-bold text-3xl md:text-4xl mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-cyan-400">
-                      The Story Behind Gemaverse
+                    <h2 className="font-bold text-3xl md:text-4xl mb-4 bg-clip-text text-transparent bg-gradient-to-r from-[#1E40AF] to-[#FF4655]">
+                      The Story Behind ClutchPass
                     </h2>
                     <p className="text-gray-300 text-lg leading-relaxed mb-4 font-sans">
-                      Like many of you, I&apos;m a passionate gamer who spent countless hours grinding ranked matches, 
-                      watching tutorials, and analyzing pro gameplay. But no matter how hard I tried, I couldn&apos;t 
-                      break through to the higher ranks. The frustration was real—I knew I had the dedication, 
-                      but something was missing.
+                      Like many of you, we&apos;re passionate gamers who understand the grind. Countless hours in ranked matches, 
+                      watching tutorials, analyzing pro gameplay. But no matter how hard you try, breaking through to higher 
+                      ranks feels impossible. The frustration is real—you know you have the dedication, but something is missing.
                     </p>
                     <p className="text-gray-300 text-lg leading-relaxed mb-4 font-sans">
-                      As a developer, I realized that the tools available to improve weren&apos;t cutting it. Most 
-                      platforms were either too complex, too expensive, or simply didn&apos;t understand what gamers 
-                      actually needed. That&apos;s when the idea hit me: <span className="text-cyan-400 font-semibold">what if I built something 
-                      by a gamer, for gamers?</span>
+                      As Global Esports, VCT Pacific, we realized that the tools available to improve weren&apos;t cutting it. Most 
+                      platforms were either too complex, too expensive, or simply didn&apos;t understand what competitive gamers 
+                      actually needed. That&apos;s when the idea hit us: <span className="text-[#FF4655] font-semibold">what if we built something 
+                      by pros, for gamers?</span>
                     </p>
                     <p className="text-gray-300 text-lg leading-relaxed font-sans">
-                      Gemaverse was born from that frustration and passion. As the solo founder, I&apos;ve built this 
-                      entire platform from the ground up—every feature, every insight, every tool is designed with 
-                      one goal: helping gamers like you and me finally break through those barriers and reach our potential. 
-                      It&apos;s not just another analytics platform—it&apos;s a community-driven solution that understands the 
-                      struggle because I&apos;ve lived it, and I&apos;m building it for us.
+                      ClutchPass was born from that understanding and passion. Built by Global Esports, we&apos;ve created this 
+                      platform with professional-level insights—every feature, every insight, every tool is designed with 
+                      one goal: helping gamers like you finally break through those barriers and reach their potential. 
+                      It&apos;s not just another analytics platform—it&apos;s a battle pass that makes you better, built by people who 
+                      understand competitive gaming at the highest level.
                     </p>
                   </div>
                 </div>
@@ -127,9 +125,9 @@ const About: React.FC = () => {
             {/* Mission Section */}
             <motion.section variants={itemVariants} className="mb-20">
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-[#120b24] border border-white/10 rounded-3xl p-8 backdrop-blur-sm hover:border-purple-400 hover:bg-purple-500/5 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] transition-all duration-300">
-                  <div className="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center mb-6">
-                    <Target className="w-6 h-6 text-purple-400" />
+                <div className="bg-[#0F1419] border border-white/10 rounded-3xl p-8 backdrop-blur-sm hover:border-[#1E40AF] hover:bg-[#1E40AF]/5 hover:shadow-[0_0_20px_rgba(30,64,175,0.3)] transition-all duration-300">
+                  <div className="w-12 h-12 rounded-xl bg-[#1E40AF]/20 flex items-center justify-center mb-6">
+                    <Target className="w-6 h-6 text-[#1E40AF]" />
                   </div>
                   <h3 className="font-bold text-2xl mb-4 text-white">Our Mission</h3>
                   <p className="text-gray-400 leading-relaxed font-sans">
@@ -139,9 +137,9 @@ const About: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="bg-[#120b24] border border-white/10 rounded-3xl p-8 backdrop-blur-sm hover:border-cyan-400 hover:bg-cyan-500/5 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all duration-300">
-                  <div className="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center mb-6">
-                    <Sparkles className="w-6 h-6 text-cyan-400" />
+                <div className="bg-[#0F1419] border border-white/10 rounded-3xl p-8 backdrop-blur-sm hover:border-[#FF4655] hover:bg-[#FF4655]/5 hover:shadow-[0_0_20px_rgba(255,70,85,0.3)] transition-all duration-300">
+                  <div className="w-12 h-12 rounded-xl bg-[#FF4655]/20 flex items-center justify-center mb-6">
+                    <Sparkles className="w-6 h-6 text-[#FF4655]" />
                   </div>
                   <h3 className="font-bold text-2xl mb-4 text-white">Our Vision</h3>
                   <p className="text-gray-400 leading-relaxed font-sans">
@@ -155,13 +153,13 @@ const About: React.FC = () => {
 
             {/* What We Offer */}
             <motion.section variants={itemVariants} className="mb-20">
-              <h2 className="font-bold text-4xl md:text-5xl mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-cyan-400">
-                What Gemaverse Offers
+              <h2 className="font-bold text-4xl md:text-5xl mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-[#1E40AF] to-[#FF4655]">
+                What ClutchPass Offers
               </h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div className="bg-[#120b24] border border-white/10 rounded-3xl p-6 backdrop-blur-sm hover:border-purple-400 hover:bg-purple-500/5 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] transition-all duration-300 cursor-pointer">
-                  <div className="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center mb-4">
-                    <Brain className="w-6 h-6 text-purple-400" />
+                <div className="bg-[#0F1419] border border-white/10 rounded-3xl p-6 backdrop-blur-sm hover:border-[#1E40AF] hover:bg-[#1E40AF]/5 hover:shadow-[0_0_20px_rgba(30,64,175,0.3)] transition-all duration-300 cursor-pointer">
+                  <div className="w-12 h-12 rounded-xl bg-[#1E40AF]/20 flex items-center justify-center mb-4">
+                    <Brain className="w-6 h-6 text-[#1E40AF]" />
                   </div>
                   <h3 className="font-bold text-xl mb-3 text-white">AI-Powered Insights</h3>
                   <p className="text-gray-400 text-sm leading-relaxed font-sans">
@@ -170,9 +168,9 @@ const About: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="bg-[#120b24] border border-white/10 rounded-3xl p-6 backdrop-blur-sm hover:border-cyan-400 hover:bg-cyan-500/5 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all duration-300 cursor-pointer">
-                  <div className="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center mb-4">
-                    <Trophy className="w-6 h-6 text-cyan-400" />
+                <div className="bg-[#0F1419] border border-white/10 rounded-3xl p-6 backdrop-blur-sm hover:border-[#FF4655] hover:bg-[#FF4655]/5 hover:shadow-[0_0_20px_rgba(255,70,85,0.3)] transition-all duration-300 cursor-pointer">
+                  <div className="w-12 h-12 rounded-xl bg-[#FF4655]/20 flex items-center justify-center mb-4">
+                    <Trophy className="w-6 h-6 text-[#FF4655]" />
                   </div>
                   <h3 className="font-bold text-xl mb-3 text-white">Daily Challenges</h3>
                   <p className="text-gray-400 text-sm leading-relaxed font-sans">
@@ -181,9 +179,9 @@ const About: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="bg-[#120b24] border border-white/10 rounded-3xl p-6 backdrop-blur-sm hover:border-purple-400 hover:bg-purple-500/5 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] transition-all duration-300 cursor-pointer">
-                  <div className="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center mb-4">
-                    <Users className="w-6 h-6 text-purple-400" />
+                <div className="bg-[#0F1419] border border-white/10 rounded-3xl p-6 backdrop-blur-sm hover:border-[#1E40AF] hover:bg-[#1E40AF]/5 hover:shadow-[0_0_20px_rgba(30,64,175,0.3)] transition-all duration-300 cursor-pointer">
+                  <div className="w-12 h-12 rounded-xl bg-[#1E40AF]/20 flex items-center justify-center mb-4">
+                    <Users className="w-6 h-6 text-[#1E40AF]" />
                   </div>
                   <h3 className="font-bold text-xl mb-3 text-white">Community Challenges</h3>
                   <p className="text-gray-400 text-sm leading-relaxed font-sans">
@@ -192,9 +190,9 @@ const About: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="bg-[#120b24] border border-white/10 rounded-3xl p-6 backdrop-blur-sm hover:border-cyan-400 hover:bg-cyan-500/5 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all duration-300 cursor-pointer">
-                  <div className="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center mb-4">
-                    <Zap className="w-6 h-6 text-cyan-400" />
+                <div className="bg-[#0F1419] border border-white/10 rounded-3xl p-6 backdrop-blur-sm hover:border-[#FF4655] hover:bg-[#FF4655]/5 hover:shadow-[0_0_20px_rgba(255,70,85,0.3)] transition-all duration-300 cursor-pointer">
+                  <div className="w-12 h-12 rounded-xl bg-[#FF4655]/20 flex items-center justify-center mb-4">
+                    <Zap className="w-6 h-6 text-[#FF4655]" />
                   </div>
                   <h3 className="font-bold text-xl mb-3 text-white">Advanced Analytics</h3>
                   <p className="text-gray-400 text-sm leading-relaxed font-sans">
@@ -203,9 +201,9 @@ const About: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="bg-[#120b24] border border-white/10 rounded-3xl p-6 backdrop-blur-sm hover:border-purple-400 hover:bg-purple-500/5 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] transition-all duration-300 cursor-pointer">
-                  <div className="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center mb-4">
-                    <Code className="w-6 h-6 text-purple-400" />
+                <div className="bg-[#0F1419] border border-white/10 rounded-3xl p-6 backdrop-blur-sm hover:border-[#1E40AF] hover:bg-[#1E40AF]/5 hover:shadow-[0_0_20px_rgba(30,64,175,0.3)] transition-all duration-300 cursor-pointer">
+                  <div className="w-12 h-12 rounded-xl bg-[#1E40AF]/20 flex items-center justify-center mb-4">
+                    <Code className="w-6 h-6 text-[#1E40AF]" />
                   </div>
                   <h3 className="font-bold text-xl mb-3 text-white">Tournament Management</h3>
                   <p className="text-gray-400 text-sm leading-relaxed font-sans">
@@ -214,9 +212,9 @@ const About: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="bg-[#120b24] border border-white/10 rounded-3xl p-6 backdrop-blur-sm hover:border-cyan-400 hover:bg-cyan-500/5 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all duration-300 cursor-pointer">
-                  <div className="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center mb-4">
-                    <Trophy className="w-6 h-6 text-cyan-400" />
+                <div className="bg-[#0F1419] border border-white/10 rounded-3xl p-6 backdrop-blur-sm hover:border-[#FFD700] hover:bg-[#FFD700]/5 hover:shadow-[0_0_20px_rgba(255,215,0,0.3)] transition-all duration-300 cursor-pointer">
+                  <div className="w-12 h-12 rounded-xl bg-[#FFD700]/20 flex items-center justify-center mb-4">
+                    <Trophy className="w-6 h-6 text-[#FFD700]" />
                   </div>
                   <h3 className="font-bold text-xl mb-3 text-white">Rewards & Marketplace</h3>
                   <p className="text-gray-400 text-sm leading-relaxed font-sans">
@@ -229,23 +227,23 @@ const About: React.FC = () => {
 
             {/* AI Tournament Management Section */}
             <motion.section variants={itemVariants} className="mb-20">
-              <div className="bg-gradient-to-br from-purple-900/20 to-cyan-900/20 border border-purple-500/30 rounded-3xl p-8 md:p-12 backdrop-blur-sm">
+              <div className="bg-gradient-to-br from-[#1E40AF]/20 to-[#FF4655]/20 border border-[#1E40AF]/30 rounded-3xl p-8 md:p-12 backdrop-blur-sm">
                 <div className="flex items-start gap-6">
-                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-500/30 to-cyan-500/30 flex items-center justify-center flex-shrink-0">
-                    <Brain className="w-8 h-8 text-purple-300" />
+                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#1E40AF]/30 to-[#FF4655]/30 flex items-center justify-center flex-shrink-0">
+                    <Brain className="w-8 h-8 text-[#1E40AF]" />
                   </div>
                   <div>
-                    <h2 className="font-bold text-3xl md:text-4xl mb-6 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-cyan-400">
+                    <h2 className="font-bold text-3xl md:text-4xl mb-6 bg-clip-text text-transparent bg-gradient-to-r from-[#1E40AF] to-[#FF4655]">
                       AI-Powered Tournament Management for Organizations
                     </h2>
                     <p className="text-gray-300 text-lg leading-relaxed mb-6 font-sans">
                       Running tournaments shouldn&apos;t be complicated. Whether you&apos;re a gaming organization just 
-                      starting out or an established community looking to scale, Gemaverse&apos;s AI-powered tournament 
+                      starting out or an established community looking to scale, ClutchPass&apos;s AI-powered tournament 
                       management system makes it effortless to organize and run team tournaments for your fans.
                     </p>
                     <div className="space-y-4">
                       <div className="flex items-start gap-4">
-                        <div className="w-2 h-2 rounded-full bg-cyan-400 mt-2 flex-shrink-0" />
+                        <div className="w-2 h-2 rounded-full bg-[#FF4655] mt-2 flex-shrink-0" />
                         <div>
                           <h4 className="text-white font-semibold mb-1">Automated Bracket Generation</h4>
                           <p className="text-gray-400 leading-relaxed font-sans">
@@ -255,7 +253,7 @@ const About: React.FC = () => {
                         </div>
                       </div>
                       <div className="flex items-start gap-4">
-                        <div className="w-2 h-2 rounded-full bg-purple-400 mt-2 flex-shrink-0" />
+                        <div className="w-2 h-2 rounded-full bg-[#1E40AF] mt-2 flex-shrink-0" />
                         <div>
                           <h4 className="text-white font-semibold mb-1">Real-Time Scheduling & Notifications</h4>
                           <p className="text-gray-400 leading-relaxed font-sans">
@@ -265,7 +263,7 @@ const About: React.FC = () => {
                         </div>
                       </div>
                       <div className="flex items-start gap-4">
-                        <div className="w-2 h-2 rounded-full bg-cyan-400 mt-2 flex-shrink-0" />
+                        <div className="w-2 h-2 rounded-full bg-[#FF4655] mt-2 flex-shrink-0" />
                         <div>
                           <h4 className="text-white font-semibold mb-1">Performance Analytics & Insights</h4>
                           <p className="text-gray-400 leading-relaxed font-sans">
@@ -275,7 +273,7 @@ const About: React.FC = () => {
                         </div>
                       </div>
                       <div className="flex items-start gap-4">
-                        <div className="w-2 h-2 rounded-full bg-purple-400 mt-2 flex-shrink-0" />
+                        <div className="w-2 h-2 rounded-full bg-[#1E40AF] mt-2 flex-shrink-0" />
                         <div>
                           <h4 className="text-white font-semibold mb-1">Scalable for Any Size</h4>
                           <p className="text-gray-400 leading-relaxed font-sans">
@@ -293,17 +291,17 @@ const About: React.FC = () => {
 
             {/* Closing CTA */}
             <motion.section variants={itemVariants} className="text-center mb-12">
-              <div className="bg-[#120b24] border border-white/10 rounded-3xl p-8 md:p-12 backdrop-blur-sm">
-                <h2 className="font-bold text-4xl md:text-5xl mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-cyan-100 to-white">
-                  JOIN THE REVOLUTION
+              <div className="bg-[#0F1419] border border-white/10 rounded-3xl p-8 md:p-12 backdrop-blur-sm">
+                <h2 className="font-bold text-4xl md:text-5xl mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-red-100 to-white">
+                  JOIN CLUTCHPASS
                 </h2>
                 <p className="text-gray-300 text-lg md:text-xl mb-8 max-w-2xl mx-auto leading-relaxed font-sans">
-                  Gemaverse isn&apos;t just a platform—it&apos;s a movement. A community of gamers who refuse to accept 
-                  that improvement is out of reach. Whether you&apos;re grinding solo, competing with your team, 
+                  ClutchPass isn&apos;t just a platform—it&apos;s the battle pass that makes you better. A community of gamers 
+                  who refuse to accept that improvement is out of reach. Whether you&apos;re grinding solo, competing with your team, 
                   or organizing tournaments for your community, we&apos;re here to help you level up.
                 </p>
-                <p className="text-cyan-400 text-xl font-semibold">
-                  Built by a gamer. Built for gamers. Built for you.
+                <p className="text-[#FF4655] text-xl font-semibold">
+                  Built by Global Esports, VCT Pacific. Built for gamers. Built for you.
                 </p>
               </div>
             </motion.section>

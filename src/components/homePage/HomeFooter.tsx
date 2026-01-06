@@ -31,7 +31,7 @@ const HomeFoooter = () => {
             className="text-3xl americanCaptainFontText mb-5 pt-3 text-white"
             onClick={handleHome}
           >
-            Gemaverse
+            ClutchPass
           </p>
 
           <div>

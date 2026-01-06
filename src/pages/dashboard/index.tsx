@@ -28,6 +28,13 @@ const IndexPage = () => {
       } else {
         if (userId) {
           dispatch(setUserId(userId));
+          
+          // Check if onboarding is completed
+          const onboardingCompleted = localStorage.getItem("onboardingCompleted");
+          if (onboardingCompleted !== "true") {
+            router.push("/onboarding");
+            return;
+          }
         }
       }
     };

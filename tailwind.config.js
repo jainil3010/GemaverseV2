@@ -7,6 +7,12 @@ module.exports = {
   ],
   theme: {
     extend: {
+      colors: {
+        'clutch-blue': '#1E40AF',
+        'clutch-red': '#FF4655',
+        'clutch-gold': '#FFD700',
+        'clutch-dark': '#0F1419',
+      },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":

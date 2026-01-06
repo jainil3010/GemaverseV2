@@ -38,18 +38,18 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   }
 
   return (
-    <div className="flex relative min-h-screen bg-[#080312] text-white selection:bg-purple-500/30">
+    <div className="flex relative min-h-screen bg-[#0F1419] text-white selection:bg-[#1E40AF]/30">
       {/* Dynamic Background */}
       <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-900/20 rounded-full blur-[120px] animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-cyan-900/20 rounded-full blur-[120px] animate-pulse delay-1000" />
+        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#1E40AF]/20 rounded-full blur-[120px] animate-pulse" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-[#FF4655]/20 rounded-full blur-[120px] animate-pulse delay-1000" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
       </div>
       <div className="w-24 fixed md:sticky top-0 h-screen z-20">
         <DashboardSidebar />
       </div>
 
-      <div className="w-full relative z-10">
+      <div className="flex-1 min-w-0 relative z-10 overflow-x-hidden">
         {/* Top banners - Desktop */}
         <AnimatePresence>
           {showGooglePlayBanner && (

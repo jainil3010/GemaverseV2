@@ -8,7 +8,7 @@ const scriptContent = `
   }
 
    if (isInWebView()) {
-    alert('Please open this link in your browser for authentication: https://gemaverse.in');
+    alert('Please open this link in your browser for authentication: https://clutchpass.in');
     
     // Ensure the body is visible
     document.body.style.display = 'block';
@@ -45,7 +45,7 @@ const scriptContent = `
     // Add click event to the button to open the link in a new tab
     button.onclick = function() {
       var a = document.createElement('a');
-      a.href = 'https://gemaverse.in';
+      a.href = 'https://clutchpass.in';
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       a.click();
@@ -83,17 +83,17 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        <meta name="application-name" content="Gemaverse" />
+        <meta name="application-name" content="ClutchPass" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="Gemaverse" />
-        <meta name="description" content="Compete in Challenge" />
+        <meta name="apple-mobile-web-app-title" content="ClutchPass" />
+        <meta name="description" content="The Battle Pass That Makes You Better - Built by Global Esports, VCT Pacific" />
         <meta name="format-detection" content="telephone=no" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="msapplication-config" content="/icons/browserconfig.xml" />
-        <meta name="msapplication-TileColor" content="#2B5797" />
+        <meta name="msapplication-TileColor" content="#1E40AF" />
         <meta name="msapplication-tap-highlight" content="no" />
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#0F1419" />
 
         <link rel="apple-touch-icon" href="/icons/touch-icon-iphone.png" />
         <link rel="apple-touch-icon" sizes="152x152" href="/icons/touch-icon-ipad.png" />
@@ -109,14 +109,14 @@ export default function Document() {
         <Script src="https://cdn.jsdelivr.net/npm/heatmap.js@2.0.5/build/heatmap.min.js" strategy="afterInteractive" />
 
         <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content="Gemaverse" />
-        <meta name="twitter:description" content="Compete in Challenge" />
+        <meta name="twitter:title" content="ClutchPass" />
+        <meta name="twitter:description" content="The Battle Pass That Makes You Better - Built by Global Esports, VCT Pacific" />
         <meta name="twitter:creator" content="@DavidWShadow" />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Gemaverse" />
-        <meta property="og:description" content="Compete in Challenge" />
-        <meta property="og:site_name" content="Gemaverse" />
-        <meta property="og:url" content="https://gemaverse.in" />
+        <meta property="og:title" content="ClutchPass" />
+        <meta property="og:description" content="The Battle Pass That Makes You Better - Built by Global Esports, VCT Pacific" />
+        <meta property="og:site_name" content="ClutchPass" />
+        <meta property="og:url" content="https://clutchpass.in" />
 
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-86W7HEDWK0"
