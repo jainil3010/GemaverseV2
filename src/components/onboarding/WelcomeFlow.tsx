@@ -73,7 +73,7 @@ const WelcomeFlow: React.FC<WelcomeFlowProps> = ({ onContinue }) => {
           <div className="text-center">
             <Loader2 className="w-16 h-16 mx-auto mb-6 text-[#1E40AF] animate-spin" />
             <h1 className="text-4xl md:text-5xl font-bold mb-4 AmericanCaptain">
-              Let's see where you are now
+              Let&apos;s see where you are now
             </h1>
             <p className="text-gray-400 text-lg font-sans">
               Analyzing your gameplay...
@@ -83,7 +83,7 @@ const WelcomeFlow: React.FC<WelcomeFlowProps> = ({ onContinue }) => {
           <>
             <div className="text-center mb-12">
               <h1 className="text-4xl md:text-5xl font-bold mb-4 AmericanCaptain">
-                Here's Your Baseline Report
+                Here&apos;s Your Baseline Report
               </h1>
               <p className="text-gray-400 text-lg font-sans">
                 We analyzed your last 20 ranked games to understand your strengths and areas for improvement.
