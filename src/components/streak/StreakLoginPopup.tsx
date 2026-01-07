@@ -98,7 +98,7 @@ const StreakLoginPopup: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-gradient-to-br from-[#1E40AF]/20 via-[#0F1419] to-[#FF4655]/20 border-2 border-[#FFD700]/50 rounded-2xl p-8 max-w-md w-full relative overflow-hidden"
+            className="bg-gradient-to-br from-[#1E40AF]/20 via-[#0F1419] to-[#FF4655]/20 border-2 border-[#FFD700]/50 rounded-2xl p-8 w-fit max-w-md relative overflow-hidden"
           >
             {/* Close Button */}
             <button
@@ -121,7 +121,7 @@ const StreakLoginPopup: React.FC = () => {
 
               {/* Title */}
               <h2 className="text-3xl font-bold text-white mb-2">
-                It's your {getStreakMessage(streakData.streakDay)} streak!
+                It&apos;s your {getStreakMessage(streakData.streakDay)} streak!
               </h2>
 
               {/* XP Awarded */}
